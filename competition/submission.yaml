@@ -19,13 +19,13 @@ run:
 result:
   metric: "Paired workflow runs passed on unseen worlds. Code-executor results are reported separately."
   unit: "runs passed out of 300 per sampling seed, averaged across six seeds"
-  baseline: null  # FINAL-PENDING: stock Mini workflow mean
-  value: null     # FINAL-PENDING: clean adapter workflow mean
+  baseline: 238.00
+  value: 267.50
   repeats: 6
   seed: 44  # Training and data seed. Sampling seeds are listed below.
   conditions: >-
     Each sampling seed (12–17) uses one B200 and a single cold vLLM server for both roles.
-    All final scores are FINAL-PENDING. The stock model and ink-adapter see the same tasks and worlds in workflow and code mode.
+    Primary item block 909 was valid on attempt 1, with no redraw and no reserve use. The stock model and ink-adapter see the same tasks and worlds in workflow and code mode.
     Stock runs first on even seeds and the adapter first on odd seeds.
     Writer effort NONE (header 0) and typed effort none apply to both roles. The writer uses temperature 0.6,
     top-p 0.95, up to 4096 output tokens and two checked turns. The native training template used effort header 0.9.
@@ -42,18 +42,18 @@ result:
     The evaluator resolves the pinned adapter revision before attaching it as ink-adapter.
     recipe/inkling/evaluation/serving.json records the full argv and the native chat-template digest.
   points:
-    - {label: "workflow, sampling seed 12, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
-    - {label: "code, sampling seed 12, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
-    - {label: "workflow, sampling seed 13, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
-    - {label: "code, sampling seed 13, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
-    - {label: "workflow, sampling seed 14, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
-    - {label: "code, sampling seed 14, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
-    - {label: "workflow, sampling seed 15, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
-    - {label: "code, sampling seed 15, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
-    - {label: "workflow, sampling seed 16, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
-    - {label: "code, sampling seed 16, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
-    - {label: "workflow, sampling seed 17, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
-    - {label: "code, sampling seed 17, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
+    - {label: "workflow, sampling seed 12, runs passed of 300", baseline: 231, value: 270}
+    - {label: "code, sampling seed 12, runs passed of 300", baseline: 225, value: 286}
+    - {label: "workflow, sampling seed 13, runs passed of 300", baseline: 261, value: 272}
+    - {label: "code, sampling seed 13, runs passed of 300", baseline: 230, value: 286}
+    - {label: "workflow, sampling seed 14, runs passed of 300", baseline: 232, value: 282}
+    - {label: "code, sampling seed 14, runs passed of 300", baseline: 233, value: 279}
+    - {label: "workflow, sampling seed 15, runs passed of 300", baseline: 215, value: 252}
+    - {label: "code, sampling seed 15, runs passed of 300", baseline: 211, value: 270}
+    - {label: "workflow, sampling seed 16, runs passed of 300", baseline: 235, value: 272}
+    - {label: "code, sampling seed 16, runs passed of 300", baseline: 210, value: 278}
+    - {label: "workflow, sampling seed 17, runs passed of 300", baseline: 254, value: 257}
+    - {label: "code, sampling seed 17, runs passed of 300", baseline: 217, value: 279}
 
 optimization:
   category: ""
@@ -105,7 +105,11 @@ notes: >-
   in miguelrios/halo. Rules acknowledgment, X post, public Space URL and final review remain OWNER-PENDING.
   Use an existing writable HALO_SCRATCH for training and scoring. The fit retained 563 documents in 274 packed
   sequences and reached step 36 at epoch 2 after 1677 seconds of training. The CPU export produced 96 tensors.
-  The final uses one untouched paired block. Report all twelve stock/adapter points and both mode means once accepted.
+  The six seeds replay one paired block. Totals across seeds were workflow 1,428 to 1,605 and code 1,326 to 1,678.
+  Workflow gained +29.50 per 300. Code means were 221.00 and 279.67 (+58.67).
+  Paired 95% intervals: workflow +20.83 to +38.17, code +46.50 to +71.00 (within-family bootstrap on one block).
+  We resampled procedures within family 100,000 times, retaining all worlds and sampling seeds.
+  The intervals describe this block. The separate ambiguity slice is outside the headline denominator.
 limitations: >-
   A whole-string cleaner missed text embedded in structured prompt inputs. Reconstructing the system and user
   turns with each task's family, seed and alternative text banks identified 70 of 633 scripts whose prompts carried
