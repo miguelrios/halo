@@ -1,45 +1,51 @@
-# Submission
+# Teaching Inkling-2-Mini to write verifiable workflow scripts
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+**White Circle Halo Competition · ft-inkling**
 
-## Track
+- Team lead: @miguelrios
+- Branch of the public fork that holds the final code: `ft-inkling-handover` in `miguelrios/halo`
+- Base commit: `2ffbfc15639dc288163214618e17a2e76d63c1fa`
+- Best-use track: Modal
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+## What we trained
 
-## What changed and why
+Stock Inkling-2-Mini wrote the scripts for **c108-clean563**. We kept answers that compiled and passed both the training worlds and the QuickJS executor. On one H200 we trained a rank-16 LoRA adapter on the 563 retained scripts, targeting q/k/v/o attention projections on physical layers 6–17. The fit used seed 44, learning rate 0.0003 and two epochs. Only the final assistant turn received loss.
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+## Final paired evaluation
 
-## Result
+The headline is the mean number of workflow runs passed out of 300 per seed. We also report the code executor. For each seed, stock and adapter use the same B200 server, tasks and worlds. Both use writer effort NONE and typed effort none. The `prefill_v1` client appends token IDs 200001 and 200004 to the rendered typed question before reading label probabilities. The manifest records the serving image, client hash, sampling settings and full launch-argument reference.
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+| Sampling seed | Stock workflow | Adapter workflow | Stock code | Adapter code |
+|---|---:|---:|---:|---:|
+| 12 | FINAL-PENDING | FINAL-PENDING | FINAL-PENDING | FINAL-PENDING |
+| 13 | FINAL-PENDING | FINAL-PENDING | FINAL-PENDING | FINAL-PENDING |
+| 14 | FINAL-PENDING | FINAL-PENDING | FINAL-PENDING | FINAL-PENDING |
+| 15 | FINAL-PENDING | FINAL-PENDING | FINAL-PENDING | FINAL-PENDING |
+| 16 | FINAL-PENDING | FINAL-PENDING | FINAL-PENDING | FINAL-PENDING |
+| 17 | FINAL-PENDING | FINAL-PENDING | FINAL-PENDING | FINAL-PENDING |
+| Mean | FINAL-PENDING | FINAL-PENDING | FINAL-PENDING | FINAL-PENDING |
 
-## How to reproduce
+## Reproduction
+
+Set `HALO_SCRATCH` to an existing writable directory. The training command takes about 29 minutes for the fit and export, excluding setup and queue time.
 
 ```bash
-# the one command from run.command in submission.yaml
+bash recipe/inkling/train.sh
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+For each sampling seed, set `SAMPLING_SEED` and substitute the immutable Hub revisions when available (REVISION-PENDING). This command scores both roles and both modes.
 
-## What it builds on
+```bash
+bash recipe/inkling/evaluate.sh --adapter 'miguelrios/inkling-2-mini-handover@<MODEL_REVISION>' --dataset 'miguelrios/inkling-2-mini-handover-eval@<EVAL_REVISION>' --seed "${SAMPLING_SEED:?}" --out "/scratch/final-s${SAMPLING_SEED}" --writer-effort none --typed-client prefill_v1
+```
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+The public base, Halo training recipe, upstream PR #407 adapter export, dedicated Halo 1.3.0 vLLM image and vendored AgentRun build are credited in the manifest. Modal hosted sampling, training and evaluation. Improved using Qwen. The companion Qwen paraphrases were unused in these training requests.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+- A whole-string cleaner missed bank text embedded in structured inputs. Re-rendering the prompts by family and seed identified 70 of 633 rows with retired Fireworks-served DeepSeek-1017 wording. We removed all 70 without replacements. All 563 remaining prompts reproduce with the Qwen bank. [Field-level proof](../recipe/inkling/data/proof.json)
+- Confirmation scores selected the recipe and overstate its expected score. There were 117 registrations and 81 confirmation evaluations. Training seeds varied substantially in performance. The table is reserved for the clean retrain’s separate cold paired evaluation.
+- The JS-to-workflow compiler can combine same-named declarations from separate scopes into one code step. The validator then rejects a duplicate declaration. This invalidated 4 of 214 selection stages across stock and adapter. The final permits one whole-pair redraw for structural invalidity before scores are read.
+- Four evaluator files differ from the evaluated tree only in attribution strings; hashes and the equivalence check are in SCRUB-INKLING.json. The startup amendment checks both model identities and allows a null adapter parent. The adapter can inherit the verified stock context limit when its own limit is missing. Conflicting metadata stops the run. [Scrub record](SCRUB-INKLING.json) · [Startup amendment](SCRUB-INKLING-STARTUP.json)
 
-## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Rules acknowledgment, X post and public writeup Space: **OWNER-PENDING**. Final review is `false`.

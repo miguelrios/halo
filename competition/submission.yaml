@@ -1,165 +1,126 @@
-# Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
-# with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
-# of your submission.
-#
-# One file for every track. Fill sections 1 to 3 and section 7 for every track, section 4 (optimization) or 5
-# (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
-# are. Section 7 also says which submission is judged.
-#
-# You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
-# rerun and measure your submission after the cutoff.
-#
-# Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
-# file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
-
 schema: 1
+track: "ft-inkling"
+partner_tracks: ["modal"]
+title: "Teaching Inkling-2-Mini to write verifiable workflow scripts"
+description: >-
+  c108-clean563 is a rank-16 LoRA fit on 563 JavaScript answers written by stock Inkling-2-Mini.
+  A script had to compile and pass training worlds and the QuickJS executor before it could become a target.
+  We trained the q/k/v/o attention projections on physical layers 6–17 from the stock base with seed 44,
+  learning rate 0.0003 and two epochs. Only the final assistant turn received loss.
+base_commit: "2ffbfc15639dc288163214618e17a2e76d63c1fa"
 
-# ------------------------------------------------------------------------------------------------------------
-# 1. What this is                                                                               (every track)
-# ------------------------------------------------------------------------------------------------------------
-
-# Your track ID, for example opt-gemma or ft-gpt-oss. There are two kinds:
-#   optimization    opt-<model>   make Halo train that model faster or with less memory
-#   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
-# The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
-
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-# They aren't separate projects. Each is judged on its own.
-partner_tracks: []
-
-# One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
-
-# What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
-
-# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
-# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
-# and the submitted commit is your submission.
-base_commit: ""
-
-# ------------------------------------------------------------------------------------------------------------
-# 2. How we run it                                                                              (every track)
-# ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
-# report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
-# time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
-# The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
-# a config key no config declares. The rerun has no tokens and installs nothing (a change to pyproject.toml or
-# uv.lock is not installed), so download only public models and data and turn logging off (--report_to=none).
-# Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
-# With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
-# an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "bash recipe/inkling/train.sh"
+  config: "recipe/inkling/sft.yaml"
+  gpus: 1
+  hardware: "H200"
+  minutes: 29  # Approximate measured fit and export wall time, excluding queue and image setup.
 
-# ------------------------------------------------------------------------------------------------------------
-# 3. What you measured                                                                          (every track)
-# ------------------------------------------------------------------------------------------------------------
-# Your own numbers. Ours are the ones that count; if they are far from yours, we ask you to fix the
-# submission before we score it. Measure the base commit and your commit in the same job, with the same seed
-# and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
-# and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: "Paired workflow runs passed on unseen worlds. Code-executor results are reported separately."
+  unit: "runs passed out of 300 per sampling seed, averaged across six seeds"
+  baseline: null  # FINAL-PENDING: stock Mini workflow mean
+  value: null     # FINAL-PENDING: clean adapter workflow mean
+  repeats: 6
+  seed: 44  # Training and data seed. Sampling seeds are listed below.
+  conditions: >-
+    Each sampling seed (12–17) uses one B200 and a single cold vLLM server for both roles.
+    All final scores are FINAL-PENDING. The stock model and ink-adapter see the same tasks and worlds in workflow and code mode.
+    Stock runs first on even seeds and the adapter first on odd seeds.
+    Writer effort NONE (header 0) and typed effort none apply to both roles. The writer uses temperature 0.6,
+    top-p 0.95, up to 4096 output tokens and two checked turns. The native training template used effort header 0.9.
+    Typed client prefill_v1 is recipe/inkling/evaluation/ink_openai.py, SHA-256 751c3b870f4328a6290ed42f9bf806f2d6bb941c6953a671189b7afccceda25d.
+    After tokenizing each typed question with the served chat template and before reading the label probabilities,
+    the client appends <|message_model|><|content_text|> (token IDs 200001, 200004). It checks the served tokenizer,
+    requests one token at temperature 0, and reads the top 20 log probabilities.
+    The public base and tokenizer revision is thinkingmachines/Inkling-2-Mini@5703cc202c340ac1bfcaa761345d5fd4cfc1d21c.
+    The cold engine adapter is miguelrios/inkling-2-mini-handover@<MODEL_REVISION> (REVISION-PENDING);
+    tensor SHA-256 a116645304bbdfbb322c062b7f772562cafb59b93cfb25816ee9ec8b5a604ceb, config SHA-256 702535a9d412d9a33e9b5dc1eef276a8fa18f537aad2c13ce4384f7d6cb3d10d.
+    The dedicated vllm-0.34.0rc1.dev1133-1.3.0 image digest is sha256:32b9c4ef43570bf342f979e51d1117df16c634713e8d3021097e896911c9c542.
+    Launch arguments include --quantization inkling2 --reasoning-parser inkling --enable-auto-tool-choice
+    --tool-call-parser inkling --enable-lora --max-loras 2 --max-lora-rank 16 --lora-target-modules qkvr wo_ud.
+    The evaluator resolves the pinned adapter revision before attaching it as ink-adapter.
+    recipe/inkling/evaluation/serving.json records the full argv and the native chat-template digest.
+  points:
+    - {label: "workflow, sampling seed 12, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
+    - {label: "code, sampling seed 12, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
+    - {label: "workflow, sampling seed 13, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
+    - {label: "code, sampling seed 13, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
+    - {label: "workflow, sampling seed 14, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
+    - {label: "code, sampling seed 14, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
+    - {label: "workflow, sampling seed 15, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
+    - {label: "code, sampling seed 15, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
+    - {label: "workflow, sampling seed 16, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
+    - {label: "code, sampling seed 16, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
+    - {label: "workflow, sampling seed 17, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
+    - {label: "code, sampling seed 17, runs passed of 300", baseline: null, value: null}  # FINAL-PENDING
 
-# ------------------------------------------------------------------------------------------------------------
-# 4. Optimization tracks                                                                         (opt-* only)
-# ------------------------------------------------------------------------------------------------------------
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
   category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
   dataset: ""
   subset: ""
   dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
+  post: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 5. Post-training tracks                                                                         (ft-* only)
-# ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
+  checkpoint: "miguelrios/inkling-2-mini-handover@<MODEL_REVISION>"  # REVISION-PENDING
+  recipe: "recipe/inkling/sft.yaml"
+  command: "bash recipe/inkling/train.sh"
+  dataset: "miguelrios/inkling-2-mini-handover-train@<TRAIN_REVISION>"  # REVISION-PENDING
+  dataset_code: "recipe/inkling/generation/"
+  generated_with:
+    - "Modal (vLLM): thinkingmachines/Inkling-2-Mini@5703cc202c340ac1bfcaa761345d5fd4cfc1d21c (stock writer of the 563 verified scripts)"
+    - "vLLM (OpenAI-compatible): Qwen/Qwen3.8-27B (task text banks and companion paraphrases; all 563 clean requests use canonical templates, with zero paraphrase calls)"
+  eval_command: >-
+    bash recipe/inkling/evaluate.sh --adapter 'miguelrios/inkling-2-mini-handover@<MODEL_REVISION>' --dataset 'miguelrios/inkling-2-mini-handover-eval@<EVAL_REVISION>' --seed "${SAMPLING_SEED:?}" --out "/scratch/final-s${SAMPLING_SEED}" --writer-effort none --typed-client prefill_v1
+  eval_data: "miguelrios/inkling-2-mini-handover-eval@<EVAL_REVISION>"  # REVISION-PENDING
+  post: "OWNER-PENDING"
 
-# ------------------------------------------------------------------------------------------------------------
-# 6. Best-use tracks                                                               (anything in partner_tracks)
-# ------------------------------------------------------------------------------------------------------------
-# Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
-# much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal hosted stock Mini sampling, the one-H200 fit, the CPU adapter export and paired B200 evaluation."
+  url: "OWNER-PENDING"  # Public writeup Space
   video: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 7. Which submission is judged, and the rest                                                   (every track)
-# ------------------------------------------------------------------------------------------------------------
-# WHICH SUBMISSION IS JUDGED. READ THIS.
-#   - One submission per track is judged for places, for the whole competition.
-#   - It is the last commit that your public fork holds at the cutoff on the branch competition/SUBMISSION.md
-#     names. An earlier commit is not judged, even if it performed better, so be careful with what you push
-#     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
-#     required.
-#   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
-#   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
-#     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
-#     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
-# TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
-# submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
-# Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
-# the sessions you used for this submission.
-#   1. Remove secrets: run a scanner such as `trufflehog filesystem ./trajectories`, then redact what it finds.
-#   2. Compress: tar -czf trajectories.tar.gz trajectories/
-#   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
-#      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
-#      for example trajectories.tar.gz.
+final_review: false  # OWNER-PENDING
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+builds_on:
+  - "Thinking Machines thinkingmachines/Inkling-2-Mini@5703cc202c340ac1bfcaa761345d5fd4cfc1d21c supplied the public base, tokenizer and native chat template."
+  - "White Circle Halo PR #407 at 93c3ccb49c21c49b23cb788464c787cca46fe046 supplied Mini adapter export support. The saved rank-16, alpha-32 adapter is converted to engine rank and alpha 16 with the scale absorbed into B."
+  - "White Circle Halo 1.3.0 supplies the dedicated serving environment. The fit uses the pinned Hopper 1.3.1 training image."
+  - "vLLM 0.34.0rc1.dev1133 on the dedicated 1.3.0 image serves the public model and static LoRA adapter in the same process."
+  - "AgentRun supplies the vendored workflow compiler and interpreter. The training verifier includes DSL build 842ec2db70. QuickJS executes the code-mode comparison."
+  - "Qwen/Qwen3.8-27B generated open-model text banks and companion task paraphrases. Improved using Qwen."
+  - "Retired DeepSeek-V4.1-Flash-1017 bank served by Fireworks AI (provenance only): 70 rows that carried its wording were removed; no remaining training input derives from it."
+writeup: "OWNER-PENDING"
+artifacts:
+  - "recipe/inkling/data/proof.json"
+  - "recipe/inkling/data/dropped.json"
+  - "recipe/inkling/evaluation/serving.json"
+  - "competition/SCRUB-INKLING.json"
+  - "competition/SCRUB-INKLING-STARTUP.json"
+agents:
+  - {name: "Codex", model: "GPT-6.2"}
+notes: >-
+  Team lead: @miguelrios. Branch of the public fork that holds the final code: ft-inkling-handover
+  in miguelrios/halo. Rules acknowledgment, X post, public Space URL and final review remain OWNER-PENDING.
+  Use an existing writable HALO_SCRATCH for training and scoring. The fit retained 563 documents in 274 packed
+  sequences and reached step 36 at epoch 2 after 1677 seconds of training. The CPU export produced 96 tensors.
+  The final uses one untouched paired block. Report all twelve stock/adapter points and both mode means once accepted.
+limitations: >-
+  A whole-string cleaner missed text embedded in structured prompt inputs. Reconstructing the system and user
+  turns with each task's family, seed and alternative text banks identified 70 of 633 scripts whose prompts carried
+  wording from the Fireworks-served 1017 bank. We removed those rows without replacements. All 563 retained
+  prompts reproduce under the Qwen bank, with zero legacy attributions.
+  Selection closed around 04:35 UTC on Dec 13 at the 04:33:14 UTC checkpoint. Across 117 registrations there were
+  81 confirmation evaluations (73 passes, 6 misses, 2 invalid); 12 registered snapshots received no evaluation.
+  Confirmation scores selected the recipe and overstate its expected performance. Variation across training seeds
+  was substantial. The clean retrain had no separate selection score.
+  The JS-to-workflow compiler can combine two separately scoped declarations of the same identifier into one code
+  step, which the validator rejects as a duplicate declaration. This affected 4 of 214 selection stages across both
+  roles (3 adapter episodes and 1 stock). Those stages were scored invalid. The final rule permits one whole-pair
+  redraw for structural invalidity, decided before reading scores.
+  Four evaluator files differ from the evaluated tree only in attribution strings; hashes and the equivalence check
+  are in SCRUB-INKLING.json. The separate startup serving-check amendment verifies both model IDs and the common
+  context limit of 32768. An absent or null adapter limit inherits the stock limit. A parent may be null.
+  A conflicting parent or context limit refuses startup. Evidence is in SCRUB-INKLING-STARTUP.json.
+extra: {model: "thinkingmachines/Inkling-2-Mini"}
