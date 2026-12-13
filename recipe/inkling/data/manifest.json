@@ -1,0 +1,27 @@
+{
+  "dropped_index_proof_sha256": "3a0a15eeb69affac58fd6e80d5a101c76b5fe34fe4440986038aec04f98ca3e5",
+  "generator_revision": "dbb460dc85e79771c4d6a94f1b5cddc00926dea5",
+  "model_judge": false,
+  "oracle_answers_in_messages": false,
+  "oracle_usage": "training_ground_truth_filter_only",
+  "provenance_proof_sha256": "7c5a923c3897eb50f4a5db88288c04348ec291a8c7edbfb145c08e1c889868ec",
+  "rows": {
+    "count": 563,
+    "file": "training.jsonl",
+    "sha256": "9c871cf098568835610f9dc894e748812dfa5c8c4614044d231bb33e2650dbc5"
+  },
+  "sampling_intervention": "writer_prefill_text",
+  "schema": "mini-train-data-v1",
+  "source_manifest_sha256": "d0d10c1a99c1427a83197d7c317d372d143f3dcd2b24a6430cf02bdee66fe43b",
+  "source_model": "thinkingmachines/Inkling-2-Mini",
+  "source_path": "oracle",
+  "source_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+  "split": "training",
+  "thinking_mode": "off",
+  "verification": {
+    "file": "checks.jsonl",
+    "sha256": "3ba7bb1c607bdfba7e6fd7f45dbef764ebf1c69cea5ee199d02e28c4583e8bed"
+  },
+  "verifier_revision": "48673d147930a07b29e9ccea31880992a6b83c51",
+  "wave2_admission_sha256": "55161e0f56fb1fa89fa2692ddf3332d14613c6aa1e1c0fb790b302d4a63f0598"
+}

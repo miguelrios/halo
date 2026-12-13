@@ -1,0 +1,426 @@
+{
+  "dropped": [
+    {
+      "source_index_0based": 6,
+      "task_id": "compose_judged/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt/s1505",
+      "training_row_sha256": "a2f3cb6b1f6538c4a7609dc56a664694460b4c83973f4d6a3fd52a450e47d597",
+      "verification_line_sha256": "c2791c12ce84e9aff2fdc66c102b4e1c2e1d914e5102fbf17f48c4b6112c28f9"
+    },
+    {
+      "source_index_0based": 8,
+      "task_id": "compose_judged/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/s1506",
+      "training_row_sha256": "2f41b22424f5d2f41bc1195f6681b185a01afd4c6d704dde83bb31093f8928e0",
+      "verification_line_sha256": "062036b05f31511d523c4ef6adeb3c8ab6a9a7561fd0b55306b0287dc2c0fd6e"
+    },
+    {
+      "source_index_0based": 10,
+      "task_id": "compose_judged/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt/s1504",
+      "training_row_sha256": "2cad07607194cd3eddca0649b7d14e664f478545a912a61316c171bac3631433",
+      "verification_line_sha256": "d5ae35bc1d27880850b68e1ebcfffd50bb3d7dd15ac739aedcff1feef92960c7"
+    },
+    {
+      "source_index_0based": 12,
+      "task_id": "compose_judged/gen.claims.emergency_help__claim_closed-no_help-watch_listed-priority_only-advance_cents/s1508",
+      "training_row_sha256": "be4e6f761a15ca81241236c4cc0ff95c7563822cabc31bcace3cadf3ee04a3ef",
+      "verification_line_sha256": "bfd6c31b23c0923246119950128d5147a7eda13dc26efe815aff0c0e11f9535b"
+    },
+    {
+      "source_index_0based": 13,
+      "task_id": "compose_judged/gen.claims.emergency_help__claim_closed-no_help/s1507",
+      "training_row_sha256": "a0480931aa32a27e83bc0de77ebb1567d8b39664ab9777f6bc6c087e6ffabd8d",
+      "verification_line_sha256": "3bfe2eabfc9f9538bafbff540d728b4a50cd02c38c72500e33fc5b487d7b88b8"
+    },
+    {
+      "source_index_0based": 15,
+      "task_id": "compose_judged/gen.claims.emergency_help__no_help-watch_listed-priority_only-advance_cents/s1509",
+      "training_row_sha256": "c851c2ed063a7dd311276df941555a332ae65867f5ce51549d4ad41acf82ca98",
+      "verification_line_sha256": "70ea46b3aac8a321f5a7a523a133ace70f68b59eaa3f2fb0968b19a3c7348e8d"
+    },
+    {
+      "source_index_0based": 17,
+      "task_id": "compose_judged/gen.claims.holder_message__withdrawn-high_value_dispute-disputed-claimed_cents/s1510",
+      "training_row_sha256": "a0b85601f09f137fe0b5d6123392187e0eb9a3833b1e2d8fb9b2032c8323aa62",
+      "verification_line_sha256": "24707127b7995607aef20178397905110cd3ace8d327285afcf5e7370c837f66"
+    },
+    {
+      "source_index_0based": 19,
+      "task_id": "compose_judged/gen.claims.holder_message__withdrawn-high_value_dispute-disputed-overdue-claimed_cents/s1511",
+      "training_row_sha256": "1781e85245df1b0015970df0ac5ce0a8ac4cac7fcafa9e24a09fd3c4d769aff0",
+      "verification_line_sha256": "cff115b96c4d8652171003d55c579085847ddce0382cd25311f945a34b9f5e6b"
+    },
+    {
+      "source_index_0based": 21,
+      "task_id": "compose_judged/gen.claims.holder_message__withdrawn-high_value_dispute-disputed-overdue-state/s1512",
+      "training_row_sha256": "c9e109dac6ec32d687e3488b36e92e1059edd905ce430c578532ae88fd1a7bfd",
+      "verification_line_sha256": "5cfd0f3293dbe151c1141031a275477ad24a0c7afd692762d09f11caee3e60e3"
+    },
+    {
+      "source_index_0based": 34,
+      "task_id": "compose_judged/gen.fleet.delivery_complaint__damaged_goods-conduct-late_priority-fee_cents/s1519",
+      "training_row_sha256": "a7b1f9ad851f7158f97750f099ddf05e23bba771dce110470a923074d7efc014",
+      "verification_line_sha256": "504041050cb43573e916eb2fc1d8930a83c4a521405bce267cefad76723792d5"
+    },
+    {
+      "source_index_0based": 36,
+      "task_id": "compose_judged/gen.fleet.delivery_complaint__damaged_goods-conduct-late_priority-vehicle/s1520",
+      "training_row_sha256": "d97a99a832fbfddd7523c10edcc5b35532c3021736fe85de4abc7f83f600fff2",
+      "verification_line_sha256": "bfb3f177f8f1aaedbe95d376d5b18b5ea113cc2d52487c5d0b665bc5f197b181"
+    },
+    {
+      "source_index_0based": 38,
+      "task_id": "compose_judged/gen.fleet.delivery_complaint__damaged_goods-repeat_conduct-conduct-late_priority-fee_cents/s1521",
+      "training_row_sha256": "ea382a56337338aa7cc08cdc83c4e48012d985e2756943cf53a48747e6a1c501",
+      "verification_line_sha256": "8875eb61d4dfbd8b36d508de26a99bab6d5b340bb4af1dd311a9820c95629382"
+    },
+    {
+      "source_index_0based": 58,
+      "task_id": "compose_judged/gen.fleet.trip_readiness__withdrawn-released-vehicle/s1532",
+      "training_row_sha256": "8b2f24ed0f5ce19ecf24f1e5ff6dd729cd69e12acce4e0f15f56b476c6b8d342",
+      "verification_line_sha256": "858680c0f9cefa1bea17dfe5e7048134216d9996477f2eab228bc7f06075d4a4"
+    },
+    {
+      "source_index_0based": 60,
+      "task_id": "compose_judged/gen.fleet.trip_readiness__withdrawn-released/s1531",
+      "training_row_sha256": "5ca544b1873223661a0b2d653bb9fb0d2a215c48c3ac2e57fb6b13f7172b9376",
+      "verification_line_sha256": "4a985d2da87b62001c224634a7a38b46e690ba2fe66486245b2b4760ebacf1ff"
+    },
+    {
+      "source_index_0based": 62,
+      "task_id": "compose_judged/gen.fleet.trip_readiness__withdrawn-suspended_driver-licence_expired-released-route/s1533",
+      "training_row_sha256": "feb2e48f695c5a3c110bbefa4941e8334b7272b3e37630143df123c5fa89b982",
+      "verification_line_sha256": "eccc8e14e9dcdf8bea2279d4eca09d27fba480c5d5cb01ce5e726280897de326"
+    },
+    {
+      "source_index_0based": 64,
+      "task_id": "compose_judged/gen.fleet.vehicle_swap__spare_for_breakdown-grade_limit-bigger_vehicle-grade/s1534",
+      "training_row_sha256": "651c4cd27e2aeb4fac1ef9175d8475d53f9c53c72399ac04e6a9f73da3c1bf0b",
+      "verification_line_sha256": "c26f4ff0f195139e01b93717ea2bb64478b284969c4159aae3875ac537f4e067"
+    },
+    {
+      "source_index_0based": 66,
+      "task_id": "compose_judged/gen.fleet.vehicle_swap__suspended-spare_for_breakdown-bigger_vehicle-grade/s1535",
+      "training_row_sha256": "a45b3bb075eec11bacfab13d211e406416e559a8e33419b839d7e6274f1a1a85",
+      "verification_line_sha256": "c2c497b4ecdcdabcbbed31e3793ff2205e1f87db411036bdc8ad9ed3dfb54e2f"
+    },
+    {
+      "source_index_0based": 68,
+      "task_id": "compose_judged/gen.fleet.vehicle_swap__suspended-spare_for_breakdown-grade_limit-bigger_vehicle-grade/s1536",
+      "training_row_sha256": "2a2605834f2b9481a4501c7c7c6a1d05a47251ce337c9e113ad75bf4d680d7d7",
+      "verification_line_sha256": "c64c5450aeb7c2fffcb76116a5509d8c91a901ffe499cc81e88e49158f72853f"
+    },
+    {
+      "source_index_0based": 70,
+      "task_id": "compose_judged/gen.grants.applicant_message__withdrawn-budget_change-stage/s1538",
+      "training_row_sha256": "927e51513fe82e9b063ae6dffed969423df29702bdb72ccd019d1f1e05401b4f",
+      "verification_line_sha256": "34e3e21fb3cd89dc71e592a82e8c69b3a454a4b4d09e3fea7aa870a632d683bf"
+    },
+    {
+      "source_index_0based": 72,
+      "task_id": "compose_judged/gen.grants.applicant_message__withdrawn-budget_change/s1537",
+      "training_row_sha256": "df42450f4faa61ee1b371fad58a2ea9d2b37fbffd5f94b509a884ec7da14a433",
+      "verification_line_sha256": "6b39143c0b9dccd146182a14c6b0756e35f4966fbdbfcf56ab54284e6a7844c6"
+    },
+    {
+      "source_index_0based": 74,
+      "task_id": "compose_judged/gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/s1539",
+      "training_row_sha256": "215d6bdac93d415a9f4008ed992e47a3ed839b67de099f3e919fd8a241275ee2",
+      "verification_line_sha256": "b00ad23b246f8e4685c454bf7633d5a4e693eab96438362b7480c82c684494d8"
+    },
+    {
+      "source_index_0based": 76,
+      "task_id": "compose_judged/gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents/s1541",
+      "training_row_sha256": "b3cb11b69a8e8d69fc56852d4c298f6b326a6882039a972788f374aa8fd6d2a6",
+      "verification_line_sha256": "4881ab45416ab51d21638d91a475c645243db763d1913485e4bd71472722b305"
+    },
+    {
+      "source_index_0based": 78,
+      "task_id": "compose_judged/gen.grants.line_change_request__removed-substitution-already_cut-category/s1542",
+      "training_row_sha256": "5055b34e37404860a173b1ab13675659955e1ac58a28306ba82f05c36f904953",
+      "verification_line_sha256": "4737f54faef4a4ab86a246bbf656853588f85cca643b72dd93752c01fa63686f"
+    },
+    {
+      "source_index_0based": 80,
+      "task_id": "compose_judged/gen.grants.line_change_request__removed-substitution-already_cut/s1540",
+      "training_row_sha256": "a7b793244e3a0e5584c467690be1cb5329a6fc75e7ce668960c759484b01d8c3",
+      "verification_line_sha256": "932ba2d1791db63f31734676ee79136549ac1680e4b76d413c0b495e80049385"
+    },
+    {
+      "source_index_0based": 82,
+      "task_id": "compose_judged/gen.grants.panel_declaration__direct_conflict-minor_interest-pending-application_ids/s1543",
+      "training_row_sha256": "295a1931cf0d9f031b2684b39ab0ed3b7ffb87fa8f9da0a52955cf1849358073",
+      "verification_line_sha256": "d46b68cb083055a689c089ef1c0e8e2619129d06209dc09ebc3576e79c882b23"
+    },
+    {
+      "source_index_0based": 84,
+      "task_id": "compose_judged/gen.grants.panel_declaration__direct_conflict-minor_interest-pending-sizeable-pending/s1544",
+      "training_row_sha256": "5f6274b9207cabcbff3519793d980c12323c1a7fc9aaba5776879b834a16e577",
+      "verification_line_sha256": "f999b5f229e0fdeee93d4717792b2af1aba85910fb2460e77107bf1a4520d8e6"
+    },
+    {
+      "source_index_0based": 93,
+      "task_id": "compose_judged/gen.grants.referee_letter__concern-no_reference-new_score/s1550",
+      "training_row_sha256": "8bc0c7b9c9779148922231d67363a06b5af9dbf0d29e100374296ae09e20a32e",
+      "verification_line_sha256": "69353ebf49cdef7f26a75d7014ce0900348ac26b329c1cfb8e30570780245afb"
+    },
+    {
+      "source_index_0based": 95,
+      "task_id": "compose_judged/gen.grants.referee_letter__concern-no_reference/s1549",
+      "training_row_sha256": "9a8ecd88680c5b1ee8dfaabd586a6c5a7a4e84176afc996d7c295164dd19cdb0",
+      "verification_line_sha256": "c51659fb803eb5ed1dad6cd0dada66d0e1d6244c6fe6ac7f623744290309db5c"
+    },
+    {
+      "source_index_0based": 97,
+      "task_id": "compose_judged/gen.grants.referee_letter__concern_low_score-concern-no_reference-new_score/s1551",
+      "training_row_sha256": "debc52db9ce00a52612e5940ef23321efd4d370d6b902e40631365c1717d70aa",
+      "verification_line_sha256": "62c5becf0d0d593b344b35991ada81ef73a652abd3332dcec0f6c3bf5c711f40"
+    },
+    {
+      "source_index_0based": 112,
+      "task_id": "compose_judged/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/s1562",
+      "training_row_sha256": "bb43b9abe8c13c20e74c055f4c047b7f74df205a3c1bdc80f6da11385c8c16ab",
+      "verification_line_sha256": "db5ca01f0a9b3405492b3c22abedb959db35396a32703ce1a8ba882be688e5f3"
+    },
+    {
+      "source_index_0based": 114,
+      "task_id": "compose_judged/gen.library.fee_objection__payment_claimed-written_off-disputed/s1561",
+      "training_row_sha256": "aa9aa6d9d92e772c15faf6a2702c2cd1adbf61cab9902b3f5e99051abf4d3c80",
+      "verification_line_sha256": "bbdc8d0f3914edec4ad06cbcd8a6a33858a553442576618ab954cfddc1912181"
+    },
+    {
+      "source_index_0based": 116,
+      "task_id": "compose_judged/gen.library.fee_objection__payment_claimed-written_off-item_lost-disputed-amount_cents/s1563",
+      "training_row_sha256": "068df309181a04901c5e4c1d77e36910879febadc3dffa6bf530327e87146fc4",
+      "verification_line_sha256": "358d85ab00fd95c69cf2c2e27c718ad07613f1e869cb3e825118f723cc7e4dc9"
+    },
+    {
+      "source_index_0based": 118,
+      "task_id": "compose_judged/gen.library.member_message__lost-disputed_return-recalled-item_kind/s1564",
+      "training_row_sha256": "191a907231d477fe3939ff37956b0677ec9c5afdc2bfada33360f8839b3036fc",
+      "verification_line_sha256": "a5d10a99de2a4817b6cee5d183d1bba1f9a95dcd53634bdc922c8743dbe0cba9"
+    },
+    {
+      "source_index_0based": 120,
+      "task_id": "compose_judged/gen.library.member_message__lost-disputed_return-recalled-limit_reached-item_kind/s1565",
+      "training_row_sha256": "3af5497e35cd527432372919eaab50397836a76fe1e16a417c2e4c1c1b89f2d9",
+      "verification_line_sha256": "a4b493cb63b600d23023aa6086ee9890b9a2ee9c614e7ac0a886016ebd2a63fa"
+    },
+    {
+      "source_index_0based": 122,
+      "task_id": "compose_judged/gen.library.member_message__lost-disputed_return-value_cents/s1566",
+      "training_row_sha256": "2a015aea37191fb7ebfa50214c4c82035ff57a9322012ed80f15c10d28db770e",
+      "verification_line_sha256": "f9b6b9b4b2aa76f36ef2b6a6ec986c98bc7357a97621c83758f1881a04ba4588"
+    },
+    {
+      "source_index_0based": 124,
+      "task_id": "compose_judged/gen.library.pickup_reply__released-blocked_member-kept_longer-at_limit-out-not_magazine-loans_out/s1568",
+      "training_row_sha256": "8dd02d3877475206a5fc04e000fce8172797b4d629f16b3cbae5e80a8f718cb0",
+      "verification_line_sha256": "cfc8156be54b5a9e64aca2ffc80828dee693ad3ec705a29d23e85f97e57468a1"
+    },
+    {
+      "source_index_0based": 126,
+      "task_id": "compose_judged/gen.library.pickup_reply__released-blocked_member-kept_longer-at_limit-out/s1567",
+      "training_row_sha256": "04450eaeb32de53a5caf2f07b792c123e0da7cde7234270a29c95066c72ad5cc",
+      "verification_line_sha256": "a6fa220aceedf58c16610cf57797c13e5cc684364d7bdaeac191e0e7be475c52"
+    },
+    {
+      "source_index_0based": 128,
+      "task_id": "compose_judged/gen.library.pickup_reply__released-blocked_member-kept_longer-out/s1569",
+      "training_row_sha256": "e28dd43f0625e265e3c6517e1ee55a3566724cf11f35f380649a4e3fad713161",
+      "verification_line_sha256": "791ced77eae467b7dedd38244193ea06c5b4eadd1dac1a1d80dd7d949421dd2c"
+    },
+    {
+      "source_index_0based": 136,
+      "task_id": "compose_judged/gen.rentals.charge_query__already_settled-payment_claimed-over_limit-removed-kind/s1573",
+      "training_row_sha256": "8bacef0417bf7d0513848ca4145d1fb412c35479d5e0f061031ddbfadb8007d9",
+      "verification_line_sha256": "410b8399a3a6dd3a4329ca72f5a8bc951e5772eb12ed506202bc3e31e3fab77e"
+    },
+    {
+      "source_index_0based": 138,
+      "task_id": "compose_judged/gen.rentals.charge_query__already_settled-payment_claimed-over_limit-removed-lease_ended-amount_cents/s1574",
+      "training_row_sha256": "785dfab41e2b770ff3f598d85846c00e8b36f350b77a28ba63fff70a87dabc5b",
+      "verification_line_sha256": "1186b76076c6618b2cc51e7ea376404819f4f40a7aa344434559835f81177534"
+    },
+    {
+      "source_index_0based": 140,
+      "task_id": "compose_judged/gen.rentals.charge_query__already_settled-payment_claimed-removed-lease_ended-kind/s1575",
+      "training_row_sha256": "7ac89ff116ae556c6081c341c8e49d61f5b80e9710b2503019c2f1daf3f57c8e",
+      "verification_line_sha256": "35bcb19b3dfb1992b18cb087cfd8727a706435466a36e5957fbf3103a07853a2"
+    },
+    {
+      "source_index_0based": 142,
+      "task_id": "compose_judged/gen.rentals.fee_waiver__bank_error-over_limit-hardship-late_fees_cents/s1576",
+      "training_row_sha256": "6d0b0f28b7015f45c49098dce73e4d37a0c0425a396aae3ab3c782e4b36aa75e",
+      "verification_line_sha256": "554f0fe86ad43196dd49a61d0fe83e221f0b345111d4f48d6e67e486c41b9973"
+    },
+    {
+      "source_index_0based": 144,
+      "task_id": "compose_judged/gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/s1577",
+      "training_row_sha256": "7c0eb200a72b642e3830d5ce1e088f10c7f4f72370bc73c2ad395f4685e86033",
+      "verification_line_sha256": "73f16897fcf8c16033970e0a5f8647fa57e5f5718f82a54faf67d648a199f893"
+    },
+    {
+      "source_index_0based": 146,
+      "task_id": "compose_judged/gen.rentals.fee_waiver__bank_error-repeat_hardship-hardship-late_fees_cents/s1578",
+      "training_row_sha256": "49bdc181a887dffe6dfa6e79d9e105e0dbd1cc6fff1d8d88b6ec338c549ea6b3",
+      "verification_line_sha256": "0a666aa9cf71611466fda5e14450624003eca0b1dab0a6274b9a74c6c9f3deb4"
+    },
+    {
+      "source_index_0based": 159,
+      "task_id": "compose_judged/gen.rentals.payment_setup__already_automatic-autopay_started-plan_refused-nothing_owed-plan_started-standing/s1585",
+      "training_row_sha256": "239445236f4a0adff86ecfacd201f3b96a3bcc02d277a7fe9db9ef23d3838688",
+      "verification_line_sha256": "f93f53bae4d5790d051933b6cd41c9c3813d6862f58c8d559910cc77aaafcab3"
+    },
+    {
+      "source_index_0based": 161,
+      "task_id": "compose_judged/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/s1587",
+      "training_row_sha256": "4cae0dc5f2719d3f28129d0d7ab7c11b5145321388d6ab6f495df1efa81cbc81",
+      "verification_line_sha256": "02cb8c24e37fb032145d23371b2eea2c094a82b9a396bee4388ac5e202b9b637"
+    },
+    {
+      "source_index_0based": 163,
+      "task_id": "compose_judged/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/s1586",
+      "training_row_sha256": "543b5ae8c18b770662aac7e132e88c301e0f62f8d82bf372fc8b1a6021e1e548",
+      "verification_line_sha256": "304a99b5d9e08278fdb9de263f8bef7e35df9ab8ce14af0e68188a29ed15c103"
+    },
+    {
+      "source_index_0based": 165,
+      "task_id": "compose_judged/gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit/s1588",
+      "training_row_sha256": "b579ec1eae13802a63d392945fea2ef987e065f8abf1ab4c00858a5965ccfc4a",
+      "verification_line_sha256": "c0792c25d81e750486f89b8e68b47481e1696fe04bef3fc2ac751eaed8e3e22f"
+    },
+    {
+      "source_index_0based": 167,
+      "task_id": "compose_judged/gen.rentals.renewal_reply__short_notice-notice-renewed-current_rent_cents/s1589",
+      "training_row_sha256": "921c815d32ee354f20cabaf08d28ec5706d7ed533911f6f3e6ea5606782e9e25",
+      "verification_line_sha256": "cbdbe0a92da810ea6ec8dec7b18750e1ad3f30e8be0b526bb3d8d50551b8c31b"
+    },
+    {
+      "source_index_0based": 169,
+      "task_id": "compose_judged/gen.rentals.renewal_reply__short_notice-notice-renewed-unit/s1590",
+      "training_row_sha256": "42eabc20d9be93d2a736955c36f35e9e133d4080c2ffc3e2f398a04c2b7c50cc",
+      "verification_line_sha256": "4cc2da19d5a7e0fbdaea1ac16a8a3e855c6f9b7e602d732154bc0c81207d43b1"
+    },
+    {
+      "source_index_0based": 171,
+      "task_id": "compose_judged/gen.repairs.collection_plan__pay_first-sent_out-proxy-device/s1591",
+      "training_row_sha256": "12c0031ca1e83fbbed1cf7acb8c78975f4b6ed90595cd9e9024c770747ae862c",
+      "verification_line_sha256": "d4b6bed0c9730db8c77742c9f37e58d54ba90a15fb214bb43e3589cac217bb19"
+    },
+    {
+      "source_index_0based": 173,
+      "task_id": "compose_judged/gen.repairs.collection_plan__pay_first-sent_out-proxy_on_hold-proxy-device/s1592",
+      "training_row_sha256": "a8affaeff2c69ba30150b850188e305539dd818fb5ef1f89ac86588409b924a3",
+      "verification_line_sha256": "f87729dd5a3ac46a8b3b1526e49f13963b6bf175bf02676899c7a186bc950465"
+    },
+    {
+      "source_index_0based": 175,
+      "task_id": "compose_judged/gen.repairs.collection_plan__sent_out-proxy_on_hold-proxy/s1593",
+      "training_row_sha256": "38dfda79cce6c1a63fbbe2efbb4a52983f0b18fb113f44a116613880214bef99",
+      "verification_line_sha256": "41aefb94add1d1b3d2ce796350812acf4b5e552bdd9ff8e0e42a856145b10a62"
+    },
+    {
+      "source_index_0based": 177,
+      "task_id": "compose_judged/gen.repairs.complaint_handling__redo-price_noted-quote_cents/s1594",
+      "training_row_sha256": "673ebf4d2e36ebd4702dc787493fe325beca677f2d322556e0425d6911464268",
+      "verification_line_sha256": "c34efe86ee38b3018acffd2d1c5ca256b8d456c8b0922237763e2da376d84ecc"
+    },
+    {
+      "source_index_0based": 179,
+      "task_id": "compose_judged/gen.repairs.complaint_handling__redo-price_review-price_noted-delay_credit-quote_cents/s1595",
+      "training_row_sha256": "e85d5d2506d70c7f63788c4fdc87e67563bcc4a448c30fd1f31ae38fada3c1f5",
+      "verification_line_sha256": "7c94a2a5d85d385039038ee02c337c14b00bf6069365d10f73eb920081c05098"
+    },
+    {
+      "source_index_0based": 181,
+      "task_id": "compose_judged/gen.repairs.complaint_handling__redo-price_review-price_noted-quote_cents/s1596",
+      "training_row_sha256": "2b6f614bc78c9a0a2c24a6e56b44f0959eb58c85ea6cc130a06a26be084dd634",
+      "verification_line_sha256": "cc0a63aa65611a4c2f53d05dc96cc2970524c12ea4491445bde9e0cbfb83e416"
+    },
+    {
+      "source_index_0based": 189,
+      "task_id": "compose_judged/gen.repairs.quote_reply__declined-account_hold-approved-quote_cents/s1601",
+      "training_row_sha256": "3fe6bf117d7b328c7d52dc7f05490cc47589ba1bbc2ca96f2cd49c4ee5054090",
+      "verification_line_sha256": "a71b41fc0a9546bbbba8af1fb4c441c1c4dc5d34a647472b6465ddc07e638a6b"
+    },
+    {
+      "source_index_0based": 191,
+      "task_id": "compose_judged/gen.repairs.quote_reply__declined-account_hold-approved/s1600",
+      "training_row_sha256": "2ea21e15377c7e84e36e02e5b72c28e743c787ccac9aaa66d7fa2b79532f97b7",
+      "verification_line_sha256": "dada025120a28d1ec78b1b268a23a8aa7d8f2f4e33839c2b3d42a791179a38a5"
+    },
+    {
+      "source_index_0based": 193,
+      "task_id": "compose_judged/gen.repairs.quote_reply__declined-account_hold-over_limit-approved-device/s1602",
+      "training_row_sha256": "8cdd1cc49c210d45e198206aa9d2c7b80bd7a914dc84f35c17e1ffea2cadbd6f",
+      "verification_line_sha256": "64178d2d6f1b42eb32bb832653794fcfd6c5964be3e1a8e56b143cb5e12c2b4b"
+    },
+    {
+      "source_index_0based": 195,
+      "task_id": "compose_judged/gen.repairs.supplier_update__dispatched-delayed/s1603",
+      "training_row_sha256": "4d06ee0f037527f7271ca6aed2d2fb025c1cf612790c6ea2e920ec34b79ede1f",
+      "verification_line_sha256": "ea1b271b455a795d8721f897e63749e2c8f500cc7498401d7d305caae16eaaf0"
+    },
+    {
+      "source_index_0based": 197,
+      "task_id": "compose_judged/gen.repairs.supplier_update__dispatched-rush_delay-delayed-costly_gone-job_id/s1604",
+      "training_row_sha256": "6e0685e34cbcd78d6d75d8abbdc5639517198601aa644fc9118ea57a968f22f7",
+      "verification_line_sha256": "bae48d4f2ab5b2b5f0f1a62e6f01fe16d9ca6c5ce15b4b8c71ba863361bed2d8"
+    },
+    {
+      "source_index_0based": 199,
+      "task_id": "compose_judged/gen.repairs.supplier_update__dispatched-rush_delay-delayed-part_name/s1605",
+      "training_row_sha256": "21f0a38caf226331a185d23c045a82793c12a13067a89533eb792debfc014589",
+      "verification_line_sha256": "b2834a0e34ec6ada29dea424ab88fc9bde2df18a257c25769bbf9ae77069dc19"
+    },
+    {
+      "source_index_0based": 591,
+      "task_id": "core/orders.complaint_triage/s205",
+      "training_row_sha256": "83d9cdb1cdb3b8b761ce7893ff49a034717804ffd8ebfd32d10a565de337576c",
+      "verification_line_sha256": "fda437c073539325dae6c33c3437b9abae34fe464374e18b1a4f01793c0cac60"
+    },
+    {
+      "source_index_0based": 592,
+      "task_id": "core/orders.complaint_triage/s206",
+      "training_row_sha256": "75d3cf6d559e0f3f6b8ea47336db9cc9fbc43ec419d36f478799f378ec99e70a",
+      "verification_line_sha256": "fe6eac6d0761d32165bda4705cf933620aa0ea071b98dc39b7da784d4eb2bf42"
+    },
+    {
+      "source_index_0based": 593,
+      "task_id": "core/orders.complaint_triage/s207",
+      "training_row_sha256": "af49f48cb41569becb14094f342701e230d7c6322ebe84f42ed045671141e059",
+      "verification_line_sha256": "852ea7adf3a558905959a7896994ca97bca8e6bf0a26e8c3cf1b2fe28748a9bc"
+    },
+    {
+      "source_index_0based": 594,
+      "task_id": "core/orders.complaint_triage/s208",
+      "training_row_sha256": "d4e5c7b4480af2cfbe9f0d344bbd89f04d9c769c99a635507e487fb03add4783",
+      "verification_line_sha256": "a589e543783b12c14837f76c375f3f5fd416ef2f783b778bc71014c388804758"
+    },
+    {
+      "source_index_0based": 595,
+      "task_id": "core/orders.complaint_triage/s209",
+      "training_row_sha256": "dd1cf34419bf5a378a90710e07939d3d367ac25d5b46ae587f082410dde3ca5e",
+      "verification_line_sha256": "f89bbe6151285b6bd18e096965f16cf500b2cbba7c448ca1cf77dfee0843923e"
+    },
+    {
+      "source_index_0based": 596,
+      "task_id": "core/orders.complaint_triage/s210",
+      "training_row_sha256": "7eac149648e6169637cb0576f2bcb9f6ec6a13cf2c940689190e7582c7794716",
+      "verification_line_sha256": "dfeffd6e06e06442a3eaa6b2c979745285e4afb13463c6f149f90ac24a50e921"
+    },
+    {
+      "source_index_0based": 597,
+      "task_id": "core/orders.complaint_triage/s211",
+      "training_row_sha256": "56feb6b2d91791c8f416ba2d94992ea5edfeeefd951af41e7cb30ce68af9c09f",
+      "verification_line_sha256": "a639fbc7b44f6ede60205e53d924d2878793191e05c5fc8326f9600a96fd460e"
+    },
+    {
+      "source_index_0based": 598,
+      "task_id": "core/orders.complaint_triage/s212",
+      "training_row_sha256": "5f06df198ca35372eab337ea59c64e7e045ed0a46c4982a8692a63d935c28abe",
+      "verification_line_sha256": "ceae9accd20059d00e4cd428f3bd94d9f251ed8f766c84df7828d59178f476aa"
+    }
+  ],
+  "index_base": 0,
+  "source_training_sha256": "278d9a286f0ffa8edd16b5df8e6e7c18a5990a62a0de12f3058cb392d4e79f47"
+}
