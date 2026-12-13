@@ -1,0 +1,18 @@
+{
+  "original_scrub_record": "SCRUB-INKLING.json",
+  "original_scrub_sha256": "fb4d9485a3f784b63ac9c568da1becbc96e44504fa07a717f59d2ff1df75907c",
+  "startup_amendments": [
+    {
+      "change": "Validate both served model identities. Inherit a missing adapter context length only after validating the common stock limit and the adapter parent. Record the missing value in the serving facts.",
+      "evaluated_amended_sha256": "78de6b54ed28e04197e34976e58640316f1f8e61f6958a48dcbed20a3e7803e3",
+      "evaluated_original_sha256": "365f2910fb11682d4fdcba23cc0283cd7293560e3df11cb8027fcf48024197a1",
+      "file": "recipe/inkling/evaluation/ink_options.py",
+      "identical_live_function_sha256": "4c04d540dcc89eda41f0d61cbfb1a2da189bb6849cb181180c9a047fc65ba13a",
+      "installed_sha256": "4d29c238a6e6eb8ffc0dac1286b4024fcb29a4562ce21abf5f4a05b0ad8de6d3",
+      "kind": "startup amendment",
+      "live_diff_sha256": "3c68d3d87dbafdfe9ae5d43a3e5a44cfd9da91516177838d60f595e7dc47cc2a",
+      "metadata_controls_sha256": "c079f70eb4a0af62626f4aef42421de7570d4ceda0ae2a85ce64ae4d4b8325d7",
+      "original_public_sha256": "5550e89af755f6a5e9f72f5415aec16ec5f2e8fa5ce2e4b6d32882e0e9b5880e"
+    }
+  ]
+}
