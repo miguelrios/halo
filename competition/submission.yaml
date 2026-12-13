@@ -99,7 +99,10 @@ artifacts:
   - "competition/SCRUB-INKLING.json"
   - "competition/SCRUB-INKLING-STARTUP.json"
 agents:
-  - {name: "Codex", model: "GPT-6.2"}
+  - {name: "Claude Code", model: "Claude Opus 5.5"}
+  - {name: "Codex", model: "GPT-6.2-Astra"}
+  - {name: "Codex", model: "GPT-6.3-Astra"}
+  - {name: "agy", model: "Gemini 4 Neon"}
 notes: >-
   Team lead: @miguelrios. Branch of the public fork that holds the final code: ft-inkling-handover
   in miguelrios/halo. Rules acknowledgment, X post, public Space URL and final review remain OWNER-PENDING.

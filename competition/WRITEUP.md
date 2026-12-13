@@ -25,6 +25,8 @@ The training set contains 563 scripts from 305 simulator families. A script had 
 | 17 | 254 | 257 | 217 | 279 |
 | Mean | 238.00 | 267.50 | 221.00 | 279.67 |
 
+Across the six sampling seeds, empty initial replies triggered 609 native writer recovery turns for stock Mini in workflow mode and 604 in code mode, with zero such turns for the adapter in either mode (`writer.recovery.n`).
+
 For each sampling seed we tested stock Mini and the adapter on the same cold B200 server. Each mode saw the same 15 primary families, five procedures per family and four unseen worlds per procedure. The 36 ambiguity procedures were scored separately. We resampled procedures within each family 100,000 times, keeping their worlds and all six sampling seeds together. The intervals measure uncertainty within block 909. A second block could give a different gain. The primary attempt passed the structural checks before anyone read scores. It used zero redraws. Two earlier starts stopped before item generation or inference.
 
 ## How we selected the recipe
