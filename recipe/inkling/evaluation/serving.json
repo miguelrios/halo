@@ -3,7 +3,7 @@
   "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
   "files": {
     "adapter_config.json": "702535a9d412d9a33e9b5dc1eef276a8fa18f537aad2c13ce4384f7d6cb3d10d",
-    "adapter_model.safetensors": "1da7071819b08e200993ae636d77c35a42f403fa75858c15b8c18bae7565ab18"
+    "adapter_model.safetensors": "a116645304bbdfbb322c062b7f772562cafb59b93cfb25816ee9ec8b5a604ceb"
   },
   "config": {
     "chat_template.jinja": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
