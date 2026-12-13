@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/Parcha-ai/agentrun",
+  "commit": "fd651a1507ab2638d5476723e85756014855f080",
+  "package": "@parcha/agentrun-dsl@0.1.0-beta.80",
+  "bundled": [
+    "typebox@1.3.27"
+  ],
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "LICENSE.typebox": "e8a7cc256941a26ba8234f04390165243a4d42f74fd6491934140605bf7eae2d",
+    "NOTICE": "dcbaa70d2f75de28842552fcbb04d9ecea4a1ac2fd334cc440c024c76bc4ae85",
+    "bin/agentrun-host.mjs": "a7af9f3e75a5f0f88b9f2a5830477c62b9a2e3fed2902176c1d2a630a058d281",
+    "schema/workflow.schema.json": "6d3198e5020ff154552290312b386729baaa8031b43bc742f165db90f3f4760c"
+  }
+}

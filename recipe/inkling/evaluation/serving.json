@@ -1,0 +1,80 @@
+{
+  "base": "thinkingmachines/Inkling-2-Mini",
+  "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+  "files": {
+    "adapter_config.json": "702535a9d412d9a33e9b5dc1eef276a8fa18f537aad2c13ce4384f7d6cb3d10d",
+    "adapter_model.safetensors": "1da7071819b08e200993ae636d77c35a42f403fa75858c15b8c18bae7565ab18"
+  },
+  "config": {
+    "chat_template.jinja": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+    "config.json": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+    "generation_config.json": "a08737c07a65a8fdf69f7cf086576210e5aad4b241437090b26d7b0c4f7905f7"
+  },
+  "argv": [
+    "vllm",
+    "serve",
+    "thinkingmachines/Inkling-2-Mini",
+    "--served-model-name",
+    "thinkingmachines/Inkling-2-Mini",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000",
+    "--tensor-parallel-size",
+    "1",
+    "--gpu-memory-utilization",
+    "0.90",
+    "--max-model-len",
+    "32768",
+    "--max-num-seqs",
+    "32",
+    "--enable-prefix-caching",
+    "--logprobs-mode",
+    "processed_logprobs",
+    "--reasoning-parser",
+    "inkling",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "inkling",
+    "--moe-backend",
+    "triton",
+    "--revision",
+    "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "--tokenizer-revision",
+    "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "--quantization",
+    "inkling2",
+    "--enable-lora",
+    "--max-loras",
+    "2",
+    "--max-lora-rank",
+    "16",
+    "--lora-target-modules",
+    "qkvr",
+    "wo_ud",
+    "--lora-modules",
+    "ink-adapter=/opt/release-adapter"
+  ],
+  "image": "public.ecr.aws/whitecircle/halo:vllm-0.34.0rc1.dev1133-1.3.0@sha256:32b9c4ef43570bf342f979e51d1117df16c634713e8d3021097e896911c9c542",
+  "client": "751c3b870f4328a6290ed42f9bf806f2d6bb941c6953a671189b7afccceda25d",
+  "evaluator": "5a275269e43616497b9f8bf657d104127a724ceb",
+  "node": "24.22.3",
+  "order": {
+    "even": [
+      "stock",
+      "adapter"
+    ],
+    "odd": [
+      "adapter",
+      "stock"
+    ]
+  },
+  "sampling_seeds": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ]
+}

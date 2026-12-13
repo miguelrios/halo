@@ -1,0 +1,13 @@
+{
+  "name": "halo-env-codemode-host",
+  "private": true,
+  "type": "module",
+  "description": "Runs model-written scripts in Pi codemode's QuickJS sandbox for halo_env's codemode mode.",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {
+    "@earendil-works/pi-codemode": "1.7.0",
+    "acorn": "8.19.0"
+  }
+}

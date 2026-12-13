@@ -1,0 +1,90 @@
+{
+  "repo": "thinkingmachines/Inkling-2-Mini",
+  "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+  "files": [
+    {
+      "git_oid": "52373fe24473b1aa44333d318f578ae6bf04b49b",
+      "path": ".gitattributes",
+      "sha256": null,
+      "size": 1570
+    },
+    {
+      "git_oid": "9011f1b1f0df9fd911295c8807796ec97d9544f7",
+      "path": "README.md",
+      "sha256": null,
+      "size": 55227
+    },
+    {
+      "git_oid": "cae99e08917fe3d9ff21551a7c9a835981c69032",
+      "path": "chat_template.jinja",
+      "sha256": null,
+      "size": 6868
+    },
+    {
+      "git_oid": "e6c170c3fb666c50e3b509493b6b7a8f948b7d15",
+      "path": "config.json",
+      "sha256": null,
+      "size": 2722
+    },
+    {
+      "git_oid": "1b5d49d129001d2be58c2f254bfae3221eab6d96",
+      "path": "generation_config.json",
+      "sha256": null,
+      "size": 98
+    },
+    {
+      "git_oid": "ec915fa4d2b07bfe26240f71e981d34778022baf",
+      "path": "hf_quant_config.json",
+      "sha256": null,
+      "size": 67924
+    },
+    {
+      "git_oid": "7f0fa8d80a5140de6e010c49c855be80ccbe86b1",
+      "path": "model-00001-of-00001.safetensors",
+      "sha256": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1",
+      "size": 19526019168
+    },
+    {
+      "git_oid": "3b835a38066039133931b604a0734dfae89a644e",
+      "path": "model.safetensors.index.json",
+      "sha256": null,
+      "size": 109300
+    },
+    {
+      "git_oid": "d4be15f6c0f8552e04f4278cd024afd36ad2042b",
+      "path": "mtp.safetensors",
+      "sha256": "7c3b651317f01f73bcf4e1dceba66ef8b7e1a1eac6bc171e882e690a4b10a1d2",
+      "size": 635801416
+    },
+    {
+      "git_oid": "0e6df76a75a15f8af795dc08346dad6741f6421e",
+      "path": "processor_config.json",
+      "sha256": null,
+      "size": 461
+    },
+    {
+      "git_oid": "e4fe9735b528be1c630eb832d655fc8c4c2c309f",
+      "path": "special_tokens_map.json",
+      "sha256": null,
+      "size": 529
+    },
+    {
+      "git_oid": "5206e2465982316e8d9648a88014d41e059204cf",
+      "path": "tiktoken/tokenizer.model",
+      "sha256": "f170372dd655728909228220d77cf6b8104a59f38a91262a7d2c4027906ec0d8",
+      "size": 3386494
+    },
+    {
+      "git_oid": "5e55fd2939ffee98a8dd9f273b7e8c999e56f9c2",
+      "path": "tokenizer.json",
+      "sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+      "size": 26178678
+    },
+    {
+      "git_oid": "abf8fb60451e6c33d2cfa3c4dfab9f8c1e7516aa",
+      "path": "tokenizer_config.json",
+      "sha256": null,
+      "size": 13235
+    }
+  ]
+}
