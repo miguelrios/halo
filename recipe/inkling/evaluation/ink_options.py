@@ -59,8 +59,36 @@ def options(role, mode, root, sequence, sampling, facts):
 
 
 def live(args, *, get=None):
+    # One engine. vLLM may omit the context length on the LoRA card only.
+    fetch = serving._get if get is None else get
+    observed = {}
+    def paired_get(url):
+        value = fetch(url)
+        if url != args.base_url.rstrip("/") + "/models":
+            return value
+        cards = value["data"]
+        if sorted(c["id"] for c in cards) != sorted(NAMES.values()):
+            raise ValueError("expected exactly the matched stock and adapter endpoints")
+        by_id = {c["id"]: c for c in cards}
+        base, adapter = by_id[NAMES["stock"]], by_id[NAMES["adapter"]]
+        limit = base.get("max_model_len")
+        declared = serving.parse(args.serving)["max_model_len"]
+        if type(limit) is not int or limit != declared:
+            raise ValueError("base context length missing or inconsistent")
+        supplied = adapter.get("max_model_len")
+        if supplied is not None and (type(supplied) is not int or supplied != limit):
+            raise ValueError("adapter context length inconsistent with base")
+        if adapter.get("parent") not in (None, base["id"], base.get("root")):
+            raise ValueError("adapter parent inconsistent with base")
+        if supplied is not None:
+            return value
+        observed.update(base_id=base["id"], base_max_model_len=limit, adapter_max_model_len=None)
+        return dict(value, data=[dict(c, max_model_len=limit) if c is adapter else c for c in cards])
+
     meta={}
-    he.add_serving(meta,args,get=get)
+    he.add_serving(meta,args,get=paired_get)
+    if observed:
+        meta["serving_reported"]["shared_context_evidence"] = observed
     ids=meta["serving_reported"]["model_ids"]
     if sorted(ids)!=sorted(NAMES.values()):
         raise ValueError("expected exactly the matched stock and adapter endpoints")

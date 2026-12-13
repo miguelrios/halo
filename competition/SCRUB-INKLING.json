@@ -1,61 +1,81 @@
 {
-  "evaluated_commit": "5a275269e43616497b9f8bf657d104127a724ceb",
-  "original_runtime_receipt_sha256": "03c3b901e50263ee470e3bba697697d34c4eef6c9e437c0d98e8badc2d2a6898",
   "changes": [
     {
+      "consumers": "Module documentation. No scoring code reads it.",
       "file": "halo_env/halo_env/r4bank_worlds.py",
       "lines": [
         5
       ],
       "original_sha256": "58f1ad06ea2885985ff085fc73f5652c036d636bbda74f424645e43942b5c7c8",
-      "public_sha256": "71e42dbf9f6924378d8121c8bc433534533d2beb230ad5875fa2f322116f0528",
-      "original_substring_sha256": "534d4a92a7ebe6756363a41f4540e6b785085f90819a428ee6d48a6e4acef908",
       "original_substring_bytes": 35,
-      "replacement": "development protocol, section 3",
+      "original_substring_sha256": "534d4a92a7ebe6756363a41f4540e6b785085f90819a428ee6d48a6e4acef908",
+      "public_sha256": "71e42dbf9f6924378d8121c8bc433534533d2beb230ad5875fa2f322116f0528",
       "reason": "Remove private attribution.",
-      "consumers": "Module documentation. No scoring code reads it."
+      "replacement": "development protocol, section 3"
     },
     {
+      "consumers": "Module documentation. No scoring code reads it.",
       "file": "halo_env/halo_env/train_fence.py",
       "lines": [
         12
       ],
       "original_sha256": "087c978e7d0a134738f21059817f028388aef456eea53cd23cc47c39fd545273",
-      "public_sha256": "c366bb923428586ef790d53e7ad69674b35d21b3921dd770a75e74e778b0b8f5",
-      "original_substring_sha256": "5299b2945aa8495da11ad5f7e8738b8c4a496fe841fc21d1935230ac407f184c",
       "original_substring_bytes": 10,
-      "replacement": "",
+      "original_substring_sha256": "5299b2945aa8495da11ad5f7e8738b8c4a496fe841fc21d1935230ac407f184c",
+      "public_sha256": "c366bb923428586ef790d53e7ad69674b35d21b3921dd770a75e74e778b0b8f5",
       "reason": "Remove private attribution.",
-      "consumers": "Module documentation. No scoring code reads it."
+      "replacement": ""
     },
     {
+      "consumers": "Historical keep_rule.family_veto.method and keep_rule.workflow.family_veto.method descriptions. Neither is a final-mode input.",
       "file": "halo_env/cards/eval-q3b/spec.json",
       "lines": [
         33177,
         33390
       ],
       "original_sha256": "fbe6a640d848e9ef9c1e0125cb8836ce63565333453887ae3f7923820f7260bc",
-      "public_sha256": "b0370461bf993f94e117d8a77f745ea2bb81254e429d6c20263e2fda6b01c14e",
-      "original_substring_sha256": "b762c15d71f9b816ba01dd58e3dcb876ae86df65c0dc30d5940da31be8ea83d6",
       "original_substring_bytes": 26,
-      "replacement": "the calibration note",
+      "original_substring_sha256": "b762c15d71f9b816ba01dd58e3dcb876ae86df65c0dc30d5940da31be8ea83d6",
+      "public_sha256": "b0370461bf993f94e117d8a77f745ea2bb81254e429d6c20263e2fda6b01c14e",
       "reason": "Remove private attribution.",
-      "consumers": "Historical keep_rule.family_veto.method and keep_rule.workflow.family_veto.method descriptions. Neither is a final-mode input."
+      "replacement": "the calibration note"
     },
     {
+      "consumers": "cmd_calibrate_veto only writes this method description when invoked with --write; neither check_final nor score_final calls it.",
       "file": "halo_env/cards/eval-q3b/evalspec.py",
       "lines": [
         2001
       ],
       "original_sha256": "280ca19d60459ec935e02c5b957e1fe865aea56eb9eaa3dc36b8bf964a839c02",
-      "public_sha256": "2f112f13ae90c2bf9acbce7acf9a338bbae0b025656b900a9f7fb3fdf951f6f0",
-      "original_substring_sha256": "b762c15d71f9b816ba01dd58e3dcb876ae86df65c0dc30d5940da31be8ea83d6",
       "original_substring_bytes": 26,
-      "replacement": "the calibration note",
+      "original_substring_sha256": "b762c15d71f9b816ba01dd58e3dcb876ae86df65c0dc30d5940da31be8ea83d6",
+      "public_sha256": "2f112f13ae90c2bf9acbce7acf9a338bbae0b025656b900a9f7fb3fdf951f6f0",
       "reason": "Remove private attribution.",
-      "consumers": "cmd_calibrate_veto only writes this method description when invoked with --write; neither check_final nor score_final calls it."
+      "replacement": "the calibration note"
     }
   ],
+  "equivalence": {
+    "compared": [
+      "parsed argv",
+      "all parsed argument fields",
+      "mode spec",
+      "serving facts",
+      "native evalspec.cells",
+      "native eval_command.headline"
+    ],
+    "fixture": "recipe/inkling/evaluation/audit_fixture.py",
+    "fixture_type": "Synthetic train split. No model or evaluation data.",
+    "headline": [
+      5,
+      8
+    ],
+    "original_output_sha256": "96274e13891a2d24a2d262ff5f6e70e0760b98a4a7f852c81353a35988a1f08a",
+    "output_bytes": 997992,
+    "plans": 24,
+    "public_output_sha256": "96274e13891a2d24a2d262ff5f6e70e0760b98a4a7f852c81353a35988a1f08a"
+  },
+  "evaluated_commit": "5a275269e43616497b9f8bf657d104127a724ceb",
+  "hash_effect": "The external startup integrity check hashes the complete files. These four hashes, including the full spec digest, change. The public startup check uses the public inventory. Neither whole-spec digest is a score input.",
   "original_inventory": {
     "bridge/agentrun_bridge/__init__.py": "8aa447ccd14740c6bc6688490d9993887f02932bb94b981ab92e53a03a5f3242",
     "bridge/agentrun_bridge/_host.py": "347c264fb6d40c878dc0d8f94e2e85b7f7e9a20d6e10cea831680fa5b2f26677",
@@ -143,6 +163,7 @@
     "worlds/halo_worlds/returns.json": "69b36104ed916a0585ba93561f500bc15ec4dcc28619343b31b2922de225db27",
     "worlds/halo_worlds/textgen.py": "52133bdf25fadc3e8d7546f8622378176985e99264b35155462aff34cd046d1a"
   },
+  "original_runtime_receipt_sha256": "03c3b901e50263ee470e3bba697697d34c4eef6c9e437c0d98e8badc2d2a6898",
   "public_inventory": {
     "bridge/agentrun_bridge/__init__.py": "8aa447ccd14740c6bc6688490d9993887f02932bb94b981ab92e53a03a5f3242",
     "bridge/agentrun_bridge/_host.py": "347c264fb6d40c878dc0d8f94e2e85b7f7e9a20d6e10cea831680fa5b2f26677",
@@ -230,26 +251,19 @@
     "worlds/halo_worlds/returns.json": "69b36104ed916a0585ba93561f500bc15ec4dcc28619343b31b2922de225db27",
     "worlds/halo_worlds/textgen.py": "52133bdf25fadc3e8d7546f8622378176985e99264b35155462aff34cd046d1a"
   },
-  "hash_effect": "The external startup integrity check hashes the complete files. These four hashes, including the full spec digest, change. The public startup check uses the public inventory. Neither whole-spec digest is a score input.",
   "reason_old_text_is_hashed": "The exact original substring is identified by digest, byte length and source line; its private attribution is omitted.",
-  "equivalence": {
-    "fixture": "recipe/inkling/evaluation/audit_fixture.py",
-    "fixture_type": "Synthetic train split. No model or evaluation data.",
-    "compared": [
-      "parsed argv",
-      "all parsed argument fields",
-      "mode spec",
-      "serving facts",
-      "native evalspec.cells",
-      "native eval_command.headline"
-    ],
-    "plans": 24,
-    "headline": [
-      5,
-      8
-    ],
-    "original_output_sha256": "96274e13891a2d24a2d262ff5f6e70e0760b98a4a7f852c81353a35988a1f08a",
-    "public_output_sha256": "96274e13891a2d24a2d262ff5f6e70e0760b98a4a7f852c81353a35988a1f08a",
-    "output_bytes": 997992
-  }
+  "startup_amendments": [
+    {
+      "change": "Validate both served model identities. Inherit a missing adapter context length only after validating the common stock limit and the adapter parent. Record the missing value in the serving facts.",
+      "evaluated_amended_sha256": "78de6b54ed28e04197e34976e58640316f1f8e61f6958a48dcbed20a3e7803e3",
+      "evaluated_original_sha256": "365f2910fb11682d4fdcba23cc0283cd7293560e3df11cb8027fcf48024197a1",
+      "file": "recipe/inkling/evaluation/ink_options.py",
+      "identical_live_function_sha256": "4c04d540dcc89eda41f0d61cbfb1a2da189bb6849cb181180c9a047fc65ba13a",
+      "installed_sha256": "4d29c238a6e6eb8ffc0dac1286b4024fcb29a4562ce21abf5f4a05b0ad8de6d3",
+      "kind": "startup amendment",
+      "live_diff_sha256": "3c68d3d87dbafdfe9ae5d43a3e5a44cfd9da91516177838d60f595e7dc47cc2a",
+      "metadata_controls_sha256": "c079f70eb4a0af62626f4aef42421de7570d4ceda0ae2a85ce64ae4d4b8325d7",
+      "original_public_sha256": "5550e89af755f6a5e9f72f5415aec16ec5f2e8fa5ce2e4b6d32882e0e9b5880e"
+    }
+  ]
 }
