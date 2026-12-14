@@ -81,7 +81,7 @@ partner:
   url: "https://huggingface.co/spaces/miguelriosberrios/inkling-2-mini-handover-writeup"  # Public writeup Space
   video: ""
 
-final_review: false  # OWNER-PENDING
+final_review: true
 trajectories: []
 builds_on:
   - "Thinking Machines thinkingmachines/Inkling-2-Mini@5703cc202c340ac1bfcaa761345d5fd4cfc1d21c supplied the public base, tokenizer and native chat template."
@@ -105,7 +105,7 @@ agents:
   - {name: "agy", model: "Gemini 4 Neon"}
 notes: >-
   Team lead: @miguelrios. Branch of the public fork that holds the final code: ft-inkling-handover
-  in miguelrios/halo. Rules acknowledgment, X post and final review remain OWNER-PENDING.
+  in miguelrios/halo. Rules read and accepted by @miguelrios on 2026-12-13. The X post remains OWNER-PENDING.
   Use an existing writable HALO_SCRATCH for training and scoring. The fit retained 563 documents in 274 packed
   sequences and reached step 36 at epoch 2 after 1677 seconds of training. The CPU export produced 96 tensors.
   The six seeds replay one paired block. Totals across seeds were workflow 1,428 to 1,605 and code 1,326 to 1,678.
