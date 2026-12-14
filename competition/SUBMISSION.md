@@ -35,10 +35,10 @@ Set `HALO_SCRATCH` to an existing writable directory. The training command takes
 bash recipe/inkling/train.sh
 ```
 
-For each sampling seed, set `SAMPLING_SEED` and substitute the immutable Hub revisions when available (REVISION-PENDING). This command scores both roles and both modes.
+For each sampling seed, set `SAMPLING_SEED`. The command pins the published Hub revisions and scores both roles and both modes.
 
 ```bash
-bash recipe/inkling/evaluate.sh --adapter 'miguelrios/inkling-2-mini-handover@<MODEL_REVISION>' --dataset 'miguelrios/inkling-2-mini-handover-eval@<EVAL_REVISION>' --seed "${SAMPLING_SEED:?}" --out "/scratch/final-s${SAMPLING_SEED}" --writer-effort none --typed-client prefill_v1
+bash recipe/inkling/evaluate.sh --adapter 'miguelriosberrios/inkling-2-mini-handover@e82341ce456ce4438a2ccf15b12ccfe24d97ac7f' --dataset 'miguelriosberrios/inkling-2-mini-handover-eval@fd9439c84dba8c06186275ce15b1855802bdd52b' --seed "${SAMPLING_SEED:?}" --out "/scratch/final-s${SAMPLING_SEED}" --writer-effort none --typed-client prefill_v1
 ```
 
 The public base, Halo training recipe, upstream PR #407 adapter export, dedicated Halo 1.3.0 vLLM image and vendored AgentRun build are credited in the manifest. Modal hosted sampling, training and evaluation. Improved using Qwen. The companion Qwen paraphrases were unused in these training requests.
@@ -52,4 +52,4 @@ The public base, Halo training recipe, upstream PR #407 adapter export, dedicate
 
 [Full writeup](WRITEUP.md)
 
-Rules acknowledgment, X post and public writeup Space: **OWNER-PENDING**. Final review is `false`.
+Public writeup Space: [huggingface.co/spaces/miguelriosberrios/inkling-2-mini-handover-writeup](https://huggingface.co/spaces/miguelriosberrios/inkling-2-mini-handover-writeup). Rules acknowledgment and X post: **OWNER-PENDING**. Final review is `false`.

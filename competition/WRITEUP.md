@@ -46,7 +46,7 @@ Run `bash recipe/inkling/train.sh` from the public fork with `HALO_SCRATCH` set 
 Set `SAMPLING_SEED` to each value from 12 through 17. Supply the immutable model and evaluation-dataset revisions in the command below and use a distinct output directory for each seed.
 
 ```bash
-bash recipe/inkling/evaluate.sh --adapter 'miguelrios/inkling-2-mini-handover@<MODEL_REVISION>' --dataset 'miguelrios/inkling-2-mini-handover-eval@<EVAL_REVISION>' --seed "${SAMPLING_SEED:?}" --out "/scratch/final-s${SAMPLING_SEED}" --writer-effort none --typed-client prefill_v1
+bash recipe/inkling/evaluate.sh --adapter 'miguelriosberrios/inkling-2-mini-handover@e82341ce456ce4438a2ccf15b12ccfe24d97ac7f' --dataset 'miguelriosberrios/inkling-2-mini-handover-eval@fd9439c84dba8c06186275ce15b1855802bdd52b' --seed "${SAMPLING_SEED:?}" --out "/scratch/final-s${SAMPLING_SEED}" --writer-effort none --typed-client prefill_v1
 ```
 
 ## Third-party materials and platforms

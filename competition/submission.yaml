@@ -34,7 +34,7 @@ result:
     the client appends <|message_model|><|content_text|> (token IDs 200001, 200004). It checks the served tokenizer,
     requests one token at temperature 0, and reads the top 20 log probabilities.
     The public base and tokenizer revision is thinkingmachines/Inkling-2-Mini@5703cc202c340ac1bfcaa761345d5fd4cfc1d21c.
-    The cold engine adapter is miguelrios/inkling-2-mini-handover@<MODEL_REVISION> (REVISION-PENDING);
+    The cold engine adapter is miguelriosberrios/inkling-2-mini-handover@e82341ce456ce4438a2ccf15b12ccfe24d97ac7f;
     tensor SHA-256 a116645304bbdfbb322c062b7f772562cafb59b93cfb25816ee9ec8b5a604ceb, config SHA-256 702535a9d412d9a33e9b5dc1eef276a8fa18f537aad2c13ce4384f7d6cb3d10d.
     The dedicated vllm-0.34.0rc1.dev1133-1.3.0 image digest is sha256:32b9c4ef43570bf342f979e51d1117df16c634713e8d3021097e896911c9c542.
     Launch arguments include --quantization inkling2 --reasoning-parser inkling --enable-auto-tool-choice
@@ -63,22 +63,22 @@ optimization:
   post: ""
 
 finetune:
-  checkpoint: "miguelrios/inkling-2-mini-handover@<MODEL_REVISION>"  # REVISION-PENDING
+  checkpoint: "miguelriosberrios/inkling-2-mini-handover@e82341ce456ce4438a2ccf15b12ccfe24d97ac7f"
   recipe: "recipe/inkling/sft.yaml"
   command: "bash recipe/inkling/train.sh"
-  dataset: "miguelrios/inkling-2-mini-handover-train@<TRAIN_REVISION>"  # REVISION-PENDING
+  dataset: "miguelriosberrios/inkling-2-mini-handover-train@70b732060044eea324d44e7b617631ab80b98254"
   dataset_code: "recipe/inkling/generation/"
   generated_with:
     - "Modal (vLLM): thinkingmachines/Inkling-2-Mini@5703cc202c340ac1bfcaa761345d5fd4cfc1d21c (stock writer of the 563 verified scripts)"
     - "vLLM (OpenAI-compatible): Qwen/Qwen3.8-27B (task text banks and companion paraphrases; all 563 clean requests use canonical templates, with zero paraphrase calls)"
   eval_command: >-
-    bash recipe/inkling/evaluate.sh --adapter 'miguelrios/inkling-2-mini-handover@<MODEL_REVISION>' --dataset 'miguelrios/inkling-2-mini-handover-eval@<EVAL_REVISION>' --seed "${SAMPLING_SEED:?}" --out "/scratch/final-s${SAMPLING_SEED}" --writer-effort none --typed-client prefill_v1
-  eval_data: "miguelrios/inkling-2-mini-handover-eval@<EVAL_REVISION>"  # REVISION-PENDING
+    bash recipe/inkling/evaluate.sh --adapter 'miguelriosberrios/inkling-2-mini-handover@e82341ce456ce4438a2ccf15b12ccfe24d97ac7f' --dataset 'miguelriosberrios/inkling-2-mini-handover-eval@fd9439c84dba8c06186275ce15b1855802bdd52b' --seed "${SAMPLING_SEED:?}" --out "/scratch/final-s${SAMPLING_SEED}" --writer-effort none --typed-client prefill_v1
+  eval_data: "miguelriosberrios/inkling-2-mini-handover-eval@fd9439c84dba8c06186275ce15b1855802bdd52b"
   post: "OWNER-PENDING"
 
 partner:
   used: "Modal hosted stock Mini sampling, the one-H200 fit, the CPU adapter export and paired B200 evaluation."
-  url: "OWNER-PENDING"  # Public writeup Space
+  url: "https://huggingface.co/spaces/miguelriosberrios/inkling-2-mini-handover-writeup"  # Public writeup Space
   video: ""
 
 final_review: false  # OWNER-PENDING
@@ -91,7 +91,7 @@ builds_on:
   - "AgentRun supplies the vendored workflow compiler and interpreter. The training verifier includes DSL build 842ec2db70. QuickJS executes the code-mode comparison."
   - "Qwen/Qwen3.8-27B generated open-model text banks and companion task paraphrases. Improved using Qwen."
   - "Retired DeepSeek-V4.1-Flash-1017 bank served by Fireworks AI (provenance only): 70 rows that carried its wording were removed; no remaining training input derives from it."
-writeup: "OWNER-PENDING"
+writeup: "https://huggingface.co/spaces/miguelriosberrios/inkling-2-mini-handover-writeup"
 artifacts:
   - "recipe/inkling/data/proof.json"
   - "recipe/inkling/data/dropped.json"
@@ -105,7 +105,7 @@ agents:
   - {name: "agy", model: "Gemini 4 Neon"}
 notes: >-
   Team lead: @miguelrios. Branch of the public fork that holds the final code: ft-inkling-handover
-  in miguelrios/halo. Rules acknowledgment, X post, public Space URL and final review remain OWNER-PENDING.
+  in miguelrios/halo. Rules acknowledgment, X post and final review remain OWNER-PENDING.
   Use an existing writable HALO_SCRATCH for training and scoring. The fit retained 563 documents in 274 packed
   sequences and reached step 36 at epoch 2 after 1677 seconds of training. The CPU export produced 96 tensors.
   The six seeds replay one paired block. Totals across seeds were workflow 1,428 to 1,605 and code 1,326 to 1,678.
