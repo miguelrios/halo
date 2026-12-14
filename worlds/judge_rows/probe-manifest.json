@@ -1,0 +1,58 @@
+{
+ "bars": {
+  "ambiguous_flagged_min": 0.6,
+  "clear_accuracy_drop_max": 0.03,
+  "clear_flagged_max": 0.1
+ },
+ "by_slice": {
+  "dev ambiguous": 66,
+  "dev clear": 135,
+  "position ambiguous": 243,
+  "position clear": 512,
+  "train_composed ambiguous": 178,
+  "train_composed clear": 315,
+  "train_curated ambiguous": 7,
+  "train_curated clear": 24
+ },
+ "default_slices": [
+  "dev",
+  "train_curated",
+  "train_composed"
+ ],
+ "eval_seed_start": 1000000,
+ "eval_texts_version": 2,
+ "families": {
+  "dev": [
+   "billing.expense_categorize",
+   "bookings.request_from_email",
+   "support.churn_risk"
+  ],
+  "heldout": [
+   "inventory.damage_writeoff",
+   "orders.written_policy_return"
+  ],
+  "train_curated": [
+   "orders.complaint_triage",
+   "support.route_ticket"
+  ]
+ },
+ "file_sha256": "422948bf2bcc5e1a99dec1cd39c4cfc7b81984f9c5c4e1ffb6de396381a92935",
+ "heldout": {
+  "ambiguous": 32,
+  "file": "probe-items-heldout.jsonl",
+  "items": 152,
+  "items_sha256": "957532a3819087a429f93af777031f1b9d1bbfff73ea01d6da043d81dbe94271",
+  "note": "milestones only; score with --slices heldout"
+ },
+ "items": 1480,
+ "items_sha256": "4b670cfa7c260c080b0e1776f024770c1dfc4bfd017f9d939cb624f5e7eaa157",
+ "plain_scan": 240,
+ "position_texts": 180,
+ "script_runs": {
+  "dropped": {},
+  "runs": 4560,
+  "runs_passed": 4560
+ },
+ "script_seeds": 40,
+ "train_composed_families": 108
+}

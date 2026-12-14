@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"result": {"type": "string", "description": "Outcome", "enum": ["updated", "not_found", "ambiguous"]}, "contact_id": {"type": "string", "description": "Id of the updated contact, empty string if none"}}, "required": ["result", "contact_id"], "additionalProperties": false}

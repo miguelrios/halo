@@ -1,0 +1,63 @@
+{
+ "support.topic|account_access": {
+  "blind": {
+   "account_access": 63,
+   "sales": 1,
+   "technical": 2
+  },
+  "kept": 60,
+  "rounds": 13,
+  "shared_with_judged": 1,
+  "written": 66
+ },
+ "support.topic|billing": {
+  "blind": {
+   "billing": 60
+  },
+  "kept": 60,
+  "rounds": 13,
+  "written": 61
+ },
+ "support.topic|outage": {
+  "blind": {
+   "account_access": 10,
+   "technical": 68
+  },
+  "kept": 60,
+  "rounds": 13,
+  "written": 78
+ },
+ "support.topic|sales": {
+  "blind": {
+   "billing": 1,
+   "sales": 65
+  },
+  "kept": 60,
+  "rounds": 13,
+  "shared_with_judged": 3,
+  "written": 66
+ },
+ "support.topic|technical": {
+  "blind": {
+   "account_access": 1,
+   "technical": 63,
+   "unclear": 2
+  },
+  "kept": 60,
+  "rounds": 13,
+  "written": 66
+ },
+ "support.topic|unclear": {
+  "blind": {
+   "account_access": 43,
+   "billing": 46,
+   "sales": 23,
+   "technical": 37,
+   "unclear": 61
+  },
+  "kept": 60,
+  "rounds": 13,
+  "shared_with_judged": 1,
+  "written": 211
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "compile": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3-ks-compile-child/ks-compile.json",
+ "gates": [
+  {
+   "record": "recipe/qwen3.8-27b/data/dose3/r4dose.json",
+   "rows_sha256": "9be39ca774ef531601586c6dbc7612f2b1c0e9b1cb82d1cc8a92c15bd093948b",
+   "stage": "parent DOSE3 (7fd3dc2c) adapter checkpoint-51: SFT stock P -> SFT-DOSE3, folded onto stock P (SR seed 0)"
+  }
+ ],
+ "label": "DRY: SFT-DOSE3 as the child through SR-DOSE3's spec shape",
+ "out": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3",
+ "probe": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/probe/probe__Qwen-Qwen3.8-27B.json",
+ "serving": "bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/merged-sft-s51@sha256:7fd3dc2cd80245e7a68e5868b5eaba9bd9cecb0b18c565686a497ee921802b15",
+ "source": "DRY read (throwaway): DOSE3 committed records as the child"
+}

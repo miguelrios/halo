@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"days_late": {"type": "integer", "description": "Days late, 0 if on time, early or not delivered"}, "credit_cents": {"type": "integer", "description": "Credit granted now, in cents (0 if none)"}}, "required": ["days_late", "credit_cents"], "additionalProperties": false}

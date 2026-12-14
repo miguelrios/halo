@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"expense_id": {"type": "string", "description": "Expense claim id"}}, "required": ["expense_id"], "additionalProperties": false}

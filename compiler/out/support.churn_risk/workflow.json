@@ -1,0 +1,542 @@
+{
+ "v": 2,
+ "name": "support.churn_risk",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "description": "Ticket to check"
+    }
+   },
+   "required": [
+    "ticket_id"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "threatens_cancel": {
+     "type": "boolean",
+     "description": "Whether the customer threatens to leave"
+    },
+    "action": {
+     "type": "string",
+     "description": "What was done",
+     "enum": [
+      "escalated",
+      "tagged",
+      "none",
+      "needs_review"
+     ]
+    }
+   },
+   "required": [
+    "threatens_cancel",
+    "action"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_ticket": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "Q_t2": {
+   "type": "object",
+   "properties": {
+    "churn": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no",
+      "unclear"
+     ],
+     "description": "Is the customer saying they will or may end their subscription or move to another vendor?",
+     "criteria": {
+      "yes": "They say they will or may cancel, not renew, or move to another vendor.",
+      "no": "They do not: ordinary complaints, cancelled meetings or ending a trial of an add-on do not count.",
+      "unclear": "The text hints at leaving without saying so, and a careful reader could go either way."
+     }
+    }
+   },
+   "required": [
+    "churn"
+   ],
+   "additionalProperties": false
+  },
+  "R_escalate_ticket": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "ticket_id": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "ticket_id",
+      "to"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "R_get_account": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "R_get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "churn_mrr_threshold_cents": {
+       "type": "integer"
+      },
+      "refund_limit_cents": {
+       "type": "integer"
+      },
+      "refund_window_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "churn_mrr_threshold_cents",
+      "refund_limit_cents",
+      "refund_window_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "R_add_tag": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #2",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1\": ({ ticket_id: input.ticket_id }) };\n}"
+   },
+   {
+    "node": "call",
+    "label": "L1 tools.get_ticket #1",
+    "via": "tool",
+    "tool": "get_ticket",
+    "args": {
+     "ticket_id": "{a1.ticket_id}"
+    },
+    "out": "R_get_ticket",
+    "as": "t1",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "L2 prepare #4",
+    "code": "(__s) => {\nconst { ticket } = __s[\"t1\"];\nreturn { \"v_ticket\": ticket, \"a2\": ({ ticket_body: ticket.body }) };\n}"
+   },
+   {
+    "node": "judge",
+    "label": "L2 models.classify #3",
+    "state": {
+     "ticket_body": "{a2.ticket_body}"
+    },
+    "out": "Q_t2",
+    "as": "t2",
+    "metadata": {
+     "classify_model": "JUDGE"
+    }
+   },
+   {
+    "node": "code",
+    "label": "L17 if #5",
+    "code": "(__s) => {\nconst __wm_answers = (raw) => ({ answers: Object.fromEntries(Object.entries((raw && raw.answers) || {}).map(([id, a]) => [id, a.type === \"noul\" ? { type: \"bool\", probability: a.noul } : a.type === \"score\" ? { type: \"score\", score: a.score, confidence: a.confidence } : { type: \"choice\", choice: a.choice, probabilities: a.probabilities, confidence: a.confidence }])), stopReason: \"stop\" });\nconst read = __wm_answers(__s[\"t2$answers\"]);\nconst churn = read.answers.churn.choice;\nreturn { \"v_read\": read, \"v_churn\": churn, \"c713\": ((churn === \"unclear\") ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L17 if #6",
+    "valuePath": "c713",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L18 prepare #8",
+         "code": "(__s) => {\nlet ticket = __s[\"v_ticket\"];\nreturn { \"v_ticket\": ticket, \"a3\": ({ ticket_id: ticket.id, to: \"support_lead\", reason: \"needs_review\", note: \"Unclear whether the customer intends to leave.\" }) };\n}"
+        },
+        {
+         "node": "call",
+         "label": "L18 tools.escalate_ticket #7",
+         "via": "tool",
+         "tool": "escalate_ticket",
+         "args": {
+          "ticket_id": "{a3.ticket_id}",
+          "to": "{a3.to}",
+          "reason": "{a3.reason}",
+          "note": "{a3.note}"
+         },
+         "out": "R_escalate_ticket",
+         "as": "t3",
+         "deadline_s": 30
+        },
+        {
+         "node": "code",
+         "label": "L19 return #9",
+         "code": "(__s) => {\nreturn { \"result\": ({ threatens_cancel: false, action: \"needs_review\" }) };\n}"
+        }
+       ]
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L21 if #10",
+         "code": "(__s) => {\nlet churn = __s[\"v_churn\"];\nreturn { \"v_churn\": churn, \"c961\": ((churn === \"no\") ? \"then\" : \"else\") };\n}"
+        },
+        {
+         "node": "route",
+         "label": "L21 if #11",
+         "valuePath": "c961",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "code",
+            "label": "L21 return #12",
+            "code": "(__s) => {\nreturn { \"result\": ({ threatens_cancel: false, action: \"none\" }) };\n}"
+           }
+          },
+          "else": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L23 prepare #15",
+              "code": "(__s) => {\nlet ticket = __s[\"v_ticket\"];\nreturn { \"v_ticket\": ticket, \"a4_0\": ({ account_id: ticket.account_id }) };\n}"
+             },
+             {
+              "node": "parallel",
+              "label": "L23 Promise.all #16",
+              "branches": [
+               {
+                "node": "call",
+                "label": "L24 tools.get_account #13",
+                "via": "tool",
+                "tool": "get_account",
+                "args": {
+                 "account_id": "{a4_0.account_id}"
+                },
+                "out": "R_get_account",
+                "as": "t4_0",
+                "deadline_s": 30
+               },
+               {
+                "node": "call",
+                "label": "L25 tools.get_policy #14",
+                "via": "tool",
+                "tool": "get_policy",
+                "args": {},
+                "out": "R_get_policy",
+                "as": "t4_1",
+                "deadline_s": 30
+               }
+              ]
+             },
+             {
+              "node": "code",
+              "label": "L27 if #17",
+              "code": "(__s) => {\nconst [{ account }, { policy }] = [__s[\"t4_0\"], __s[\"t4_1\"]];\nreturn { \"v_account\": account, \"v_policy\": policy, \"c1172\": ((account.mrr_cents >= policy.churn_mrr_threshold_cents) ? \"then\" : \"else\") };\n}"
+             },
+             {
+              "node": "route",
+              "label": "L27 if #18",
+              "valuePath": "c1172",
+              "branches": {
+               "then": {
+                "body": {
+                 "node": "chain",
+                 "steps": [
+                  {
+                   "node": "code",
+                   "label": "L28 prepare #20",
+                   "code": "(__s) => {\nlet ticket = __s[\"v_ticket\"];\nreturn { \"v_ticket\": ticket, \"a5\": ({ ticket_id: ticket.id, to: \"account_manager\", reason: \"churn_risk\", note: \"Customer is talking about leaving.\" }) };\n}"
+                  },
+                  {
+                   "node": "call",
+                   "label": "L28 tools.escalate_ticket #19",
+                   "via": "tool",
+                   "tool": "escalate_ticket",
+                   "args": {
+                    "ticket_id": "{a5.ticket_id}",
+                    "to": "{a5.to}",
+                    "reason": "{a5.reason}",
+                    "note": "{a5.note}"
+                   },
+                   "out": "R_escalate_ticket",
+                   "as": "t5",
+                   "deadline_s": 30
+                  },
+                  {
+                   "node": "code",
+                   "label": "L29 return #21",
+                   "code": "(__s) => {\nreturn { \"result\": ({ threatens_cancel: true, action: \"escalated\" }) };\n}"
+                  }
+                 ]
+                }
+               },
+               "else": {
+                "body": {
+                 "node": "chain",
+                 "steps": [
+                  {
+                   "node": "code",
+                   "label": "L31 prepare #23",
+                   "code": "(__s) => {\nlet ticket = __s[\"v_ticket\"];\nreturn { \"v_ticket\": ticket, \"a6\": ({ ticket_id: ticket.id, tag: \"churn_risk\" }) };\n}"
+                  },
+                  {
+                   "node": "call",
+                   "label": "L31 tools.add_tag #22",
+                   "via": "tool",
+                   "tool": "add_tag",
+                   "args": {
+                    "ticket_id": "{a6.ticket_id}",
+                    "tag": "{a6.tag}"
+                   },
+                   "out": "R_add_tag",
+                   "as": "t6",
+                   "deadline_s": 30
+                  },
+                  {
+                   "node": "code",
+                   "label": "L32 return #24",
+                   "code": "(__s) => {\nreturn { \"result\": ({ threatens_cancel: true, action: \"tagged\" }) };\n}"
+                  }
+                 ]
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

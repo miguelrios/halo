@@ -1,0 +1,85 @@
+{
+  "label": "paired-baseline-soup2-stock",
+  "paired_label": "paired-baseline-soup2",
+  "arm": "stock",
+  "pass_index": 3,
+  "executor": "code",
+  "sampling_seeds": [
+    0,
+    1,
+    2
+  ],
+  "weights_rel": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "rc": 0,
+  "error": null,
+  "eval_s": 653.4,
+  "wall_s": 653.4,
+  "container": "<container 1>",
+  "gpu_uuid": "NVIDIA H100 80GB HBM3, <gpu 1>",
+  "image_id": "<modal image>",
+  "gpu": "H100!",
+  "tree_verify": {
+    "ok": true,
+    "bundle_sha256": "ef45643015b50fbc2af674231f6ae639b3b7d6367367318d57494bc9ce447007",
+    "head": "54c7dceab308acee202330105e02d5eaad426d59",
+    "ls_tree_count": 5270,
+    "ls_tree_sha256": "e85d9c2ff2c5f9476c51b64879c4efbc4c0f671c5e5447a39385630e171584fd",
+    "clean": true
+  },
+  "vol_out_dir": "<volume>/headlines/paired-baseline-soup2/stock/code",
+  "vol_saved_files_count": 12,
+  "result": {
+    "eval": "heldout",
+    "executor": "code",
+    "weights": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "ok": true,
+    "unseen_pass": [
+      [
+        217,
+        300
+      ],
+      [
+        204,
+        300
+      ],
+      [
+        208,
+        300
+      ]
+    ]
+  },
+  "aggregate_lines": [
+    "heldout <out>/heldout__ss0: model Qwen/Qwen3.8-27B, sampling_seed 0; meta matches; items match: items sha (ordered) 260f583cad2e, ids_sha256 (sorted, spec) 6a3fb9aee1aa; system prompt matches; errored 0, invalid 0; serving matches (weights Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0)",
+    "all|heldout_family|judged                  unseen 77/120  solved 22/30",
+    "all|heldout_family|judged|writes           unseen 70/111  solved 20/28",
+    "all|heldout_family|plumbing                unseen 140/180  solved 35/45",
+    "all|heldout_family|plumbing|writes         unseen 67/90  solved 19/25",
+    "unambiguous|heldout_family|judged          unseen 73/112  solved 20/28",
+    "unambiguous|heldout_family|judged|writes   unseen 66/103  solved 18/26",
+    "unambiguous|heldout_family|plumbing        unseen 140/180  solved 35/45",
+    "unambiguous|heldout_family|plumbing|writes unseen 67/90  solved 19/25",
+    "unseen-pass 217/300",
+    "heldout <out>/heldout__ss1: model Qwen/Qwen3.8-27B, sampling_seed 1; meta matches; items match: items sha (ordered) 260f583cad2e, ids_sha256 (sorted, spec) 6a3fb9aee1aa; system prompt matches; errored 0, invalid 0; serving matches (weights Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0)",
+    "all|heldout_family|judged                  unseen 82/120  solved 20/30",
+    "all|heldout_family|judged|writes           unseen 73/111  solved 18/28",
+    "all|heldout_family|plumbing                unseen 122/180  solved 30/45",
+    "all|heldout_family|plumbing|writes         unseen 55/90  solved 16/25",
+    "unambiguous|heldout_family|judged          unseen 74/112  solved 19/28",
+    "unambiguous|heldout_family|judged|writes   unseen 65/103  solved 17/26",
+    "unambiguous|heldout_family|plumbing        unseen 122/180  solved 30/45",
+    "unambiguous|heldout_family|plumbing|writes unseen 55/90  solved 16/25",
+    "unseen-pass 204/300",
+    "heldout <out>/heldout__ss2: model Qwen/Qwen3.8-27B, sampling_seed 2; meta matches; items match: items sha (ordered) 260f583cad2e, ids_sha256 (sorted, spec) 6a3fb9aee1aa; system prompt matches; errored 0, invalid 0; serving matches (weights Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0)",
+    "all|heldout_family|judged                  unseen 83/120  solved 22/30",
+    "all|heldout_family|judged|writes           unseen 74/111  solved 20/28",
+    "all|heldout_family|plumbing                unseen 125/180  solved 30/45",
+    "all|heldout_family|plumbing|writes         unseen 68/90  solved 18/25",
+    "unambiguous|heldout_family|judged          unseen 75/112  solved 21/28",
+    "unambiguous|heldout_family|judged|writes   unseen 66/103  solved 19/26",
+    "unambiguous|heldout_family|plumbing        unseen 125/180  solved 30/45",
+    "unambiguous|heldout_family|plumbing|writes unseen 68/90  solved 18/25",
+    "unseen-pass 208/300",
+    "{\"eval\": \"heldout\", \"executor\": \"code\", \"weights\": \"Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0\", \"ok\": true, \"unseen_pass\": [[217, 300], [204, 300], [208, 300]]}"
+  ],
+  "stderr_tail": "\nFetching 32 files:   0%|          | 0/32 [00:00<?, ?it/s]\nFetching 32 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 32/32 [00:00<00:00, 1500.26it/s]\n"
+}

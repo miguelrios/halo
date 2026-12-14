@@ -1,0 +1,390 @@
+{
+ "v": 2,
+ "name": "billing.overdue_reminders",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "client_id": {
+     "type": "string",
+     "description": "Client id"
+    },
+    "today": {
+     "type": "string",
+     "description": "Today's date, YYYY-MM-DD"
+    }
+   },
+   "required": [
+    "client_id",
+    "today"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "reminder_count": {
+     "type": "integer",
+     "description": "Number of reminders sent now"
+    },
+    "reminded_balance_cents": {
+     "type": "integer",
+     "description": "Sum of the balances of the invoices reminded now, in cents"
+    }
+   },
+   "required": [
+    "reminder_count",
+    "reminded_balance_cents"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "duplicate_window_days": {
+       "type": "integer"
+      },
+      "expense_limits_cents": {
+       "properties": {
+        "meals": {
+         "type": "integer"
+        },
+        "office": {
+         "type": "integer"
+        },
+        "other": {
+         "type": "integer"
+        },
+        "software": {
+         "type": "integer"
+        },
+        "travel": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "meals",
+        "office",
+        "other",
+        "software",
+        "travel"
+       ],
+       "type": "object"
+      },
+      "extension_days": {
+       "type": "integer"
+      },
+      "grace_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "late_fee_cap_cents": {
+       "type": "integer"
+      },
+      "late_fee_pct": {
+       "type": "integer"
+      },
+      "max_claim_age_days": {
+       "type": "integer"
+      },
+      "receipt_required_over_cents": {
+       "type": "integer"
+      },
+      "reminder_gap_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "duplicate_window_days",
+      "expense_limits_cents",
+      "extension_days",
+      "grace_days",
+      "id",
+      "late_fee_cap_cents",
+      "late_fee_pct",
+      "max_claim_age_days",
+      "receipt_required_over_cents",
+      "reminder_gap_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "R_list_invoices": {
+   "properties": {
+    "invoices": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "client_id": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "due_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "issued_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "client_id",
+       "description",
+       "due_on",
+       "id",
+       "issued_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "invoices"
+   ],
+   "type": "object"
+  },
+  "R_list_payments": {
+   "properties": {
+    "payments": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       },
+       "method": {
+        "type": "string"
+       },
+       "received_on": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "id",
+       "invoice_id",
+       "method",
+       "received_on"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "payments"
+   ],
+   "type": "object"
+  },
+  "R_list_reminders": {
+   "properties": {
+    "reminders": {
+     "items": {
+      "properties": {
+       "body": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       },
+       "sent_on": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "body",
+       "id",
+       "invoice_id",
+       "sent_on"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "reminders"
+   ],
+   "type": "object"
+  },
+  "R_send_reminder": {
+   "properties": {
+    "reminder": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "invoice_id": {
+       "type": "string"
+      },
+      "sent_on": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "id",
+      "invoice_id",
+      "sent_on"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reminder"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #5",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1_1\": ({ client_id: input.client_id }), \"a1_2\": ({ client_id: input.client_id }), \"a1_3\": ({ client_id: input.client_id }) };\n}"
+   },
+   {
+    "node": "parallel",
+    "label": "L1 Promise.all #6",
+    "branches": [
+     {
+      "node": "call",
+      "label": "L2 tools.get_policy #1",
+      "via": "tool",
+      "tool": "get_policy",
+      "args": {},
+      "out": "R_get_policy",
+      "as": "t1_0",
+      "deadline_s": 30
+     },
+     {
+      "node": "call",
+      "label": "L3 tools.list_invoices #2",
+      "via": "tool",
+      "tool": "list_invoices",
+      "args": {
+       "client_id": "{a1_1.client_id}"
+      },
+      "out": "R_list_invoices",
+      "as": "t1_1",
+      "deadline_s": 30
+     },
+     {
+      "node": "call",
+      "label": "L4 tools.list_payments #3",
+      "via": "tool",
+      "tool": "list_payments",
+      "args": {
+       "client_id": "{a1_2.client_id}"
+      },
+      "out": "R_list_payments",
+      "as": "t1_2",
+      "deadline_s": 30
+     },
+     {
+      "node": "call",
+      "label": "L5 tools.list_reminders #4",
+      "via": "tool",
+      "tool": "list_reminders",
+      "args": {
+       "client_id": "{a1_3.client_id}"
+      },
+      "out": "R_list_reminders",
+      "as": "t1_3",
+      "deadline_s": 30
+     }
+    ]
+   },
+   {
+    "node": "code",
+    "label": "L19 for...of items #7",
+    "code": "(__s) => {\nconst dates = (() => {\n  \"use strict\";\n  const DATE = /^(\\d{4})-(\\d{2})-(\\d{2})$/;\n  const leap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;\n  const monthDays = (y, m) => [31, leap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];\n  const parse = (value) => {\n    const match = typeof value === \"string\" ? DATE.exec(value) : null;\n    if (!match) return null;\n    const y = Number(match[1]), m = Number(match[2]), d = Number(match[3]);\n    return m >= 1 && m <= 12 && d >= 1 && d <= monthDays(y, m) ? [y, m, d] : null;\n  };\n  const show = (value) => (value === undefined ? \"undefined\" : JSON.stringify(value));\n  // Days since 1970-01-01 in the proleptic Gregorian calendar (H. Hinnant's days_from_civil), integers only.\n  const dayNumber = (fn, value) => {\n    const parts = parse(value);\n    if (!parts) throw new TypeError(\"dates.\" + fn + \": \" + show(value) + \" is not a YYYY-MM-DD calendar date\");\n    const [y, m, d] = parts;\n    const yy = m <= 2 ? y - 1 : y;\n    const era = Math.floor(yy / 400);\n    const yoe = yy - era * 400;\n    const doy = Math.floor((153 * (m > 2 ? m - 3 : m + 9) + 2) / 5) + d - 1;\n    return era * 146097 + yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy - 719468;\n  };\n  const fromDayNumber = (fn, n) => {\n    const z = n + 719468;\n    const era = Math.floor(z / 146097);\n    const doe = z - era * 146097;\n    const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);\n    const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));\n    const mp = Math.floor((5 * doy + 2) / 153);\n    const d = doy - Math.floor((153 * mp + 2) / 5) + 1;\n    const m = mp < 10 ? mp + 3 : mp - 9;\n    const y = yoe + era * 400 + (m <= 2 ? 1 : 0);\n    if (y < 0 || y > 9999) throw new RangeError(\"dates.\" + fn + \": the result is outside the years 0000 to 9999\");\n    return String(y).padStart(4, \"0\") + \"-\" + String(m).padStart(2, \"0\") + \"-\" + String(d).padStart(2, \"0\");\n  };\n  return Object.freeze({\n    /** Whether the value is a real calendar date written YYYY-MM-DD. */\n    isDate: (value) => parse(value) !== null,\n    /** Whole days from a to b: positive when b is later. */\n    daysBetween: (a, b) => dayNumber(\"daysBetween\", b) - dayNumber(\"daysBetween\", a),\n    /** The date n whole days after (or, negative, before) the given one. */\n    addDays: (date, n) => {\n      const start = dayNumber(\"addDays\", date);\n      if (!Number.isInteger(n)) throw new TypeError(\"dates.addDays: \" + show(n) + \" is not a whole number of days\");\n      return fromDayNumber(\"addDays\", start + n);\n    },\n    /** -1, 0 or 1 as a is before, the same as or after b. */\n    compare: (a, b) => Math.sign(dayNumber(\"compare\", a) - dayNumber(\"compare\", b)),\n    /** The ISO weekday: 1 for Monday to 7 for Sunday. */\n    weekday: (date) => ((((dayNumber(\"weekday\", date) % 7) + 7) % 7 + 3) % 7) + 1,\n  });\n})();\nconst input = __s.g_input;\nconst [{ policy }, { invoices }, { payments }, { reminders }] = [__s[\"t1_0\"], __s[\"t1_1\"], __s[\"t1_2\"], __s[\"t1_3\"]];\nconst recentlyReminded = (invoiceId) =>\n  reminders.some((r) => r.invoice_id === invoiceId && dates.daysBetween(r.sent_on, input.today) < policy.reminder_gap_days);\nconst due = invoices\n  .filter((inv) => inv.status === \"open\")\n  .filter((inv) => dates.daysBetween(inv.due_on, input.today) > policy.grace_days)\n  .filter((inv) => !recentlyReminded(inv.id))\n  .map((inv) => {\n    const balance = inv.amount_cents - payments.filter((p) => p.invoice_id === inv.id).reduce((n, p) => n + p.amount_cents, 0);\n    return { invoice_id: inv.id, balance };\n  });\nreturn { \"v_policy\": policy, \"v_invoices\": invoices, \"v_payments\": payments, \"v_reminders\": reminders, \"v_due\": due, \"fi833\": (Array.from(due)) };\n}"
+   },
+   {
+    "node": "map",
+    "label": "L19 for...of #11",
+    "itemsPath": "fi833",
+    "as": "fm833",
+    "resultPath": "fr833",
+    "maxConcurrency": 1,
+    "body": {
+     "node": "chain",
+     "steps": [
+      {
+       "node": "code",
+       "label": "L20 prepare #9",
+       "code": "(__s) => {\nconst d = __s.item;\nreturn { \"v_d\": d, \"a2\": ({\n    invoice_id: d.invoice_id,\n    body: `Invoice ${d.invoice_id} is past due. Outstanding balance: ${(d.balance / 100).toFixed(2)}. Please arrange payment.`,\n  }) };\n}"
+      },
+      {
+       "node": "call",
+       "label": "L20 tools.send_reminder #8",
+       "via": "tool",
+       "tool": "send_reminder",
+       "args": {
+        "invoice_id": "{a2.invoice_id}",
+        "body": "{a2.body}"
+       },
+       "out": "R_send_reminder",
+       "as": "t2",
+       "deadline_s": 30
+      },
+      {
+       "node": "code",
+       "label": "L19 for...of item result #10",
+       "code": "(__s) => ({ \"fr833\": {  } })"
+      }
+     ]
+    }
+   },
+   {
+    "node": "code",
+    "label": "L25 return #12",
+    "code": "(__s) => {\nlet due = __s[\"v_due\"];\nreturn { \"result\": ({ reminder_count: due.length, reminded_balance_cents: due.reduce((n, d) => n + d.balance, 0) }) };\n}"
+   }
+  ]
+ }
+}

@@ -1,0 +1,431 @@
+{
+ "v": 2,
+ "name": "support.sla_breach_sweep",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "team": {
+     "type": "string",
+     "description": "Team whose queue is swept",
+     "enum": [
+      "billing",
+      "technical",
+      "account_access",
+      "sales"
+     ]
+    },
+    "today": {
+     "type": "string",
+     "description": "Today's date, ISO format"
+    }
+   },
+   "required": [
+    "team",
+    "today"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "breached_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Ids of the tickets flagged in this sweep, any order"
+    },
+    "count": {
+     "type": "integer",
+     "description": "How many tickets were flagged"
+    }
+   },
+   "required": [
+    "breached_ids",
+    "count"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_sla_policy": {
+   "properties": {
+    "sla_days": {
+     "properties": {
+      "high": {
+       "type": "integer"
+      },
+      "low": {
+       "type": "integer"
+      },
+      "normal": {
+       "type": "integer"
+      },
+      "urgent": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "high",
+      "low",
+      "normal",
+      "urgent"
+     ],
+     "type": "object"
+    },
+    "stale_days": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "sla_days",
+    "stale_days"
+   ],
+   "type": "object"
+  },
+  "R_list_tickets": {
+   "properties": {
+    "tickets": {
+     "items": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       },
+       "contact_id": {
+        "type": "string"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "last_customer_reply_on": {
+        "type": "string"
+       },
+       "priority": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "status": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "tags": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       "team": {
+        "type": [
+         "null",
+         "string"
+        ]
+       }
+      },
+      "required": [
+       "account_id",
+       "body",
+       "contact_id",
+       "created_on",
+       "id",
+       "last_customer_reply_on",
+       "priority",
+       "status",
+       "subject",
+       "tags",
+       "team"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "tickets"
+   ],
+   "type": "object"
+  },
+  "R_add_tag": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "R_set_priority": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #3",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1_1\": ({ status: \"open\", team: input.team }) };\n}"
+   },
+   {
+    "node": "parallel",
+    "label": "L1 Promise.all #4",
+    "branches": [
+     {
+      "node": "call",
+      "label": "L2 tools.get_sla_policy #1",
+      "via": "tool",
+      "tool": "get_sla_policy",
+      "args": {},
+      "out": "R_get_sla_policy",
+      "as": "t1_0",
+      "deadline_s": 30
+     },
+     {
+      "node": "call",
+      "label": "L3 tools.list_tickets #2",
+      "via": "tool",
+      "tool": "list_tickets",
+      "args": {
+       "status": "{a1_1.status}",
+       "team": "{a1_1.team}"
+      },
+      "out": "R_list_tickets",
+      "as": "t1_1",
+      "deadline_s": 30
+     }
+    ]
+   },
+   {
+    "node": "code",
+    "label": "L12 for...of items #5",
+    "code": "(__s) => {\nconst dates = (() => {\n  \"use strict\";\n  const DATE = /^(\\d{4})-(\\d{2})-(\\d{2})$/;\n  const leap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;\n  const monthDays = (y, m) => [31, leap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];\n  const parse = (value) => {\n    const match = typeof value === \"string\" ? DATE.exec(value) : null;\n    if (!match) return null;\n    const y = Number(match[1]), m = Number(match[2]), d = Number(match[3]);\n    return m >= 1 && m <= 12 && d >= 1 && d <= monthDays(y, m) ? [y, m, d] : null;\n  };\n  const show = (value) => (value === undefined ? \"undefined\" : JSON.stringify(value));\n  // Days since 1970-01-01 in the proleptic Gregorian calendar (H. Hinnant's days_from_civil), integers only.\n  const dayNumber = (fn, value) => {\n    const parts = parse(value);\n    if (!parts) throw new TypeError(\"dates.\" + fn + \": \" + show(value) + \" is not a YYYY-MM-DD calendar date\");\n    const [y, m, d] = parts;\n    const yy = m <= 2 ? y - 1 : y;\n    const era = Math.floor(yy / 400);\n    const yoe = yy - era * 400;\n    const doy = Math.floor((153 * (m > 2 ? m - 3 : m + 9) + 2) / 5) + d - 1;\n    return era * 146097 + yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy - 719468;\n  };\n  const fromDayNumber = (fn, n) => {\n    const z = n + 719468;\n    const era = Math.floor(z / 146097);\n    const doe = z - era * 146097;\n    const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);\n    const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));\n    const mp = Math.floor((5 * doy + 2) / 153);\n    const d = doy - Math.floor((153 * mp + 2) / 5) + 1;\n    const m = mp < 10 ? mp + 3 : mp - 9;\n    const y = yoe + era * 400 + (m <= 2 ? 1 : 0);\n    if (y < 0 || y > 9999) throw new RangeError(\"dates.\" + fn + \": the result is outside the years 0000 to 9999\");\n    return String(y).padStart(4, \"0\") + \"-\" + String(m).padStart(2, \"0\") + \"-\" + String(d).padStart(2, \"0\");\n  };\n  return Object.freeze({\n    /** Whether the value is a real calendar date written YYYY-MM-DD. */\n    isDate: (value) => parse(value) !== null,\n    /** Whole days from a to b: positive when b is later. */\n    daysBetween: (a, b) => dayNumber(\"daysBetween\", b) - dayNumber(\"daysBetween\", a),\n    /** The date n whole days after (or, negative, before) the given one. */\n    addDays: (date, n) => {\n      const start = dayNumber(\"addDays\", date);\n      if (!Number.isInteger(n)) throw new TypeError(\"dates.addDays: \" + show(n) + \" is not a whole number of days\");\n      return fromDayNumber(\"addDays\", start + n);\n    },\n    /** -1, 0 or 1 as a is before, the same as or after b. */\n    compare: (a, b) => Math.sign(dayNumber(\"compare\", a) - dayNumber(\"compare\", b)),\n    /** The ISO weekday: 1 for Monday to 7 for Sunday. */\n    weekday: (date) => ((((dayNumber(\"weekday\", date) % 7) + 7) % 7 + 3) % 7) + 1,\n  });\n})();\nconst input = __s.g_input;\nconst [{ sla_days: slaDays }, { tickets }] = [__s[\"t1_0\"], __s[\"t1_1\"]];\nconst RAISE = { low: \"normal\", normal: \"high\", high: \"urgent\", urgent: \"urgent\" };\nconst breached = tickets.filter(\n  (t) => t.status === \"open\" && t.team === input.team && !t.tags.includes(\"sla_breach\") &&\n    dates.daysBetween(t.created_on, input.today) > slaDays[t.priority],\n);\nreturn { \"v_slaDays\": slaDays, \"v_tickets\": tickets, \"v_RAISE\": RAISE, \"v_breached\": breached, \"fi441\": (Array.from(breached)) };\n}"
+   },
+   {
+    "node": "map",
+    "label": "L12 for...of #14",
+    "itemsPath": "fi441",
+    "as": "fm441",
+    "resultPath": "fr441",
+    "maxConcurrency": 1,
+    "body": {
+     "node": "chain",
+     "steps": [
+      {
+       "node": "code",
+       "label": "L13 prepare #7",
+       "code": "(__s) => {\nconst t = __s.item;\nreturn { \"v_t\": t, \"a2\": ({ ticket_id: t.id, tag: \"sla_breach\" }) };\n}"
+      },
+      {
+       "node": "call",
+       "label": "L13 tools.add_tag #6",
+       "via": "tool",
+       "tool": "add_tag",
+       "args": {
+        "ticket_id": "{a2.ticket_id}",
+        "tag": "{a2.tag}"
+       },
+       "out": "R_add_tag",
+       "as": "t2",
+       "deadline_s": 30
+      },
+      {
+       "node": "code",
+       "label": "L14 if #8",
+       "code": "(__s) => {\nlet t = __s[\"v_t\"];\nreturn { \"v_t\": t, \"c534\": ((t.priority !== \"urgent\") ? \"then\" : \"else\") };\n}"
+      },
+      {
+       "node": "route",
+       "label": "L14 if #9",
+       "valuePath": "c534",
+       "branches": {
+        "then": {
+         "body": {
+          "node": "chain",
+          "steps": [
+           {
+            "node": "code",
+            "label": "L14 prepare #11",
+            "code": "(__s) => {\nlet RAISE = __s[\"v_RAISE\"];\nlet t = __s[\"v_t\"];\nreturn { \"v_RAISE\": RAISE, \"v_t\": t, \"a3\": ({ ticket_id: t.id, priority: RAISE[t.priority] }) };\n}"
+           },
+           {
+            "node": "call",
+            "label": "L14 tools.set_priority #10",
+            "via": "tool",
+            "tool": "set_priority",
+            "args": {
+             "ticket_id": "{a3.ticket_id}",
+             "priority": "{a3.priority}"
+            },
+            "out": "R_set_priority",
+            "as": "t3",
+            "deadline_s": 30
+           }
+          ]
+         }
+        },
+        "else": {
+         "body": {
+          "node": "code",
+          "label": "L14 nothing #12",
+          "code": "(__s) => ({})"
+         }
+        }
+       }
+      },
+      {
+       "node": "code",
+       "label": "L12 for...of item result #13",
+       "code": "(__s) => ({ \"fr441\": {  } })"
+      }
+     ]
+    }
+   },
+   {
+    "node": "code",
+    "label": "L16 return #15",
+    "code": "(__s) => {\nlet breached = __s[\"v_breached\"];\nreturn { \"result\": ({ breached_ids: breached.map((t) => t.id), count: breached.length }) };\n}"
+   }
+  ]
+ }
+}

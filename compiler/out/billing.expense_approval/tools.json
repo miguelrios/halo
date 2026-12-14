@@ -1,0 +1,596 @@
+[
+ {
+  "name": "decide_expense",
+  "description": "Approve or reject a submitted expense claim.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "expense_id": {
+     "type": "string",
+     "description": "Expense claim id"
+    },
+    "decision": {
+     "type": "string",
+     "description": "The decision",
+     "enum": [
+      "approved",
+      "rejected"
+     ]
+    }
+   },
+   "required": [
+    "expense_id",
+    "decision"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "escalate",
+  "description": "Hand an invoice or an expense claim to a human (finance lead or the employee's manager).",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "subject_type": {
+     "type": "string",
+     "description": "What is being escalated",
+     "enum": [
+      "invoice",
+      "expense"
+     ]
+    },
+    "subject_id": {
+     "type": "string",
+     "description": "Invoice id or expense claim id"
+    },
+    "reason": {
+     "type": "string",
+     "description": "Escalation reason",
+     "enum": [
+      "overpayment",
+      "payment_on_closed_invoice",
+      "over_limit",
+      "needs_review",
+      "dispute_unverified",
+      "extension_denied",
+      "wrong_amount"
+     ]
+    },
+    "note": {
+     "type": "string",
+     "description": "Short note for the reviewer"
+    }
+   },
+   "required": [
+    "subject_type",
+    "subject_id",
+    "reason",
+    "note"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "subject_id": {
+       "type": "string"
+      },
+      "subject_type": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "subject_id",
+      "subject_type"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": true
+ },
+ {
+  "name": "get_employee",
+  "description": "Fetch one employee.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "employee_id": {
+     "type": "string",
+     "description": "Employee id"
+    }
+   },
+   "required": [
+    "employee_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "employee": {
+     "properties": {
+      "department": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "manager_id": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "department",
+      "id",
+      "manager_id",
+      "name"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "employee"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "get_expense",
+  "description": "Fetch one expense claim.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "expense_id": {
+     "type": "string",
+     "description": "Expense claim id, e.g. EXP-3301"
+    }
+   },
+   "required": [
+    "expense_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "get_policy",
+  "description": "Read the current finance policy: grace periods, late fee settings, expense limits and dispute rules.",
+  "parameters": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "duplicate_window_days": {
+       "type": "integer"
+      },
+      "expense_limits_cents": {
+       "properties": {
+        "meals": {
+         "type": "integer"
+        },
+        "office": {
+         "type": "integer"
+        },
+        "other": {
+         "type": "integer"
+        },
+        "software": {
+         "type": "integer"
+        },
+        "travel": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "meals",
+        "office",
+        "other",
+        "software",
+        "travel"
+       ],
+       "type": "object"
+      },
+      "extension_days": {
+       "type": "integer"
+      },
+      "grace_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "late_fee_cap_cents": {
+       "type": "integer"
+      },
+      "late_fee_pct": {
+       "type": "integer"
+      },
+      "max_claim_age_days": {
+       "type": "integer"
+      },
+      "receipt_required_over_cents": {
+       "type": "integer"
+      },
+      "reminder_gap_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "duplicate_window_days",
+      "expense_limits_cents",
+      "extension_days",
+      "grace_days",
+      "id",
+      "late_fee_cap_cents",
+      "late_fee_pct",
+      "max_claim_age_days",
+      "receipt_required_over_cents",
+      "reminder_gap_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "list_expenses",
+  "description": "List an employee's expense claims.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "employee_id": {
+     "type": "string",
+     "description": "Employee id"
+    }
+   },
+   "required": [
+    "employee_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "expenses": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "category": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "employee_id": {
+        "type": "string"
+       },
+       "has_receipt": {
+        "type": "boolean"
+       },
+       "id": {
+        "type": "string"
+       },
+       "incurred_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "category",
+       "description",
+       "employee_id",
+       "has_receipt",
+       "id",
+       "incurred_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "expenses"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "record_payment",
+  "description": "Record a payment received against an open invoice. Does not change the invoice status.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "Invoice id"
+    },
+    "amount_cents": {
+     "type": "integer",
+     "description": "Amount received in cents",
+     "minimum": 1
+    },
+    "method": {
+     "type": "string",
+     "description": "How it was paid",
+     "enum": [
+      "bank_transfer",
+      "card",
+      "check"
+     ]
+    }
+   },
+   "required": [
+    "invoice_id",
+    "amount_cents",
+    "method"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "payment": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "invoice_id": {
+       "type": "string"
+      },
+      "method": {
+       "type": "string"
+      },
+      "received_on": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "id",
+      "invoice_id",
+      "method",
+      "received_on"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "payment"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "set_expense_category",
+  "description": "Set the category of a submitted expense claim.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "expense_id": {
+     "type": "string",
+     "description": "Expense claim id"
+    },
+    "category": {
+     "type": "string",
+     "description": "Category",
+     "enum": [
+      "travel",
+      "meals",
+      "software",
+      "office",
+      "other"
+     ]
+    }
+   },
+   "required": [
+    "expense_id",
+    "category"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ }
+]

@@ -1,0 +1,435 @@
+{
+ "v": 2,
+ "name": "bookings-request-from-email",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "member_id": {
+     "type": "string",
+     "description": "Member who wrote the message"
+    },
+    "date": {
+     "type": "string",
+     "description": "Date of the meeting, YYYY-MM-DD"
+    },
+    "message": {
+     "type": "string",
+     "description": "The member's message, verbatim"
+    }
+   },
+   "required": [
+    "member_id",
+    "date",
+    "message"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "decision": {
+     "type": "string",
+     "description": "Outcome",
+     "enum": [
+      "booked",
+      "none_available",
+      "needs_review"
+     ]
+    },
+    "room_id": {
+     "type": "string",
+     "description": "Room booked, empty string if none"
+    },
+    "start_hour": {
+     "type": "integer",
+     "description": "Start hour understood, 24h clock"
+    },
+    "end_hour": {
+     "type": "integer",
+     "description": "End hour understood, 24h clock"
+    },
+    "attendees": {
+     "type": "integer",
+     "description": "Attendees understood"
+    }
+   },
+   "required": [
+    "decision",
+    "room_id",
+    "start_hour",
+    "end_hour",
+    "attendees"
+   ],
+   "additionalProperties": false
+  },
+  "Request": {
+   "type": "object",
+   "properties": {
+    "attendees": {
+     "type": "integer",
+     "description": "How many people in total will attend the meeting?"
+    },
+    "start_hour": {
+     "type": "integer",
+     "description": "Hour the meeting starts, 0-23."
+    },
+    "hours": {
+     "type": "integer",
+     "description": "Length of the meeting in whole hours."
+    }
+   },
+   "required": [
+    "attendees",
+    "start_hour",
+    "hours"
+   ],
+   "additionalProperties": false
+  },
+  "Video": {
+   "type": "object",
+   "properties": {
+    "video": {
+     "type": "boolean",
+     "description": "Does this request need video-conferencing equipment in the room (some participants join remotely or by video call)?"
+    }
+   },
+   "required": [
+    "video"
+   ],
+   "additionalProperties": false
+  },
+  "R_create_reservation": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "R_escalate": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "member_id",
+      "note",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "R_list_maintenance": {
+   "properties": {
+    "maintenance": {
+     "items": {
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "date",
+       "id",
+       "note",
+       "room_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "maintenance"
+   ],
+   "type": "object"
+  },
+  "R_list_reservations": {
+   "properties": {
+    "reservations": {
+     "items": {
+      "properties": {
+       "attendees": {
+        "type": "integer"
+       },
+       "date": {
+        "type": "string"
+       },
+       "end_hour": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "member_id": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       },
+       "start_hour": {
+        "type": "integer"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "attendees",
+       "date",
+       "end_hour",
+       "id",
+       "member_id",
+       "room_id",
+       "start_hour",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "reservations"
+   ],
+   "type": "object"
+  },
+  "R_list_rooms": {
+   "properties": {
+    "rooms": {
+     "items": {
+      "properties": {
+       "building": {
+        "type": "string"
+       },
+       "capacity": {
+        "type": "integer"
+       },
+       "features": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       "hourly_rate_cents": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "building",
+       "capacity",
+       "features",
+       "hourly_rate_cents",
+       "id",
+       "name"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "rooms"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "extract",
+    "label": "read the request",
+    "state": {
+     "message": "{message}"
+    },
+    "out": "Request",
+    "as": "ask",
+    "tools": [],
+    "instructions": "Read the booking request in `message` and report what it asks for. attendees counts everyone who will attend, the writer included when they say 'me plus N'. start_hour is on a 24-hour clock. hours is the meeting length in whole hours."
+   },
+   {
+    "node": "judge",
+    "label": "does it need video",
+    "state": {
+     "message": "{message}"
+    },
+    "out": "Video",
+    "as": "needs"
+   },
+   {
+    "node": "call",
+    "label": "read rooms",
+    "via": "tool",
+    "tool": "list_rooms",
+    "args": {},
+    "out": "R_list_rooms",
+    "as": "rooms",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read closures",
+    "via": "tool",
+    "tool": "list_maintenance",
+    "args": {
+     "date": "{date}"
+    },
+    "out": "R_list_maintenance",
+    "as": "closures",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read reservations",
+    "via": "tool",
+    "tool": "list_reservations",
+    "args": {
+     "date": "{date}"
+    },
+    "out": "R_list_reservations",
+    "as": "taken",
+    "deadline_s": 10
+   },
+   {
+    "node": "code",
+    "label": "choose room",
+    "code": "s => {const clash = (rows, a, b, skip) => rows.some(r => r.status === 'booked' && r.id !== skip && r.start_hour < b && a < r.end_hour); const choose = (s, start, end, attendees, features) => { const closed = s.closures.maintenance.map(m => m.room_id); const fits = s.rooms.rooms.filter(r => r.capacity >= attendees && features.every(f => r.features.includes(f)) && !closed.includes(r.id) && !clash(s.taken.reservations.filter(t => t.room_id === r.id), start, end)); fits.sort((x, y) => x.capacity - y.capacity || x.hourly_rate_cents - y.hourly_rate_cents || (x.id < y.id ? -1 : 1)); return fits[0] || null; }; const start = s.ask.start_hour, end = start + s.ask.hours; const out = { decision: 'needs_review', room_id: '', start_hour: start, end_hour: end, attendees: s.ask.attendees }; if (s['needs$answers'].confidence.video < 0.5) return out; const room = choose(s, start, end, s.ask.attendees, s.needs.video ? ['video'] : []); return { ...out, decision: room ? 'booked' : 'none_available', room_id: room ? room.id : '' }; }",
+    "as": "result"
+   },
+   {
+    "node": "route",
+    "label": "act",
+    "valuePath": "result.decision",
+    "branches": {
+     "booked": {
+      "body": {
+       "node": "call",
+       "label": "book",
+       "via": "tool",
+       "tool": "create_reservation",
+       "args": {
+        "room_id": "{result.room_id}",
+        "member_id": "{member_id}",
+        "date": "{date}",
+        "start_hour": "{result.start_hour}",
+        "end_hour": "{result.end_hour}",
+        "attendees": "{result.attendees}"
+       },
+       "out": "R_create_reservation",
+       "as": "reservation",
+       "deadline_s": 10
+      }
+     },
+     "none_available": {
+      "body": {
+       "node": "code",
+       "label": "nothing to write",
+       "code": "s => ({})"
+      }
+     },
+     "needs_review": {
+      "body": {
+       "node": "call",
+       "label": "escalate",
+       "via": "tool",
+       "tool": "escalate",
+       "args": {
+        "member_id": "{member_id}",
+        "reason": "needs_review",
+        "note": "The request does not say clearly whether video equipment is needed."
+       },
+       "out": "R_escalate",
+       "as": "escalation",
+       "deadline_s": 10
+      }
+     }
+    }
+   }
+  ]
+ }
+}

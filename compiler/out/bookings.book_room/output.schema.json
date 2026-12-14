@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"decision": {"type": "string", "description": "Outcome", "enum": ["booked", "conflict", "room_closed"]}, "cost_cents": {"type": "integer", "description": "Cost of the booking in cents, 0 unless booked"}}, "required": ["decision", "cost_cents"], "additionalProperties": false}

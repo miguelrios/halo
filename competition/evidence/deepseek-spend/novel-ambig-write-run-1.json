@@ -1,0 +1,92 @@
+{
+ "accepted": 382,
+ "calls": 1755,
+ "index": {
+  "fragments": 170436,
+  "norms": 11365,
+  "rule": {
+   "min_sentence_words": 3,
+   "run_real_words": 4,
+   "run_words": 6,
+   "substring_min_chars": 20
+  },
+  "sources": [
+   {
+    "eval_texts_version": 2,
+    "source": "bank_eval_texts",
+    "specs": 41,
+    "texts": 1252
+   },
+   {
+    "path": "worlds/halo_worlds/banks/billing/train_texts_1017.jsonl",
+    "sha256": "40e981aee0ba12061cf4e5f6e10f2de9127341b8c9315036fca58ba65e197811",
+    "source": "bank_train_texts_1017",
+    "texts": 200
+   },
+   {
+    "path": "worlds/halo_worlds/banks/claims/train_texts_1017.jsonl",
+    "sha256": "d99c2a5c622411bde8ff9ee9b4256d60f43a56372e41281a1d9ec910e78fcb03",
+    "source": "bank_train_texts_1017",
+    "texts": 1425
+   },
+   {
+    "path": "worlds/halo_worlds/banks/fleet/train_texts_1017.jsonl",
+    "sha256": "b74e913a9afd941c4edf19efd3acac4b4618e8557bb4c590777a256d7fd8910a",
+    "source": "bank_train_texts_1017",
+    "texts": 1193
+   },
+   {
+    "path": "worlds/halo_worlds/banks/grants/train_texts_1017.jsonl",
+    "sha256": "bd57e5f2aec14caf5e1c199835f7ca1886bb4f6ff45b2a3513c7786c14743e7d",
+    "source": "bank_train_texts_1017",
+    "texts": 1426
+   },
+   {
+    "path": "worlds/halo_worlds/banks/library/train_texts_1017.jsonl",
+    "sha256": "4c7a67b8e5f20343b02b750ad39139723862cb959a74ce3760d0097c4cf7abc8",
+    "source": "bank_train_texts_1017",
+    "texts": 1402
+   },
+   {
+    "path": "worlds/halo_worlds/banks/orders/train_texts_1017.jsonl",
+    "sha256": "2e4947512fda12ff4b08f32d2d9bf8b9a818e67fef5f702008169fec97c9acbb",
+    "source": "bank_train_texts_1017",
+    "texts": 420
+   },
+   {
+    "path": "worlds/halo_worlds/banks/rentals/train_texts_1017.jsonl",
+    "sha256": "4b6c347e741ae0642154cfb404f082a1abf7e8db6a5c5afe3e11c2a2e636ac59",
+    "source": "bank_train_texts_1017",
+    "texts": 1426
+   },
+   {
+    "path": "worlds/halo_worlds/banks/repairs/train_texts_1017.jsonl",
+    "sha256": "4f9d5f1c08f703d0236d1e3241b6db40a2d17007c61f8ac94f0f4d0df04b2397",
+    "source": "bank_train_texts_1017",
+    "texts": 1433
+   },
+   {
+    "path": "worlds/halo_worlds/banks/support/train_texts_1017.jsonl",
+    "sha256": "bb6414aba62863f7c80fb6f97663c496d430743e5b31872d30e9ee0648340fa6",
+    "source": "bank_train_texts_1017",
+    "texts": 360
+   },
+   {
+    "path": "results/r4probe/probe-items.jsonl",
+    "sha256": "6095a376492db028966574f0276bcffb1a14f88ad2eb57ecb1493a11018b25be",
+    "source": "r4probe_items",
+    "state_strings": 1264
+   },
+   {
+    "path": "recipe/qwen3.8-27b/transfer-gap/items.jsonl",
+    "sha256": "09d107815653c555cc58d23c7d7d948feb8d346f3652e6a7e5a2bc5cd3266d66",
+    "source": "tg_items",
+    "state_strings": 1320
+   }
+  ]
+ },
+ "rounds": 6,
+ "slots": 68,
+ "slots_met": 57,
+ "spent_usd": 1.756006
+}

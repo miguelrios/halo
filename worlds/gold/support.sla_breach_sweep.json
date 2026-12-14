@@ -1,0 +1,379 @@
+{
+ "v": 2,
+ "name": "support-sla-breach-sweep",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "team": {
+     "type": "string",
+     "description": "Team whose queue is swept",
+     "enum": [
+      "billing",
+      "technical",
+      "account_access",
+      "sales"
+     ]
+    },
+    "today": {
+     "type": "string",
+     "description": "Today's date, ISO format"
+    }
+   },
+   "required": [
+    "team",
+    "today"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "breached_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Ids of the tickets flagged in this sweep, any order"
+    },
+    "count": {
+     "type": "integer",
+     "description": "How many tickets were flagged"
+    }
+   },
+   "required": [
+    "breached_ids",
+    "count"
+   ],
+   "additionalProperties": false
+  },
+  "R_add_tag": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "R_get_sla_policy": {
+   "properties": {
+    "sla_days": {
+     "properties": {
+      "high": {
+       "type": "integer"
+      },
+      "low": {
+       "type": "integer"
+      },
+      "normal": {
+       "type": "integer"
+      },
+      "urgent": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "high",
+      "low",
+      "normal",
+      "urgent"
+     ],
+     "type": "object"
+    },
+    "stale_days": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "sla_days",
+    "stale_days"
+   ],
+   "type": "object"
+  },
+  "R_list_tickets": {
+   "properties": {
+    "tickets": {
+     "items": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       },
+       "contact_id": {
+        "type": "string"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "last_customer_reply_on": {
+        "type": "string"
+       },
+       "priority": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "status": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "tags": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       "team": {
+        "type": [
+         "null",
+         "string"
+        ]
+       }
+      },
+      "required": [
+       "account_id",
+       "body",
+       "contact_id",
+       "created_on",
+       "id",
+       "last_customer_reply_on",
+       "priority",
+       "status",
+       "subject",
+       "tags",
+       "team"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "tickets"
+   ],
+   "type": "object"
+  },
+  "R_set_priority": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "read service levels",
+    "via": "tool",
+    "tool": "get_sla_policy",
+    "args": {},
+    "out": "R_get_sla_policy",
+    "as": "sla",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read open tickets",
+    "via": "tool",
+    "tool": "list_tickets",
+    "args": {
+     "status": "open",
+     "team": "{team}"
+    },
+    "out": "R_list_tickets",
+    "as": "queue",
+    "deadline_s": 10
+   },
+   {
+    "node": "code",
+    "label": "find breaches",
+    "code": "s => {const dn = d => { const [y, m, dd] = d.split('-').map(Number); const a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3; return dd + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400); }; const up = { low: 'normal', normal: 'high', high: 'urgent' }; const hit = s.queue.tickets.filter(t => !t.tags.includes('sla_breach') && dn(s.today) - dn(t.created_on) > s.sla.sla_days[t.priority]); return { ids: hit.map(t => t.id), raise: hit.filter(t => t.priority !== 'urgent').map(t => ({ id: t.id, priority: up[t.priority] })) }; }",
+    "as": "breach"
+   },
+   {
+    "node": "map",
+    "label": "tag breaches",
+    "itemsPath": "breach.ids",
+    "body": {
+     "node": "call",
+     "label": "tag",
+     "via": "tool",
+     "tool": "add_tag",
+     "args": {
+      "ticket_id": "{item}",
+      "tag": "sla_breach"
+     },
+     "out": "R_add_tag",
+     "as": "tagged",
+     "deadline_s": 10
+    },
+    "as": "tagged_all",
+    "maxConcurrency": 1,
+    "resultPath": "item"
+   },
+   {
+    "node": "map",
+    "label": "raise priority",
+    "itemsPath": "breach.raise",
+    "body": {
+     "node": "call",
+     "label": "raise",
+     "via": "tool",
+     "tool": "set_priority",
+     "args": {
+      "ticket_id": "{item.id}",
+      "priority": "{item.priority}"
+     },
+     "out": "R_set_priority",
+     "as": "raised",
+     "deadline_s": 10
+    },
+    "as": "raised_all",
+    "maxConcurrency": 1,
+    "resultPath": "item.id"
+   },
+   {
+    "node": "code",
+    "label": "result",
+    "code": "s => ({ breached_ids: s.breach.ids, count: s.breach.ids.length })",
+    "as": "result"
+   }
+  ]
+ }
+}

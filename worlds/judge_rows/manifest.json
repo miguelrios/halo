@@ -1,0 +1,512 @@
+{
+ "bank": {
+  "file": "train_texts_qwen38.jsonl",
+  "sha256": {
+   "billing": "3558384a501822ac091f7d6f68991c565e6c38ecd26dd2d43fd9f64689e6e2a1",
+   "claims": "66e5d81729527beed2a194e143d37bc52dc2e046e5137c26b45986330b03e3ff",
+   "fleet": "a4a89963ef1521323ce4d3476b7d2cada644f050102c28c8881708473b5e3f77",
+   "grants": "c4907d68ce0fea7696171387b0286130be77d765144f8090bc1cf868f435e5f3",
+   "library": "5ab4c9983a5239b7d9f40cc16662ff1a275881a5252c79a057aa0b14d0ddf774",
+   "orders": "cccedc45e0376e8366e95a8c8f8c847e0fdbd7b988a48477541ca768ab075c7f",
+   "rentals": "df7a204e4aa906c63ffae5a806046b3b51fd5a88440918970a3934b28678ead5",
+   "repairs": "557d78861bf35fb1b86b2e1ee6b81fb5918576e7824c09af0aaf035d48c71562",
+   "support": "975ff7da788aab75f195f568259f342a2d3c5b98b4a01034161e4c28fa024a1c"
+  },
+  "trainable": true,
+  "writer": "qwen38"
+ },
+ "candidates": 10800,
+ "catch_all_kept_after_clear_options": 0,
+ "clear": 795,
+ "families_in_rows": 110,
+ "model_calls": 0,
+ "request": {
+  "adapter": "agentrun_bridge.openai.openai_run_judge",
+  "adapter_sha256": "66541430d1e5d5859cc7d0f3013f9bd38ab55b6068f3a39642d07355df31148b",
+  "params": {
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   },
+   "logprobs": true,
+   "max_tokens": 1,
+   "model": "Qwen/Qwen3.8-27B",
+   "return_tokens_as_token_ids": false,
+   "temperature": 0.0,
+   "top_logprobs": 20
+  },
+  "system": "You answer one question about a record. Reply with the answer label alone."
+ },
+ "rows": 1191,
+ "rows_by_script_source": {
+  "composed": 1146,
+  "generator": 45
+ },
+ "rows_sha256": "da9ff6aee2b1006665fc0ff44849ac51d5c7b1101808178ca3647048856c118f",
+ "runs": {
+  "dropped": {},
+  "runs": 10800,
+  "runs_passed": 10800
+ },
+ "scripts_from": {
+  "composed": 108,
+  "composer": "halo_worlds.compose.script.script(family.plan); no file read",
+  "families": 108,
+  "generator_items": {
+   "criteria_override": {
+    "orders.complaint_triage": {
+     "other": "A question or request about something else, not the item's condition, identity or delivery date."
+    }
+   },
+   "criteria_override_note": "lead ruling 2026-12-09 (step-2 amendment 4): the spec's 'other' criterion reads as a catch-all, which brier_rows refuses to rotate; this wording is ours (no model) and maps onto the other three options: condition, identity, delivery date",
+   "quota": {
+    "orders.complaint_triage": {
+     "damaged": 5,
+     "late_delivery": 4,
+     "other": 5,
+     "unclear": 5,
+     "wrong_item": 3
+    },
+    "support.route_ticket": {
+     "account_access": 4,
+     "billing": 4,
+     "sales": 3,
+     "technical": 3,
+     "unclear": 9
+    }
+   },
+   "seeds": {
+    "count": 300,
+    "start": 400000
+   },
+   "seeds_note": "lead ruling 2026-12-09 (step-2 prereg amendment 3): 400,000-400,299 in order; 400,000-400,099 left complaint_triage 2 unclear short, because the no-repeat rule covers every bank text a world draws (3 per orders world)",
+   "what": "the clean label build's items for the two hand-written families BA4 took from 1017 teacher scripts: straight from the generator (judge_rows --generator_items), BA4's per-label counts (45 items, five options each)"
+  },
+  "generator_items_picked": [
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "wrong_item",
+    "seed": 400000
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "damaged",
+    "seed": 400002
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "late_delivery",
+    "seed": 400003
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "other",
+    "seed": 400004
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "other",
+    "seed": 400005
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "damaged",
+    "seed": 400007
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "damaged",
+    "seed": 400008
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "other",
+    "seed": 400009
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "wrong_item",
+    "seed": 400012
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "wrong_item",
+    "seed": 400013
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "damaged",
+    "seed": 400015
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "late_delivery",
+    "seed": 400017
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "other",
+    "seed": 400018
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "late_delivery",
+    "seed": 400019
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "damaged",
+    "seed": 400020
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "other",
+    "seed": 400021
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "late_delivery",
+    "seed": 400028
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "unclear",
+    "seed": 400033
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "unclear",
+    "seed": 400046
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "unclear",
+    "seed": 400099
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "unclear",
+    "seed": 400132
+   },
+   {
+    "family_id": "orders.complaint_triage",
+    "option": "unclear",
+    "seed": 400164
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "unclear",
+    "seed": 400000
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "sales",
+    "seed": 400001
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "account_access",
+    "seed": 400002
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "account_access",
+    "seed": 400003
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "technical",
+    "seed": 400004
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "account_access",
+    "seed": 400005
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "billing",
+    "seed": 400006
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "technical",
+    "seed": 400007
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "billing",
+    "seed": 400009
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "account_access",
+    "seed": 400010
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "sales",
+    "seed": 400011
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "sales",
+    "seed": 400012
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "technical",
+    "seed": 400013
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "unclear",
+    "seed": 400014
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "unclear",
+    "seed": 400015
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "unclear",
+    "seed": 400016
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "billing",
+    "seed": 400018
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "unclear",
+    "seed": 400022
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "billing",
+    "seed": 400024
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "unclear",
+    "seed": 400027
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "unclear",
+    "seed": 400033
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "unclear",
+    "seed": 400053
+   },
+   {
+    "family_id": "support.route_ticket",
+    "option": "unclear",
+    "seed": 400063
+   }
+  ],
+  "scripts": 108,
+  "teacher": 0
+ },
+ "seeds": {
+  "count": 100,
+  "limit": 1000000,
+  "start": 400000
+ },
+ "spread": {
+  "answer": {
+   "clear:A": 198,
+   "clear:B": 202,
+   "clear:C": 197,
+   "clear:D": 189,
+   "clear:E": 9,
+   "unclear:A": 99,
+   "unclear:B": 99,
+   "unclear:C": 98,
+   "unclear:D": 98,
+   "unclear:E": 2
+  },
+  "by_bank_question": {
+   "claims.answer clear": 22,
+   "claims.answer unclear": 11,
+   "claims.cause clear": 22,
+   "claims.cause unclear": 11,
+   "claims.fault clear": 22,
+   "claims.fault unclear": 11,
+   "claims.hardship clear": 22,
+   "claims.hardship unclear": 11,
+   "claims.intent clear": 22,
+   "claims.intent unclear": 11,
+   "claims.proof clear": 22,
+   "claims.proof unclear": 11,
+   "fleet.complaint clear": 22,
+   "fleet.complaint unclear": 11,
+   "fleet.incident clear": 22,
+   "fleet.incident unclear": 11,
+   "fleet.intent clear": 22,
+   "fleet.intent unclear": 11,
+   "fleet.purpose clear": 22,
+   "fleet.purpose unclear": 11,
+   "fleet.reason clear": 22,
+   "fleet.reason unclear": 11,
+   "grants.change clear": 22,
+   "grants.change unclear": 11,
+   "grants.intent clear": 22,
+   "grants.intent unclear": 11,
+   "grants.interest clear": 22,
+   "grants.interest unclear": 11,
+   "grants.nature clear": 22,
+   "grants.nature unclear": 11,
+   "grants.reference clear": 22,
+   "grants.reference unclear": 11,
+   "grants.report clear": 22,
+   "grants.report unclear": 11,
+   "library.condition clear": 22,
+   "library.condition unclear": 11,
+   "library.objection clear": 22,
+   "library.objection unclear": 11,
+   "library.pickup clear": 22,
+   "library.pickup unclear": 11,
+   "library.request clear": 22,
+   "library.request unclear": 11,
+   "library.residency clear": 22,
+   "library.residency unclear": 11,
+   "library.search_result clear": 22,
+   "library.search_result unclear": 11,
+   "orders.policy_rule clear": 17,
+   "orders.policy_rule unclear": 5,
+   "rentals.claim clear": 22,
+   "rentals.claim unclear": 11,
+   "rentals.condition clear": 22,
+   "rentals.condition unclear": 11,
+   "rentals.grounds clear": 22,
+   "rentals.grounds unclear": 11,
+   "rentals.intent clear": 22,
+   "rentals.intent unclear": 11,
+   "rentals.issue clear": 22,
+   "rentals.issue unclear": 11,
+   "rentals.wish clear": 22,
+   "rentals.wish unclear": 11,
+   "repairs.answer clear": 21,
+   "repairs.answer unclear": 11,
+   "repairs.cause clear": 21,
+   "repairs.cause unclear": 11,
+   "repairs.complaint clear": 21,
+   "repairs.complaint unclear": 11,
+   "repairs.handover clear": 21,
+   "repairs.handover unclear": 10,
+   "repairs.reply clear": 21,
+   "repairs.reply unclear": 10,
+   "repairs.wish clear": 21,
+   "repairs.wish unclear": 10,
+   "support.topic clear": 14,
+   "support.topic unclear": 9
+  },
+  "unclear_option_position": {
+   "A of 4": 287,
+   "A of 5": 10,
+   "B of 4": 287,
+   "B of 5": 9,
+   "C of 4": 286,
+   "C of 5": 9,
+   "D of 4": 286,
+   "D of 5": 9,
+   "E of 5": 8
+  }
+ },
+ "spread_in_script_order": {
+  "answer": {
+   "clear:A": 264,
+   "clear:B": 262,
+   "clear:C": 261,
+   "clear:D": 8,
+   "unclear:D": 382,
+   "unclear:E": 14
+  },
+  "by_bank_question": {
+   "claims.answer clear": 22,
+   "claims.answer unclear": 11,
+   "claims.cause clear": 22,
+   "claims.cause unclear": 11,
+   "claims.fault clear": 22,
+   "claims.fault unclear": 11,
+   "claims.hardship clear": 22,
+   "claims.hardship unclear": 11,
+   "claims.intent clear": 22,
+   "claims.intent unclear": 11,
+   "claims.proof clear": 22,
+   "claims.proof unclear": 11,
+   "fleet.complaint clear": 22,
+   "fleet.complaint unclear": 11,
+   "fleet.incident clear": 22,
+   "fleet.incident unclear": 11,
+   "fleet.intent clear": 22,
+   "fleet.intent unclear": 11,
+   "fleet.purpose clear": 22,
+   "fleet.purpose unclear": 11,
+   "fleet.reason clear": 22,
+   "fleet.reason unclear": 11,
+   "grants.change clear": 22,
+   "grants.change unclear": 11,
+   "grants.intent clear": 22,
+   "grants.intent unclear": 11,
+   "grants.interest clear": 22,
+   "grants.interest unclear": 11,
+   "grants.nature clear": 22,
+   "grants.nature unclear": 11,
+   "grants.reference clear": 22,
+   "grants.reference unclear": 11,
+   "grants.report clear": 22,
+   "grants.report unclear": 11,
+   "library.condition clear": 22,
+   "library.condition unclear": 11,
+   "library.objection clear": 22,
+   "library.objection unclear": 11,
+   "library.pickup clear": 22,
+   "library.pickup unclear": 11,
+   "library.request clear": 22,
+   "library.request unclear": 11,
+   "library.residency clear": 22,
+   "library.residency unclear": 11,
+   "library.search_result clear": 22,
+   "library.search_result unclear": 11,
+   "orders.policy_rule clear": 17,
+   "orders.policy_rule unclear": 5,
+   "rentals.claim clear": 22,
+   "rentals.claim unclear": 11,
+   "rentals.condition clear": 22,
+   "rentals.condition unclear": 11,
+   "rentals.grounds clear": 22,
+   "rentals.grounds unclear": 11,
+   "rentals.intent clear": 22,
+   "rentals.intent unclear": 11,
+   "rentals.issue clear": 22,
+   "rentals.issue unclear": 11,
+   "rentals.wish clear": 22,
+   "rentals.wish unclear": 11,
+   "repairs.answer clear": 21,
+   "repairs.answer unclear": 11,
+   "repairs.cause clear": 21,
+   "repairs.cause unclear": 11,
+   "repairs.complaint clear": 21,
+   "repairs.complaint unclear": 11,
+   "repairs.handover clear": 21,
+   "repairs.handover unclear": 10,
+   "repairs.reply clear": 21,
+   "repairs.reply unclear": 10,
+   "repairs.wish clear": 21,
+   "repairs.wish unclear": 10,
+   "support.topic clear": 14,
+   "support.topic unclear": 9
+  },
+  "unclear_option_position": {
+   "D of 4": 1146,
+   "E of 5": 45
+  }
+ },
+ "unclear": 396,
+ "worlds_fingerprint": "a49496975260a90a"
+}

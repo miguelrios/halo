@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"email": {"type": "string", "description": "Customer email address"}}, "required": ["email"], "additionalProperties": false}

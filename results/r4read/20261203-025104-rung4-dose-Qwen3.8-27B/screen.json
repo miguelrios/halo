@@ -1,0 +1,88 @@
+{
+ "verdict": "PASS",
+ "missing": [],
+ "failed": [],
+ "conjuncts": {
+  "compile_wraps": {
+   "pass": true,
+   "why": "removed 23 of P's 23 wrapped episodes, needs >= 50%; by P's class: named_uncalled 8 -> removed 8, anonymous_unparsable 7 -> removed 7, async_closure_rejected 8 -> removed 8; still wrapped 0, no script 0; new wraps 0 (report only)"
+  },
+  "compile_validity": {
+   "pass": true,
+   "why": "first-reply valid P 96/120 -> child 120/120: drop -20.00 pp, needs <= 10 pp"
+  }
+ },
+ "report": {
+  "new_wraps": {
+   "wrapped": 0,
+   "of_p_unwrapped": 97
+  },
+  "wrap_rate": {
+   "P": [
+    23,
+    120
+   ],
+   "child": [
+    0,
+    120
+   ]
+  },
+  "classes": {
+   "P": {
+    "named_uncalled": 8,
+    "anonymous_unparsable": 7,
+    "async_closure_rejected": 8
+   },
+   "child": {
+    "named_uncalled": 0,
+    "anonymous_unparsable": 0,
+    "async_closure_rejected": 0
+   }
+  }
+ },
+ "flag": {
+  "flagged": false,
+  "trigger": false,
+  "C": 0,
+  "P": 23,
+  "by_class": {
+   "named_uncalled": [
+    0,
+    8
+   ],
+   "anonymous_unparsable": [
+    0,
+    7
+   ],
+   "async_closure_rejected": [
+    0,
+    8
+   ]
+  },
+  "why": "not flagged: C 0, P 23 (5C 0 < 3P 69); 40% trigger wraps not met (10C 0 < 3P 69)"
+ },
+ "plan": {
+  "stages": [
+   {
+    "run": [
+     "r4_wf ss0",
+     "r4_wf ss1",
+     "r4_wf ss2",
+     "v3_wf ss0",
+     "dev block 400 ss0",
+     "curated",
+     "gencheck + bfcl_irrelevance",
+     "gold probe",
+     "r4dose.json",
+     "judge probe"
+    ],
+    "then": "read_r4 read"
+   }
+  ],
+  "why": "read as registered"
+ },
+ "bound": {
+  "parent_weights": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "child_weights": "bake/20261203-025104-rung4-dose-Qwen3.8-27B/merged-sft-s18@sha256:697d2e41a9cb088f07fa1f90e6f70de5d5c8440ee8d1a0ef796bb947addff759"
+ }
+}

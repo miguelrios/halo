@@ -1,0 +1,21 @@
+{
+  "shipped_dir_sha256": "7ad09c828ff962ad7fb8b9db1622cdd6397ade5f729b1706a9af9d7ac63772de",
+  "rebuilt_dir_sha256": "4520a1ef2b706b51df28fb3c61490ddce0c5e5916732a02128fb429ece4d1523",
+  "dir_sha256_equal": false,
+  "tensors_compared": 1199,
+  "tensors_changed": 256,
+  "tensor_elements": 27781427952,
+  "changed_elements": 6278059262,
+  "global_max_abs_diff": 0.001007080078125,
+  "global_relative_l2": 0.0011439976827094726,
+  "method": "FP32 subtraction across every indexed tensor. Global relative L2 is the norm of the concatenated difference divided by the norm of the shipped weights, with squared norms accumulated in FP64.",
+  "fits_compared": 5,
+  "matching_adapter_sha256": 0,
+  "mismatched_fit_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}

@@ -1,0 +1,162 @@
+{
+ "arm": "BRIER-ANCHOR-4",
+ "brier_side": {
+  "build_guards": {
+   "commit": "4d6e92b1329d34025b7c8834de1a656e9c3eeaf8",
+   "git_blob": "b6ff9819b29546b53977bea46f109322323fb3e7",
+   "path": "modal_launch/brier_rows.py",
+   "sha256": "14ba5d5783507c22925a83298d0e0ce5a7de30876e11d7bc22ce45c53ef4989f",
+   "what": "Guards.conflicts: r5bank_guard.Guard().conflicts, r4bank_guard.conflicts, train_fence.conflicts"
+  },
+  "preflight": {
+   "commit": "4d6e92b1329d34025b7c8834de1a656e9c3eeaf8",
+   "git_blob": "9e8ed3146821d3dccdfc745e2795b93f37502532",
+   "path": "modal_launch/brier_preflight.py",
+   "sha256": "1c1388403e803a6edc30057da5a465fc3bea969fbd9f012668b85324a8ac98c9",
+   "what": "run(): brier_rows.Guards on every rotation row as trained; retention rows through train_preflight.r5bank_problems"
+  },
+  "train_preflight": {
+   "commit": "4d6e92b1329d34025b7c8834de1a656e9c3eeaf8",
+   "git_blob": "aab9791ff488e892d4edd906e8012655f4da8e82",
+   "path": "recipe/train_preflight.py",
+   "sha256": "4c8f2863bb1a8e8cf91c8a46f40f84f199b18914ddde9ea3392f2ecffbbcf46f",
+   "what": "r5bank_problems: r5bank_guard.Guard().conflicts + train_fence.conflicts"
+  }
+ },
+ "c22_check": {
+  "commit": "9779bc8278ac3a77ff0f5f29d587eba09759c654",
+  "path": "modal_launch/promote_read_c2.py",
+  "sha256": "1c40873d6eceb74d5cafc204290342bb498aa96a1cea1f6a18d1867562132a5b",
+  "what": "contamination(): r5bank_guard.Guard() (r5bank_worlds.training_conflicts + text_conflicts, r5bank_guard.py conflicts) on replay_launch.R5BANK_PIN"
+ },
+ "checks": {
+  "same_functions": true,
+  "same_pinned_bank": true,
+  "same_rows": true,
+  "zero_conflicts": true
+ },
+ "kind": "contamination-equivalence",
+ "modules": {
+  "halo_env/halo_env/r4bank_guard.py": {
+   "fit_tree": {
+    "commit": "4d6e92b1329d34025b7c8834de1a656e9c3eeaf8",
+    "git_blob": "84fd635e597920ed42a9f3cb189ca1f807b8179b",
+    "sha256": "7dd0a6785063c71b8ad06528c827d85b9e1374683a1c0c8e7d2861aebeefc2f9"
+   },
+   "read_tree": {
+    "commit": "9779bc8278ac3a77ff0f5f29d587eba09759c654",
+    "git_blob": "c9ff5150b2b204f9870c647cdb559967d918263a",
+    "sha256": "4c136bdde47e8b4cb8d5de34dcc57b722cb98c189a02bfc84dc06ff797eddf94"
+   },
+   "same_blob": false,
+   "same_code_less_docstrings_and_comments": true
+  },
+  "halo_env/halo_env/r5bank_guard.py": {
+   "fit_tree": {
+    "commit": "4d6e92b1329d34025b7c8834de1a656e9c3eeaf8",
+    "git_blob": "6a2765b3742f6ee921b37a9b634aac3510248738",
+    "sha256": "cefef647a248d2838042c140e0f341bff9d2ba53ea936a8c13d01a9c5407cd69"
+   },
+   "read_tree": {
+    "commit": "9779bc8278ac3a77ff0f5f29d587eba09759c654",
+    "git_blob": "2e2ad4fcafb6ef1b1328502a33148c2059db5135",
+    "sha256": "e275e5bbe9d9208170b06de206c48407c341cebdf6e4a2157d13c52697a67481"
+   },
+   "same_blob": false,
+   "same_code_less_docstrings_and_comments": true
+  },
+  "halo_env/halo_env/r5bank_worlds.py": {
+   "fit_tree": {
+    "commit": "4d6e92b1329d34025b7c8834de1a656e9c3eeaf8",
+    "git_blob": "a4b9a2c94a36a5a2b1c6ee0ef697601b085a52b0",
+    "sha256": "9903d9b2bfa051bfc4a016b8e649bc400fe44a363070c4c13c54aef609c32118"
+   },
+   "read_tree": {
+    "commit": "9779bc8278ac3a77ff0f5f29d587eba09759c654",
+    "git_blob": "a4b9a2c94a36a5a2b1c6ee0ef697601b085a52b0",
+    "sha256": "9903d9b2bfa051bfc4a016b8e649bc400fe44a363070c4c13c54aef609c32118"
+   },
+   "same_blob": true,
+   "same_code_less_docstrings_and_comments": true
+  },
+  "modal_launch/replay_launch.py": {
+   "fit_tree": {
+    "commit": "4d6e92b1329d34025b7c8834de1a656e9c3eeaf8",
+    "git_blob": "0488e9763836706ce1df6e9949a0a8045f147cca",
+    "sha256": "5c26da7a80b0d1eff345fae70eb63c4425988865cb5c26ae3deb9100ef8949f9"
+   },
+   "read_tree": {
+    "commit": "9779bc8278ac3a77ff0f5f29d587eba09759c654",
+    "git_blob": "0488e9763836706ce1df6e9949a0a8045f147cca",
+    "sha256": "5c26da7a80b0d1eff345fae70eb63c4425988865cb5c26ae3deb9100ef8949f9"
+   },
+   "same_blob": true,
+   "same_code_less_docstrings_and_comments": true
+  }
+ },
+ "not_done": "the guard was not re-run by the reader (it reads the bank manifest); every fact here is from committed code and records",
+ "r5bank_pin": {
+  "bank_items": 288,
+  "canon_sha256": "7dac23a609879d4949078fd44614a94d20d47db6dc8db478615021b77a5b1fef",
+  "manifest_sha256": "f81b984e71e201f315dcc2964fb1873445bd145c88ec3e6d6534f9588edff065"
+ },
+ "records": {
+  "build_guard_record": {
+   "commit": "4d6e92b1329d34025b7c8834de1a656e9c3eeaf8",
+   "guards": {
+    "kept_rows_conflicts": 0,
+    "r4bank_manifest_sha256": "5f4b7fbc475464f8c555ff11d86f8938bf312c983a2df5ecc08270f580e9cc05",
+    "r5bank": {
+     "bank_items": 288,
+     "bank_manifest": "<test bank manifest>",
+     "canon_sha256": "7dac23a609879d4949078fd44614a94d20d47db6dc8db478615021b77a5b1fef",
+     "checks": "halo_env.r5bank_worlds.training_conflicts and text_conflicts (frozen matcher, gate's eight-word rule, bank texts as served): what refuse_training and refuse_shared_text raise on",
+     "manifest_sha256": "f81b984e71e201f315dcc2964fb1873445bd145c88ec3e6d6534f9588edff065"
+    },
+    "retention_conflicts": 0,
+    "train_fence_blocks": [
+     8
+    ]
+   },
+   "path": "recipe/qwen3.8-27b/brier/v1.rows-manifest.json",
+   "rows_sha256": "702de78b293c50b6a93d9e80d8fcbf8758aac2397acff8373b1539e4b2832e14",
+   "sha256": "8b55f44a10b789047c37254e547d8d507c7d0e09b0c59abb29501bc2c8b73158"
+  },
+  "fit_rows_sha256": {
+   "commit": "8bc64bb9bc440e0a85a7197b0c32e9fb608883d8",
+   "field": "rows_sha256",
+   "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-child/brier__20261206-090752-brier-anchor-4-Qwen3.8-27B.json",
+   "value": "702de78b293c50b6a93d9e80d8fcbf8758aac2397acff8373b1539e4b2832e14"
+  },
+  "preflight_record": {
+   "commit": "8bc64bb9bc440e0a85a7197b0c32e9fb608883d8",
+   "counts": {
+    "items": 0,
+    "judge_position": 0,
+    "r4bank_guard": 0,
+    "r5bank_guard": 0,
+    "retention": 0,
+    "train_fence": 0
+   },
+   "field": "launch_facts.cpu_preflight",
+   "ok": true,
+   "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-child/brier__20261206-090752-brier-anchor-4-Qwen3.8-27B.json",
+   "rows_sha256": "702de78b293c50b6a93d9e80d8fcbf8758aac2397acff8373b1539e4b2832e14",
+   "sha256": "5b9057e40f4dad6fb4a7d9f774d0ae22d8fe074cb397f0b0faadf6dda2d669d6"
+  },
+  "rows_file": {
+   "commit": "4d6e92b1329d34025b7c8834de1a656e9c3eeaf8",
+   "path": "recipe/qwen3.8-27b/brier/v1.rows.jsonl",
+   "sha256": "702de78b293c50b6a93d9e80d8fcbf8758aac2397acff8373b1539e4b2832e14"
+  }
+ },
+ "ruling": "coordinator 12-06 (BA4 read, ruling (1) option (a)): a BA4 record in f1701d96's shape from BA4's own build guards; f1701d96's rule applies: the arm's own training stage is covered by its build guards plus preflight, PASS iff they call c2.2's functions on c2.2's pinned bank on the exact rows the fit consumed",
+ "shape_and_parent": {
+  "commit": "f1701d96",
+  "compared": "every non-commit field equal to BRIER-CAL-1's; values here derived from BA4's sources, not copied",
+  "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-read-child/contamination-equivalence.json",
+  "sha256": "5357a0bb7f4f784ed8fdf012fe411df280aac371335823fd79487b12f312b7b6"
+ },
+ "verdict": "PASS",
+ "version": 1
+}

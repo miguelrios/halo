@@ -1,0 +1,65 @@
+{
+ "ok": true,
+ "diagnostics": [],
+ "facts": {
+  "tools": [
+   {
+    "name": "get_sla_policy",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     2
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "list_tickets",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     3
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "add_tag",
+    "effect": "write",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     13
+    ],
+    "inLoop": true
+   },
+   {
+    "name": "set_priority",
+    "effect": "write",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     14
+    ],
+    "inLoop": true
+   }
+  ],
+  "writes": [
+   "add_tag",
+   "set_priority"
+  ],
+  "handovers": [],
+  "modelCalls": [],
+  "loops": [
+   {
+    "line": 12,
+    "kind": "for-of",
+    "effects": [
+     "add_tag",
+     "set_priority"
+    ]
+   }
+  ],
+  "effectSites": 4
+ }
+}

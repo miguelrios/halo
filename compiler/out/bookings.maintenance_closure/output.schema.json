@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"cancelled_count": {"type": "integer", "description": "Number of reservations cancelled"}, "cancelled_ids": {"type": "array", "items": {"type": "string"}, "description": "Ids of the reservations cancelled, any order"}}, "required": ["cancelled_count", "cancelled_ids"], "additionalProperties": false}

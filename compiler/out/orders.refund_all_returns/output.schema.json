@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"refund_count": {"type": "integer", "description": "Number of refunds issued"}, "total_refund_cents": {"type": "integer", "description": "Sum of the refunds issued, in cents"}}, "required": ["refund_count", "total_refund_cents"], "additionalProperties": false}

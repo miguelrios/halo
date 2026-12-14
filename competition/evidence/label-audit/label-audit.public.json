@@ -1,0 +1,40 @@
+{
+  "source": "label_audit.py over the development-eval teacher replay (BA4 vs 1017 teacher, 8 draws)",
+  "questions_scanned": 2880,
+  "ambiguous_questions": 444,
+  "clear_questions": 2436,
+  "clear_ba4_matches_label": 2400,
+  "clear_teacher_matches_label": 2397,
+  "clear_teacher_unanimous": 2348,
+  "agree_against_label": 11,
+  "agree_against_label_teacher_unanimous": 11,
+  "both_wrong_on_clear": 11,
+  "agree_against_label_ba4_conf_min": 0.418,
+  "agree_against_label_ba4_conf_max": 0.573,
+  "agree_against_label_run_passed": 0,
+  "patterns": {
+    "gen.library.card_renewal.residency": {
+      "questions": 10,
+      "by_session": {
+        "ss1": 5,
+        "ss2": 5
+      },
+      "label_vs_both_answer": {
+        "local->unclear": 10
+      },
+      "ba4_conf_min": 0.454,
+      "ba4_conf_max": 0.573
+    },
+    "gen.repairs.collection_plan.handover": {
+      "questions": 1,
+      "by_session": {
+        "ss2": 1
+      },
+      "label_vs_both_answer": {
+        "self->unclear": 1
+      },
+      "ba4_conf_min": 0.418,
+      "ba4_conf_max": 0.418
+    }
+  }
+}

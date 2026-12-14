@@ -1,0 +1,84 @@
+{
+ "ok": true,
+ "diagnostics": [],
+ "facts": {
+  "tools": [
+   {
+    "name": "get_order",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     16
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "escalate",
+    "effect": "write",
+    "handover": true,
+    "calls": 2,
+    "lines": [
+     19,
+     39
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "issue_refund",
+    "effect": "write",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     25
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "create_replacement",
+    "effect": "write",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     29
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "issue_credit",
+    "effect": "write",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     33
+    ],
+    "inLoop": false
+   }
+  ],
+  "writes": [
+   "escalate",
+   "issue_refund",
+   "create_replacement",
+   "issue_credit"
+  ],
+  "handovers": [
+   "escalate"
+  ],
+  "modelCalls": [
+   {
+    "kind": "classify",
+    "line": 1,
+    "model": "JUDGE",
+    "questions": [
+     {
+      "id": "category",
+      "type": "choice"
+     }
+    ],
+    "inLoop": false
+   }
+  ],
+  "loops": [],
+  "effectSites": 7
+ }
+}

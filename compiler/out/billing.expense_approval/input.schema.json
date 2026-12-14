@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"expense_id": {"type": "string", "description": "Expense claim id"}, "today": {"type": "string", "description": "Today's date, YYYY-MM-DD"}}, "required": ["expense_id", "today"], "additionalProperties": false}

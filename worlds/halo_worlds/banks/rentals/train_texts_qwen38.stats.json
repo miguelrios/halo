@@ -1,0 +1,228 @@
+{
+ "rentals.claim|already_paid": {
+  "blind": {
+   "already_paid": 65,
+   "not_owed": 1
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 67
+ },
+ "rentals.claim|needs_time": {
+  "blind": {
+   "needs_time": 65,
+   "not_owed": 1
+  },
+  "kept": 60,
+  "rounds": 17,
+  "shared_with_judged": 3,
+  "written": 67
+ },
+ "rentals.claim|not_owed": {
+  "blind": {
+   "already_paid": 6,
+   "not_owed": 60
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 66
+ },
+ "rentals.claim|unclear": {
+  "blind": {
+   "already_paid": 60,
+   "needs_time": 54,
+   "not_owed": 53,
+   "unclear": 61
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 230
+ },
+ "rentals.condition|damaged": {
+  "blind": {
+   "damaged": 64,
+   "needs_cleaning": 1,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 66
+ },
+ "rentals.condition|in_order": {
+  "blind": {
+   "in_order": 64,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 65
+ },
+ "rentals.condition|needs_cleaning": {
+  "blind": {
+   "damaged": 1,
+   "needs_cleaning": 65
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 66
+ },
+ "rentals.condition|unclear": {
+  "blind": {
+   "damaged": 42,
+   "in_order": 2,
+   "needs_cleaning": 44,
+   "unclear": 62
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 150
+ },
+ "rentals.grounds|bank_error": {
+  "blind": {
+   "bank_error": 65,
+   "no_grounds": 1
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 66
+ },
+ "rentals.grounds|hardship": {
+  "blind": {
+   "hardship": 65,
+   "no_grounds": 1
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 66
+ },
+ "rentals.grounds|no_grounds": {
+  "blind": {
+   "bank_error": 1,
+   "no_grounds": 65
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 66
+ },
+ "rentals.grounds|unclear": {
+  "blind": {
+   "bank_error": 61,
+   "hardship": 66,
+   "no_grounds": 38,
+   "unclear": 63
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 230
+ },
+ "rentals.intent|leave": {
+  "blind": {
+   "leave": 66
+  },
+  "kept": 60,
+  "rounds": 17,
+  "shared_with_judged": 2,
+  "written": 66
+ },
+ "rentals.intent|query": {
+  "blind": {
+   "query": 60
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 60
+ },
+ "rentals.intent|renew": {
+  "blind": {
+   "renew": 60
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 60
+ },
+ "rentals.intent|unclear": {
+  "blind": {
+   "leave": 25,
+   "query": 319,
+   "renew": 17,
+   "unclear": 17
+  },
+  "kept": 17,
+  "rounds": 17,
+  "written": 379
+ },
+ "rentals.issue|emergency": {
+  "blind": {
+   "emergency": 64,
+   "routine": 2
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 66
+ },
+ "rentals.issue|routine": {
+  "blind": {
+   "emergency": 2,
+   "routine": 60,
+   "tenant_job": 4
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 66
+ },
+ "rentals.issue|tenant_job": {
+  "blind": {
+   "tenant_job": 64,
+   "unclear": 2
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 66
+ },
+ "rentals.issue|unclear": {
+  "blind": {
+   "emergency": 92,
+   "routine": 97,
+   "tenant_job": 39,
+   "unclear": 60
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 288
+ },
+ "rentals.wish|autopay_off": {
+  "blind": {
+   "autopay_off": 60
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 61
+ },
+ "rentals.wish|autopay_on": {
+  "blind": {
+   "autopay_on": 60
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 60
+ },
+ "rentals.wish|plan_request": {
+  "blind": {
+   "plan_request": 60
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 60
+ },
+ "rentals.wish|unclear": {
+  "blind": {
+   "autopay_off": 20,
+   "autopay_on": 7,
+   "plan_request": 5,
+   "unclear": 64
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 96
+ }
+}

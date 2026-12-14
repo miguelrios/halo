@@ -1,0 +1,23 @@
+{
+ "a_rows": 48,
+ "b_rows": 48,
+ "counts": {
+  "a_ok_needs_review": 15,
+  "b_ok": 48,
+  "a_ok_assigned": 33
+ },
+ "fails": [],
+ "apps": [
+  "warehouse",
+  "events",
+  "clinic",
+  "travel",
+  "school",
+  "hr"
+ ],
+ "seeds": [
+  5000,
+  5007
+ ],
+ "b_error_sample": "The script you returned was rejected, so nothing ran:\n- line 6:11: Question `pick` must be a literal { type: \"choice\" | \"bool\" | \"score\", instructions: \"...\", criteria }, or a const that holds one and is not changed. (rewrite: choice: criteria { option: description, ... } (2 or more); bool: criteria { true: \"...\", false: \"...\" }; score: criteria [\"level 0\", \"level 1\", ...] (2 to 10).)\nReply with t"
+}

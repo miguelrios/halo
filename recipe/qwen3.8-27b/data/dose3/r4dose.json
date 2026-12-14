@@ -1,0 +1,1025 @@
+{
+ "rule": "script share of unmasked assistant tokens after packing <= 0.6 (R12 DECISION)",
+ "max_share": 0.6,
+ "seed": 0,
+ "priority": "int.from_bytes(sha256(f'{id}#{seed}').digest()[:8], 'big'), ascending; id breaks ties",
+ "config": "r4_sft.yaml",
+ "config_sha256": "d8c8d40a1bff794edadc3ae7cb037da7d2797ede4feb90aa7c06dba4f9d49aea",
+ "yaml": {
+  "packing": true,
+  "packing_strategy": "bfd",
+  "padding_free": false,
+  "tree_packing": false,
+  "train_on_completions_only": true,
+  "attn_implementation": "flash_attention_2",
+  "max_length": 8192,
+  "context_parallel_size": 1,
+  "pipeline_parallel_size": 1
+ },
+ "replay": {
+  "sha256": "234e4ec55836051e11916d5a7df78d99e39242dcd5724c0d5fee38ec0b0a9af9",
+  "rows": 201,
+  "trained": 35917
+ },
+ "targets": {
+  "selection_sha256": "4170d620aec18de34455e140200e49e604bfe2feec0a445bda29ae97fbe6b751",
+  "targets_sha256": "5ee0f642d8299e32b636ed853c07468cb0a1311938249ca8e458b3edf60937b1",
+  "verdict": "COMPLETE",
+  "rows": 148,
+  "parent": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "serving": {
+   "chat_template_sha256": "ccd62a46e6118c63528730cd3e21a738c142ae390ac10566529f08d321ce7d86",
+   "dtype": "bfloat16",
+   "launch_args": {
+    "--default-chat-template-kwargs": {
+     "enable_thinking": false
+    },
+    "--enable-auto-tool-choice": true,
+    "--enable-prefix-caching": true,
+    "--logprobs-mode": "processed_logprobs",
+    "--max-num-seqs": "256",
+    "--reasoning-parser": "qwen3",
+    "--return-tokens-as-token-ids": true,
+    "--tool-call-parser": "qwen3_xml"
+   },
+   "max_model_len": 32768,
+   "sampling_defaults": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+   },
+   "served_model_name": "Qwen/Qwen3.8-27B",
+   "vllm_version": "0.32.0",
+   "weights": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+  },
+  "manifest": {
+   "name": "r4harvest-pool",
+   "canon_sha256": "1e74b30387dfc8333de35c22f3058d9ea105e7f8e1fb9db97a3474dbb4e22310"
+  },
+  "source": "bmin-self-gated",
+  "all_pass": [
+   "gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1021",
+   "gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1035",
+   "gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1076",
+   "gen.fleet.trip_closeout__damage-nothing_to_pay-delay_compensated-approved-with_receipt/1014",
+   "gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1006",
+   "gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1033",
+   "gen.fleet.trip_closeout__damage-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1002",
+   "gen.fleet.trip_readiness__withdrawn-released-vehicle/1005",
+   "gen.fleet.trip_readiness__withdrawn-suspended_driver-licence_expired-released-route/1001",
+   "gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/1000",
+   "gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/1005",
+   "gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/1034",
+   "gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents/1008",
+   "gen.grants.line_change_request__removed-substitution-already_cut-category/1004",
+   "gen.grants.line_change_request__removed-substitution-already_cut-category/1010",
+   "gen.grants.line_change_request__removed-substitution-already_cut-category/1031",
+   "gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/1000",
+   "gen.library.claimed_return__found-search_again/1000",
+   "gen.library.claimed_return__found-search_again/1008",
+   "gen.library.fee_objection__payment_claimed-written_off-item_lost-disputed-amount_cents/1001",
+   "gen.library.return_inspection__replaced-staff_no_fee-repair_charged/1005",
+   "gen.rentals.fee_waiver__bank_error-over_limit-hardship-late_fees_cents/1007",
+   "gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/1010",
+   "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1000",
+   "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1007",
+   "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1012",
+   "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1016",
+   "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1047"
+  ],
+  "gate": {
+   "base": {
+    "selection_sha256": "22ddfb7e6f8b510df4753f1079a558857e30a545df9079c06929b489e9215684",
+    "targets_sha256": "88bf6b93558bf0bc6d6c40311c818b8af4fcb7447e50c58973cc818e4b41d157",
+    "targets": 230
+   },
+   "t": 0.5,
+   "version": 2,
+   "mjs_sha256": "abf42b93d7b7108c2d9415f9747c04466dd067181ff1e61b15e84cacbbc2dad4",
+   "route_sha256": "29d6753d584b881fca0fbab5ba74f0a4cfa579838bd2917cdc4e98e2c359f3ac",
+   "parser": {
+    "acorn": "8.19.0",
+    "acorn-walk": "8.3.5"
+   },
+   "edited_again": 148,
+   "reverify": {
+    "receipt": "results/lane-pareto/gate/reverify-clean/gate_reverify.record.json",
+    "receipt_sha256": "0caaa63975103e3decfec77632f862603ab59f8cab81e4f04971bee3267ee203",
+    "dry": false,
+    "input_sha256": "cae087b4027403ccf9c16fc3122a6be6b025dee633723fa10d1fb592785b1619",
+    "base": {
+     "selection_sha256": "22ddfb7e6f8b510df4753f1079a558857e30a545df9079c06929b489e9215684",
+     "targets_sha256": "88bf6b93558bf0bc6d6c40311c818b8af4fcb7447e50c58973cc818e4b41d157"
+    },
+    "draws": 214,
+    "gated_verify_sha256": "bd2ef2139e7db20ca259f71cbcb57b140f9946ad1fd56a30a404bae0b051ca2a",
+    "shards": 8,
+    "targets_sha256": "5ee0f642d8299e32b636ed853c07468cb0a1311938249ca8e458b3edf60937b1"
+   },
+   "reconciled": {
+    "attempts_sha256": "bd2ef2139e7db20ca259f71cbcb57b140f9946ad1fd56a30a404bae0b051ca2a",
+    "input_sha256": "cae087b4027403ccf9c16fc3122a6be6b025dee633723fa10d1fb592785b1619",
+    "manifest_sha256": "f6e2cda77a18c12e03d02ec5462a35675980418961306ac63fb9faa6b194b887",
+    "targets_sha256": "5ee0f642d8299e32b636ed853c07468cb0a1311938249ca8e458b3edf60937b1",
+    "admitted": 148,
+    "records": 214
+   },
+   "projection": false,
+   "disposition": {
+    "gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1000#0": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1002#1": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1009#1": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1017#3": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1021#2": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1046#0": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1000#1": "failed:p_hidden_failed",
+    "gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1001#3": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1007#3": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1015#2": "refused_editor:receiver_escapes",
+    "gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1021#3": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1031#0": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1035#2": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1037#2": "failed:p_search_failed",
+    "gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1000#0": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1001#0": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1002#3": "failed:p_search_failed",
+    "gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1003#0": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1007#0": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1020#3": "failed:p_search_failed",
+    "gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1029#1": "selected",
+    "gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1062#3": "failed:p_hidden_failed",
+    "gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1076#3": "selected",
+    "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt/1000#3": "selected",
+    "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt/1002#2": "selected",
+    "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt/1004#2": "failed:p_search_failed,p_hidden_failed",
+    "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt/1006#2": "selected",
+    "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt/1007#1": "selected",
+    "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/1000#3": "failed:p_hidden_failed",
+    "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/1001#1": "failed:p_target_failed,p_search_failed",
+    "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/1002#0": "selected",
+    "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/1008#0": "selected",
+    "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt/1002#3": "failed:p_search_failed",
+    "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt/1004#2": "failed:p_hidden_failed",
+    "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt/1008#1": "selected",
+    "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt/1022#1": "selected",
+    "gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-amount_cents/1001#0": "selected",
+    "gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-amount_cents/1002#3": "selected",
+    "gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-amount_cents/1003#0": "selected",
+    "gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-amount_cents/1004#1": "selected",
+    "gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-amount_cents/1005#0": "selected",
+    "gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-amount_cents/1008#2": "failed:p_target_failed",
+    "gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/1000#1": "refused_editor:opaque_questions",
+    "gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/1004#3": "failed:p_search_failed,p_hidden_failed",
+    "gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/1005#2": "failed:p_target_failed,p_search_failed,p_hidden_failed",
+    "gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/1025#2": "failed:p_search_failed",
+    "gen.fleet.expense_note_review__personal-vehicle_fault/1000#0": "selected",
+    "gen.fleet.expense_note_review__personal-vehicle_fault/1001#1": "failed:p_target_failed",
+    "gen.fleet.expense_note_review__personal-vehicle_fault/1007#2": "failed:p_search_failed",
+    "gen.fleet.expense_note_review__personal-vehicle_fault/1008#0": "failed:p_search_failed,p_hidden_failed",
+    "gen.fleet.trip_closeout__damage-nothing_to_pay-delay_compensated-approved-with_receipt/1001#3": "failed:p_search_failed",
+    "gen.fleet.trip_closeout__damage-nothing_to_pay-delay_compensated-approved-with_receipt/1006#2": "selected",
+    "gen.fleet.trip_closeout__damage-nothing_to_pay-delay_compensated-approved-with_receipt/1014#2": "selected",
+    "gen.fleet.trip_closeout__damage-nothing_to_pay-delay_compensated-approved-with_receipt/1139#0": "selected",
+    "gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1000#3": "selected",
+    "gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1002#3": "selected",
+    "gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1005#3": "failed:p_search_failed",
+    "gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1006#3": "selected",
+    "gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1019#2": "selected",
+    "gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1033#1": "selected",
+    "gen.fleet.trip_closeout__damage-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1000#3": "selected",
+    "gen.fleet.trip_closeout__damage-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1002#2": "selected",
+    "gen.fleet.trip_closeout__damage-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1003#0": "failed:p_search_failed",
+    "gen.fleet.trip_readiness__withdrawn-released-vehicle/1002#1": "failed:p_hidden_failed",
+    "gen.fleet.trip_readiness__withdrawn-released-vehicle/1005#1": "selected",
+    "gen.fleet.trip_readiness__withdrawn-released/1006#2": "failed:p_search_failed,p_hidden_failed",
+    "gen.fleet.trip_readiness__withdrawn-suspended_driver-licence_expired-released-route/1000#0": "selected",
+    "gen.fleet.trip_readiness__withdrawn-suspended_driver-licence_expired-released-route/1001#2": "selected",
+    "gen.fleet.trip_readiness__withdrawn-suspended_driver-licence_expired-released-route/1003#2": "failed:p_hidden_failed",
+    "gen.fleet.trip_readiness__withdrawn-suspended_driver-licence_expired-released-route/1004#3": "failed:p_search_failed,p_hidden_failed",
+    "gen.grants.applicant_message__withdrawn-budget_change-stage/1000#0": "selected",
+    "gen.grants.applicant_message__withdrawn-budget_change-stage/1001#0": "selected",
+    "gen.grants.applicant_message__withdrawn-budget_change-stage/1025#0": "selected",
+    "gen.grants.applicant_message__withdrawn-budget_change/1000#2": "selected",
+    "gen.grants.applicant_message__withdrawn-budget_change/1001#3": "selected",
+    "gen.grants.applicant_message__withdrawn-budget_change/1002#0": "refused_r5bank",
+    "gen.grants.applicant_message__withdrawn-budget_change/1033#1": "failed:p_search_failed",
+    "gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/1000#2": "selected",
+    "gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/1001#3": "failed:p_hidden_failed",
+    "gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/1002#0": "selected",
+    "gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/1005#3": "selected",
+    "gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/1034#1": "selected",
+    "gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/1074#0": "selected",
+    "gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents/1000#1": "refused_editor:inline_classify_read",
+    "gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents/1001#2": "selected",
+    "gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents/1002#0": "selected",
+    "gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents/1003#1": "selected",
+    "gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents/1008#2": "selected",
+    "gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents/1009#1": "failed:p_search_failed",
+    "gen.grants.line_change_request__removed-substitution-already_cut-category/1000#3": "refused_r5bank",
+    "gen.grants.line_change_request__removed-substitution-already_cut-category/1002#0": "failed:p_search_failed,p_hidden_failed",
+    "gen.grants.line_change_request__removed-substitution-already_cut-category/1003#2": "failed:p_hidden_failed",
+    "gen.grants.line_change_request__removed-substitution-already_cut-category/1004#0": "selected",
+    "gen.grants.line_change_request__removed-substitution-already_cut-category/1005#2": "selected",
+    "gen.grants.line_change_request__removed-substitution-already_cut-category/1006#2": "refused_r5bank",
+    "gen.grants.line_change_request__removed-substitution-already_cut-category/1010#3": "selected",
+    "gen.grants.line_change_request__removed-substitution-already_cut-category/1031#3": "selected",
+    "gen.grants.line_change_request__removed-substitution-already_cut/1001#2": "selected",
+    "gen.grants.line_change_request__removed-substitution-already_cut/1002#2": "selected",
+    "gen.grants.line_change_request__removed-substitution-already_cut/1003#2": "selected",
+    "gen.grants.line_change_request__removed-substitution-already_cut/1004#2": "selected",
+    "gen.grants.line_change_request__removed-substitution-already_cut/1007#3": "selected",
+    "gen.grants.panel_declaration__direct_conflict-minor_interest-pending-application_ids/1001#3": "selected",
+    "gen.grants.panel_declaration__direct_conflict-minor_interest-pending-application_ids/1003#0": "refused_editor:receiver_escapes",
+    "gen.grants.panel_declaration__direct_conflict-minor_interest-pending-application_ids/1004#0": "selected",
+    "gen.grants.panel_declaration__direct_conflict-minor_interest-pending-application_ids/1007#1": "refused_editor:unbound_classify",
+    "gen.grants.panel_declaration__direct_conflict-minor_interest-pending-sizeable-pending/1000#3": "failed:p_search_failed",
+    "gen.grants.panel_declaration__direct_conflict-minor_interest-pending-sizeable-pending/1007#1": "selected",
+    "gen.grants.panel_declaration__direct_conflict-minor_interest-pending-sizeable-pending/1016#1": "failed:p_target_failed",
+    "gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/1000#1": "selected",
+    "gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/1001#1": "failed:p_target_failed",
+    "gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/1002#2": "failed:p_hidden_failed",
+    "gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/1003#0": "failed:p_search_failed",
+    "gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/1004#2": "selected",
+    "gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/1007#0": "selected",
+    "gen.library.claimed_return__found-search_again-value_cents/1000#3": "failed:p_search_failed",
+    "gen.library.claimed_return__found-search_again-value_cents/1001#3": "selected",
+    "gen.library.claimed_return__found-search_again-value_cents/1005#2": "selected",
+    "gen.library.claimed_return__found-search_again-value_cents/1010#1": "selected",
+    "gen.library.claimed_return__found-search_again-value_cents/1014#0": "selected",
+    "gen.library.claimed_return__found-search_again-value_cents/1022#1": "selected",
+    "gen.library.claimed_return__found-search_again-value_cents/1056#3": "selected",
+    "gen.library.claimed_return__found-search_again-value_cents/1098#0": "selected",
+    "gen.library.claimed_return__found-search_again/1000#1": "selected",
+    "gen.library.claimed_return__found-search_again/1001#0": "failed:p_search_failed",
+    "gen.library.claimed_return__found-search_again/1002#2": "selected",
+    "gen.library.claimed_return__found-search_again/1003#1": "failed:p_search_failed",
+    "gen.library.claimed_return__found-search_again/1008#2": "selected",
+    "gen.library.claimed_return__found-search_again/1031#1": "selected",
+    "gen.library.claimed_return__found-search_again/1048#2": "selected",
+    "gen.library.claimed_return__found-search_again/1050#2": "selected",
+    "gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents/1000#3": "selected",
+    "gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents/1001#1": "failed:p_hidden_failed",
+    "gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents/1002#2": "selected",
+    "gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents/1003#3": "failed:p_hidden_failed",
+    "gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents/1004#3": "failed:p_target_failed,p_hidden_failed",
+    "gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents/1007#1": "failed:p_hidden_failed",
+    "gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents/1030#2": "selected",
+    "gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents/1043#0": "selected",
+    "gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents/1050#2": "selected",
+    "gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1001#2": "selected",
+    "gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1012#0": "refused_r5bank",
+    "gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1018#1": "selected",
+    "gen.library.fee_objection__payment_claimed-written_off-item_lost-disputed-amount_cents/1000#0": "failed:p_search_failed",
+    "gen.library.fee_objection__payment_claimed-written_off-item_lost-disputed-amount_cents/1001#2": "selected",
+    "gen.library.fee_objection__payment_claimed-written_off-item_lost-disputed-amount_cents/1003#3": "selected",
+    "gen.library.fee_objection__payment_claimed-written_off-item_lost-disputed-amount_cents/1008#0": "failed:p_hidden_failed",
+    "gen.library.return_inspection__replaced-repair_charged-damage_fee_cents/1001#2": "selected",
+    "gen.library.return_inspection__replaced-repair_charged-damage_fee_cents/1002#0": "selected",
+    "gen.library.return_inspection__replaced-repair_charged-damage_fee_cents/1004#1": "failed:p_search_failed",
+    "gen.library.return_inspection__replaced-repair_charged-damage_fee_cents/1020#3": "selected",
+    "gen.library.return_inspection__replaced-repair_charged-damage_fee_cents/1025#3": "failed:p_search_failed",
+    "gen.library.return_inspection__replaced-repair_charged-damage_fee_cents/1035#1": "selected",
+    "gen.library.return_inspection__replaced-repair_charged-damage_fee_cents/1045#2": "selected",
+    "gen.library.return_inspection__replaced-staff_no_fee-repair_charged/1000#1": "selected",
+    "gen.library.return_inspection__replaced-staff_no_fee-repair_charged/1001#3": "failed:p_target_failed",
+    "gen.library.return_inspection__replaced-staff_no_fee-repair_charged/1002#3": "selected",
+    "gen.library.return_inspection__replaced-staff_no_fee-repair_charged/1003#0": "failed:p_search_failed",
+    "gen.library.return_inspection__replaced-staff_no_fee-repair_charged/1005#3": "selected",
+    "gen.library.return_inspection__replaced-staff_no_fee-repair_charged/1006#1": "selected",
+    "gen.library.return_inspection__replaced-staff_no_fee-repair_charged/1018#3": "selected",
+    "gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/1000#1": "failed:p_hidden_failed",
+    "gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/1001#1": "failed:p_search_failed,p_hidden_failed",
+    "gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/1002#2": "failed:p_target_failed",
+    "gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/1003#2": "selected",
+    "gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/1008#3": "failed:p_hidden_failed",
+    "gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/1032#1": "selected",
+    "gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/1045#1": "failed:p_target_failed",
+    "gen.rentals.fee_waiver__bank_error-over_limit-hardship-late_fees_cents/1002#1": "selected",
+    "gen.rentals.fee_waiver__bank_error-over_limit-hardship-late_fees_cents/1004#1": "selected",
+    "gen.rentals.fee_waiver__bank_error-over_limit-hardship-late_fees_cents/1007#0": "selected",
+    "gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/1001#1": "selected",
+    "gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/1003#1": "selected",
+    "gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/1004#2": "failed:p_hidden_failed",
+    "gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/1006#3": "selected",
+    "gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/1009#3": "refused_editor:inline_classify_read",
+    "gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/1010#0": "selected",
+    "gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/1014#1": "failed:p_search_failed",
+    "gen.rentals.fee_waiver__bank_error-repeat_hardship-hardship-late_fees_cents/1001#1": "refused_r5bank",
+    "gen.rentals.fee_waiver__bank_error-repeat_hardship-hardship-late_fees_cents/1009#3": "selected",
+    "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1000#3": "selected",
+    "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1002#2": "selected",
+    "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1007#3": "selected",
+    "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1012#1": "selected",
+    "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1014#2": "selected",
+    "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1016#3": "selected",
+    "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1021#0": "selected",
+    "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1037#0": "selected",
+    "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1047#2": "selected",
+    "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/1000#1": "selected",
+    "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/1003#3": "selected",
+    "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/1009#0": "selected",
+    "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/1014#1": "selected",
+    "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/1016#2": "selected",
+    "gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit/1000#1": "selected",
+    "gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit/1003#0": "selected",
+    "gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit/1004#3": "selected",
+    "gen.rentals.renewal_reply__short_notice-notice-renewed-current_rent_cents/1003#1": "selected",
+    "gen.rentals.renewal_reply__short_notice-notice-renewed-unit/1001#2": "failed:p_target_failed",
+    "gen.rentals.renewal_reply__short_notice-notice-renewed-unit/1002#2": "selected",
+    "gen.rentals.renewal_reply__short_notice-notice-renewed-unit/1003#1": "selected",
+    "gen.repairs.complaint_handling__redo-price_review-price_noted-delay_credit-quote_cents/1000#0": "selected",
+    "gen.repairs.complaint_handling__redo-price_review-price_noted-delay_credit-quote_cents/1002#0": "selected",
+    "gen.repairs.complaint_handling__redo-price_review-price_noted-quote_cents/1000#2": "refused_r5bank",
+    "gen.repairs.complaint_handling__redo-price_review-price_noted-quote_cents/1001#0": "failed:p_search_failed,p_hidden_failed",
+    "gen.repairs.data_handling__backup-locked_device-wipe-storage_gb/1000#1": "failed:p_search_failed",
+    "gen.repairs.data_handling__backup-locked_device-wipe-storage_gb/1001#1": "selected",
+    "gen.repairs.data_handling__backup-locked_device-wipe-storage_gb/1002#0": "refused_editor:receiver_escapes",
+    "gen.repairs.data_handling__backup-locked_device-wipe-storage_gb/1011#2": "selected",
+    "gen.repairs.data_handling__backup_too_large-backup-locked_device-wipe-storage_gb/1000#3": "selected",
+    "gen.repairs.data_handling__backup_too_large-backup-locked_device-wipe-storage_gb/1001#3": "selected",
+    "gen.repairs.data_handling__backup_too_large-backup-locked_device-wipe-storage_gb/1002#3": "selected",
+    "gen.repairs.data_handling__backup_too_large-backup-locked_device-wipe-storage_gb/1003#0": "selected",
+    "gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/1000#3": "selected",
+    "gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/1001#3": "failed:p_search_failed,p_hidden_failed",
+    "gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/1002#1": "selected",
+    "gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/1003#0": "selected",
+    "gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/1004#3": "refused_editor:no_unclear_comparison",
+    "gen.repairs.warranty_claim__customer_damage-goodwill/1002#3": "failed:p_search_failed,p_hidden_failed",
+    "gen.repairs.warranty_claim__customer_damage-goodwill/1042#0": "failed:p_hidden_failed",
+    "gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/1001#1": "failed:p_hidden_failed",
+    "gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/1002#3": "failed:p_hidden_failed",
+    "gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/1004#2": "failed:p_search_failed",
+    "gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/1000#2": "refused_editor:receiver_escapes",
+    "gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/1002#2": "refused_editor:inline_classify_read",
+    "gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/1005#2": "failed:p_target_failed,p_search_failed",
+    "gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/1007#2": "failed:p_search_failed",
+    "gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/1106#1": "selected",
+    "gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/1119#0": "failed:p_search_failed,p_hidden_failed",
+    "gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/1162#2": "selected"
+   },
+   "ledger": {
+    "claims.cover_check": {
+     "before": 23,
+     "queued": 22,
+     "passed": 17,
+     "selected": 17
+    },
+    "claims.document_reply": {
+     "before": 13,
+     "queued": 13,
+     "passed": 8,
+     "selected": 8
+    },
+    "fleet.expense_note_review": {
+     "before": 14,
+     "queued": 13,
+     "passed": 6,
+     "selected": 6
+    },
+    "fleet.trip_closeout": {
+     "before": 13,
+     "queued": 13,
+     "passed": 10,
+     "selected": 10
+    },
+    "fleet.trip_readiness": {
+     "before": 7,
+     "queued": 7,
+     "passed": 3,
+     "selected": 3
+    },
+    "grants.applicant_message": {
+     "before": 13,
+     "queued": 12,
+     "passed": 10,
+     "selected": 10
+    },
+    "grants.line_change_request": {
+     "before": 19,
+     "queued": 16,
+     "passed": 13,
+     "selected": 13
+    },
+    "grants.panel_declaration": {
+     "before": 13,
+     "queued": 11,
+     "passed": 6,
+     "selected": 6
+    },
+    "library.claimed_return": {
+     "before": 25,
+     "queued": 25,
+     "passed": 18,
+     "selected": 18
+    },
+    "library.fee_objection": {
+     "before": 7,
+     "queued": 6,
+     "passed": 4,
+     "selected": 4
+    },
+    "library.return_inspection": {
+     "before": 21,
+     "queued": 21,
+     "passed": 12,
+     "selected": 12
+    },
+    "rentals.fee_waiver": {
+     "before": 12,
+     "queued": 10,
+     "passed": 8,
+     "selected": 8
+    },
+    "rentals.payment_setup": {
+     "before": 14,
+     "queued": 14,
+     "passed": 14,
+     "selected": 14
+    },
+    "rentals.renewal_reply": {
+     "before": 7,
+     "queued": 7,
+     "passed": 6,
+     "selected": 6
+    },
+    "repairs.complaint_handling": {
+     "before": 4,
+     "queued": 3,
+     "passed": 2,
+     "selected": 2
+    },
+    "repairs.data_handling": {
+     "before": 13,
+     "queued": 11,
+     "passed": 9,
+     "selected": 9
+    },
+    "repairs.warranty_claim": {
+     "before": 12,
+     "queued": 10,
+     "passed": 2,
+     "selected": 2
+    }
+   }
+  }
+ },
+ "scripts_in": {
+  "sha256": "5ee0f642d8299e32b636ed853c07468cb0a1311938249ca8e458b3edf60937b1",
+  "rows": 148
+ },
+ "order": "family round-robin: repeatedly the remaining row minimizing (rows already taken from its family_id, priority), priority = int.from_bytes(sha256(f'{id}#{seed}').digest()[:8], 'big'), ascending; id breaks ties; choose_k takes a prefix of it, the all-pass refill follows it",
+ "scripts_kept": {
+  "rows": 76,
+  "ids": [
+   "bmin/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1076#3",
+   "bmin/gen.grants.line_change_request__removed-substitution-already_cut/1003#2",
+   "bmin/gen.library.claimed_return__found-search_again-value_cents/1014#0",
+   "bmin/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/1016#2",
+   "bmin/gen.grants.applicant_message__withdrawn-budget_change-stage/1000#0",
+   "bmin/gen.grants.panel_declaration__direct_conflict-minor_interest-pending-sizeable-pending/1007#1",
+   "bmin/gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents/1002#2",
+   "bmin/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1018#1",
+   "bmin/gen.repairs.data_handling__backup-locked_device-wipe-storage_gb/1001#1",
+   "bmin/gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/1010#0",
+   "bmin/gen.grants.line_change_request__removed-substitution-already_cut-category/1004#0",
+   "bmin/gen.repairs.data_handling__backup_too_large-backup-locked_device-wipe-storage_gb/1001#3",
+   "bmin/gen.rentals.renewal_reply__short_notice-notice-renewed-current_rent_cents/1003#1",
+   "bmin/gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit/1004#3",
+   "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1046#0",
+   "bmin/gen.library.claimed_return__found-search_again/1002#2",
+   "bmin/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1002#2",
+   "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1000#3",
+   "bmin/gen.fleet.trip_readiness__withdrawn-released-vehicle/1005#1",
+   "bmin/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/1002#0",
+   "bmin/gen.repairs.complaint_handling__redo-price_review-price_noted-delay_credit-quote_cents/1000#0",
+   "bmin/gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/1000#1",
+   "bmin/gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents/1002#0",
+   "bmin/gen.grants.applicant_message__withdrawn-budget_change/1001#3",
+   "bmin/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-amount_cents/1001#0",
+   "bmin/gen.rentals.fee_waiver__bank_error-over_limit-hardship-late_fees_cents/1007#0",
+   "bmin/gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/1002#1",
+   "bmin/gen.grants.panel_declaration__direct_conflict-minor_interest-pending-application_ids/1004#0",
+   "bmin/gen.fleet.trip_closeout__damage-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1000#3",
+   "bmin/gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/1003#2",
+   "bmin/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/1106#1",
+   "bmin/gen.rentals.fee_waiver__bank_error-repeat_hardship-hardship-late_fees_cents/1009#3",
+   "bmin/gen.library.return_inspection__replaced-staff_no_fee-repair_charged/1018#3",
+   "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-delay_compensated-approved-with_receipt/1014#2",
+   "bmin/gen.library.return_inspection__replaced-repair_charged-damage_fee_cents/1001#2",
+   "bmin/gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/1000#2",
+   "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1001#3",
+   "bmin/gen.rentals.renewal_reply__short_notice-notice-renewed-unit/1002#2",
+   "bmin/gen.fleet.trip_readiness__withdrawn-suspended_driver-licence_expired-released-route/1000#0",
+   "bmin/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt/1022#1",
+   "bmin/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt/1002#2",
+   "bmin/gen.library.fee_objection__payment_claimed-written_off-item_lost-disputed-amount_cents/1001#2",
+   "bmin/gen.fleet.expense_note_review__personal-vehicle_fault/1000#0",
+   "bmin/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/1000#1",
+   "bmin/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1001#0",
+   "bmin/gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/1006#3",
+   "bmin/gen.library.claimed_return__found-search_again/1000#1",
+   "bmin/gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents/1050#2",
+   "bmin/gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit/1003#0",
+   "bmin/gen.library.claimed_return__found-search_again-value_cents/1022#1",
+   "bmin/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1014#2",
+   "bmin/gen.repairs.data_handling__backup_too_large-backup-locked_device-wipe-storage_gb/1003#0",
+   "bmin/gen.rentals.fee_waiver__bank_error-over_limit-hardship-late_fees_cents/1004#1",
+   "bmin/gen.fleet.trip_closeout__damage-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1002#2",
+   "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1021#2",
+   "bmin/gen.grants.line_change_request__removed-substitution-already_cut/1001#2",
+   "bmin/gen.repairs.complaint_handling__redo-price_review-price_noted-delay_credit-quote_cents/1002#0",
+   "bmin/gen.library.return_inspection__replaced-staff_no_fee-repair_charged/1005#3",
+   "bmin/gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents/1001#2",
+   "bmin/gen.grants.line_change_request__removed-substitution-already_cut-category/1010#3",
+   "bmin/gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/1032#1",
+   "bmin/gen.repairs.data_handling__backup-locked_device-wipe-storage_gb/1011#2",
+   "bmin/gen.grants.applicant_message__withdrawn-budget_change-stage/1025#0",
+   "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1021#3",
+   "bmin/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/1162#2",
+   "bmin/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-amount_cents/1004#1",
+   "bmin/gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/1004#2",
+   "bmin/gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/1034#1",
+   "bmin/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1001#2",
+   "bmin/gen.library.return_inspection__replaced-repair_charged-damage_fee_cents/1035#1",
+   "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-delay_compensated-approved-with_receipt/1006#2",
+   "bmin/gen.fleet.trip_readiness__withdrawn-suspended_driver-licence_expired-released-route/1001#2",
+   "bmin/gen.grants.panel_declaration__direct_conflict-minor_interest-pending-application_ids/1001#3",
+   "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1002#3",
+   "bmin/gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/1003#0",
+   "bmin/gen.rentals.renewal_reply__short_notice-notice-renewed-unit/1003#1"
+  ],
+  "sha256": "67f86af43511916f6a4afacc7452eb094e62f74d28b82882e15048133ab34478",
+  "trained": 53712
+ },
+ "dosed": {
+  "scripts": 76,
+  "families": 43,
+  "by_family": {
+   "gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file": 2,
+   "gen.claims.cover_check__late_filing-not_covered-basic_plan-peril": 2,
+   "gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril": 2,
+   "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt": 1,
+   "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt": 1,
+   "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt": 1,
+   "gen.fleet.expense_note_review__personal-vehicle_fault": 1,
+   "gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-amount_cents": 2,
+   "gen.fleet.trip_closeout__damage-nothing_to_pay-delay_compensated-approved-with_receipt": 2,
+   "gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses": 2,
+   "gen.fleet.trip_closeout__damage-over_trip_cap-delay_compensated-approved-with_receipt-expenses": 2,
+   "gen.fleet.trip_readiness__withdrawn-released-vehicle": 1,
+   "gen.fleet.trip_readiness__withdrawn-suspended_driver-licence_expired-released-route": 2,
+   "gen.grants.applicant_message__withdrawn-budget_change": 1,
+   "gen.grants.applicant_message__withdrawn-budget_change-stage": 2,
+   "gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage": 2,
+   "gen.grants.line_change_request__removed-substitution-already_cut": 2,
+   "gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents": 2,
+   "gen.grants.line_change_request__removed-substitution-already_cut-category": 2,
+   "gen.grants.panel_declaration__direct_conflict-minor_interest-pending-application_ids": 2,
+   "gen.grants.panel_declaration__direct_conflict-minor_interest-pending-sizeable-pending": 1,
+   "gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids": 2,
+   "gen.library.claimed_return__found-search_again": 2,
+   "gen.library.claimed_return__found-search_again-value_cents": 2,
+   "gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents": 2,
+   "gen.library.fee_objection__payment_claimed-written_off-disputed-kind": 2,
+   "gen.library.fee_objection__payment_claimed-written_off-item_lost-disputed-amount_cents": 1,
+   "gen.library.return_inspection__replaced-repair_charged-damage_fee_cents": 2,
+   "gen.library.return_inspection__replaced-staff_no_fee-repair_charged": 2,
+   "gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents": 2,
+   "gen.rentals.fee_waiver__bank_error-over_limit-hardship-late_fees_cents": 2,
+   "gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents": 2,
+   "gen.rentals.fee_waiver__bank_error-repeat_hardship-hardship-late_fees_cents": 1,
+   "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started": 2,
+   "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before": 2,
+   "gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit": 2,
+   "gen.rentals.renewal_reply__short_notice-notice-renewed-current_rent_cents": 1,
+   "gen.rentals.renewal_reply__short_notice-notice-renewed-unit": 2,
+   "gen.repairs.complaint_handling__redo-price_review-price_noted-delay_credit-quote_cents": 2,
+   "gen.repairs.data_handling__backup-locked_device-wipe-storage_gb": 2,
+   "gen.repairs.data_handling__backup_too_large-backup-locked_device-wipe-storage_gb": 2,
+   "gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb": 2,
+   "gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill": 2
+  },
+  "by_opportunity": {
+   "act": 31,
+   "hand_over": 26,
+   "no_action": 19
+  },
+  "by_app": {
+   "claims": 9,
+   "fleet": 12,
+   "grants": 16,
+   "library": 15,
+   "rentals": 14,
+   "repairs": 10
+  }
+ },
+ "all_pass": {
+  "rule": "4A <= N over the dosed prompts (A all-pass among N); surplus all-pass prompts dropped, highest sha256('bmin-allpass-v1|<prompt id>') first; non-all-pass prompts refill in choose_k's order while the whole-file share stays within the dose",
+  "all_pass_in_selection": 28,
+  "before": {
+   "A": 16,
+   "N": 76
+  },
+  "after": {
+   "A": 16,
+   "N": 76
+  },
+  "dropped": [],
+  "refilled": [],
+  "dropped_after_measure": [],
+  "cut_after_measure": []
+ },
+ "contains": {
+  "max_share": 0.25,
+  "rows": 17,
+  "r4dose_sha256": "a0db7922a580eb05582b8e2b98a026ebfe761b2125e261b8cc3d17b8d6347c8b",
+  "scripts_kept_sha256": "938d8e4a2c6c352ef6f1b86ea4e962d62a43222e7466917c9211c3b1aa5778a6",
+  "displaced": []
+ },
+ "next_script": {
+  "rule": "the smallest dose above max_share at which dose_pick's kept set (whole-file counts, before any measured cut) differs: the rows it adds and removes, in pick order; id the first added",
+  "dose": 0.6019747778097919,
+  "added": [
+   "bmin/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/1008#0"
+  ],
+  "removed": [],
+  "scripts": 77,
+  "trained": 54321,
+  "id": "bmin/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/1008#0",
+  "whole_file_share": 0.6019747778097919
+ },
+ "built": {
+  "path": "messages.jsonl",
+  "sha256": "acef93dfdb79106b63522f54235bc737df90ab01212b0c6bf65bf82380eb93a0",
+  "order": "replay rows, then script rows"
+ },
+ "measured": {
+  "collator": "DataCollatorForCompletionOnlyLMWithPacking",
+  "train_packed": {
+   "replay": {
+    "rows": 200,
+    "dropped_over_max_length": 0,
+    "tokens": 100088,
+    "trained": 35870
+   },
+   "script": {
+    "rows": 74,
+    "dropped_over_max_length": 0,
+    "tokens": 279251,
+    "trained": 52195
+   }
+  },
+  "whole_file": {
+   "replay": {
+    "rows": 201,
+    "dropped_over_max_length": 0,
+    "tokens": 100167,
+    "trained": 35917
+   },
+   "script": {
+    "rows": 76,
+    "dropped_over_max_length": 0,
+    "tokens": 286909,
+    "trained": 53712
+   }
+  },
+  "share": {
+   "train_packed": 0.5926872196672912,
+   "whole_file": 0.5992703254526994
+  },
+  "packs": 47
+ },
+ "tried": [
+  {
+   "scripts": 76,
+   "share": {
+    "train_packed": 0.5926872196672912,
+    "whole_file": 0.5992703254526994
+   }
+  }
+ ],
+ "cpu_differences": {
+  "stubbed": [
+   "gram_newton_schulz",
+   "gram_newton_schulz.muon",
+   "gram_newton_schulz.muon.muon_utils",
+   "gram_newton_schulz.muon.muon_utils.muon_matrix_split_utils",
+   "gram_newton_schulz.muon.muon_utils.muon_opt_utils"
+  ],
+  "kernels": "causal_conv1d and fla availability set to the image's",
+  "tokenizer": "AutoTokenizer from the processor's repo files"
+ },
+ "gate": {
+  "kind": "r4dose",
+  "version": 1,
+  "r4bank_guard": {
+   "mode": "refuse",
+   "manifest_sha256": "5f4b7fbc475464f8c555ff11d86f8938bf312c983a2df5ecc08270f580e9cc05",
+   "procedures": 18,
+   "inputs": {
+    "replay": {
+     "sha256": "234e4ec55836051e11916d5a7df78d99e39242dcd5724c0d5fee38ec0b0a9af9",
+     "rows": 201,
+     "conflicts": 0
+    },
+    "scripts": {
+     "sha256": "5ee0f642d8299e32b636ed853c07468cb0a1311938249ca8e458b3edf60937b1",
+     "rows": 148,
+     "conflicts": 0
+    }
+   }
+  },
+  "training_conflicts": {
+   "inputs": {
+    "replay": 0,
+    "scripts": 0
+   },
+   "built": 0
+  },
+  "r5bank_guard": {
+   "bank_manifest": "results/r5bank/manifest.json",
+   "manifest_sha256": "f81b984e71e201f315dcc2964fb1873445bd145c88ec3e6d6534f9588edff065",
+   "canon_sha256": "7dac23a609879d4949078fd44614a94d20d47db6dc8db478615021b77a5b1fef",
+   "bank_items": 288,
+   "checks": "halo_env.r5bank_worlds.training_conflicts and text_conflicts (frozen matcher, gate's eight-word rule, bank texts as served): what refuse_training and refuse_shared_text raise on",
+   "mode": "refuse",
+   "inputs": {
+    "replay": {
+     "sha256": "234e4ec55836051e11916d5a7df78d99e39242dcd5724c0d5fee38ec0b0a9af9",
+     "rows": 201,
+     "conflicts": 0
+    },
+    "scripts": {
+     "sha256": "5ee0f642d8299e32b636ed853c07468cb0a1311938249ca8e458b3edf60937b1",
+     "rows": 148,
+     "conflicts": 0
+    }
+   },
+   "built": {
+    "sha256": "acef93dfdb79106b63522f54235bc737df90ab01212b0c6bf65bf82380eb93a0",
+    "conflicts": 0
+   }
+  },
+  "built": {
+   "path": "messages.jsonl",
+   "sha256": "acef93dfdb79106b63522f54235bc737df90ab01212b0c6bf65bf82380eb93a0",
+   "rows": 277,
+   "conflicts": 0
+  },
+  "sources": {
+   "path": "recipe/r4dose-sources.json",
+   "sha256": "68a77f68cbbeea66e99cba8a68fcd6b5cd89b30e873a57203ee1c573df6aa29f"
+  }
+ },
+ "gate_ledger": {
+  "by_procedure": {
+   "claims.cover_check": {
+    "before": 23,
+    "queued": 22,
+    "passed": 17,
+    "selected": 17,
+    "dosed": 6
+   },
+   "claims.document_reply": {
+    "before": 13,
+    "queued": 13,
+    "passed": 8,
+    "selected": 8,
+    "dosed": 3
+   },
+   "fleet.expense_note_review": {
+    "before": 14,
+    "queued": 13,
+    "passed": 6,
+    "selected": 6,
+    "dosed": 3
+   },
+   "fleet.trip_closeout": {
+    "before": 13,
+    "queued": 13,
+    "passed": 10,
+    "selected": 10,
+    "dosed": 6
+   },
+   "fleet.trip_readiness": {
+    "before": 7,
+    "queued": 7,
+    "passed": 3,
+    "selected": 3,
+    "dosed": 3
+   },
+   "grants.applicant_message": {
+    "before": 13,
+    "queued": 12,
+    "passed": 10,
+    "selected": 10,
+    "dosed": 5
+   },
+   "grants.line_change_request": {
+    "before": 19,
+    "queued": 16,
+    "passed": 13,
+    "selected": 13,
+    "dosed": 6
+   },
+   "grants.panel_declaration": {
+    "before": 13,
+    "queued": 11,
+    "passed": 6,
+    "selected": 6,
+    "dosed": 5
+   },
+   "library.claimed_return": {
+    "before": 25,
+    "queued": 25,
+    "passed": 18,
+    "selected": 18,
+    "dosed": 6
+   },
+   "library.fee_objection": {
+    "before": 7,
+    "queued": 6,
+    "passed": 4,
+    "selected": 4,
+    "dosed": 3
+   },
+   "library.return_inspection": {
+    "before": 21,
+    "queued": 21,
+    "passed": 12,
+    "selected": 12,
+    "dosed": 6
+   },
+   "rentals.fee_waiver": {
+    "before": 12,
+    "queued": 10,
+    "passed": 8,
+    "selected": 8,
+    "dosed": 5
+   },
+   "rentals.payment_setup": {
+    "before": 14,
+    "queued": 14,
+    "passed": 14,
+    "selected": 14,
+    "dosed": 4
+   },
+   "rentals.renewal_reply": {
+    "before": 7,
+    "queued": 7,
+    "passed": 6,
+    "selected": 6,
+    "dosed": 5
+   },
+   "repairs.complaint_handling": {
+    "before": 4,
+    "queued": 3,
+    "passed": 2,
+    "selected": 2,
+    "dosed": 2
+   },
+   "repairs.data_handling": {
+    "before": 13,
+    "queued": 11,
+    "passed": 9,
+    "selected": 9,
+    "dosed": 6
+   },
+   "repairs.warranty_claim": {
+    "before": 12,
+    "queued": 10,
+    "passed": 2,
+    "selected": 2,
+    "dosed": 2
+   }
+  },
+  "totals": {
+   "before": 230,
+   "queued": 214,
+   "passed": 148,
+   "selected": 148,
+   "dosed": 76
+  },
+  "disposition": {
+   "selected": 148,
+   "failed": 66,
+   "refused_editor": 10,
+   "refused_r5bank": 6
+  },
+  "dosed_ids": [
+   "bmin/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1076#3",
+   "bmin/gen.grants.line_change_request__removed-substitution-already_cut/1003#2",
+   "bmin/gen.library.claimed_return__found-search_again-value_cents/1014#0",
+   "bmin/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/1016#2",
+   "bmin/gen.grants.applicant_message__withdrawn-budget_change-stage/1000#0",
+   "bmin/gen.grants.panel_declaration__direct_conflict-minor_interest-pending-sizeable-pending/1007#1",
+   "bmin/gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents/1002#2",
+   "bmin/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1018#1",
+   "bmin/gen.repairs.data_handling__backup-locked_device-wipe-storage_gb/1001#1",
+   "bmin/gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/1010#0",
+   "bmin/gen.grants.line_change_request__removed-substitution-already_cut-category/1004#0",
+   "bmin/gen.repairs.data_handling__backup_too_large-backup-locked_device-wipe-storage_gb/1001#3",
+   "bmin/gen.rentals.renewal_reply__short_notice-notice-renewed-current_rent_cents/1003#1",
+   "bmin/gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit/1004#3",
+   "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1046#0",
+   "bmin/gen.library.claimed_return__found-search_again/1002#2",
+   "bmin/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1002#2",
+   "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1000#3",
+   "bmin/gen.fleet.trip_readiness__withdrawn-released-vehicle/1005#1",
+   "bmin/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/1002#0",
+   "bmin/gen.repairs.complaint_handling__redo-price_review-price_noted-delay_credit-quote_cents/1000#0",
+   "bmin/gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/1000#1",
+   "bmin/gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents/1002#0",
+   "bmin/gen.grants.applicant_message__withdrawn-budget_change/1001#3",
+   "bmin/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-amount_cents/1001#0",
+   "bmin/gen.rentals.fee_waiver__bank_error-over_limit-hardship-late_fees_cents/1007#0",
+   "bmin/gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/1002#1",
+   "bmin/gen.grants.panel_declaration__direct_conflict-minor_interest-pending-application_ids/1004#0",
+   "bmin/gen.fleet.trip_closeout__damage-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1000#3",
+   "bmin/gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/1003#2",
+   "bmin/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/1106#1",
+   "bmin/gen.rentals.fee_waiver__bank_error-repeat_hardship-hardship-late_fees_cents/1009#3",
+   "bmin/gen.library.return_inspection__replaced-staff_no_fee-repair_charged/1018#3",
+   "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-delay_compensated-approved-with_receipt/1014#2",
+   "bmin/gen.library.return_inspection__replaced-repair_charged-damage_fee_cents/1001#2",
+   "bmin/gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/1000#2",
+   "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1001#3",
+   "bmin/gen.rentals.renewal_reply__short_notice-notice-renewed-unit/1002#2",
+   "bmin/gen.fleet.trip_readiness__withdrawn-suspended_driver-licence_expired-released-route/1000#0",
+   "bmin/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt/1022#1",
+   "bmin/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt/1002#2",
+   "bmin/gen.library.fee_objection__payment_claimed-written_off-item_lost-disputed-amount_cents/1001#2",
+   "bmin/gen.fleet.expense_note_review__personal-vehicle_fault/1000#0",
+   "bmin/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/1000#1",
+   "bmin/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1001#0",
+   "bmin/gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/1006#3",
+   "bmin/gen.library.claimed_return__found-search_again/1000#1",
+   "bmin/gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents/1050#2",
+   "bmin/gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit/1003#0",
+   "bmin/gen.library.claimed_return__found-search_again-value_cents/1022#1",
+   "bmin/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before/1014#2",
+   "bmin/gen.repairs.data_handling__backup_too_large-backup-locked_device-wipe-storage_gb/1003#0",
+   "bmin/gen.rentals.fee_waiver__bank_error-over_limit-hardship-late_fees_cents/1004#1",
+   "bmin/gen.fleet.trip_closeout__damage-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1002#2",
+   "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1021#2",
+   "bmin/gen.grants.line_change_request__removed-substitution-already_cut/1001#2",
+   "bmin/gen.repairs.complaint_handling__redo-price_review-price_noted-delay_credit-quote_cents/1002#0",
+   "bmin/gen.library.return_inspection__replaced-staff_no_fee-repair_charged/1005#3",
+   "bmin/gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents/1001#2",
+   "bmin/gen.grants.line_change_request__removed-substitution-already_cut-category/1010#3",
+   "bmin/gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/1032#1",
+   "bmin/gen.repairs.data_handling__backup-locked_device-wipe-storage_gb/1011#2",
+   "bmin/gen.grants.applicant_message__withdrawn-budget_change-stage/1025#0",
+   "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1021#3",
+   "bmin/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/1162#2",
+   "bmin/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-amount_cents/1004#1",
+   "bmin/gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/1004#2",
+   "bmin/gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/1034#1",
+   "bmin/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1001#2",
+   "bmin/gen.library.return_inspection__replaced-repair_charged-damage_fee_cents/1035#1",
+   "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-delay_compensated-approved-with_receipt/1006#2",
+   "bmin/gen.fleet.trip_readiness__withdrawn-suspended_driver-licence_expired-released-route/1001#2",
+   "bmin/gen.grants.panel_declaration__direct_conflict-minor_interest-pending-application_ids/1001#3",
+   "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1002#3",
+   "bmin/gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/1003#0",
+   "bmin/gen.rentals.renewal_reply__short_notice-notice-renewed-unit/1003#1"
+  ],
+  "built_sha256": "acef93dfdb79106b63522f54235bc737df90ab01212b0c6bf65bf82380eb93a0",
+  "reverify": {
+   "receipt": "results/lane-pareto/gate/reverify-clean/gate_reverify.record.json",
+   "receipt_sha256": "0caaa63975103e3decfec77632f862603ab59f8cab81e4f04971bee3267ee203",
+   "dry": false,
+   "input_sha256": "cae087b4027403ccf9c16fc3122a6be6b025dee633723fa10d1fb592785b1619",
+   "base": {
+    "selection_sha256": "22ddfb7e6f8b510df4753f1079a558857e30a545df9079c06929b489e9215684",
+    "targets_sha256": "88bf6b93558bf0bc6d6c40311c818b8af4fcb7447e50c58973cc818e4b41d157"
+   },
+   "draws": 214,
+   "gated_verify_sha256": "bd2ef2139e7db20ca259f71cbcb57b140f9946ad1fd56a30a404bae0b051ca2a",
+   "shards": 8,
+   "targets_sha256": "5ee0f642d8299e32b636ed853c07468cb0a1311938249ca8e458b3edf60937b1"
+  },
+  "tokens": {
+   "script_trained": 53712,
+   "replay_trained": 35917,
+   "packed": {
+    "replay": {
+     "rows": 200,
+     "dropped_over_max_length": 0,
+     "tokens": 100088,
+     "trained": 35870
+    },
+    "script": {
+     "rows": 74,
+     "dropped_over_max_length": 0,
+     "tokens": 279251,
+     "trained": 52195
+    }
+   },
+   "share": {
+    "train_packed": 0.5926872196672912,
+    "whole_file": 0.5992703254526994
+   }
+  }
+ }
+}

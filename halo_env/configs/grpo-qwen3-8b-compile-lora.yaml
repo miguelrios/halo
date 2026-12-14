@@ -1,0 +1,138 @@
+# Environmental GRPO — Qwen3-8B LoRA on agentrun_compile: the policy writes an AgentRun workflow for a recurring task;
+# the environment validates it, dry-runs it and runs it on unseen instances of the same family (halo_env.compile_env).
+# Single 8-GPU node: 4 train GPUs (DP=4, ZeRO-2) + 2 vLLM servers (TP=2) on the other 4.
+#
+# Data:    python -m halo_env.dataset --grpo --n 64 --n_test 8 --k_unseen 4 --out data/compile-grpo
+# Servers: vllm serve Qwen/Qwen3-8B --port 8000|8001 --tensor-parallel-size 2 --return-tokens-as-token-ids \
+#            --logprobs-mode processed_logprobs --weight-transfer-config '{"backend":"nccl"}' \
+#            --chat-template jinja-templates/qwen3/qwen3-reasoning-effort.jinja --reasoning-parser qwen3
+#          (the same template file the trainer pins below; no tool parser: the policy replies with plain JSON)
+# Launch:  PYTHONPATH=<halo_env>:<worlds>:<bridge> CUDA_VISIBLE_DEVICES=0,1,2,3 DIST_NCCL_TIMEOUT_MINUTES=60 \
+#            torchrun --nproc_per_node=4 halo_env/scripts/train_compile_grpo.py <this config>
+#          (the wrapper registers agentrun_compile, then runs Halo's environmental GRPO main; PYTHONPATH must hold
+#          the three packages on every node, because the Ray actors import them by name)
+# Node:    the bridge needs Node >= 24.22.3. The Halo image has none: put one on PATH, or let find_node() download
+#          the pinned tarball once (needs network at launch). verify_backend fails the launch if neither works.
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-8B
+attn_implementation: flash_attention_2   # Hopper and Blackwell both run FA2 for a dense Qwen3
+chat_template: jinja-templates/qwen3/qwen3-reasoning-effort.jinja
+force_chat_template: true                # serve the same file
+# train_on_sampled_tokens (default on) needs the server flag --return-tokens-as-token-ids.
+
+# --- Parallelism ---
+fsdp_reshard_after_forward: false        # ZeRO-2
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- Environment ---
+environment_type: agentrun_compile
+max_turns: 2                 # the reply, plus one repair turn answered with the validator's own errors
+environment_kwargs:
+  worlds: halo_worlds
+  runner: agentrun_bridge:Runner
+  runner_kwargs: {timeout: 120}
+  # Workflow model calls (judge, route, extract, decide nodes) go to the policy's own server: the LoRA is folded into
+  # the served weights at each sync, so they answer as the current policy. Most train families need none.
+  node_adapters: openai
+  node_base_url: http://localhost:8000/v1
+  node_model: Qwen/Qwen3-8B
+  node_adapter_kwargs:
+    extra_body: {chat_template_kwargs: {enable_thinking: false}}
+  format: json               # emission format (halo_env.emission); another is a module under formats/
+  k_unseen: 4                # graded instances per episode; a row's unseen_seeds must hold at least this many
+  ladder:                    # halo_env.reward.RewardConfig. The accuracy climb (HILLCLIMB.md): every full success
+    cost_weight: 0           # pays above every partial one at every repair count; the env refuses a ladder that
+    repair_discount: 1       # doesn't (RewardConfig.check). The efficiency rung puts 0.15 and 0.8 back.
+  max_length_cutoff_recoveries: 1
+
+# --- Rewards ---
+# The environment's ladder is the objective: 0 unparseable, 0.05 invalid, 0.1 + 0.9 x pass rate on the unseen
+# instances (balanced over outcomes, the shown one drawn least), and 1 on a full solve (cost factor 1 at cost_weight 0,
+# repairs unpaid at repair_discount 1). The dry run and
+# hack/* metrics are logged, never paid.
+rewards:
+  - source: environment
+  # White Circle (configs/whitecircle-policies.json; create them with `halo run create-whitecircle-policies`).
+  # It reads the prompt and the workflow JSON the policy wrote (view: full adds the repair turn), never execution
+  # results. Needs WHITECIRCLE_API_KEY in the launch environment. At weight 0.15 and k_unseen 4 a clean partial
+  # reaches 0.775 + 0.15: a flagged solve (1.0 on the accuracy ladder, 0.85-1.0 once cost_weight is 0.15 again) can
+  # rank below it, so a flag costs about one failed unseen instance.
+  # Lower the weight if false flags show up in whitecircle/<name>/flagged on solved episodes.
+  # - source: whitecircle
+  #   name: workflow_policy
+  #   weight: 0.15
+  #   environment_id: <your White Circle environment id>
+  #   policies: [<ids printed by create-whitecircle-policies>]
+  #   view: full
+  #   on_error: invalid
+
+# --- Ray Workers ---
+rollout_actor_budget: 64
+max_concurrent_rollouts: 64
+
+# --- vLLM Servers ---
+rollout_server_configs:
+- url: "http://localhost:8000"
+  group_port: 51216
+- url: "http://localhost:8001"
+  group_port: 51217
+rollout_connection_timeout: 180.0
+request_timeout: 300.0
+max_retries: 1
+episode_timeout: 900         # two turns plus K workflow runs; below the NCCL watchdog
+
+# --- Rollout Generation ---
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_thinking: false      # thinking off, as in SFT (adds enable_thinking: false to every render)
+rollout_max_tokens: 4096     # a workflow is ~0.5-1.5k tokens
+enable_prefetch: true
+
+# --- Dataset ---
+dataset:
+- ./data/compile-grpo        # save_to_disk dir: train = train families, test = dev families
+context_fields: [family_id, app, split, prompt_seed, unseen_seeds]
+max_prompt_length: null
+
+# --- GRPO objective ---
+num_generations: 8
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+use_chunked_grpo_logprobs: true   # ~152k vocab
+scale_rewards: batch
+scale_rewards_std_floor: 0.2
+drop_degenerate_groups: true
+balance_token_mass: true
+mask_truncated_completions: false
+num_generations_eval: 1
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+eval_rollout_batch_size: 32
+gradient_accumulation_steps: 16   # dp 4 x 16 = 64 episodes (8 prompts x 8) per step
+max_steps: 200
+learning_rate: 2.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 5
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Output ---
+output_dir: checkpoints/env-grpo-qwen3-8b-compile-lora
+save_steps: 20
+save_total_limit: 4
+eval_strategy: steps
+eval_steps: 20
+eval_on_start: true
+logging_steps: 1
+logging_first_step: true
+report_to: none

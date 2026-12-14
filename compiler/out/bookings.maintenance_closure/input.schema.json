@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"room_id": {"type": "string", "description": "Room being closed"}, "date": {"type": "string", "description": "Date of the closure, YYYY-MM-DD"}, "reason": {"type": "string", "description": "What the maintenance is"}}, "required": ["room_id", "date", "reason"], "additionalProperties": false}

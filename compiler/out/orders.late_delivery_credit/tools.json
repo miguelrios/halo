@@ -1,0 +1,637 @@
+[
+ {
+  "name": "get_customer",
+  "description": "Fetch one customer by id.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "customer_id": {
+     "type": "string",
+     "description": "Customer id, e.g. CUS-1203"
+    }
+   },
+   "required": [
+    "customer_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "customer": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "tier": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "tier"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "customer"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "get_order",
+  "description": "Fetch one order with its line items.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Order id, e.g. ORD-4410"
+    }
+   },
+   "required": [
+    "order_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "order": {
+     "properties": {
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "id": {
+       "type": "string"
+      },
+      "items": {
+       "items": {
+        "properties": {
+         "category": {
+          "type": "string"
+         },
+         "final_sale": {
+          "type": "boolean"
+         },
+         "id": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "order_id": {
+          "type": "string"
+         },
+         "qty": {
+          "type": "integer"
+         },
+         "sku": {
+          "type": "string"
+         },
+         "unit_price_cents": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "category",
+         "final_sale",
+         "id",
+         "name",
+         "order_id",
+         "qty",
+         "sku",
+         "unit_price_cents"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "customer_id",
+      "delivered_on",
+      "id",
+      "items",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "get_policy",
+  "description": "Read the store's current policy: numeric limits and the written return policy text.",
+  "parameters": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "approval_limit_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "late_credit_cap_cents": {
+       "type": "integer"
+      },
+      "late_credit_cents_per_day": {
+       "type": "integer"
+      },
+      "restocking_fee_pct": {
+       "type": "integer"
+      },
+      "return_window_days": {
+       "type": "integer"
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "approval_limit_cents",
+      "id",
+      "late_credit_cap_cents",
+      "late_credit_cents_per_day",
+      "restocking_fee_pct",
+      "return_window_days",
+      "text"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "issue_credit",
+  "description": "Grant store credit to a customer, tied to one of their orders.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "customer_id": {
+     "type": "string",
+     "description": "Customer id"
+    },
+    "order_id": {
+     "type": "string",
+     "description": "Order the credit relates to"
+    },
+    "amount_cents": {
+     "type": "integer",
+     "description": "Amount in cents",
+     "minimum": 1
+    },
+    "reason": {
+     "type": "string",
+     "description": "Reason for the credit",
+     "enum": [
+      "late_delivery",
+      "goodwill",
+      "price_adjustment"
+     ]
+    }
+   },
+   "required": [
+    "customer_id",
+    "order_id",
+    "amount_cents",
+    "reason"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "credit": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "customer_id": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "customer_id",
+      "id",
+      "order_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "credit"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "issue_refund",
+  "description": "Refund money on an order. Give order_item_id for a single line, omit it for a whole-order refund.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Order id"
+    },
+    "order_item_id": {
+     "type": "string",
+     "description": "Line item id the refund is for"
+    },
+    "amount_cents": {
+     "type": "integer",
+     "description": "Amount in cents",
+     "minimum": 1
+    },
+    "reason": {
+     "type": "string",
+     "description": "Why the refund is issued",
+     "enum": [
+      "return",
+      "damaged",
+      "cancellation",
+      "goodwill"
+     ]
+    }
+   },
+   "required": [
+    "order_id",
+    "amount_cents",
+    "reason"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "refund": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "order_item_id": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "id",
+      "order_id",
+      "order_item_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "refund"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "list_credits",
+  "description": "List store credits granted to a customer.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "customer_id": {
+     "type": "string",
+     "description": "Customer id"
+    }
+   },
+   "required": [
+    "customer_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "credits": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "customer_id": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "order_id": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "created_on",
+       "customer_id",
+       "id",
+       "order_id",
+       "reason"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "credits"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "list_orders",
+  "description": "List a customer's orders (without line items), oldest first.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "customer_id": {
+     "type": "string",
+     "description": "Customer id"
+    }
+   },
+   "required": [
+    "customer_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "orders": {
+     "items": {
+      "properties": {
+       "customer_id": {
+        "type": "string"
+       },
+       "delivered_on": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "id": {
+        "type": "string"
+       },
+       "placed_on": {
+        "type": "string"
+       },
+       "promised_by": {
+        "type": "string"
+       },
+       "shipping_cents": {
+        "type": "integer"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "customer_id",
+       "delivered_on",
+       "id",
+       "placed_on",
+       "promised_by",
+       "shipping_cents",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "orders"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "send_message",
+  "description": "Send an email to a customer.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "customer_id": {
+     "type": "string",
+     "description": "Customer id"
+    },
+    "subject": {
+     "type": "string",
+     "description": "Subject line"
+    },
+    "body": {
+     "type": "string",
+     "description": "Message body"
+    }
+   },
+   "required": [
+    "customer_id",
+    "subject",
+    "body"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "message": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "customer_id": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "created_on",
+      "customer_id",
+      "id",
+      "subject"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "message"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "set_customer_tier",
+  "description": "Change a customer's loyalty tier.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "customer_id": {
+     "type": "string",
+     "description": "Customer id"
+    },
+    "tier": {
+     "type": "string",
+     "description": "New tier",
+     "enum": [
+      "standard",
+      "silver",
+      "gold"
+     ]
+    }
+   },
+   "required": [
+    "customer_id",
+    "tier"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "customer": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "tier": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "tier"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "customer"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ }
+]

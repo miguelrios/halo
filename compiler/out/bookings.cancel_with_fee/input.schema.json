@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"reservation_id": {"type": "string", "description": "Reservation to cancel"}, "today": {"type": "string", "description": "Today's date, YYYY-MM-DD"}}, "required": ["reservation_id", "today"], "additionalProperties": false}

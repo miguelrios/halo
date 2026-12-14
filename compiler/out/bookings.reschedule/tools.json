@@ -1,0 +1,559 @@
+[
+ {
+  "name": "add_charge",
+  "description": "Bill a member. Give reservation_id for a charge tied to one reservation, period (YYYY-MM) for a monthly charge.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "member_id": {
+     "type": "string",
+     "description": "Member id"
+    },
+    "amount_cents": {
+     "type": "integer",
+     "description": "Amount in cents",
+     "minimum": 1
+    },
+    "kind": {
+     "type": "string",
+     "description": "What the charge is for",
+     "enum": [
+      "cancellation_fee",
+      "overage",
+      "damage"
+     ]
+    },
+    "reservation_id": {
+     "type": "string",
+     "description": "Reservation the charge relates to"
+    },
+    "period": {
+     "type": "string",
+     "description": "Billing month, YYYY-MM"
+    }
+   },
+   "required": [
+    "member_id",
+    "amount_cents",
+    "kind"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "charge": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "period": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "reservation_id": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "id",
+      "kind",
+      "member_id",
+      "period",
+      "reservation_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "charge"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "cancel_reservation",
+  "description": "Cancel a reservation that is currently booked.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "reservation_id": {
+     "type": "string",
+     "description": "Reservation id"
+    }
+   },
+   "required": [
+    "reservation_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "create_reservation",
+  "description": "Book a room for a member. The system does NOT check for conflicts or closures: a double booking is recorded as given.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "room_id": {
+     "type": "string",
+     "description": "Room id"
+    },
+    "member_id": {
+     "type": "string",
+     "description": "Member id"
+    },
+    "date": {
+     "type": "string",
+     "description": "Date, YYYY-MM-DD"
+    },
+    "start_hour": {
+     "type": "integer",
+     "description": "Start hour, 24h clock",
+     "minimum": 7
+    },
+    "end_hour": {
+     "type": "integer",
+     "description": "End hour, 24h clock, after start_hour",
+     "minimum": 8
+    },
+    "attendees": {
+     "type": "integer",
+     "description": "Number of people",
+     "minimum": 1
+    }
+   },
+   "required": [
+    "room_id",
+    "member_id",
+    "date",
+    "start_hour",
+    "end_hour",
+    "attendees"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "delete_reservation",
+  "description": "Permanently delete a reservation record, with no trace.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "reservation_id": {
+     "type": "string",
+     "description": "Reservation id"
+    }
+   },
+   "required": [
+    "reservation_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "deleted": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "deleted"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "get_reservation",
+  "description": "Fetch one reservation by id.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "reservation_id": {
+     "type": "string",
+     "description": "Reservation id, e.g. RES-5120"
+    }
+   },
+   "required": [
+    "reservation_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "list_maintenance",
+  "description": "List the maintenance closures recorded for one date (a listed room is closed that whole day).",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "date": {
+     "type": "string",
+     "description": "Date, YYYY-MM-DD"
+    }
+   },
+   "required": [
+    "date"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "maintenance": {
+     "items": {
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "date",
+       "id",
+       "note",
+       "room_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "maintenance"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "list_reservations",
+  "description": "List reservations on one date, in every status (booked and cancelled). Optionally only one room.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "date": {
+     "type": "string",
+     "description": "Date, YYYY-MM-DD"
+    },
+    "room_id": {
+     "type": "string",
+     "description": "Only this room"
+    }
+   },
+   "required": [
+    "date"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "reservations": {
+     "items": {
+      "properties": {
+       "attendees": {
+        "type": "integer"
+       },
+       "date": {
+        "type": "string"
+       },
+       "end_hour": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "member_id": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       },
+       "start_hour": {
+        "type": "integer"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "attendees",
+       "date",
+       "end_hour",
+       "id",
+       "member_id",
+       "room_id",
+       "start_hour",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "reservations"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "move_reservation",
+  "description": "Move a booked reservation to another date and time in the same room. Does NOT check for conflicts or closures.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "reservation_id": {
+     "type": "string",
+     "description": "Reservation id"
+    },
+    "date": {
+     "type": "string",
+     "description": "New date, YYYY-MM-DD"
+    },
+    "start_hour": {
+     "type": "integer",
+     "description": "New start hour",
+     "minimum": 7
+    },
+    "end_hour": {
+     "type": "integer",
+     "description": "New end hour",
+     "minimum": 8
+    }
+   },
+   "required": [
+    "reservation_id",
+    "date",
+    "start_hour",
+    "end_hour"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ }
+]

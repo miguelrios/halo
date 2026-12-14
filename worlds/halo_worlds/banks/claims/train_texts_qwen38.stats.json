@@ -1,0 +1,236 @@
+{
+ "claims.answer|cannot": {
+  "blind": {
+   "cannot": 61,
+   "later": 3,
+   "unclear": 2
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 67
+ },
+ "claims.answer|later": {
+  "blind": {
+   "cannot": 1,
+   "later": 63,
+   "sent": 1,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 22,
+  "shared_with_judged": 2,
+  "written": 66
+ },
+ "claims.answer|sent": {
+  "blind": {
+   "later": 1,
+   "sent": 64,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 66
+ },
+ "claims.answer|unclear": {
+  "blind": {
+   "cannot": 37,
+   "later": 160,
+   "sent": 91,
+   "unclear": 60
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 349
+ },
+ "claims.cause|gradual": {
+  "blind": {
+   "gradual": 64,
+   "sudden_damage": 2
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 66
+ },
+ "claims.cause|sudden_damage": {
+  "blind": {
+   "gradual": 1,
+   "sudden_damage": 64,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 66
+ },
+ "claims.cause|theft": {
+  "blind": {
+   "theft": 64,
+   "unclear": 2
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 66
+ },
+ "claims.cause|unclear": {
+  "blind": {
+   "gradual": 12,
+   "sudden_damage": 17,
+   "theft": 22,
+   "unclear": 63
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 116
+ },
+ "claims.fault|nobody": {
+  "blind": {
+   "nobody": 64,
+   "third_party": 1,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 66
+ },
+ "claims.fault|own_fault": {
+  "blind": {
+   "own_fault": 60
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 60
+ },
+ "claims.fault|third_party": {
+  "blind": {
+   "nobody": 1,
+   "own_fault": 1,
+   "third_party": 64
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 66
+ },
+ "claims.fault|unclear": {
+  "blind": {
+   "nobody": 40,
+   "own_fault": 8,
+   "third_party": 3,
+   "unclear": 63
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 115
+ },
+ "claims.hardship|essential_loss": {
+  "blind": {
+   "essential_loss": 60,
+   "inconvenience": 6
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 66
+ },
+ "claims.hardship|inconvenience": {
+  "blind": {
+   "inconvenience": 61,
+   "unclear": 10,
+   "uninhabitable": 1
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 72
+ },
+ "claims.hardship|unclear": {
+  "blind": {
+   "essential_loss": 94,
+   "inconvenience": 60,
+   "unclear": 63,
+   "uninhabitable": 58
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 276
+ },
+ "claims.hardship|uninhabitable": {
+  "blind": {
+   "uninhabitable": 60
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 61
+ },
+ "claims.intent|chase": {
+  "blind": {
+   "chase": 60
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 61
+ },
+ "claims.intent|dispute": {
+  "blind": {
+   "dispute": 60
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 60
+ },
+ "claims.intent|unclear": {
+  "blind": {
+   "chase": 140,
+   "dispute": 134,
+   "unclear": 59,
+   "withdraw": 27
+  },
+  "kept": 59,
+  "rounds": 22,
+  "written": 360
+ },
+ "claims.intent|withdraw": {
+  "blind": {
+   "withdraw": 60
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 60
+ },
+ "claims.proof|none": {
+  "blind": {
+   "none": 60,
+   "unclear": 6
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 66
+ },
+ "claims.proof|partial": {
+  "blind": {
+   "none": 12,
+   "partial": 61,
+   "proven": 5
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 78
+ },
+ "claims.proof|proven": {
+  "blind": {
+   "none": 1,
+   "partial": 6,
+   "proven": 65
+  },
+  "kept": 60,
+  "rounds": 22,
+  "written": 72
+ },
+ "claims.proof|unclear": {
+  "blind": {
+   "none": 138,
+   "partial": 183,
+   "proven": 16,
+   "unclear": 41
+  },
+  "kept": 41,
+  "rounds": 22,
+  "written": 379
+ }
+}

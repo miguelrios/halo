@@ -1,0 +1,942 @@
+{
+  "tag": "20261205-212620-rung4-gate-dose3-Qwen3.8-27B",
+  "model": "Qwen/Qwen3.8-27B",
+  "gpu": "H100:2",
+  "gpus_allocated": 2,
+  "train_ranks": 2,
+  "base_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "image_id": "im-htgXSeA7P4Wy8ORk4hyIli",
+  "work_commit": "d981ec1747bfcb42f547cec4a6f3e8e00d194901",
+  "command": "modal run modal_launch/bake_train.py::bake_r4_sft --r4-sha 9be39ca774ef531601586c6dbc7612f2b1c0e9b1cb82d1cc8a92c15bd093948b --label rung4-gate-dose3 --r4-rows <rows> --dose r4dose.json --panel recipe/qwen3.8-27b/data/dose3/panel.json",
+  "pin_sha256": "a7af9f3e75a5f0f88b9f2a5830477c62b9a2e3fed2902176c1d2a630a058d281",
+  "seed": 42,
+  "train_args": {
+    "lr": 3e-05,
+    "ga": 2,
+    "scheduler": "cosine",
+    "extra": {
+      "model_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+    },
+    "epochs": 3,
+    "warmup": 2,
+    "save_steps": 10,
+    "panel_every": 10
+  },
+  "rows_sha256": "9be39ca774ef531601586c6dbc7612f2b1c0e9b1cb82d1cc8a92c15bd093948b",
+  "wall_s": {
+    "sft": 467.1,
+    "panel": 112.7,
+    "total": 611.1
+  },
+  "kernel_pins": {
+    "causal-conv1d": "1.6.2.post1",
+    "flash-linear-attention": "0.6.0"
+  },
+  "kernel_versions": {
+    "causal-conv1d": "1.6.2.post1",
+    "flash-linear-attention": "0.6.0"
+  },
+  "split": {
+    "loader": "load_datasets",
+    "train_rows": 379,
+    "test_rows": 4,
+    "test_ids": [
+      "bmin/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/1001#3",
+      "replay320/tool_use/abstention/030",
+      "replay320/tool_use/call/054",
+      "replay320/knowledge/002"
+    ]
+  },
+  "sft_config": {
+    "model_name_or_path": "Qwen/Qwen3.8-27B",
+    "chat_template": "/opt/<code>/templates/qwen3.8-sft-thinking-off.jinja",
+    "force_chat_template": true,
+    "dataset": [
+      "/mnt/halo/bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/data/messages.jsonl"
+    ],
+    "conversation_field": "messages",
+    "tools_field": "tools",
+    "assistant_message_template": "<|im_start|>assistant\n",
+    "test_size": 0.01,
+    "use_peft": true,
+    "lora_r": 64,
+    "lora_alpha": 128,
+    "per_device_train_batch_size": 1,
+    "per_device_eval_batch_size": 1,
+    "gradient_accumulation_steps": 2,
+    "learning_rate": 3e-05,
+    "lr_scheduler_type": "cosine",
+    "warmup_steps": 2,
+    "seed": 42,
+    "data_seed": 42,
+    "max_length": 8192,
+    "packing": true,
+    "gradient_checkpointing": true,
+    "output_dir": "/mnt/halo/bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/sft",
+    "save_strategy": "steps",
+    "save_only_model": true,
+    "eval_strategy": "epoch",
+    "logging_steps": 1,
+    "logging_first_step": true,
+    "report_to": "none",
+    "attn_implementation": "flash_attention_2",
+    "fsdp_reshard_after_forward": true,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "gradient_checkpointing_kwargs": {
+      "use_reentrant": false
+    },
+    "num_train_epochs": 3,
+    "save_steps": 10,
+    "model_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+  },
+  "sft_command": [
+    "halo",
+    "launch",
+    "sft",
+    "/mnt/halo/bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/sft.yaml",
+    "-n",
+    "2"
+  ],
+  "sft_cwd": "/workspace",
+  "sft_rc": 0,
+  "sft_loss_by_step": {
+    "1": "0.1952",
+    "2": "0.1688",
+    "3": "0.2566",
+    "4": "0.1189",
+    "5": "0.2065",
+    "6": "0.104",
+    "7": "0.1185",
+    "8": "0.1579",
+    "9": "0.1857",
+    "10": "0.1861",
+    "11": "0.1858",
+    "12": "0.153",
+    "13": "0.1703",
+    "14": "0.1341",
+    "15": "0.1642",
+    "16": "0.1002",
+    "17": "0.1336",
+    "18": "0.1382",
+    "19": "0.1086",
+    "20": "0.1322",
+    "21": "0.159",
+    "22": "0.0841",
+    "23": "0.1313",
+    "24": "0.1738",
+    "25": "0.1056",
+    "26": "0.07804",
+    "27": "0.1534",
+    "28": "0.07897",
+    "29": "0.05204",
+    "30": "0.1208",
+    "31": "0.1121",
+    "32": "0.1147",
+    "33": "0.04893",
+    "34": "0.2269",
+    "35": "0.1241",
+    "36": "0.1464",
+    "37": "0.09087",
+    "38": "0.06094",
+    "39": "0.1507",
+    "40": "0.1033",
+    "41": "0.1009",
+    "42": "0.05681",
+    "43": "0.05966",
+    "44": "0.06862",
+    "45": "0.07907",
+    "46": "0.06446",
+    "47": "0.1523",
+    "48": "0.1024",
+    "49": "0.111",
+    "50": "0.1194",
+    "51": "0.129"
+  },
+  "sft_eval": [],
+  "sft_train_summary": {
+    "train_runtime": "369.4",
+    "train_samples_per_second": "0.536",
+    "train_steps_per_second": "0.138",
+    "train_loss": "0.127",
+    "parallelism/dp_size": 2,
+    "num_unmasked_output_tokens_seen": 402285,
+    "epoch": "3"
+  },
+  "adapters": {
+    "bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/sft/checkpoint-10": {
+      "adapter_model.safetensors": "e658cb16cc6681698b050dd807387280b0023c951010eae1af28a46945a06410",
+      "adapter_config.json": "9d42076c989e675ca5b8885db9432d613da079405a400a30966c88944b1a632e"
+    },
+    "bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/sft/checkpoint-20": {
+      "adapter_model.safetensors": "e3e78a01c577b3ad45f49b4a69b8bdc41fc35d6712e234bc109f84f573de099e",
+      "adapter_config.json": "9d42076c989e675ca5b8885db9432d613da079405a400a30966c88944b1a632e"
+    },
+    "bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/sft/checkpoint-30": {
+      "adapter_model.safetensors": "a5ec7e448773fe96f2591f58a86b16ac08aee9e41b8517232a0c2e5b4fc218a1",
+      "adapter_config.json": "9d42076c989e675ca5b8885db9432d613da079405a400a30966c88944b1a632e"
+    },
+    "bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/sft/checkpoint-40": {
+      "adapter_model.safetensors": "ff118d57d9ce5f0989aeb269b5631848116a8e24b65c46d52785027ded3cc4fa",
+      "adapter_config.json": "9d42076c989e675ca5b8885db9432d613da079405a400a30966c88944b1a632e"
+    },
+    "bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/sft/checkpoint-50": {
+      "adapter_model.safetensors": "ffa1f576d1d59fac927e477c74648428474250970e895b826a7a3ae62517686a",
+      "adapter_config.json": "9d42076c989e675ca5b8885db9432d613da079405a400a30966c88944b1a632e"
+    },
+    "bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/sft/checkpoint-51": {
+      "adapter_model.safetensors": "ab5d6666ebd473b8633a5ef870b5a29c8a81fff1c5c5146d40d05b34b0fc3c5d",
+      "adapter_config.json": "9d42076c989e675ca5b8885db9432d613da079405a400a30966c88944b1a632e"
+    }
+  },
+  "final_step": 51,
+  "kept": {
+    "update_10": "bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/sft/checkpoint-10",
+    "final": "bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/sft/checkpoint-51"
+  },
+  "kept_sha256": {
+    "update_10": "e658cb16cc6681698b050dd807387280b0023c951010eae1af28a46945a06410",
+    "final": "ab5d6666ebd473b8633a5ef870b5a29c8a81fff1c5c5146d40d05b34b0fc3c5d"
+  },
+  "panel_eval": {
+    "steps": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      51
+    ],
+    "by_step": {
+      "0": {
+        "loss": 0.133575860155008,
+        "span_loss": 1.3582926627196565,
+        "labeled": 5492,
+        "span": 167,
+        "groups": {
+          "held_out": {
+            "loss": 0.12507454288269607,
+            "span_loss": 1.308174666587558,
+            "labeled": 710,
+            "span": 21
+          },
+          "trained": {
+            "loss": 0.1348380799925951,
+            "span_loss": 1.3655014155879721,
+            "labeled": 4782,
+            "span": 146
+          }
+        },
+        "rows": {
+          "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1049#0": {
+            "loss": 0.0975297808868196,
+            "span_loss": 1.3849709898994704,
+            "labeled": 714,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1020#0": {
+            "loss": 0.11494092532285718,
+            "span_loss": 1.327717616643137,
+            "labeled": 678,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1005#0": {
+            "loss": 0.09094727700261784,
+            "span_loss": 1.3182351606403244,
+            "labeled": 918,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.grants.applicant_message__withdrawn-budget_change-stage/1002#0": {
+            "loss": 0.19891926967888693,
+            "span_loss": 1.5131675562697637,
+            "labeled": 569,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.grants.line_change_request__removed-substitution-already_cut-category/1000#0": {
+            "loss": 0.1585746654022212,
+            "span_loss": 1.332242182177602,
+            "labeled": 663,
+            "span": 23,
+            "group": "trained"
+          },
+          "bmin/gen.grants.line_change_request__removed-substitution-already_cut/1000#2": {
+            "loss": 0.15459216344323606,
+            "span_loss": 1.354623655742671,
+            "labeled": 523,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1018#1": {
+            "loss": 0.15978817046628782,
+            "span_loss": 1.3349832521575773,
+            "labeled": 717,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/1001#3": {
+            "loss": 0.12507454288269607,
+            "span_loss": 1.308174666587558,
+            "labeled": 710,
+            "span": 21,
+            "group": "held_out"
+          }
+        }
+      },
+      "10": {
+        "loss": 0.0734959193903089,
+        "span_loss": 0.018230468014294374,
+        "labeled": 5492,
+        "span": 167,
+        "groups": {
+          "held_out": {
+            "loss": 0.06533721612250228,
+            "span_loss": 0.013037243781319657,
+            "labeled": 710,
+            "span": 21
+          },
+          "trained": {
+            "loss": 0.07470727014734418,
+            "span_loss": 0.0189774386231469,
+            "labeled": 4782,
+            "span": 146
+          }
+        },
+        "rows": {
+          "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1049#0": {
+            "loss": 0.042046004339715934,
+            "span_loss": 0.014366922243043843,
+            "labeled": 714,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1020#0": {
+            "loss": 0.05262599500226738,
+            "span_loss": 0.015198520849740558,
+            "labeled": 678,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1005#0": {
+            "loss": 0.05100784815108642,
+            "span_loss": 0.021932944465208947,
+            "labeled": 918,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.grants.applicant_message__withdrawn-budget_change-stage/1002#0": {
+            "loss": 0.11461164005114759,
+            "span_loss": 0.020188700577688224,
+            "labeled": 569,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.grants.line_change_request__removed-substitution-already_cut-category/1000#0": {
+            "loss": 0.09350852389063317,
+            "span_loss": 0.037963609369660575,
+            "labeled": 663,
+            "span": 23,
+            "group": "trained"
+          },
+          "bmin/gen.grants.line_change_request__removed-substitution-already_cut/1000#2": {
+            "loss": 0.08622610954666493,
+            "span_loss": 0.013237351240825035,
+            "labeled": 523,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1018#1": {
+            "loss": 0.10100036221800497,
+            "span_loss": 0.008070894897825621,
+            "labeled": 717,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/1001#3": {
+            "loss": 0.06533721612250228,
+            "span_loss": 0.013037243781319657,
+            "labeled": 710,
+            "span": 21,
+            "group": "held_out"
+          }
+        }
+      },
+      "20": {
+        "loss": 0.06321211742980441,
+        "span_loss": 0.0010972985378425912,
+        "labeled": 5492,
+        "span": 167,
+        "groups": {
+          "held_out": {
+            "loss": 0.06692681752551956,
+            "span_loss": 0.0011869199037902046,
+            "labeled": 710,
+            "span": 21
+          },
+          "trained": {
+            "loss": 0.0626605831203193,
+            "span_loss": 0.0010844077934254687,
+            "labeled": 4782,
+            "span": 146
+          }
+        },
+        "rows": {
+          "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1049#0": {
+            "loss": 0.031031182417683704,
+            "span_loss": 0.0006961589519686332,
+            "labeled": 714,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1020#0": {
+            "loss": 0.04482987988253679,
+            "span_loss": 0.0008782253045101893,
+            "labeled": 678,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1005#0": {
+            "loss": 0.04838082780231032,
+            "span_loss": 0.0022215040279633057,
+            "labeled": 918,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.grants.applicant_message__withdrawn-budget_change-stage/1002#0": {
+            "loss": 0.0960283382880592,
+            "span_loss": 0.001261168065157392,
+            "labeled": 569,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.grants.line_change_request__removed-substitution-already_cut-category/1000#0": {
+            "loss": 0.07168029288691759,
+            "span_loss": 0.0008296699392110316,
+            "labeled": 663,
+            "span": 23,
+            "group": "trained"
+          },
+          "bmin/gen.grants.line_change_request__removed-substitution-already_cut/1000#2": {
+            "loss": 0.0741261321102766,
+            "span_loss": 0.0015100534166034407,
+            "labeled": 523,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1018#1": {
+            "loss": 0.08611751741792645,
+            "span_loss": 0.00030116903132031733,
+            "labeled": 717,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/1001#3": {
+            "loss": 0.06692681752551956,
+            "span_loss": 0.0011869199037902046,
+            "labeled": 710,
+            "span": 21,
+            "group": "held_out"
+          }
+        }
+      },
+      "30": {
+        "loss": 0.059411884334859444,
+        "span_loss": 0.00045487716987131153,
+        "labeled": 5492,
+        "span": 167,
+        "groups": {
+          "held_out": {
+            "loss": 0.06961312337245053,
+            "span_loss": 0.00038467005168774636,
+            "labeled": 710,
+            "span": 21
+          },
+          "trained": {
+            "loss": 0.05789727126152409,
+            "span_loss": 0.00046497545399360515,
+            "labeled": 4782,
+            "span": 146
+          }
+        },
+        "rows": {
+          "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1049#0": {
+            "loss": 0.03237655283150498,
+            "span_loss": 0.00044069362061737225,
+            "labeled": 714,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1020#0": {
+            "loss": 0.045054631119035196,
+            "span_loss": 0.00041934051369147643,
+            "labeled": 678,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1005#0": {
+            "loss": 0.042881826496546094,
+            "span_loss": 0.00079702022744641,
+            "labeled": 918,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.grants.applicant_message__withdrawn-budget_change-stage/1002#0": {
+            "loss": 0.08724407107077911,
+            "span_loss": 0.00041943524737391157,
+            "labeled": 569,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.grants.line_change_request__removed-substitution-already_cut-category/1000#0": {
+            "loss": 0.06132500967389348,
+            "span_loss": 0.00031800373435995357,
+            "labeled": 663,
+            "span": 23,
+            "group": "trained"
+          },
+          "bmin/gen.grants.line_change_request__removed-substitution-already_cut/1000#2": {
+            "loss": 0.07447411274859088,
+            "span_loss": 0.0007868219626196548,
+            "labeled": 523,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1018#1": {
+            "loss": 0.0761297308337528,
+            "span_loss": 0.00011647927730962238,
+            "labeled": 717,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/1001#3": {
+            "loss": 0.06961312337245053,
+            "span_loss": 0.00038467005168774636,
+            "labeled": 710,
+            "span": 21,
+            "group": "held_out"
+          }
+        }
+      },
+      "40": {
+        "loss": 0.0570345218101262,
+        "span_loss": 0.00045698837020039776,
+        "labeled": 5492,
+        "span": 167,
+        "groups": {
+          "held_out": {
+            "loss": 0.06775909616722162,
+            "span_loss": 0.0003657828550304641,
+            "labeled": 710,
+            "span": 21
+          },
+          "trained": {
+            "loss": 0.0554422073405449,
+            "span_loss": 0.000470106971697443,
+            "labeled": 4782,
+            "span": 146
+          }
+        },
+        "rows": {
+          "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1049#0": {
+            "loss": 0.0287686092543911,
+            "span_loss": 0.00045974486605277186,
+            "labeled": 714,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1020#0": {
+            "loss": 0.044314703240616524,
+            "span_loss": 0.000491025159968826,
+            "labeled": 678,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1005#0": {
+            "loss": 0.041976837990045764,
+            "span_loss": 0.0006750703319823969,
+            "labeled": 918,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.grants.applicant_message__withdrawn-budget_change-stage/1002#0": {
+            "loss": 0.08573483853695141,
+            "span_loss": 0.0004496243570969227,
+            "labeled": 569,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.grants.line_change_request__removed-substitution-already_cut-category/1000#0": {
+            "loss": 0.05701924708068828,
+            "span_loss": 0.0003947352829039405,
+            "labeled": 663,
+            "span": 23,
+            "group": "trained"
+          },
+          "bmin/gen.grants.line_change_request__removed-substitution-already_cut/1000#2": {
+            "loss": 0.0715203605231908,
+            "span_loss": 0.0006801297523420402,
+            "labeled": 523,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1018#1": {
+            "loss": 0.07254073908953972,
+            "span_loss": 0.0001663831898169189,
+            "labeled": 717,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/1001#3": {
+            "loss": 0.06775909616722162,
+            "span_loss": 0.0003657828550304641,
+            "labeled": 710,
+            "span": 21,
+            "group": "held_out"
+          }
+        }
+      },
+      "50": {
+        "loss": 0.056732073698363646,
+        "span_loss": 0.00037366218978688497,
+        "labeled": 5492,
+        "span": 167,
+        "groups": {
+          "held_out": {
+            "loss": 0.06884747575130565,
+            "span_loss": 0.0003300868275788037,
+            "labeled": 710,
+            "span": 21
+          },
+          "trained": {
+            "loss": 0.05493325825344753,
+            "span_loss": 0.000379929878871609,
+            "labeled": 4782,
+            "span": 146
+          }
+        },
+        "rows": {
+          "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1049#0": {
+            "loss": 0.02752203682613251,
+            "span_loss": 0.0003884888614018272,
+            "labeled": 714,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1020#0": {
+            "loss": 0.04376578620057293,
+            "span_loss": 0.0004117557476375634,
+            "labeled": 678,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1005#0": {
+            "loss": 0.04262424495637022,
+            "span_loss": 0.0006309462726676429,
+            "labeled": 918,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.grants.applicant_message__withdrawn-budget_change-stage/1002#0": {
+            "loss": 0.0850199956046293,
+            "span_loss": 0.00033122992784164753,
+            "labeled": 569,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.grants.line_change_request__removed-substitution-already_cut-category/1000#0": {
+            "loss": 0.05460553001145945,
+            "span_loss": 0.000272325699965106,
+            "labeled": 663,
+            "span": 23,
+            "group": "trained"
+          },
+          "bmin/gen.grants.line_change_request__removed-substitution-already_cut/1000#2": {
+            "loss": 0.07428164068350106,
+            "span_loss": 0.0005338363338687202,
+            "labeled": 523,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1018#1": {
+            "loss": 0.07086290765144836,
+            "span_loss": 0.00011813732088905042,
+            "labeled": 717,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/1001#3": {
+            "loss": 0.06884747575130565,
+            "span_loss": 0.0003300868275788037,
+            "labeled": 710,
+            "span": 21,
+            "group": "held_out"
+          }
+        }
+      },
+      "51": {
+        "loss": 0.05630188442781205,
+        "span_loss": 0.0003739326578137715,
+        "labeled": 5492,
+        "span": 167,
+        "groups": {
+          "held_out": {
+            "loss": 0.06977751172640506,
+            "span_loss": 0.00032590634120243154,
+            "labeled": 710,
+            "span": 21
+          },
+          "trained": {
+            "loss": 0.054301111658677584,
+            "span_loss": 0.0003808405526688272,
+            "labeled": 4782,
+            "span": 146
+          }
+        },
+        "rows": {
+          "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1049#0": {
+            "loss": 0.02730180549890952,
+            "span_loss": 0.0003989096758807537,
+            "labeled": 714,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1020#0": {
+            "loss": 0.04348976192087568,
+            "span_loss": 0.00040267206087072455,
+            "labeled": 678,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1005#0": {
+            "loss": 0.04183965362585952,
+            "span_loss": 0.0005709788761237178,
+            "labeled": 918,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.grants.applicant_message__withdrawn-budget_change-stage/1002#0": {
+            "loss": 0.08292959186675108,
+            "span_loss": 0.00034394651004667767,
+            "labeled": 569,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.grants.line_change_request__removed-substitution-already_cut-category/1000#0": {
+            "loss": 0.05507532357958978,
+            "span_loss": 0.0002846878339938193,
+            "labeled": 663,
+            "span": 23,
+            "group": "trained"
+          },
+          "bmin/gen.grants.line_change_request__removed-substitution-already_cut/1000#2": {
+            "loss": 0.0740775056453475,
+            "span_loss": 0.0005831062782256424,
+            "labeled": 523,
+            "span": 20,
+            "group": "trained"
+          },
+          "bmin/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1018#1": {
+            "loss": 0.06950509547659126,
+            "span_loss": 0.00010766908324233966,
+            "labeled": 717,
+            "span": 21,
+            "group": "trained"
+          },
+          "bmin/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/1001#3": {
+            "loss": 0.06977751172640506,
+            "span_loss": 0.00032590634120243154,
+            "labeled": 710,
+            "span": 21,
+            "group": "held_out"
+          }
+        }
+      }
+    },
+    "text_only": false,
+    "s": {
+      "load": 16.3,
+      "step_0": 43.7,
+      "step_10": 4.9,
+      "step_20": 6.1,
+      "step_30": 6.2,
+      "step_40": 6.2,
+      "step_50": 6.2,
+      "step_51": 6.1
+    }
+  },
+  "local_wall_s": 621.9,
+  "label": "rung4-gate-dose3",
+  "local_argv": [
+    "modal",
+    "run",
+    "--detach",
+    "modal_launch/bake_train.py::bake_r4_sft",
+    "--r4-rows",
+    "recipe/qwen3.8-27b/data/dose3/messages.jsonl",
+    "--r4-sha",
+    "9be39ca774ef531601586c6dbc7612f2b1c0e9b1cb82d1cc8a92c15bd093948b",
+    "--dose",
+    "recipe/qwen3.8-27b/data/dose3/r4dose.json",
+    "--label",
+    "rung4-gate-dose3",
+    "--panel",
+    "recipe/qwen3.8-27b/data/dose3/panel.json"
+  ],
+  "r4_sft_yaml": {
+    "path": "recipe/qwen3.8-27b/r4_sft.yaml",
+    "sha256": "d8c8d40a1bff794edadc3ae7cb037da7d2797ede4feb90aa7c06dba4f9d49aea",
+    "args": {
+      "model": "Qwen/Qwen3.8-27B",
+      "epochs": 3,
+      "seed": 42,
+      "warmup": 2,
+      "lr": 3e-05,
+      "ga": 2,
+      "scheduler": "cosine",
+      "extra": {
+        "model_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+      },
+      "save_steps": 10
+    },
+    "profile": {
+      "label": "rung4-gate-dose3",
+      "override": {
+        "num_train_epochs": 3,
+        "learning_rate": 3e-05
+      }
+    }
+  },
+  "runtime_lock": {
+    "path": "recipe/runtime_lock.json",
+    "sha256": "b4781525998fda4726baf1751395cbf0ada9091337fb82ce4f28c446a503fcee",
+    "kernels": {
+      "causal-conv1d": "1.6.2.post1",
+      "flash-linear-attention": "0.6.0"
+    }
+  },
+  "cap": {
+    "cap_s": 988,
+    "basis": {
+      "record": "f687bcd3",
+      "bake_s": 329.3,
+      "packs": 33,
+      "merge_record": "2f318b6b",
+      "merge_s": 737.0
+    }
+  },
+  "r4dose": {
+    "name": "r4dose.json",
+    "sha256": "453c3761b101ebeae9aef815b48e8dd6179a07357310c788a38c323df824a3ae",
+    "gate": {
+      "kind": "r4dose",
+      "version": 1,
+      "r4bank_guard": {
+        "mode": "refuse",
+        "manifest_sha256": "5f4b7fbc475464f8c555ff11d86f8938bf312c983a2df5ecc08270f580e9cc05",
+        "procedures": 18,
+        "inputs": {
+          "replay": {
+            "sha256": "b2046acab55e6e97d23594973a2cab3eaba03314a4322513ce4bc0fe6afe84f7",
+            "rows": 280,
+            "conflicts": 0
+          },
+          "scripts": {
+            "sha256": "a653bf3dff95429e3c1c99e18ef0e04113abd4611cc28eba7593e09fb0ac424a",
+            "rows": 103,
+            "conflicts": 0
+          }
+        }
+      },
+      "training_conflicts": {
+        "inputs": {
+          "replay": 0,
+          "scripts": 0
+        },
+        "built": 0
+      },
+      "r5bank_guard": {
+        "bank_manifest": "<test bank manifest>",
+        "manifest_sha256": "f81b984e71e201f315dcc2964fb1873445bd145c88ec3e6d6534f9588edff065",
+        "canon_sha256": "7dac23a609879d4949078fd44614a94d20d47db6dc8db478615021b77a5b1fef",
+        "bank_items": 288,
+        "checks": "halo_env.r5bank_worlds.training_conflicts and text_conflicts (frozen matcher, gate's eight-word rule, bank texts as served): what refuse_training and refuse_shared_text raise on",
+        "mode": "refuse",
+        "inputs": {
+          "replay": {
+            "sha256": "b2046acab55e6e97d23594973a2cab3eaba03314a4322513ce4bc0fe6afe84f7",
+            "rows": 280,
+            "conflicts": 0
+          },
+          "scripts": {
+            "sha256": "a653bf3dff95429e3c1c99e18ef0e04113abd4611cc28eba7593e09fb0ac424a",
+            "rows": 103,
+            "conflicts": 0
+          }
+        },
+        "built": {
+          "sha256": "9be39ca774ef531601586c6dbc7612f2b1c0e9b1cb82d1cc8a92c15bd093948b",
+          "conflicts": 0
+        }
+      },
+      "built": {
+        "path": "messages.jsonl",
+        "sha256": "9be39ca774ef531601586c6dbc7612f2b1c0e9b1cb82d1cc8a92c15bd093948b",
+        "rows": 383,
+        "conflicts": 0
+      },
+      "sources": {
+        "path": "recipe/r4dose-sources.json",
+        "sha256": "68a77f68cbbeea66e99cba8a68fcd6b5cd89b30e873a57203ee1c573df6aa29f"
+      }
+    }
+  },
+  "panel": {
+    "path": "recipe/qwen3.8-27b/data/dose3/panel.json",
+    "sha256": "153b81175faa8a8d152717ecf4ad5f7b5ecddeec773aab56663d527fde319d41",
+    "rule": "the gated selection's targets not in the dose's training file, in the dose's script order at its seed, first n; span = tokens overlapping the text the gate edit inserted (site minus its read)",
+    "n": 8,
+    "ids": [
+      "bmin/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/1001#3",
+      "bmin/gen.grants.line_change_request__removed-substitution-already_cut-category/1000#0",
+      "bmin/gen.grants.line_change_request__removed-substitution-already_cut/1000#2",
+      "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1005#0",
+      "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1049#0",
+      "bmin/gen.grants.applicant_message__withdrawn-budget_change-stage/1002#0",
+      "bmin/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1018#1",
+      "bmin/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/1020#0"
+    ],
+    "every": 10,
+    "tokens": {
+      "labeled": 5492,
+      "span": 167
+    }
+  },
+  "edit_share": {
+    "path": "recipe/qwen3.8-27b/data/dose3/edit-share.json",
+    "sha256": "af02c803bd1189c003259a3cdc04fd55998a902586e68f609cba906e4115a54e",
+    "floor": 0.01,
+    "share": {
+      "whole_file": 0.015433576685353941,
+      "train_packed": 0.01546664678026772
+    },
+    "span": {
+      "whole_file": 2095,
+      "train_packed": 2074
+    },
+    "trained": {
+      "whole_file": 135743,
+      "train_packed": 134095
+    }
+  }
+}

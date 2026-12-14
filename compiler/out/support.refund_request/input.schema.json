@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"ticket_id": {"type": "string", "description": "Ticket with the refund request"}, "today": {"type": "string", "description": "Today's date, ISO format"}}, "required": ["ticket_id", "today"], "additionalProperties": false}

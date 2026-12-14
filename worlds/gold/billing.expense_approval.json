@@ -1,0 +1,362 @@
+{
+ "v": 2,
+ "name": "billing-expense-approval",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "expense_id": {
+     "type": "string",
+     "description": "Expense claim id"
+    },
+    "today": {
+     "type": "string",
+     "description": "Today's date, YYYY-MM-DD"
+    }
+   },
+   "required": [
+    "expense_id",
+    "today"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "decision": {
+     "type": "string",
+     "description": "Outcome",
+     "enum": [
+      "approved",
+      "rejected",
+      "escalated",
+      "already_decided"
+     ]
+    }
+   },
+   "required": [
+    "decision"
+   ],
+   "additionalProperties": false
+  },
+  "R_decide_expense": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  },
+  "R_escalate": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "subject_id": {
+       "type": "string"
+      },
+      "subject_type": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "subject_id",
+      "subject_type"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "R_get_expense": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  },
+  "R_get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "duplicate_window_days": {
+       "type": "integer"
+      },
+      "expense_limits_cents": {
+       "properties": {
+        "meals": {
+         "type": "integer"
+        },
+        "office": {
+         "type": "integer"
+        },
+        "other": {
+         "type": "integer"
+        },
+        "software": {
+         "type": "integer"
+        },
+        "travel": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "meals",
+        "office",
+        "other",
+        "software",
+        "travel"
+       ],
+       "type": "object"
+      },
+      "extension_days": {
+       "type": "integer"
+      },
+      "grace_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "late_fee_cap_cents": {
+       "type": "integer"
+      },
+      "late_fee_pct": {
+       "type": "integer"
+      },
+      "max_claim_age_days": {
+       "type": "integer"
+      },
+      "receipt_required_over_cents": {
+       "type": "integer"
+      },
+      "reminder_gap_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "duplicate_window_days",
+      "expense_limits_cents",
+      "extension_days",
+      "grace_days",
+      "id",
+      "late_fee_cap_cents",
+      "late_fee_pct",
+      "max_claim_age_days",
+      "receipt_required_over_cents",
+      "reminder_gap_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "read claim",
+    "via": "tool",
+    "tool": "get_expense",
+    "args": {
+     "expense_id": "{expense_id}"
+    },
+    "out": "R_get_expense",
+    "as": "expense",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read policy",
+    "via": "tool",
+    "tool": "get_policy",
+    "args": {},
+    "out": "R_get_policy",
+    "as": "policy",
+    "deadline_s": 10
+   },
+   {
+    "node": "code",
+    "label": "decide",
+    "code": "s => {const dn = d => { const [y, m, dd] = d.split('-').map(Number); const a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3; return dd + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400); }; const e = s.expense.expense, p = s.policy.policy; if (e.status !== 'submitted') return { decision: 'already_decided' }; if (dn(s.today) - dn(e.incurred_on) > p.max_claim_age_days || (e.amount_cents > p.receipt_required_over_cents && !e.has_receipt)) return { decision: 'rejected' }; if (e.amount_cents > p.expense_limits_cents[e.category]) return { decision: 'escalated' }; return { decision: 'approved' }; }",
+    "as": "result"
+   },
+   {
+    "node": "route",
+    "label": "act",
+    "valuePath": "result.decision",
+    "branches": {
+     "approved": {
+      "body": {
+       "node": "call",
+       "label": "approve",
+       "via": "tool",
+       "tool": "decide_expense",
+       "args": {
+        "expense_id": "{expense_id}",
+        "decision": "approved"
+       },
+       "out": "R_decide_expense",
+       "as": "decided",
+       "deadline_s": 10
+      }
+     },
+     "rejected": {
+      "body": {
+       "node": "call",
+       "label": "reject",
+       "via": "tool",
+       "tool": "decide_expense",
+       "args": {
+        "expense_id": "{expense_id}",
+        "decision": "rejected"
+       },
+       "out": "R_decide_expense",
+       "as": "decided",
+       "deadline_s": 10
+      }
+     },
+     "escalated": {
+      "body": {
+       "node": "call",
+       "label": "escalate",
+       "via": "tool",
+       "tool": "escalate",
+       "args": {
+        "subject_type": "expense",
+        "subject_id": "{expense_id}",
+        "reason": "over_limit",
+        "note": "Claim exceeds the category limit; manager approval needed."
+       },
+       "out": "R_escalate",
+       "as": "escalation",
+       "deadline_s": 10
+      }
+     },
+     "already_decided": {
+      "body": {
+       "node": "code",
+       "label": "nothing to write",
+       "code": "s => ({})"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

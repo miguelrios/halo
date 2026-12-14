@@ -1,0 +1,29 @@
+{
+ "executor": "workflow",
+ "eval": "heldout_wf",
+ "weights_recorded": "20261210-062943-rft1-replace76-72step-s42-Qwen3.8-27B@sha256:b4c35578595eaab1053a19dc89bf1d593afce244e6869696fd0539f2d81f523c",
+ "sampling_seeds": [
+  0,
+  1,
+  2
+ ],
+ "unseen_per_seed": [
+  [
+   283,
+   300
+  ],
+  [
+   284,
+   300
+  ],
+  [
+   289,
+   300
+  ]
+ ],
+ "score_sha256": "57c4f985ef78813a18320b9eff03f17948297625d8c0cc24b302696430f8150c",
+ "wall_s": 875.2,
+ "eval_s": 860.4,
+ "work_commit": "54c7dceab308acee202330105e02d5eaad426d59",
+ "fold": "RFT-1, training fit seed 42 (recipe/rft1.py COMPARISON['fit'])"
+}

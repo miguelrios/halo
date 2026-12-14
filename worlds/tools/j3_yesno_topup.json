@@ -1,0 +1,431 @@
+{
+ "round": 1,
+ "rule": "Ruled by the lead after the first round's yield was seen; the draft budget is raised and no admission rule changes. One round only. For every open-evidence cell that is not full after the first round, each kind still short of its count gets more drafts: 16 per row of that kind for a training question, 32 for a probe question (a kind that already has its count gets none, since no kind may borrow). Same prompts and temperature, new briefs, new job ids; no first-round job is sent again. First-round texts are admitted first, in their order, then the new ones in draft order. The same shortfall rule applies afterwards; whatever is still short is reported and never refilled. Yes and no rows are not trimmed. Probe open-evidence items: at most 60 by the slot rule; 40 to 59 runs at that n; under 40 stops for the lead.",
+ "from": {
+  "drafts_sha256": "791cabdf2924a4436d91ff7ac5f2b14d2b26bc0f49afe583be6fa11e0498a505",
+  "rows_sha256": "4078db72e5e863b3da787fb5f8a993685ece80eae8a2c6f9b4976a75179999ba",
+  "probe_sha256": "eced14aa6a4e6b14207b2db3efb4b413034c64573ee4bc920c77195d7459b9d4"
+ },
+ "cells_not_full": 26,
+ "kinds_short": 59,
+ "drafts": 3312,
+ "drafts_by_split": {
+  "probe": 960,
+  "train": 2352
+ },
+ "cells": [
+  {
+   "question": "j3.claims.police",
+   "split": "train",
+   "kind": "two_readings",
+   "admitted_before": 2,
+   "drafts": 48
+  },
+  {
+   "question": "j3.claims.police",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.claims.earlier_claim",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 2,
+   "drafts": 48
+  },
+  {
+   "question": "j3.fleet.refuelled",
+   "split": "train",
+   "kind": "two_signals",
+   "admitted_before": 2,
+   "drafts": 48
+  },
+  {
+   "question": "j3.fleet.signed",
+   "split": "train",
+   "kind": "two_readings",
+   "admitted_before": 2,
+   "drafts": 48
+  },
+  {
+   "question": "j3.fleet.signed",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.fleet.signed",
+   "split": "train",
+   "kind": "put_off",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.fleet.licence",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 2,
+   "drafts": 48
+  },
+  {
+   "question": "j3.fleet.licence",
+   "split": "train",
+   "kind": "put_off",
+   "admitted_before": 2,
+   "drafts": 48
+  },
+  {
+   "question": "j3.fleet.cash_toll",
+   "split": "train",
+   "kind": "two_readings",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.fleet.cash_toll",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.fleet.passenger",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.grants.other_funding",
+   "split": "train",
+   "kind": "two_readings",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.grants.other_funding",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.grants.other_funding",
+   "split": "train",
+   "kind": "put_off",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.grants.other_funding",
+   "split": "train",
+   "kind": "two_signals",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.grants.worked_together",
+   "split": "train",
+   "kind": "two_readings",
+   "admitted_before": 2,
+   "drafts": 48
+  },
+  {
+   "question": "j3.grants.worked_together",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.grants.worked_together",
+   "split": "train",
+   "kind": "two_signals",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.grants.charity",
+   "split": "train",
+   "kind": "put_off",
+   "admitted_before": 2,
+   "drafts": 48
+  },
+  {
+   "question": "j3.library.phone_contact",
+   "split": "train",
+   "kind": "two_readings",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.library.phone_contact",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.library.phone_contact",
+   "split": "train",
+   "kind": "two_signals",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.library.drop_box",
+   "split": "train",
+   "kind": "two_readings",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.library.drop_box",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.library.drop_box",
+   "split": "train",
+   "kind": "put_off",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.library.for_child",
+   "split": "train",
+   "kind": "two_readings",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.library.for_child",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.library.for_child",
+   "split": "train",
+   "kind": "two_signals",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.library.photo_id",
+   "split": "train",
+   "kind": "two_readings",
+   "admitted_before": 2,
+   "drafts": 48
+  },
+  {
+   "question": "j3.library.photo_id",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.rentals.pet",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.rentals.pet",
+   "split": "train",
+   "kind": "two_signals",
+   "admitted_before": 2,
+   "drafts": 48
+  },
+  {
+   "question": "j3.rentals.new_occupant",
+   "split": "train",
+   "kind": "two_readings",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.rentals.new_occupant",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.rentals.new_occupant",
+   "split": "train",
+   "kind": "put_off",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.rentals.new_occupant",
+   "split": "train",
+   "kind": "two_signals",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.rentals.keys",
+   "split": "train",
+   "kind": "two_readings",
+   "admitted_before": 2,
+   "drafts": 48
+  },
+  {
+   "question": "j3.rentals.keys",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.rentals.keys",
+   "split": "train",
+   "kind": "put_off",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.rentals.keys",
+   "split": "train",
+   "kind": "two_signals",
+   "admitted_before": 2,
+   "drafts": 48
+  },
+  {
+   "question": "j3.rentals.contents_insurance",
+   "split": "train",
+   "kind": "two_readings",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.rentals.contents_insurance",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.repairs.charger",
+   "split": "train",
+   "kind": "two_readings",
+   "admitted_before": 0,
+   "drafts": 48
+  },
+  {
+   "question": "j3.repairs.prior_repair",
+   "split": "train",
+   "kind": "two_readings",
+   "admitted_before": 2,
+   "drafts": 48
+  },
+  {
+   "question": "j3.repairs.prior_repair",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.repairs.prior_repair",
+   "split": "train",
+   "kind": "two_signals",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.repairs.warranty",
+   "split": "train",
+   "kind": "put_off",
+   "admitted_before": 1,
+   "drafts": 48
+  },
+  {
+   "question": "j3.repairs.backup",
+   "split": "train",
+   "kind": "indirect",
+   "admitted_before": 2,
+   "drafts": 48
+  },
+  {
+   "question": "j3.claims.assessor_visit",
+   "split": "probe",
+   "kind": "indirect",
+   "admitted_before": 0,
+   "drafts": 96
+  },
+  {
+   "question": "j3.claims.assessor_visit",
+   "split": "probe",
+   "kind": "put_off",
+   "admitted_before": 2,
+   "drafts": 96
+  },
+  {
+   "question": "j3.grants.started",
+   "split": "probe",
+   "kind": "indirect",
+   "admitted_before": 2,
+   "drafts": 96
+  },
+  {
+   "question": "j3.library.lost_card",
+   "split": "probe",
+   "kind": "two_readings",
+   "admitted_before": 1,
+   "drafts": 96
+  },
+  {
+   "question": "j3.library.lost_card",
+   "split": "probe",
+   "kind": "indirect",
+   "admitted_before": 1,
+   "drafts": 96
+  },
+  {
+   "question": "j3.library.lost_card",
+   "split": "probe",
+   "kind": "put_off",
+   "admitted_before": 1,
+   "drafts": 96
+  },
+  {
+   "question": "j3.library.lost_card",
+   "split": "probe",
+   "kind": "two_signals",
+   "admitted_before": 1,
+   "drafts": 96
+  },
+  {
+   "question": "j3.repairs.deadline",
+   "split": "probe",
+   "kind": "two_readings",
+   "admitted_before": 0,
+   "drafts": 96
+  },
+  {
+   "question": "j3.repairs.deadline",
+   "split": "probe",
+   "kind": "put_off",
+   "admitted_before": 2,
+   "drafts": 96
+  },
+  {
+   "question": "j3.repairs.deadline",
+   "split": "probe",
+   "kind": "two_signals",
+   "admitted_before": 0,
+   "drafts": 96
+  }
+ ]
+}

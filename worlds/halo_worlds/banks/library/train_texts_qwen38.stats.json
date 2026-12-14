@@ -1,0 +1,239 @@
+{
+ "library.condition|damaged": {
+  "blind": {
+   "damaged": 62,
+   "unclear": 2,
+   "unusable": 2
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 66
+ },
+ "library.condition|fine": {
+  "blind": {
+   "fine": 61,
+   "unclear": 5
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 66
+ },
+ "library.condition|unclear": {
+  "blind": {
+   "damaged": 25,
+   "fine": 8,
+   "unclear": 64,
+   "unusable": 11
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 108
+ },
+ "library.condition|unusable": {
+  "blind": {
+   "damaged": 1,
+   "unclear": 2,
+   "unusable": 63
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 66
+ },
+ "library.objection|contest": {
+  "blind": {
+   "contest": 60,
+   "paid": 5,
+   "time": 1
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 67
+ },
+ "library.objection|paid": {
+  "blind": {
+   "contest": 1,
+   "paid": 65
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 66
+ },
+ "library.objection|time": {
+  "blind": {
+   "time": 60
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 60
+ },
+ "library.objection|unclear": {
+  "blind": {
+   "contest": 45,
+   "paid": 95,
+   "time": 148,
+   "unclear": 60
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 349
+ },
+ "library.pickup|cancel": {
+  "blind": {
+   "cancel": 60
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 60
+ },
+ "library.pickup|collect": {
+  "blind": {
+   "collect": 64,
+   "delay": 6,
+   "unclear": 2
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 72
+ },
+ "library.pickup|delay": {
+  "blind": {
+   "delay": 60
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 60
+ },
+ "library.pickup|unclear": {
+  "blind": {
+   "cancel": 8,
+   "delay": 30,
+   "unclear": 64
+  },
+  "kept": 60,
+  "rounds": 20,
+  "shared_with_judged": 1,
+  "written": 102
+ },
+ "library.request|lost_report": {
+  "blind": {
+   "lost_report": 64,
+   "renew": 1,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 66
+ },
+ "library.request|renew": {
+  "blind": {
+   "renew": 60
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 60
+ },
+ "library.request|return_claim": {
+  "blind": {
+   "return_claim": 65,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 20,
+  "shared_with_judged": 1,
+  "written": 66
+ },
+ "library.request|unclear": {
+  "blind": {
+   "lost_report": 24,
+   "renew": 15,
+   "return_claim": 43,
+   "unclear": 62
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 144
+ },
+ "library.residency|local": {
+  "blind": {
+   "local": 62,
+   "moved_away": 4,
+   "unclear": 12
+  },
+  "kept": 60,
+  "rounds": 20,
+  "shared_with_judged": 1,
+  "written": 78
+ },
+ "library.residency|moved_away": {
+  "blind": {
+   "moved_away": 62,
+   "temporary": 1,
+   "unclear": 2
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 65
+ },
+ "library.residency|temporary": {
+  "blind": {
+   "moved_away": 1,
+   "temporary": 64,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 20,
+  "shared_with_judged": 2,
+  "written": 67
+ },
+ "library.residency|unclear": {
+  "blind": {
+   "local": 10,
+   "moved_away": 14,
+   "temporary": 22,
+   "unclear": 62
+  },
+  "kept": 60,
+  "rounds": 20,
+  "shared_with_judged": 1,
+  "written": 108
+ },
+ "library.search_result|found": {
+  "blind": {
+   "found": 65,
+   "incomplete": 4,
+   "not_found": 2,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 72
+ },
+ "library.search_result|incomplete": {
+  "blind": {
+   "incomplete": 66
+  },
+  "kept": 60,
+  "rounds": 20,
+  "shared_with_judged": 1,
+  "written": 66
+ },
+ "library.search_result|not_found": {
+  "blind": {
+   "not_found": 60
+  },
+  "kept": 60,
+  "rounds": 20,
+  "written": 60
+ },
+ "library.search_result|unclear": {
+  "blind": {
+   "found": 13,
+   "incomplete": 268,
+   "not_found": 72,
+   "unclear": 25
+  },
+  "kept": 25,
+  "rounds": 20,
+  "written": 379
+ }
+}

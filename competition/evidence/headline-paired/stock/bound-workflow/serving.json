@@ -1,0 +1,25 @@
+{
+ "weights": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+ "served_model_name": "Qwen/Qwen3.8-27B",
+ "dtype": "bfloat16",
+ "max_model_len": 32768,
+ "vllm_version": "0.32.0",
+ "chat_template_sha256": "ccd62a46e6118c63528730cd3e21a738c142ae390ac10566529f08d321ce7d86",
+ "sampling_defaults": {
+  "temperature": 1.0,
+  "top_k": 20,
+  "top_p": 0.95
+ },
+ "launch_args": {
+  "--default-chat-template-kwargs": {
+   "enable_thinking": false
+  },
+  "--enable-auto-tool-choice": true,
+  "--enable-prefix-caching": true,
+  "--logprobs-mode": "processed_logprobs",
+  "--max-num-seqs": "256",
+  "--reasoning-parser": "qwen3",
+  "--return-tokens-as-token-ids": true,
+  "--tool-call-parser": "qwen3_xml"
+ }
+}

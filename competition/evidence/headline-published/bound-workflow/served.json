@@ -1,0 +1,34 @@
+{
+ "modal_image_id": "<modal image>",
+ "container": "<container>",
+ "rc": 0,
+ "work_commit": "aa6b8b4f19580b537120c04ae05e33a7c5185250",
+ "vllm_version": "0.32.0",
+ "weights": "merged@sha256:ab529299b98964d38506d97e9acd1ca0d4cdf39c38678c1daee0658dd71ed99b",
+ "model": "bound",
+ "label": {
+  "want": "merged@sha256:ab529299b98964d38506d97e9acd1ca0d4cdf39c38678c1daee0658dd71ed99b",
+  "served": [
+   "merged@sha256:ab529299b98964d38506d97e9acd1ca0d4cdf39c38678c1daee0658dd71ed99b",
+   "merged@sha256:ab529299b98964d38506d97e9acd1ca0d4cdf39c38678c1daee0658dd71ed99b",
+   "merged@sha256:ab529299b98964d38506d97e9acd1ca0d4cdf39c38678c1daee0658dd71ed99b",
+   "merged@sha256:ab529299b98964d38506d97e9acd1ca0d4cdf39c38678c1daee0658dd71ed99b"
+  ]
+ },
+ "score_sha256": "1155d583b5c876c6c4350bb8edfe999f9027abd06238e4eab0a7c5b684149b85",
+ "unseen": [
+  [
+   274,
+   300
+  ],
+  [
+   267,
+   300
+  ],
+  [
+   274,
+   300
+  ]
+ ],
+ "problems": []
+}

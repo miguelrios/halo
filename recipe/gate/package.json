@@ -1,0 +1,13 @@
+{
+  "name": "halo-recipe-gate",
+  "private": true,
+  "type": "module",
+  "description": "The GATE edit (gate_edit.mjs, vendored byte for byte from lane-pf 83fa00f) and its pinned parser.",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {
+    "acorn": "8.19.0",
+    "acorn-walk": "8.3.5"
+  }
+}

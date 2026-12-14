@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"decision": {"type": "string", "description": "What happened", "enum": ["cancelled", "too_late", "already_cancelled"]}, "refund_cents": {"type": "integer", "description": "Refund issued in cents, 0 if none"}}, "required": ["decision", "refund_cents"], "additionalProperties": false}

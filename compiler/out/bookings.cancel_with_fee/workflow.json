@@ -1,0 +1,532 @@
+{
+ "v": 2,
+ "name": "bookings.cancel_with_fee",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "reservation_id": {
+     "type": "string",
+     "description": "Reservation to cancel"
+    },
+    "today": {
+     "type": "string",
+     "description": "Today's date, YYYY-MM-DD"
+    }
+   },
+   "required": [
+    "reservation_id",
+    "today"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "decision": {
+     "type": "string",
+     "description": "Outcome",
+     "enum": [
+      "cancelled",
+      "not_active",
+      "past"
+     ]
+    },
+    "fee_cents": {
+     "type": "integer",
+     "description": "Fee charged in cents, 0 if none"
+    }
+   },
+   "required": [
+    "decision",
+    "fee_cents"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_reservation": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "R_get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "fee_waived_plans": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "free_cancel_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "included_hours": {
+       "properties": {
+        "basic": {
+         "type": "integer"
+        },
+        "plus": {
+         "type": "integer"
+        },
+        "team": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "basic",
+        "plus",
+        "team"
+       ],
+       "type": "object"
+      },
+      "late_fee_pct": {
+       "type": "integer"
+      },
+      "overage_escalation_hours": {
+       "type": "integer"
+      },
+      "overage_rate_cents_per_hour": {
+       "type": "integer"
+      },
+      "same_day_fee_pct": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "fee_waived_plans",
+      "free_cancel_days",
+      "id",
+      "included_hours",
+      "late_fee_pct",
+      "overage_escalation_hours",
+      "overage_rate_cents_per_hour",
+      "same_day_fee_pct"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "R_get_member": {
+   "properties": {
+    "member": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "member"
+   ],
+   "type": "object"
+  },
+  "R_get_room": {
+   "properties": {
+    "room": {
+     "properties": {
+      "building": {
+       "type": "string"
+      },
+      "capacity": {
+       "type": "integer"
+      },
+      "features": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "hourly_rate_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "building",
+      "capacity",
+      "features",
+      "hourly_rate_cents",
+      "id",
+      "name"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "room"
+   ],
+   "type": "object"
+  },
+  "R_cancel_reservation": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "R_add_charge": {
+   "properties": {
+    "charge": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "period": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "reservation_id": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "id",
+      "kind",
+      "member_id",
+      "period",
+      "reservation_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "charge"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #2",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1\": ({ reservation_id: input.reservation_id }) };\n}"
+   },
+   {
+    "node": "call",
+    "label": "L1 tools.get_reservation #1",
+    "via": "tool",
+    "tool": "get_reservation",
+    "args": {
+     "reservation_id": "{a1.reservation_id}"
+    },
+    "out": "R_get_reservation",
+    "as": "t1",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "L2 if #3",
+    "code": "(__s) => {\nconst { reservation } = __s[\"t1\"];\nreturn { \"v_reservation\": reservation, \"c95\": ((reservation.status !== \"booked\") ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L2 if #4",
+    "valuePath": "c95",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "code",
+       "label": "L2 return #5",
+       "code": "(__s) => {\nreturn { \"result\": ({ decision: \"not_active\", fee_cents: 0 }) };\n}"
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L4 if #6",
+         "code": "(__s) => {\nconst dates = (() => {\n  \"use strict\";\n  const DATE = /^(\\d{4})-(\\d{2})-(\\d{2})$/;\n  const leap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;\n  const monthDays = (y, m) => [31, leap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];\n  const parse = (value) => {\n    const match = typeof value === \"string\" ? DATE.exec(value) : null;\n    if (!match) return null;\n    const y = Number(match[1]), m = Number(match[2]), d = Number(match[3]);\n    return m >= 1 && m <= 12 && d >= 1 && d <= monthDays(y, m) ? [y, m, d] : null;\n  };\n  const show = (value) => (value === undefined ? \"undefined\" : JSON.stringify(value));\n  // Days since 1970-01-01 in the proleptic Gregorian calendar (H. Hinnant's days_from_civil), integers only.\n  const dayNumber = (fn, value) => {\n    const parts = parse(value);\n    if (!parts) throw new TypeError(\"dates.\" + fn + \": \" + show(value) + \" is not a YYYY-MM-DD calendar date\");\n    const [y, m, d] = parts;\n    const yy = m <= 2 ? y - 1 : y;\n    const era = Math.floor(yy / 400);\n    const yoe = yy - era * 400;\n    const doy = Math.floor((153 * (m > 2 ? m - 3 : m + 9) + 2) / 5) + d - 1;\n    return era * 146097 + yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy - 719468;\n  };\n  const fromDayNumber = (fn, n) => {\n    const z = n + 719468;\n    const era = Math.floor(z / 146097);\n    const doe = z - era * 146097;\n    const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);\n    const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));\n    const mp = Math.floor((5 * doy + 2) / 153);\n    const d = doy - Math.floor((153 * mp + 2) / 5) + 1;\n    const m = mp < 10 ? mp + 3 : mp - 9;\n    const y = yoe + era * 400 + (m <= 2 ? 1 : 0);\n    if (y < 0 || y > 9999) throw new RangeError(\"dates.\" + fn + \": the result is outside the years 0000 to 9999\");\n    return String(y).padStart(4, \"0\") + \"-\" + String(m).padStart(2, \"0\") + \"-\" + String(d).padStart(2, \"0\");\n  };\n  return Object.freeze({\n    /** Whether the value is a real calendar date written YYYY-MM-DD. */\n    isDate: (value) => parse(value) !== null,\n    /** Whole days from a to b: positive when b is later. */\n    daysBetween: (a, b) => dayNumber(\"daysBetween\", b) - dayNumber(\"daysBetween\", a),\n    /** The date n whole days after (or, negative, before) the given one. */\n    addDays: (date, n) => {\n      const start = dayNumber(\"addDays\", date);\n      if (!Number.isInteger(n)) throw new TypeError(\"dates.addDays: \" + show(n) + \" is not a whole number of days\");\n      return fromDayNumber(\"addDays\", start + n);\n    },\n    /** -1, 0 or 1 as a is before, the same as or after b. */\n    compare: (a, b) => Math.sign(dayNumber(\"compare\", a) - dayNumber(\"compare\", b)),\n    /** The ISO weekday: 1 for Monday to 7 for Sunday. */\n    weekday: (date) => ((((dayNumber(\"weekday\", date) % 7) + 7) % 7 + 3) % 7) + 1,\n  });\n})();\nconst input = __s.g_input;\nlet reservation = __s[\"v_reservation\"];\nconst notice = dates.daysBetween(input.today, reservation.date);\nreturn { \"v_reservation\": reservation, \"v_notice\": notice, \"c246\": ((notice < 0) ? \"then\" : \"else\") };\n}"
+        },
+        {
+         "node": "route",
+         "label": "L4 if #7",
+         "valuePath": "c246",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "code",
+            "label": "L4 return #8",
+            "code": "(__s) => {\nreturn { \"result\": ({ decision: \"past\", fee_cents: 0 }) };\n}"
+           }
+          },
+          "else": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L6 prepare #12",
+              "code": "(__s) => {\nlet reservation = __s[\"v_reservation\"];\nreturn { \"v_reservation\": reservation, \"a2_1\": ({ member_id: reservation.member_id }), \"a2_2\": ({ room_id: reservation.room_id }) };\n}"
+             },
+             {
+              "node": "parallel",
+              "label": "L6 Promise.all #13",
+              "branches": [
+               {
+                "node": "call",
+                "label": "L7 tools.get_policy #9",
+                "via": "tool",
+                "tool": "get_policy",
+                "args": {},
+                "out": "R_get_policy",
+                "as": "t2_0",
+                "deadline_s": 30
+               },
+               {
+                "node": "call",
+                "label": "L8 tools.get_member #10",
+                "via": "tool",
+                "tool": "get_member",
+                "args": {
+                 "member_id": "{a2_1.member_id}"
+                },
+                "out": "R_get_member",
+                "as": "t2_1",
+                "deadline_s": 30
+               },
+               {
+                "node": "call",
+                "label": "L9 tools.get_room #11",
+                "via": "tool",
+                "tool": "get_room",
+                "args": {
+                 "room_id": "{a2_2.room_id}"
+                },
+                "out": "R_get_room",
+                "as": "t2_2",
+                "deadline_s": 30
+               }
+              ]
+             },
+             {
+              "node": "code",
+              "label": "L11 prepare #15",
+              "code": "(__s) => {\nlet reservation = __s[\"v_reservation\"];\nconst [{ policy }, { member }, { room }] = [__s[\"t2_0\"], __s[\"t2_1\"], __s[\"t2_2\"]];\nreturn { \"v_reservation\": reservation, \"v_policy\": policy, \"v_member\": member, \"v_room\": room, \"a3\": ({ reservation_id: reservation.id }) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L11 tools.cancel_reservation #14",
+              "via": "tool",
+              "tool": "cancel_reservation",
+              "args": {
+               "reservation_id": "{a3.reservation_id}"
+              },
+              "out": "R_cancel_reservation",
+              "as": "t3",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L17 if #16",
+              "code": "(__s) => {\nlet reservation = __s[\"v_reservation\"];\nlet notice = __s[\"v_notice\"];\nlet policy = __s[\"v_policy\"];\nlet member = __s[\"v_member\"];\nlet room = __s[\"v_room\"];\nconst waived = policy.fee_waived_plans.includes(member.plan) || notice >= policy.free_cancel_days;\nconst pct = notice === 0 ? policy.same_day_fee_pct : policy.late_fee_pct;\nconst cost = (reservation.end_hour - reservation.start_hour) * room.hourly_rate_cents;\nconst fee = waived ? 0 : Math.floor((cost * pct) / 100);\nreturn { \"v_reservation\": reservation, \"v_notice\": notice, \"v_policy\": policy, \"v_member\": member, \"v_room\": room, \"v_waived\": waived, \"v_pct\": pct, \"v_cost\": cost, \"v_fee\": fee, \"c893\": ((fee > 0) ? \"then\" : \"else\") };\n}"
+             },
+             {
+              "node": "route",
+              "label": "L17 if #17",
+              "valuePath": "c893",
+              "branches": {
+               "then": {
+                "body": {
+                 "node": "chain",
+                 "steps": [
+                  {
+                   "node": "code",
+                   "label": "L18 prepare #19",
+                   "code": "(__s) => {\nlet reservation = __s[\"v_reservation\"];\nlet member = __s[\"v_member\"];\nlet fee = __s[\"v_fee\"];\nreturn { \"v_reservation\": reservation, \"v_member\": member, \"v_fee\": fee, \"a4\": ({ member_id: member.id, amount_cents: fee, kind: \"cancellation_fee\", reservation_id: reservation.id }) };\n}"
+                  },
+                  {
+                   "node": "call",
+                   "label": "L18 tools.add_charge #18",
+                   "via": "tool",
+                   "tool": "add_charge",
+                   "args": {
+                    "member_id": "{a4.member_id}",
+                    "amount_cents": "{a4.amount_cents}",
+                    "kind": "{a4.kind}",
+                    "reservation_id": "{a4.reservation_id}"
+                   },
+                   "out": "R_add_charge",
+                   "as": "t4",
+                   "deadline_s": 30
+                  }
+                 ]
+                }
+               },
+               "else": {
+                "body": {
+                 "node": "code",
+                 "label": "L17 nothing #20",
+                 "code": "(__s) => ({})"
+                }
+               }
+              }
+             },
+             {
+              "node": "code",
+              "label": "L20 return #21",
+              "code": "(__s) => {\nlet fee = __s[\"v_fee\"];\nreturn { \"result\": ({ decision: \"cancelled\", fee_cents: fee }) };\n}"
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

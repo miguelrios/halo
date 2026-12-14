@@ -1,0 +1,8 @@
+{
+ "arm": "RFT-1",
+ "about": "The JEV-3c Brier fit on RFT-1's bundle (recipe/rft1.py FIT_CFG): vj3_fit.json's loss weights and training settings, with the bundle whose retention rows are RFT-1's 342 one-turn rows and the JEV-3c bundle's 62 scripts.",
+ "rows": "recipe/qwen3.8-27b/rft1/stage2.rows.jsonl",
+ "rows_sha256": "babe9c059285ccf29ed3b8949d58727a22f24ad22ddf7decc069047ff6d2c8f0",
+ "loss_over": {"w_kl": 4.0, "w_rot": 0.25, "w_ret": 0.5, "allow_fixed_labels": true},
+ "train": {"learning_rate": 6e-05, "epochs": 2, "items_per_step": 16, "seed": 42}
+}

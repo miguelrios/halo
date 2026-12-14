@@ -1,0 +1,168 @@
+{
+ "addenda": [
+  {
+   "path": "<notes>/NOVEL-AMBIG-CHECK-RULE-ADD1.md",
+   "sha256": "bafc037a39d4a2feeb7137988eee3b62cb6ab21956650bfbd4a40924baedad33"
+  },
+  {
+   "path": "<notes>/NOVEL-AMBIG-CHECK-RULE-ADD1a.md",
+   "sha256": "9588ef882e5fadd6ddf986ad50ff3df8bb1013db412bafe4dc021df1999e6f0e"
+  },
+  {
+   "path": "<notes>/NOVEL-AMBIG-CHECK-RULE-ADD1b.md",
+   "sha256": "58ffedf858b7f15ae493ecf0a7dae4ad145f98f3c64fdb0d5b26314b7a0be041"
+  },
+  {
+   "path": "<notes>/NOVEL-AMBIG-CHECK-RULE-ADD1c.md",
+   "sha256": "9a7c3a769f221804107a7288bb9ba7a25fd0e19ba9b3fe1bdac00355c43d8bc0"
+  },
+  {
+   "path": "<notes>/NOVEL-AMBIG-CHECK-RULE-ADD1d.md",
+   "sha256": "113ca3ae1ab9b5450611f59995a38a3f61163e55daa517c174918d73af5a5f2d"
+  },
+  {
+   "path": "<notes>/NOVEL-AMBIG-CHECK-RULE-ADD1e.md",
+   "sha256": "fb9a245911da9863da6b3618bea0fe1e9f09edba5d59b6dad32cce7d8a0e9b11"
+  },
+  {
+   "path": "<notes>/NOVEL-AMBIG-CHECK-RULE-ADD1f.md",
+   "sha256": "b367dd33090dd7cbfc6fb0f597bd3db284a9d6a925279167c99e4fa9c3bac94b"
+  }
+ ],
+ "bars": {
+  "breadth_topics_min": 10,
+  "brier_clear_margin": 0.005,
+  "clear_accuracy_drop_max": 4,
+  "clear_flag_rise_max": 4,
+  "net_amb_min": 14,
+  "sign_p_lt": "1/100",
+  "topic_behind_kill": 2
+ },
+ "bars_from": {
+  "path": "<notes>/peer-push-2010n-1206.md",
+  "section": "3.6",
+  "sha256": "aeecbd5cc6dd4ff3d8ee342a9315ac52c4a903adf6a293d1d98b3b014fc82f84"
+ },
+ "config": "results/headroom/novel-ambig/read-config-2.json",
+ "conjuncts": {
+  "ambiguous_gain": {
+   "ba4_only": 57,
+   "cw_only": 5,
+   "net": 52,
+   "p": 1.5327628489353318e-12,
+   "p_exact": "7068621/4611686018427387904",
+   "pass": true
+  },
+  "breadth": {
+   "pass": true,
+   "per_topic_recall": [
+    [
+     4,
+     5
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     10,
+     9
+    ]
+   ],
+   "topics": 14,
+   "topics_ba4_ge_cw": 13,
+   "worst_behind": 1
+  },
+  "brier_clear": {
+   "ba4": 0.04774536417124391,
+   "cw": 0.03701943025566303,
+   "delta": 0.010725933915580882,
+   "pass": false
+  },
+  "brier_open": {
+   "ba4": 0.21059654131469555,
+   "cw": 0.7144707222301391,
+   "delta": -0.5038741809154436,
+   "pass": true
+  },
+  "clear_side": {
+   "accuracy_drop": 2,
+   "flag_rise": 1,
+   "flagged": {
+    "ba4": 1,
+    "cw": 0
+   },
+   "pass": true,
+   "right": {
+    "ba4": 121,
+    "cw": 123
+   }
+  }
+ },
+ "counts": {
+  "ambiguous": 140,
+  "clear": 126,
+  "items": 266,
+  "topics": 14
+ },
+ "failed": [
+  "brier_clear"
+ ],
+ "interpreter": "3.11.9",
+ "isolated": true,
+ "k": 14,
+ "kind": "novel-ambig-read",
+ "no_mass": {
+  "BA4": 0,
+  "CW": 0
+ },
+ "rule": {
+  "path": "<notes>/NOVEL-AMBIG-CHECK-RULE.md",
+  "sha256": "d6611fccc9201e6a75e90d32b8b6fa7f48cfc3cb216cd99c035294382c07e7d2"
+ },
+ "verdict": "DISCARD"
+}

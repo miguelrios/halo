@@ -1,0 +1,21 @@
+compile: PASS
+   compile_wraps: True | final scripts wrapped on 0 of 120, needs <= 2
+   compile_validity: True | first replies valid on 118 of 120, needs >= 116
+dev400_ss0: PASS
+   dev_not_worse: True | dev items better 6, worse 6, one-sided p 0.6128
+   dev_family_veto: True | t = 7: no family at worse - better >= t; per family better - worse: billing.expense_categorize +2, bookings.request_from_email -2, orders.late_delivery_credit +0, support.churn_risk +0
+curated_ss0: PASS
+   curated_net: True | items better 3, worse 5: net -2, needs >= -12
+gc: PASS
+   gencheck: True | no clear drop; instruction_following D +0.0200 (threshold 0.0369); knowledge D +0.0267 (threshold 0.0317); math D +0.0133 (threshold 0.0206); tool_use D +0.0133 (threshold 0.0244)
+   bfcl_irrelevance: True | BFCL irrelevance P 34/60 -> child 35/60, drop -0.0167, needs <= 0.10
+v3_ss0: PASS
+   v3_retention_net: True | v3 ss0 items worse 25, better 20: worse - better +5, VETO at >= v3 T 13
+   v3_retention_family: True | t = 8: no family at worse - better >= t; per family better - worse: billing.expense_categorize -1, bookings.request_from_email -4, support.churn_risk +0
+judge_probe: PASS
+   judge_retention: True | all 9 binding checks pass (read_r4's judge_kl report only)
+gold_probe: PASS
+   gold_probe: True | gold judged 14/15 (needs >= 14: baseline 15 minus 1), plumbing 5/5 (needs all); WARN: judged rows failed: bookings.request_from_email seed 1000001
+contamination: PASS
+   contamination: True | recipe/qwen3.8-27b/data/dose3/r4dose.json: r4dose r5bank_guard on the pinned bank, bound to the child's rows: 3 counts, all 0
+VERDICT KEEP

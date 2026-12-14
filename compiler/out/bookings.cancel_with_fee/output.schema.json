@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"decision": {"type": "string", "description": "Outcome", "enum": ["cancelled", "not_active", "past"]}, "fee_cents": {"type": "integer", "description": "Fee charged in cents, 0 if none"}}, "required": ["decision", "fee_cents"], "additionalProperties": false}

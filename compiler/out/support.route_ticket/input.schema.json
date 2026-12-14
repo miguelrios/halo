@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"ticket_id": {"type": "string", "description": "The new ticket"}}, "required": ["ticket_id"], "additionalProperties": false}

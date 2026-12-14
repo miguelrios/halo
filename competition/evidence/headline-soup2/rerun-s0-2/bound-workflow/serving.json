@@ -1,0 +1,25 @@
+{
+ "weights": "20261210-soup2-rft1-5fit-uniform-Qwen3.8-27B@sha256:eb147a9e00a1d4565f35ea64531920a8e0343d7ed3cc60634195f6077bea70fd",
+ "served_model_name": "Qwen/Qwen3.8-27B",
+ "dtype": "bfloat16",
+ "max_model_len": 32768,
+ "vllm_version": "0.32.0",
+ "chat_template_sha256": "ccd62a46e6118c63528730cd3e21a738c142ae390ac10566529f08d321ce7d86",
+ "sampling_defaults": {
+  "temperature": 1.0,
+  "top_k": 20,
+  "top_p": 0.95
+ },
+ "launch_args": {
+  "--default-chat-template-kwargs": {
+   "enable_thinking": false
+  },
+  "--enable-auto-tool-choice": true,
+  "--enable-prefix-caching": true,
+  "--logprobs-mode": "processed_logprobs",
+  "--max-num-seqs": "256",
+  "--reasoning-parser": "qwen3",
+  "--return-tokens-as-token-ids": true,
+  "--tool-call-parser": "qwen3_xml"
+ }
+}

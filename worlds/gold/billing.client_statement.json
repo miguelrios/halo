@@ -1,0 +1,224 @@
+{
+ "v": 2,
+ "name": "billing-client-statement",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "client_name": {
+     "type": "string",
+     "description": "Client company name"
+    },
+    "today": {
+     "type": "string",
+     "description": "Today's date, YYYY-MM-DD"
+    }
+   },
+   "required": [
+    "client_name",
+    "today"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "outstanding_cents": {
+     "type": "integer",
+     "description": "Total still owed on open invoices, in cents"
+    },
+    "overdue_count": {
+     "type": "integer",
+     "description": "Number of open invoices past their due date"
+    },
+    "oldest_overdue_invoice_id": {
+     "type": "string",
+     "description": "Id of the overdue open invoice with the earliest due date, or 'none'"
+    }
+   },
+   "required": [
+    "outstanding_cents",
+    "overdue_count",
+    "oldest_overdue_invoice_id"
+   ],
+   "additionalProperties": false
+  },
+  "R_find_client": {
+   "properties": {
+    "client": {
+     "properties": {
+      "contact": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "fee_waiver": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "terms_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "contact",
+      "email",
+      "fee_waiver",
+      "id",
+      "name",
+      "terms_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "client"
+   ],
+   "type": "object"
+  },
+  "R_list_invoices": {
+   "properties": {
+    "invoices": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "client_id": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "due_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "issued_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "client_id",
+       "description",
+       "due_on",
+       "id",
+       "issued_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "invoices"
+   ],
+   "type": "object"
+  },
+  "R_list_payments": {
+   "properties": {
+    "payments": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       },
+       "method": {
+        "type": "string"
+       },
+       "received_on": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "id",
+       "invoice_id",
+       "method",
+       "received_on"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "payments"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "find client",
+    "via": "tool",
+    "tool": "find_client",
+    "args": {
+     "name": "{client_name}"
+    },
+    "out": "R_find_client",
+    "as": "client",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read invoices",
+    "via": "tool",
+    "tool": "list_invoices",
+    "args": {
+     "client_id": "{client.client.id}"
+    },
+    "out": "R_list_invoices",
+    "as": "invoices",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read payments",
+    "via": "tool",
+    "tool": "list_payments",
+    "args": {
+     "client_id": "{client.client.id}"
+    },
+    "out": "R_list_payments",
+    "as": "payments",
+    "deadline_s": 10
+   },
+   {
+    "node": "code",
+    "label": "result",
+    "code": "s => {const balance = (s, inv) => inv.amount_cents - s.payments.payments.filter(p => p.invoice_id === inv.id).reduce((t, p) => t + p.amount_cents, 0); const open = s.invoices.invoices.filter(i => i.status === 'open'); const late = open.filter(i => i.due_on < s.today).sort((a, b) => (a.due_on < b.due_on ? -1 : a.due_on > b.due_on ? 1 : 0)); return { outstanding_cents: open.reduce((t, i) => t + balance(s, i), 0), overdue_count: late.length, oldest_overdue_invoice_id: late.length ? late[0].id : 'none' }; }",
+    "as": "result"
+   }
+  ]
+ }
+}

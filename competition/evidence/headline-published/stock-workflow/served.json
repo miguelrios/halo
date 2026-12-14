@@ -1,0 +1,34 @@
+{
+ "modal_image_id": "<modal image>",
+ "container": "<container>",
+ "rc": 0,
+ "work_commit": "aa6b8b4f19580b537120c04ae05e33a7c5185250",
+ "vllm_version": "0.32.0",
+ "weights": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+ "model": "stock",
+ "label": {
+  "want": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "served": [
+   "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+   "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+   "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+   "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+  ]
+ },
+ "score_sha256": "a209b927c24274db1215015c66a14c34ea00404502107bbc9f6a228ea35c75ee",
+ "unseen": [
+  [
+   199,
+   300
+  ],
+  [
+   194,
+   300
+  ],
+  [
+   209,
+   300
+  ]
+ ],
+ "problems": []
+}

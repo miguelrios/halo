@@ -1,0 +1,245 @@
+{
+ "kind": "transfer-gap-audit",
+ "auditor": "ba4-screener",
+ "audited": {
+  "commit": "89d51bb1571d21ff1db41c4a717bc8ffe297d04a",
+  "branch": "dose-reader/transfer-gap-score",
+  "record": "results/headroom/transfer-gap/score/score.json",
+  "record_sha256": "63ab1657dc8e8607d8c8b9a41922b1e35cf7aa9715038f7edda0df8cb1d01f1f",
+  "record_blob": "4cc8702477e0f9e61ad9324a47eddd607a397386"
+ },
+ "items": {
+  "1_chain": {
+   "result": "PASS",
+   "failed": [],
+   "checks": {
+    "claim_blob_fea01d9e": "3b0abc17104bf8c17d202aedf98080a685114f52",
+    "claim_carried_3f2f5ae1": "match",
+    "claim_unchanged_89d51bb1": "match",
+    "pin_claim_blob": "match",
+    "pin_3f2f5ae1_to_d2b24b8a_changed_keys": [
+     "inputs.outputs.BA4.sha256",
+     "inputs.outputs.CW.sha256",
+     "inputs.outputs.DOSE3.sha256",
+     "outputs_filled.checks",
+     "outputs_filled.from"
+    ],
+    "pin_fill_changed_only_outputs_sha256_and_fill_note": "match",
+    "pin_unchanged_d2b24b8a_to_89d51bb1": "match",
+    "scorer_blob_d6daa371_at_3f2f5ae1": "match",
+    "tests_blob_2c1d66e9_at_3f2f5ae1": "match",
+    "gate_blob_31e215cf_at_3f2f5ae1": "match",
+    "addendum3_sha256_587afdc4_at_3f2f5ae1": "match",
+    "scorer_blob_d6daa371_at_d2b24b8a": "match",
+    "tests_blob_2c1d66e9_at_d2b24b8a": "match",
+    "gate_blob_31e215cf_at_d2b24b8a": "match",
+    "addendum3_sha256_587afdc4_at_d2b24b8a": "match",
+    "scorer_blob_d6daa371_at_89d51bb1": "match",
+    "tests_blob_2c1d66e9_at_89d51bb1": "match",
+    "gate_blob_31e215cf_at_89d51bb1": "match",
+    "addendum3_sha256_587afdc4_at_89d51bb1": "match",
+    "pinned_sha256 score-config.json": "match",
+    "pinned_sha256 score-config-addendum-1.json": "match",
+    "pinned_sha256 score-config-addendum-2.json": "match",
+    "pinned_sha256 score-config-addendum-3.json": "match",
+    "record_config_sha256": "match",
+    "items_sha256_09d10781": "match",
+    "items_blob_equals_e624c872": "match",
+    "manifest_sha256_pin": "match",
+    "items_sha256_68876a5a_claim_pin_record": "match",
+    "items_sha256_68876a5a_in_manifest": "match",
+    "BA4_output_blob_equals_launcher_dcc71401": "match",
+    "BA4_record_blob_equals_launcher_dcc71401": "match",
+    "BA4_output_sha256_equals_record_probe_sha256": "match",
+    "BA4_output_sha256_equals_pin": "match",
+    "BA4_serving_weights_equals_claim_run_0": "match",
+    "BA4_record_items_sha256_09d10781": "match",
+    "BA4_probe_rc_0": "match",
+    "DOSE3_output_blob_equals_launcher_4c027388": "match",
+    "DOSE3_record_blob_equals_launcher_4c027388": "match",
+    "DOSE3_output_sha256_equals_record_probe_sha256": "match",
+    "DOSE3_output_sha256_equals_pin": "match",
+    "DOSE3_serving_weights_equals_claim_run_1": "match",
+    "DOSE3_record_items_sha256_09d10781": "match",
+    "DOSE3_probe_rc_0": "match",
+    "CW_output_blob_equals_launcher_8567e981": "match",
+    "CW_record_blob_equals_launcher_8567e981": "match",
+    "CW_output_sha256_equals_record_probe_sha256": "match",
+    "CW_output_sha256_equals_pin": "match",
+    "CW_serving_weights_equals_claim_run_2": "match",
+    "CW_record_items_sha256_09d10781": "match",
+    "CW_probe_rc_0": "match"
+   }
+  },
+  "2_siblings_qstar": {
+   "result": "PASS",
+   "build_counts_recomputed": {
+    "items": 605,
+    "multi_draw": 22,
+    "drawn_texts": 649,
+    "sibling_batches": 512,
+    "sibling_texts": 2422
+   },
+   "build_counts_expected": {
+    "items": 605,
+    "multi_draw": 22,
+    "drawn_texts": 649,
+    "sibling_batches": 512,
+    "sibling_texts": 2422
+   },
+   "build_counts_in_record": {
+    "drawn_texts": 649,
+    "items": 605,
+    "multi_draw": 22,
+    "sibling_batches": 512,
+    "sibling_texts": 2422
+   },
+   "banks_sha256_equal_pin_at_973c3bb6": true,
+   "W0_siblings": "0/450",
+   "WS_siblings": "150/150",
+   "W0_texts_drawn_by_BA4": 0,
+   "Qstar_keys": 18,
+   "Qstar_W1_ambiguous": 92,
+   "off_Qstar_keys": 17,
+   "off_Qstar_W1_ambiguous": 86,
+   "off_Qstar_per_key": {
+    "claims.fault": 6,
+    "claims.hardship": 6,
+    "claims.intent": 3,
+    "fleet.complaint": 6,
+    "fleet.reason": 6,
+    "grants.nature": 3,
+    "grants.reference": 5,
+    "grants.report": 6,
+    "library.pickup": 5,
+    "library.request": 5,
+    "library.residency": 4,
+    "rentals.claim": 5,
+    "rentals.condition": 6,
+    "rentals.issue": 6,
+    "repairs.answer": 5,
+    "repairs.handover": 4,
+    "repairs.reply": 5
+   },
+   "W0_only_keys": {
+    "support.team": 3
+   },
+   "equals_record": {
+    "Qstar_keys": true,
+    "off_keys": true,
+    "w0_only": true,
+    "w1_on": true,
+    "w1_off": true
+   }
+  },
+  "3_ba4_recompute": {
+   "result": "PASS",
+   "writer_gap_on_Qstar": {
+    "gap": 0.25943218310831717,
+    "lower": 0.16172711361741166,
+    "upper": 0.35294637558060443,
+    "w0_rate_reweighted": 0.9224756613691867,
+    "w1_rate": 0.6630434782608695,
+    "w1_solved_on_Qstar": 61,
+    "label": "CONFIRMED",
+    "record": {
+     "gap": 0.25943218310831717,
+     "lower": 0.16172711361741185,
+     "upper": 0.3529463755806046,
+     "w0_rate_reweighted": 0.9224756613691868,
+     "w1_rate": 0.6630434782608695,
+     "label": "CONFIRMED"
+    },
+    "abs_diff": {
+     "gap": 0.0,
+     "lower": 1.942890293094024e-16,
+     "upper": 1.6653345369377348e-16
+    },
+    "options_key_mismatch_items": 0
+   },
+   "writer_gap_ok": true,
+   "matched_full_W1": {
+    "w0_gate_clear_flag_rate": "1/50",
+    "k_W1": 6,
+    "T_W1": 122,
+    "G_W1": 126,
+    "drop": "223/1068",
+    "reading": "mixed",
+    "record": {
+     "w0_gate_clear_flag_rate": "1/50",
+     "k_W1": 6,
+     "T_W1": 122,
+     "G_W1": 126,
+     "drop": "223/1068",
+     "reading": "mixed"
+    }
+   },
+   "matched_ok": true,
+   "question_gap": {
+    "gap": -0.09277047522750259,
+    "lower": -0.2331374807987711,
+    "upper": 0.05538206028343854,
+    "record": {
+     "gap": -0.09277047522750252,
+     "lower": -0.2331374807987711,
+     "upper": 0.05538206028343868
+    },
+    "in_label": "no: scorer d6daa371 writer_label(gap, lo, n_items, n_keys) and label(gap, lo) take only WRITER-GAP's point, lower bound and the Q* floor; question_gap() output goes to _split_reads, never to a label",
+    "label_field_present": false
+   },
+   "question_gap_ok": true,
+   "method": "own gate (argmax unclear, first option in criteria order on a tie, OR clipped confidence < 0.5), own reweighting by W1 counts, own paired cluster bootstrap over sorted Q* (default_rng(0), 2000, |Q*| indices per resample), numpy linear percentiles 2.5/97.5 on floats; matched T with tau = the (k+1)-th largest clear p(unclear), strict >"
+  },
+  "4_report_only_isolation": {
+   "result": "PASS",
+   "decision": {
+    "WORDING_GAP_report_quality": "FALSIFIED",
+    "WRITER_GAP": "CONFIRMED",
+    "conclusion": "CONFIRMED",
+    "decides": "BA4",
+    "report_only": [
+     "DOSE3",
+     "CW",
+     "WORDING_GAP",
+     "cells",
+     "matched",
+     "partitions_identical",
+     "reproducibility",
+     "WS",
+     "sibling_minus_W0",
+     "pair_join_W0",
+     "pair_join_WS",
+     "QUESTION_GAP",
+     "cells_W1_split",
+     "matched_W1_split",
+     "qstar",
+     "delta_sweep"
+    ]
+   },
+   "code": "scorer d6daa371: decision.WRITER_GAP = model_read(BA4)['WRITER_GAP']['label'] (writer_label: Q* floor then section-2 label on WRITER-GAP's point and lower bound); decision.conclusion = conclusion(writer, wording), which returns the writer label except 'hint; needs a larger dev set' when writer == FALSIFIED and wording == CONFIRMED (coordinator ruling 4, pinned). DOSE3, CW, cells, matched, QUESTION_GAP, splits, sibling, pair join, delta_sweep and reproducibility are computed beside it and never passed to label() or conclusion(). The reproducibility check can stop the run (rc 4 SECTION1_MISMATCH, pinned rc4_policy) but cannot change a label.",
+   "wording_gap_path": "WORDING-GAP (report-quality) reaches the conclusion only through ruling 4's pinned FALSIFIED+CONFIRMED case; here WRITER is CONFIRMED, so that path did not fire",
+   "conclusion_equals_writer_label": true,
+   "decides": "BA4"
+  },
+  "5_byte_equal_rerun": {
+   "result": "PASS",
+   "where": "clean detached checkout of 89d51bb1 under <scratch>/ba4-screener",
+   "argv": "PYTHONPATH=modal_launch python3.11 -B modal_launch/transfer_gap_score.py --config results/headroom/transfer-gap/score/score-config-addendum-3.json --pin results/headroom/transfer-gap/score/score-pin.json --json <new path>",
+   "rc": 0,
+   "sha256_committed": "63ab1657dc8e8607d8c8b9a41922b1e35cf7aa9715038f7edda0df8cb1d01f1f",
+   "sha256_rerun": "63ab1657dc8e8607d8c8b9a41922b1e35cf7aa9715038f7edda0df8cb1d01f1f",
+   "cmp": "byte-equal, whole file",
+   "tests": "modal_launch/test_transfer_gap_score.py at 89d51bb1: 79 passed"
+  }
+ },
+ "interpreter": "python3.11 (Python 3.11.9, numpy 2.4.2)",
+ "verdict": "PASS",
+ "finding": "AGREE: WRITER-GAP CONFIRMED for BA4 on Q* (18 keys, 92 W1 ambiguous): gap 0.2594 (W0 reweighted 0.9225 minus W1 61/92 = 0.6630), 95% CI [0.1617, 0.3529], LB > 0 and gap >= 0.10. Conclusion CONFIRMED. Report-only: matched T_W1/G_W1 122/126 at k 6, drop 223/1068, reading mixed; QUESTION-GAP -0.0928 [-0.2331, 0.0554], outside the label.",
+ "disclosures": [
+  "Recompute code is the auditor's own (tgap_recount.py, audit_tg.py, committed here); it shares no code with the scorer. The byte-equal re-run uses the scorer's code by design.",
+  "WORDING-GAP is in the record's report_only list, yet conclusion() reads its label in one pinned case (ruling 4: WRITER FALSIFIED and WORDING CONFIRMED gives 'hint; needs a larger dev set'). That path did not fire here (WRITER CONFIRMED). Item 4 passes on that reading.",
+  "The reproducibility lines (previous e519506b/283010e2 vs design figures) can stop the run with rc 4 under the pinned rc4_policy; they cannot change a label. The run was rc 0.",
+  "Item 1 prints match/no-match only for hashes and serving; values of the outputs were read only through the recompute in item 3.",
+  "Interpreter: pyenv 3.11.9, numpy 2.4.2 (the scorer's pinned versions)."
+ ]
+}

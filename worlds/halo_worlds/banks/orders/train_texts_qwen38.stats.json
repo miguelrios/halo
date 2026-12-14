@@ -1,0 +1,86 @@
+{
+ "orders.complaint|damaged": {
+  "blind": {
+   "damaged": 65,
+   "other": 1
+  },
+  "kept": 60,
+  "rounds": 8,
+  "shared_with_judged": 3,
+  "written": 66
+ },
+ "orders.complaint|late_delivery": {
+  "blind": {
+   "late_delivery": 63,
+   "other": 3
+  },
+  "kept": 60,
+  "rounds": 8,
+  "written": 66
+ },
+ "orders.complaint|other": {
+  "blind": {
+   "damaged": 1,
+   "late_delivery": 1,
+   "other": 65
+  },
+  "kept": 60,
+  "rounds": 8,
+  "written": 67
+ },
+ "orders.complaint|unclear": {
+  "blind": {
+   "damaged": 16,
+   "late_delivery": 14,
+   "other": 15,
+   "unclear": 63,
+   "wrong_item": 30
+  },
+  "kept": 60,
+  "rounds": 8,
+  "written": 138
+ },
+ "orders.complaint|wrong_item": {
+  "blind": {
+   "wrong_item": 66
+  },
+  "kept": 60,
+  "rounds": 8,
+  "written": 66
+ },
+ "orders.policy_defect|no": {
+  "blind": {
+   "no": 60
+  },
+  "kept": 60,
+  "rounds": 8,
+  "written": 60
+ },
+ "orders.policy_defect|yes": {
+  "blind": {
+   "no": 1,
+   "yes": 65
+  },
+  "kept": 60,
+  "rounds": 8,
+  "shared_with_judged": 1,
+  "written": 66
+ },
+ "orders.policy_line|other": {
+  "blind": {
+   "other": 60
+  },
+  "kept": 60,
+  "rounds": 8,
+  "written": 60
+ },
+ "orders.policy_rule|complete": {
+  "blind": {
+   "complete": 96
+  },
+  "kept": 60,
+  "rounds": 8,
+  "shared_with_judged": 19,
+  "written": 96
+ }
+}

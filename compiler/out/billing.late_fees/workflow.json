@@ -1,0 +1,481 @@
+{
+ "v": 2,
+ "name": "billing.late_fees",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "client_id": {
+     "type": "string",
+     "description": "Client id"
+    },
+    "today": {
+     "type": "string",
+     "description": "Today's date, YYYY-MM-DD"
+    }
+   },
+   "required": [
+    "client_id",
+    "today"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "fee_count": {
+     "type": "integer",
+     "description": "Number of late fees added now"
+    },
+    "total_fee_cents": {
+     "type": "integer",
+     "description": "Sum of the late fees added now, in cents"
+    }
+   },
+   "required": [
+    "fee_count",
+    "total_fee_cents"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_client": {
+   "properties": {
+    "client": {
+     "properties": {
+      "contact": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "fee_waiver": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "terms_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "contact",
+      "email",
+      "fee_waiver",
+      "id",
+      "name",
+      "terms_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "client"
+   ],
+   "type": "object"
+  },
+  "R_get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "duplicate_window_days": {
+       "type": "integer"
+      },
+      "expense_limits_cents": {
+       "properties": {
+        "meals": {
+         "type": "integer"
+        },
+        "office": {
+         "type": "integer"
+        },
+        "other": {
+         "type": "integer"
+        },
+        "software": {
+         "type": "integer"
+        },
+        "travel": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "meals",
+        "office",
+        "other",
+        "software",
+        "travel"
+       ],
+       "type": "object"
+      },
+      "extension_days": {
+       "type": "integer"
+      },
+      "grace_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "late_fee_cap_cents": {
+       "type": "integer"
+      },
+      "late_fee_pct": {
+       "type": "integer"
+      },
+      "max_claim_age_days": {
+       "type": "integer"
+      },
+      "receipt_required_over_cents": {
+       "type": "integer"
+      },
+      "reminder_gap_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "duplicate_window_days",
+      "expense_limits_cents",
+      "extension_days",
+      "grace_days",
+      "id",
+      "late_fee_cap_cents",
+      "late_fee_pct",
+      "max_claim_age_days",
+      "receipt_required_over_cents",
+      "reminder_gap_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "R_list_invoices": {
+   "properties": {
+    "invoices": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "client_id": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "due_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "issued_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "client_id",
+       "description",
+       "due_on",
+       "id",
+       "issued_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "invoices"
+   ],
+   "type": "object"
+  },
+  "R_list_payments": {
+   "properties": {
+    "payments": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       },
+       "method": {
+        "type": "string"
+       },
+       "received_on": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "id",
+       "invoice_id",
+       "method",
+       "received_on"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "payments"
+   ],
+   "type": "object"
+  },
+  "R_list_fees": {
+   "properties": {
+    "fees": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       },
+       "period": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "created_on",
+       "id",
+       "invoice_id",
+       "period"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "fees"
+   ],
+   "type": "object"
+  },
+  "R_add_late_fee": {
+   "properties": {
+    "fee": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "invoice_id": {
+       "type": "string"
+      },
+      "period": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "id",
+      "invoice_id",
+      "period"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "fee"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #2",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1\": ({ client_id: input.client_id }) };\n}"
+   },
+   {
+    "node": "call",
+    "label": "L1 tools.get_client #1",
+    "via": "tool",
+    "tool": "get_client",
+    "args": {
+     "client_id": "{a1.client_id}"
+    },
+    "out": "R_get_client",
+    "as": "t1",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "L2 if #3",
+    "code": "(__s) => {\nconst { client } = __s[\"t1\"];\nreturn { \"v_client\": client, \"c75\": ((client.fee_waiver) ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L2 if #4",
+    "valuePath": "c75",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "code",
+       "label": "L2 return #5",
+       "code": "(__s) => {\nreturn { \"result\": ({ fee_count: 0, total_fee_cents: 0 }) };\n}"
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L4 prepare #10",
+         "code": "(__s) => {\nlet client = __s[\"v_client\"];\nreturn { \"v_client\": client, \"a2_1\": ({ client_id: client.id }), \"a2_2\": ({ client_id: client.id }), \"a2_3\": ({ client_id: client.id }) };\n}"
+        },
+        {
+         "node": "parallel",
+         "label": "L4 Promise.all #11",
+         "branches": [
+          {
+           "node": "call",
+           "label": "L5 tools.get_policy #6",
+           "via": "tool",
+           "tool": "get_policy",
+           "args": {},
+           "out": "R_get_policy",
+           "as": "t2_0",
+           "deadline_s": 30
+          },
+          {
+           "node": "call",
+           "label": "L6 tools.list_invoices #7",
+           "via": "tool",
+           "tool": "list_invoices",
+           "args": {
+            "client_id": "{a2_1.client_id}"
+           },
+           "out": "R_list_invoices",
+           "as": "t2_1",
+           "deadline_s": 30
+          },
+          {
+           "node": "call",
+           "label": "L7 tools.list_payments #8",
+           "via": "tool",
+           "tool": "list_payments",
+           "args": {
+            "client_id": "{a2_2.client_id}"
+           },
+           "out": "R_list_payments",
+           "as": "t2_2",
+           "deadline_s": 30
+          },
+          {
+           "node": "call",
+           "label": "L8 tools.list_fees #9",
+           "via": "tool",
+           "tool": "list_fees",
+           "args": {
+            "client_id": "{a2_3.client_id}"
+           },
+           "out": "R_list_fees",
+           "as": "t2_3",
+           "deadline_s": 30
+          }
+         ]
+        },
+        {
+         "node": "code",
+         "label": "L22 for...of items #12",
+         "code": "(__s) => {\nconst dates = (() => {\n  \"use strict\";\n  const DATE = /^(\\d{4})-(\\d{2})-(\\d{2})$/;\n  const leap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;\n  const monthDays = (y, m) => [31, leap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];\n  const parse = (value) => {\n    const match = typeof value === \"string\" ? DATE.exec(value) : null;\n    if (!match) return null;\n    const y = Number(match[1]), m = Number(match[2]), d = Number(match[3]);\n    return m >= 1 && m <= 12 && d >= 1 && d <= monthDays(y, m) ? [y, m, d] : null;\n  };\n  const show = (value) => (value === undefined ? \"undefined\" : JSON.stringify(value));\n  // Days since 1970-01-01 in the proleptic Gregorian calendar (H. Hinnant's days_from_civil), integers only.\n  const dayNumber = (fn, value) => {\n    const parts = parse(value);\n    if (!parts) throw new TypeError(\"dates.\" + fn + \": \" + show(value) + \" is not a YYYY-MM-DD calendar date\");\n    const [y, m, d] = parts;\n    const yy = m <= 2 ? y - 1 : y;\n    const era = Math.floor(yy / 400);\n    const yoe = yy - era * 400;\n    const doy = Math.floor((153 * (m > 2 ? m - 3 : m + 9) + 2) / 5) + d - 1;\n    return era * 146097 + yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy - 719468;\n  };\n  const fromDayNumber = (fn, n) => {\n    const z = n + 719468;\n    const era = Math.floor(z / 146097);\n    const doe = z - era * 146097;\n    const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);\n    const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));\n    const mp = Math.floor((5 * doy + 2) / 153);\n    const d = doy - Math.floor((153 * mp + 2) / 5) + 1;\n    const m = mp < 10 ? mp + 3 : mp - 9;\n    const y = yoe + era * 400 + (m <= 2 ? 1 : 0);\n    if (y < 0 || y > 9999) throw new RangeError(\"dates.\" + fn + \": the result is outside the years 0000 to 9999\");\n    return String(y).padStart(4, \"0\") + \"-\" + String(m).padStart(2, \"0\") + \"-\" + String(d).padStart(2, \"0\");\n  };\n  return Object.freeze({\n    /** Whether the value is a real calendar date written YYYY-MM-DD. */\n    isDate: (value) => parse(value) !== null,\n    /** Whole days from a to b: positive when b is later. */\n    daysBetween: (a, b) => dayNumber(\"daysBetween\", b) - dayNumber(\"daysBetween\", a),\n    /** The date n whole days after (or, negative, before) the given one. */\n    addDays: (date, n) => {\n      const start = dayNumber(\"addDays\", date);\n      if (!Number.isInteger(n)) throw new TypeError(\"dates.addDays: \" + show(n) + \" is not a whole number of days\");\n      return fromDayNumber(\"addDays\", start + n);\n    },\n    /** -1, 0 or 1 as a is before, the same as or after b. */\n    compare: (a, b) => Math.sign(dayNumber(\"compare\", a) - dayNumber(\"compare\", b)),\n    /** The ISO weekday: 1 for Monday to 7 for Sunday. */\n    weekday: (date) => ((((dayNumber(\"weekday\", date) % 7) + 7) % 7 + 3) % 7) + 1,\n  });\n})();\nconst input = __s.g_input;\nconst [{ policy }, { invoices }, { payments }, { fees }] = [__s[\"t2_0\"], __s[\"t2_1\"], __s[\"t2_2\"], __s[\"t2_3\"]];\nconst sumFor = (rows, invoiceId) => rows.filter((r) => r.invoice_id === invoiceId).reduce((n, r) => n + r.amount_cents, 0);\nconst charges = invoices\n  .filter((inv) => inv.status === \"open\")\n  .map((inv) => {\n    const periods = Math.floor(dates.daysBetween(inv.due_on, input.today) / 30);\n    const balance = inv.amount_cents - sumFor(payments, inv.id);\n    const owed = Math.min(policy.late_fee_cap_cents, Math.floor((balance * policy.late_fee_pct * periods) / 100));\n    return { invoice_id: inv.id, amount_cents: owed - sumFor(fees, inv.id), period: periods };\n  })\n  .filter((c) => c.period >= 1 && c.amount_cents > 0);\nreturn { \"v_policy\": policy, \"v_invoices\": invoices, \"v_payments\": payments, \"v_fees\": fees, \"v_charges\": charges, \"fi1021\": (Array.from(charges)) };\n}"
+        },
+        {
+         "node": "map",
+         "label": "L22 for...of #16",
+         "itemsPath": "fi1021",
+         "as": "fm1021",
+         "resultPath": "fr1021",
+         "maxConcurrency": 1,
+         "body": {
+          "node": "chain",
+          "steps": [
+           {
+            "node": "code",
+            "label": "L23 prepare #14",
+            "code": "(__s) => {\nconst c = __s.item;\nreturn { \"v_c\": c, \"a3\": ({ invoice_id: c.invoice_id, amount_cents: c.amount_cents, period: c.period }) };\n}"
+           },
+           {
+            "node": "call",
+            "label": "L23 tools.add_late_fee #13",
+            "via": "tool",
+            "tool": "add_late_fee",
+            "args": {
+             "invoice_id": "{a3.invoice_id}",
+             "amount_cents": "{a3.amount_cents}",
+             "period": "{a3.period}"
+            },
+            "out": "R_add_late_fee",
+            "as": "t3",
+            "deadline_s": 30
+           },
+           {
+            "node": "code",
+            "label": "L22 for...of item result #15",
+            "code": "(__s) => ({ \"fr1021\": {  } })"
+           }
+          ]
+         }
+        },
+        {
+         "node": "code",
+         "label": "L25 return #17",
+         "code": "(__s) => {\nlet charges = __s[\"v_charges\"];\nreturn { \"result\": ({ fee_count: charges.length, total_fee_cents: charges.reduce((n, c) => n + c.amount_cents, 0) }) };\n}"
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

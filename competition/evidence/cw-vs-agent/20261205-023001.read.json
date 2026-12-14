@@ -1,0 +1,703 @@
+{
+ "rule_sha256": "d0908a749eb4ef164d40319c46b3ecf4bbf2217d4f670501fed209ad8f80bb3b",
+ "conf_sha256": "75bd17c7289381470db6d4d8191a5f4eb87e03b27df510dbbd401f803a8ae799",
+ "run_status": "complete",
+ "k": 4,
+ "runs": [
+  1,
+  4
+ ],
+ "dropped": [],
+ "serving": {
+  "block_order": [
+   "p",
+   "cw"
+  ],
+  "vllm_start_s": {
+   "p": 255.1,
+   "cw": 215.1
+  },
+  "containers": {
+   "p": "ta-01M920KEDYEAK2Q7ZQBJYFGZ2R",
+   "cw": "ta-01M920KEDYEAK2Q7ZQBJYFGZ2R"
+  },
+  "pace_ratio": 1.0024
+ },
+ "reads": {
+  "c1": {
+   "pooled": {
+    "paired_items": 40,
+    "arms": {
+     "stock_agent": {
+      "items": 40,
+      "executions": 160,
+      "passed": 100,
+      "pass_rate": 0.625,
+      "failed": 60,
+      "bad_writes": 45,
+      "bad_write_rate_failed": 0.75,
+      "bad_write_rate_all": 0.28125,
+      "calls_k": 777.0,
+      "tokens_k": 2879579.0,
+      "req": {
+       "item_wall_p50_s": 21.308235234000108,
+       "item_wall_p90_s": 38.23009102900005,
+       "wall_total_s": 1015.2568204959996,
+       "per_resolved_p50_s": 8.57276336566673,
+       "per_resolved_p90_s": 28.490574724000112,
+       "per_resolved_pooled_s": 10.152568204959996
+      },
+      "e2e": {
+       "item_wall_p50_s": 21.3379,
+       "item_wall_p90_s": 38.2459,
+       "wall_total_s": 1016.5187000000001,
+       "per_resolved_p50_s": 8.58415,
+       "per_resolved_p90_s": 28.546,
+       "per_resolved_pooled_s": 10.165187000000001
+      },
+      "calls_per_resolved": 7.77,
+      "tokens_per_resolved": 28795.79
+     },
+     "stock_wf": {
+      "items": 40,
+      "executions": 160,
+      "passed": 111,
+      "pass_rate": 0.69375,
+      "failed": 49,
+      "bad_writes": 17,
+      "bad_write_rate_failed": 0.3469387755102041,
+      "bad_write_rate_all": 0.10625,
+      "calls_k": 189.0,
+      "tokens_k": 223326.0,
+      "req": {
+       "item_wall_p50_s": 16.11251796849998,
+       "item_wall_p90_s": 27.20318139899999,
+       "wall_total_s": 737.1100130399998,
+       "per_resolved_p50_s": 5.620820947208323,
+       "per_resolved_p90_s": "inf",
+       "per_resolved_pooled_s": 6.640630748108106
+      },
+      "e2e": {
+       "item_wall_p50_s": 16.436349999999997,
+       "item_wall_p90_s": 28.3851,
+       "wall_total_s": 752.8951000000001,
+       "per_resolved_p50_s": 5.836983333333333,
+       "per_resolved_p90_s": "inf",
+       "per_resolved_pooled_s": 6.782838738738739
+      },
+      "calls_per_resolved": 1.7027027027027026,
+      "tokens_per_resolved": 2011.945945945946
+     },
+     "cw_wf": {
+      "items": 40,
+      "executions": 160,
+      "passed": 134,
+      "pass_rate": 0.8375,
+      "failed": 26,
+      "bad_writes": 19,
+      "bad_write_rate_failed": 0.7307692307692307,
+      "bad_write_rate_all": 0.11875,
+      "calls_k": 188.0,
+      "tokens_k": 185492.0,
+      "req": {
+       "item_wall_p50_s": 13.932924295499978,
+       "item_wall_p90_s": 24.612853188000024,
+       "wall_total_s": 615.4656763699998,
+       "per_resolved_p50_s": 3.9710835625000067,
+       "per_resolved_p90_s": 8.300892966999998,
+       "per_resolved_pooled_s": 4.593027435597013
+      },
+      "e2e": {
+       "item_wall_p50_s": 14.2402,
+       "item_wall_p90_s": 24.8978,
+       "wall_total_s": 633.2322000000001,
+       "per_resolved_p50_s": 4.0847999999999995,
+       "per_resolved_p90_s": 8.394866666666667,
+       "per_resolved_pooled_s": 4.725613432835822
+      },
+      "calls_per_resolved": 1.4029850746268657,
+      "tokens_per_resolved": 1384.2686567164178
+     }
+    },
+    "overlap_max": {
+     "stock_agent-dev-c1": 1,
+     "stock_agent-comp-c1": 1,
+     "stock_wf-dev-c1": 1,
+     "stock_wf-comp-c1": 1,
+     "cw_wf-dev-c1": 1,
+     "cw_wf-comp-c1": 1
+    },
+    "speedup": {
+     "e2e": 2.101485996866432,
+     "req": 2.158797021201368
+    },
+    "same_mode_pp": 14.38,
+    "verdict": "PURSUE",
+    "why": [
+     "S end to end 2.10, S request 2.16",
+     "same mode cw_wf - stock_wf +14.4 pp"
+    ]
+   },
+   "dev": {
+    "paired_items": 20,
+    "arms": {
+     "stock_agent": {
+      "items": 20,
+      "executions": 80,
+      "passed": 55,
+      "pass_rate": 0.6875,
+      "failed": 25,
+      "bad_writes": 21,
+      "bad_write_rate_failed": 0.84,
+      "bad_write_rate_all": 0.2625,
+      "calls_k": 390.0,
+      "tokens_k": 1290300.0,
+      "req": {
+       "item_wall_p50_s": 21.30503280550009,
+       "item_wall_p90_s": 38.23009102900005,
+       "wall_total_s": 558.204511004999,
+       "per_resolved_p50_s": 7.101677601833364,
+       "per_resolved_p90_s": 38.23009102900005,
+       "per_resolved_pooled_s": 10.149172927363617
+      },
+      "e2e": {
+       "item_wall_p50_s": 21.3169,
+       "item_wall_p90_s": 38.2459,
+       "wall_total_s": 558.4609999999999,
+       "per_resolved_p50_s": 7.1056333333333335,
+       "per_resolved_p90_s": 38.2459,
+       "per_resolved_pooled_s": 10.153836363636362
+      },
+      "calls_per_resolved": 7.090909090909091,
+      "tokens_per_resolved": 23460.0
+     },
+     "stock_wf": {
+      "items": 20,
+      "executions": 80,
+      "passed": 59,
+      "pass_rate": 0.7375,
+      "failed": 21,
+      "bad_writes": 8,
+      "bad_write_rate_failed": 0.38095238095238093,
+      "bad_write_rate_all": 0.1,
+      "calls_k": 98.0,
+      "tokens_k": 101932.0,
+      "req": {
+       "item_wall_p50_s": 16.834793021000014,
+       "item_wall_p90_s": 27.20318139899999,
+       "wall_total_s": 376.1454438839997,
+       "per_resolved_p50_s": 5.591535653375004,
+       "per_resolved_p90_s": 24.971300388999907,
+       "per_resolved_pooled_s": 6.375346506508469
+      },
+      "e2e": {
+       "item_wall_p50_s": 17.130200000000002,
+       "item_wall_p90_s": 28.3851,
+       "wall_total_s": 385.54749999999996,
+       "per_resolved_p50_s": 5.7939,
+       "per_resolved_p90_s": 26.1522,
+       "per_resolved_pooled_s": 6.534703389830508
+      },
+      "calls_per_resolved": 1.6610169491525424,
+      "tokens_per_resolved": 1727.6610169491526
+     },
+     "cw_wf": {
+      "items": 20,
+      "executions": 80,
+      "passed": 69,
+      "pass_rate": 0.8625,
+      "failed": 11,
+      "bad_writes": 6,
+      "bad_write_rate_failed": 0.5454545454545454,
+      "bad_write_rate_all": 0.075,
+      "calls_k": 88.0,
+      "tokens_k": 92536.0,
+      "req": {
+       "item_wall_p50_s": 14.531376871500004,
+       "item_wall_p90_s": 25.086446274000004,
+       "wall_total_s": 354.57504063700003,
+       "per_resolved_p50_s": 4.669810558000002,
+       "per_resolved_p90_s": 9.511964518000001,
+       "per_resolved_pooled_s": 5.1387687048840585
+      },
+      "e2e": {
+       "item_wall_p50_s": 14.812899999999999,
+       "item_wall_p90_s": 26.2597,
+       "wall_total_s": 364.7764,
+       "per_resolved_p50_s": 4.764566666666667,
+       "per_resolved_p90_s": 10.1501,
+       "per_resolved_pooled_s": 5.286614492753624
+      },
+      "calls_per_resolved": 1.2753623188405796,
+      "tokens_per_resolved": 1341.1014492753623
+     }
+    },
+    "overlap_max": {
+     "stock_agent-dev-c1": 1,
+     "stock_wf-dev-c1": 1,
+     "cw_wf-dev-c1": 1
+    },
+    "speedup": {
+     "e2e": 1.4913493357213317,
+     "req": 1.5207635328305242
+    },
+    "same_mode_pp": 12.5,
+    "verdict": "DISCARD_SPEED",
+    "why": [
+     "S end to end 1.49, S request 1.52",
+     "same mode cw_wf - stock_wf +12.5 pp"
+    ]
+   },
+   "comp": {
+    "paired_items": 20,
+    "arms": {
+     "stock_agent": {
+      "items": 20,
+      "executions": 80,
+      "passed": 45,
+      "pass_rate": 0.5625,
+      "failed": 35,
+      "bad_writes": 24,
+      "bad_write_rate_failed": 0.6857142857142857,
+      "bad_write_rate_all": 0.3,
+      "calls_k": 387.0,
+      "tokens_k": 1589279.0,
+      "req": {
+       "item_wall_p50_s": 21.878816045999997,
+       "item_wall_p90_s": 34.64554885699988,
+       "wall_total_s": 457.0523094910005,
+       "per_resolved_p50_s": 10.826754006000016,
+       "per_resolved_p90_s": 23.063056662000122,
+       "per_resolved_pooled_s": 10.1567179886889
+      },
+      "e2e": {
+       "item_wall_p50_s": 21.93705,
+       "item_wall_p90_s": 34.6994,
+       "wall_total_s": 458.05769999999995,
+       "per_resolved_p50_s": 10.8498,
+       "per_resolved_p90_s": 23.1097,
+       "per_resolved_pooled_s": 10.17906
+      },
+      "calls_per_resolved": 8.6,
+      "tokens_per_resolved": 35317.311111111114
+     },
+     "stock_wf": {
+      "items": 20,
+      "executions": 80,
+      "passed": 52,
+      "pass_rate": 0.65,
+      "failed": 28,
+      "bad_writes": 9,
+      "bad_write_rate_failed": 0.32142857142857145,
+      "bad_write_rate_all": 0.1125,
+      "calls_k": 91.0,
+      "tokens_k": 121394.0,
+      "req": {
+       "item_wall_p50_s": 13.983897409499942,
+       "item_wall_p90_s": 26.616144107000213,
+       "wall_total_s": 360.96456915600015,
+       "per_resolved_p50_s": 5.847757672333306,
+       "per_resolved_p90_s": "inf",
+       "per_resolved_pooled_s": 6.94162632992308
+      },
+      "e2e": {
+       "item_wall_p50_s": 14.296299999999999,
+       "item_wall_p90_s": 26.9674,
+       "wall_total_s": 367.3476,
+       "per_resolved_p50_s": 5.977566666666667,
+       "per_resolved_p90_s": "inf",
+       "per_resolved_pooled_s": 7.064376923076923
+      },
+      "calls_per_resolved": 1.75,
+      "tokens_per_resolved": 2334.5
+     },
+     "cw_wf": {
+      "items": 20,
+      "executions": 80,
+      "passed": 65,
+      "pass_rate": 0.8125,
+      "failed": 15,
+      "bad_writes": 13,
+      "bad_write_rate_failed": 0.8666666666666667,
+      "bad_write_rate_all": 0.1625,
+      "calls_k": 100.0,
+      "tokens_k": 92956.0,
+      "req": {
+       "item_wall_p50_s": 13.254534077000013,
+       "item_wall_p90_s": 14.963247527999998,
+       "wall_total_s": 260.8906357329999,
+       "per_resolved_p50_s": 3.7608376587500065,
+       "per_resolved_p90_s": 6.112158587666677,
+       "per_resolved_pooled_s": 4.013702088199999
+      },
+      "e2e": {
+       "item_wall_p50_s": 13.609300000000001,
+       "item_wall_p90_s": 15.4199,
+       "wall_total_s": 268.45579999999995,
+       "per_resolved_p50_s": 3.870475,
+       "per_resolved_p90_s": 6.243033333333333,
+       "per_resolved_pooled_s": 4.13008923076923
+      },
+      "calls_per_resolved": 1.5384615384615385,
+      "tokens_per_resolved": 1430.0923076923077
+     }
+    },
+    "overlap_max": {
+     "stock_agent-comp-c1": 1,
+     "stock_wf-comp-c1": 1,
+     "cw_wf-comp-c1": 1
+    },
+    "speedup": {
+     "e2e": 2.8032218267783673,
+     "req": 2.878814505808399
+    },
+    "same_mode_pp": 16.25,
+    "verdict": "PURSUE",
+    "why": [
+     "S end to end 2.80, S request 2.88",
+     "same mode cw_wf - stock_wf +16.2 pp"
+    ]
+   }
+  },
+  "c4": {
+   "pooled": {
+    "paired_items": 40,
+    "arms": {
+     "stock_agent": {
+      "items": 40,
+      "executions": 160,
+      "passed": 99,
+      "pass_rate": 0.61875,
+      "failed": 61,
+      "bad_writes": 47,
+      "bad_write_rate_failed": 0.7704918032786885,
+      "bad_write_rate_all": 0.29375,
+      "calls_k": 778.0,
+      "tokens_k": 2874474.0,
+      "req": {
+       "item_wall_p50_s": 27.875440904000016,
+       "item_wall_p90_s": 47.839774422000346,
+       "wall_total_s": 1209.6714082769993,
+       "per_resolved_p50_s": 10.806092045999815,
+       "per_resolved_p90_s": 38.87264685199989,
+       "per_resolved_pooled_s": 12.218903113909084
+      },
+      "e2e": {
+       "item_wall_p50_s": 27.9197,
+       "item_wall_p90_s": 47.8511,
+       "wall_total_s": 1210.9199,
+       "per_resolved_p50_s": 10.817499999999999,
+       "per_resolved_p90_s": 38.9279,
+       "per_resolved_pooled_s": 12.231514141414143
+      },
+      "calls_per_resolved": 7.858585858585859,
+      "tokens_per_resolved": 29035.090909090908
+     },
+     "stock_wf": {
+      "items": 40,
+      "executions": 160,
+      "passed": 105,
+      "pass_rate": 0.65625,
+      "failed": 55,
+      "bad_writes": 16,
+      "bad_write_rate_failed": 0.2909090909090909,
+      "bad_write_rate_all": 0.1,
+      "calls_k": 178.0,
+      "tokens_k": 222206.0,
+      "req": {
+       "item_wall_p50_s": 17.743690470000196,
+       "item_wall_p90_s": 27.819176030000108,
+       "wall_total_s": 790.1561764329999,
+       "per_resolved_p50_s": 6.559323944666657,
+       "per_resolved_p90_s": "inf",
+       "per_resolved_pooled_s": 7.5252969184095235
+      },
+      "e2e": {
+       "item_wall_p50_s": 17.94905,
+       "item_wall_p90_s": 28.8545,
+       "wall_total_s": 807.2895999999998,
+       "per_resolved_p50_s": 6.823766666666667,
+       "per_resolved_p90_s": "inf",
+       "per_resolved_pooled_s": 7.68847238095238
+      },
+      "calls_per_resolved": 1.6952380952380952,
+      "tokens_per_resolved": 2116.247619047619
+     },
+     "cw_wf": {
+      "items": 40,
+      "executions": 160,
+      "passed": 133,
+      "pass_rate": 0.83125,
+      "failed": 27,
+      "bad_writes": 20,
+      "bad_write_rate_failed": 0.7407407407407407,
+      "bad_write_rate_all": 0.125,
+      "calls_k": 196.0,
+      "tokens_k": 186820.0,
+      "req": {
+       "item_wall_p50_s": 14.16374205749998,
+       "item_wall_p90_s": 26.1954616449999,
+       "wall_total_s": 635.4213350599995,
+       "per_resolved_p50_s": 4.2202976605,
+       "per_resolved_p90_s": 8.989584046333304,
+       "per_resolved_pooled_s": 4.777604023007515
+      },
+      "e2e": {
+       "item_wall_p50_s": 14.575050000000001,
+       "item_wall_p90_s": 26.4999,
+       "wall_total_s": 656.145,
+       "per_resolved_p50_s": 4.437433333333333,
+       "per_resolved_p90_s": 9.0797,
+       "per_resolved_pooled_s": 4.933421052631579
+      },
+      "calls_per_resolved": 1.4736842105263157,
+      "tokens_per_resolved": 1404.6616541353383
+     }
+    },
+    "overlap_max": {
+     "stock_agent-dev-c4": 4,
+     "stock_agent-comp-c4": 4,
+     "stock_wf-dev-c4": 4,
+     "stock_wf-comp-c4": 4,
+     "cw_wf-dev-c4": 4,
+     "cw_wf-comp-c4": 4
+    },
+    "speedup": {
+     "e2e": 2.4377831028447376,
+     "req": 2.560504712058524
+    },
+    "same_mode_pp": 17.5,
+    "verdict": "PURSUE",
+    "why": [
+     "S end to end 2.44, S request 2.56",
+     "same mode cw_wf - stock_wf +17.5 pp"
+    ]
+   },
+   "dev": {
+    "paired_items": 20,
+    "arms": {
+     "stock_agent": {
+      "items": 20,
+      "executions": 80,
+      "passed": 53,
+      "pass_rate": 0.6625,
+      "failed": 27,
+      "bad_writes": 23,
+      "bad_write_rate_failed": 0.8518518518518519,
+      "bad_write_rate_all": 0.2875,
+      "calls_k": 391.0,
+      "tokens_k": 1289335.0,
+      "req": {
+       "item_wall_p50_s": 30.991758011500337,
+       "item_wall_p90_s": 47.839774422000346,
+       "wall_total_s": 651.3051042880027,
+       "per_resolved_p50_s": 10.330586003833446,
+       "per_resolved_p90_s": 44.579730308000535,
+       "per_resolved_pooled_s": 12.288775552603823
+      },
+      "e2e": {
+       "item_wall_p50_s": 31.0049,
+       "item_wall_p90_s": 47.8511,
+       "wall_total_s": 651.5685,
+       "per_resolved_p50_s": 10.334966666666666,
+       "per_resolved_p90_s": 44.596,
+       "per_resolved_pooled_s": 12.293745283018868
+      },
+      "calls_per_resolved": 7.377358490566038,
+      "tokens_per_resolved": 24327.075471698114
+     },
+     "stock_wf": {
+      "items": 20,
+      "executions": 80,
+      "passed": 59,
+      "pass_rate": 0.7375,
+      "failed": 21,
+      "bad_writes": 8,
+      "bad_write_rate_failed": 0.38095238095238093,
+      "bad_write_rate_all": 0.1,
+      "calls_k": 95.0,
+      "tokens_k": 104109.0,
+      "req": {
+       "item_wall_p50_s": 19.115278478500194,
+       "item_wall_p90_s": 27.593640205000206,
+       "wall_total_s": 401.6686438300008,
+       "per_resolved_p50_s": 6.559323944666657,
+       "per_resolved_p90_s": 24.142144475999878,
+       "per_resolved_pooled_s": 6.8079431157627255
+      },
+      "e2e": {
+       "item_wall_p50_s": 19.2744,
+       "item_wall_p90_s": 28.8545,
+       "wall_total_s": 411.6934999999999,
+       "per_resolved_p50_s": 6.946133333333334,
+       "per_resolved_p90_s": 25.3809,
+       "per_resolved_pooled_s": 6.977855932203388
+      },
+      "calls_per_resolved": 1.6101694915254237,
+      "tokens_per_resolved": 1764.5593220338983
+     },
+     "cw_wf": {
+      "items": 20,
+      "executions": 80,
+      "passed": 68,
+      "pass_rate": 0.85,
+      "failed": 12,
+      "bad_writes": 7,
+      "bad_write_rate_failed": 0.5833333333333334,
+      "bad_write_rate_all": 0.0875,
+      "calls_k": 96.0,
+      "tokens_k": 94064.0,
+      "req": {
+       "item_wall_p50_s": 15.105642748499978,
+       "item_wall_p90_s": 26.968752138999914,
+       "wall_total_s": 361.5016894249994,
+       "per_resolved_p50_s": 4.911840486333328,
+       "per_resolved_p90_s": 9.859190053500013,
+       "per_resolved_pooled_s": 5.316201315073521
+      },
+      "e2e": {
+       "item_wall_p50_s": 15.4017,
+       "item_wall_p90_s": 27.6943,
+       "wall_total_s": 372.77950000000004,
+       "per_resolved_p50_s": 5.02425,
+       "per_resolved_p90_s": 10.5516,
+       "per_resolved_pooled_s": 5.482051470588236
+      },
+      "calls_per_resolved": 1.411764705882353,
+      "tokens_per_resolved": 1383.2941176470588
+     }
+    },
+    "overlap_max": {
+     "stock_agent-dev-c4": 4,
+     "stock_wf-dev-c4": 4,
+     "cw_wf-dev-c4": 4
+    },
+    "speedup": {
+     "e2e": 2.0570168018443877,
+     "req": 2.103200629698216
+    },
+    "same_mode_pp": 11.25,
+    "verdict": "PURSUE",
+    "why": [
+     "S end to end 2.06, S request 2.10",
+     "same mode cw_wf - stock_wf +11.2 pp"
+    ]
+   },
+   "comp": {
+    "paired_items": 20,
+    "arms": {
+     "stock_agent": {
+      "items": 20,
+      "executions": 80,
+      "passed": 46,
+      "pass_rate": 0.575,
+      "failed": 34,
+      "bad_writes": 24,
+      "bad_write_rate_failed": 0.7058823529411765,
+      "bad_write_rate_all": 0.3,
+      "calls_k": 387.0,
+      "tokens_k": 1585139.0,
+      "req": {
+       "item_wall_p50_s": 27.43762412449962,
+       "item_wall_p90_s": 42.64276242299957,
+       "wall_total_s": 558.3663039889966,
+       "per_resolved_p50_s": 12.309919723332921,
+       "per_resolved_p90_s": 30.119671593000703,
+       "per_resolved_pooled_s": 12.138397912804274
+      },
+      "e2e": {
+       "item_wall_p50_s": 27.4917,
+       "item_wall_p90_s": 42.7091,
+       "wall_total_s": 559.3514,
+       "per_resolved_p50_s": 12.329666666666666,
+       "per_resolved_p90_s": 30.1777,
+       "per_resolved_pooled_s": 12.15981304347826
+      },
+      "calls_per_resolved": 8.41304347826087,
+      "tokens_per_resolved": 34459.54347826087
+     },
+     "stock_wf": {
+      "items": 20,
+      "executions": 80,
+      "passed": 46,
+      "pass_rate": 0.575,
+      "failed": 34,
+      "bad_writes": 8,
+      "bad_write_rate_failed": 0.23529411764705882,
+      "bad_write_rate_all": 0.1,
+      "calls_k": 83.0,
+      "tokens_k": 118097.0,
+      "req": {
+       "item_wall_p50_s": 15.618231052000079,
+       "item_wall_p90_s": 27.819176030000108,
+       "wall_total_s": 388.48753260299935,
+       "per_resolved_p50_s": 6.097404958833347,
+       "per_resolved_p90_s": "inf",
+       "per_resolved_pooled_s": 8.445381143543464
+      },
+      "e2e": {
+       "item_wall_p50_s": 16.13295,
+       "item_wall_p90_s": 27.8888,
+       "wall_total_s": 395.5961000000001,
+       "per_resolved_p50_s": 6.251216666666666,
+       "per_resolved_p90_s": "inf",
+       "per_resolved_pooled_s": 8.599915217391306
+      },
+      "calls_per_resolved": 1.8043478260869565,
+      "tokens_per_resolved": 2567.3260869565215
+     },
+     "cw_wf": {
+      "items": 20,
+      "executions": 80,
+      "passed": 65,
+      "pass_rate": 0.8125,
+      "failed": 15,
+      "bad_writes": 13,
+      "bad_write_rate_failed": 0.8666666666666667,
+      "bad_write_rate_all": 0.1625,
+      "calls_k": 100.0,
+      "tokens_k": 92756.0,
+      "req": {
+       "item_wall_p50_s": 13.899796605499935,
+       "item_wall_p90_s": 15.901591121000074,
+       "wall_total_s": 273.91964563500005,
+       "per_resolved_p50_s": 3.909961661541657,
+       "per_resolved_p90_s": 6.364194555000001,
+       "per_resolved_pooled_s": 4.214148394384616
+      },
+      "e2e": {
+       "item_wall_p50_s": 14.28045,
+       "item_wall_p90_s": 16.3978,
+       "wall_total_s": 283.3655,
+       "per_resolved_p50_s": 4.1178333333333335,
+       "per_resolved_p90_s": 6.532333333333334,
+       "per_resolved_pooled_s": 4.359469230769231
+      },
+      "calls_per_resolved": 1.5384615384615385,
+      "tokens_per_resolved": 1427.0153846153846
+     }
+    },
+    "overlap_max": {
+     "stock_agent-comp-c4": 4,
+     "stock_wf-comp-c4": 4,
+     "cw_wf-comp-c4": 4
+    },
+    "speedup": {
+     "e2e": 2.9942121665924635,
+     "req": 3.148347935073933
+    },
+    "same_mode_pp": 23.75,
+    "verdict": "PURSUE",
+    "why": [
+     "S end to end 2.99, S request 3.15",
+     "same mode cw_wf - stock_wf +23.8 pp"
+    ]
+   }
+  }
+ },
+ "verdict": "PURSUE",
+ "why": [
+  "S end to end 2.10, S request 2.16",
+  "same mode cw_wf - stock_wf +14.4 pp"
+ ]
+}

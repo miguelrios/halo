@@ -1,0 +1,409 @@
+{
+ "v": 2,
+ "name": "bookings.maintenance_closure",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "room_id": {
+     "type": "string",
+     "description": "Room being closed"
+    },
+    "date": {
+     "type": "string",
+     "description": "Date of the closure, YYYY-MM-DD"
+    },
+    "reason": {
+     "type": "string",
+     "description": "What the maintenance is"
+    }
+   },
+   "required": [
+    "room_id",
+    "date",
+    "reason"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "cancelled_count": {
+     "type": "integer",
+     "description": "Number of reservations cancelled"
+    },
+    "cancelled_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Ids of the reservations cancelled, any order"
+    }
+   },
+   "required": [
+    "cancelled_count",
+    "cancelled_ids"
+   ],
+   "additionalProperties": false
+  },
+  "R_list_maintenance": {
+   "properties": {
+    "maintenance": {
+     "items": {
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "date",
+       "id",
+       "note",
+       "room_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "maintenance"
+   ],
+   "type": "object"
+  },
+  "R_list_reservations": {
+   "properties": {
+    "reservations": {
+     "items": {
+      "properties": {
+       "attendees": {
+        "type": "integer"
+       },
+       "date": {
+        "type": "string"
+       },
+       "end_hour": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "member_id": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       },
+       "start_hour": {
+        "type": "integer"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "attendees",
+       "date",
+       "end_hour",
+       "id",
+       "member_id",
+       "room_id",
+       "start_hour",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "reservations"
+   ],
+   "type": "object"
+  },
+  "R_add_maintenance": {
+   "properties": {
+    "maintenance": {
+     "properties": {
+      "date": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "date",
+      "id",
+      "note",
+      "room_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "maintenance"
+   ],
+   "type": "object"
+  },
+  "R_cancel_reservation": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "R_send_notice": {
+   "properties": {
+    "notice": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "created_on",
+      "id",
+      "member_id",
+      "subject"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "notice"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #3",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1_0\": ({ date: input.date }), \"a1_1\": ({ date: input.date, room_id: input.room_id }) };\n}"
+   },
+   {
+    "node": "parallel",
+    "label": "L1 Promise.all #4",
+    "branches": [
+     {
+      "node": "call",
+      "label": "L2 tools.list_maintenance #1",
+      "via": "tool",
+      "tool": "list_maintenance",
+      "args": {
+       "date": "{a1_0.date}"
+      },
+      "out": "R_list_maintenance",
+      "as": "t1_0",
+      "deadline_s": 30
+     },
+     {
+      "node": "call",
+      "label": "L3 tools.list_reservations #2",
+      "via": "tool",
+      "tool": "list_reservations",
+      "args": {
+       "date": "{a1_1.date}",
+       "room_id": "{a1_1.room_id}"
+      },
+      "out": "R_list_reservations",
+      "as": "t1_1",
+      "deadline_s": 30
+     }
+    ]
+   },
+   {
+    "node": "code",
+    "label": "L5 if #5",
+    "code": "(__s) => {\nconst input = __s.g_input;\nconst [{ maintenance }, { reservations }] = [__s[\"t1_0\"], __s[\"t1_1\"]];\nreturn { \"v_maintenance\": maintenance, \"v_reservations\": reservations, \"c189\": ((!maintenance.some((m) => m.room_id === input.room_id)) ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L5 if #6",
+    "valuePath": "c189",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L6 prepare #8",
+         "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a2\": ({ room_id: input.room_id, date: input.date, note: input.reason }) };\n}"
+        },
+        {
+         "node": "call",
+         "label": "L6 tools.add_maintenance #7",
+         "via": "tool",
+         "tool": "add_maintenance",
+         "args": {
+          "room_id": "{a2.room_id}",
+          "date": "{a2.date}",
+          "note": "{a2.note}"
+         },
+         "out": "R_add_maintenance",
+         "as": "t2",
+         "deadline_s": 30
+        }
+       ]
+      }
+     },
+     "else": {
+      "body": {
+       "node": "code",
+       "label": "L5 nothing #9",
+       "code": "(__s) => ({})"
+      }
+     }
+    }
+   },
+   {
+    "node": "code",
+    "label": "L10 for...of items #10",
+    "code": "(__s) => {\nconst input = __s.g_input;\nlet reservations = __s[\"v_reservations\"];\nconst affected = reservations.filter((r) => r.room_id === input.room_id && r.status === \"booked\");\nreturn { \"v_reservations\": reservations, \"v_affected\": affected, \"fi449\": (Array.from(affected)) };\n}"
+   },
+   {
+    "node": "map",
+    "label": "L10 for...of #16",
+    "itemsPath": "fi449",
+    "as": "fm449",
+    "resultPath": "fr449",
+    "maxConcurrency": 1,
+    "body": {
+     "node": "chain",
+     "steps": [
+      {
+       "node": "code",
+       "label": "L11 prepare #12",
+       "code": "(__s) => {\nconst r = __s.item;\nreturn { \"v_r\": r, \"a3\": ({ reservation_id: r.id }) };\n}"
+      },
+      {
+       "node": "call",
+       "label": "L11 tools.cancel_reservation #11",
+       "via": "tool",
+       "tool": "cancel_reservation",
+       "args": {
+        "reservation_id": "{a3.reservation_id}"
+       },
+       "out": "R_cancel_reservation",
+       "as": "t3",
+       "deadline_s": 30
+      },
+      {
+       "node": "code",
+       "label": "L12 prepare #14",
+       "code": "(__s) => {\nconst input = __s.g_input;\nlet r = __s[\"v_r\"];\nreturn { \"v_r\": r, \"a4\": ({\n    member_id: r.member_id,\n    subject: \"Reservation cancelled\",\n    body: `Your reservation ${r.id} on ${input.date} was cancelled because the room is closed for ${input.reason}.`,\n  }) };\n}"
+      },
+      {
+       "node": "call",
+       "label": "L12 tools.send_notice #13",
+       "via": "tool",
+       "tool": "send_notice",
+       "args": {
+        "member_id": "{a4.member_id}",
+        "subject": "{a4.subject}",
+        "body": "{a4.body}"
+       },
+       "out": "R_send_notice",
+       "as": "t4",
+       "deadline_s": 30
+      },
+      {
+       "node": "code",
+       "label": "L10 for...of item result #15",
+       "code": "(__s) => ({ \"fr449\": {  } })"
+      }
+     ]
+    }
+   },
+   {
+    "node": "code",
+    "label": "L18 return #17",
+    "code": "(__s) => {\nlet affected = __s[\"v_affected\"];\nreturn { \"result\": ({ cancelled_count: affected.length, cancelled_ids: affected.map((r) => r.id) }) };\n}"
+   }
+  ]
+ }
+}

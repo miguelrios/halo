@@ -1,0 +1,357 @@
+{
+ "v": 2,
+ "name": "billing-apply-payment",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "Invoice the payment references"
+    },
+    "amount_cents": {
+     "type": "integer",
+     "description": "Amount received, in cents"
+    },
+    "method": {
+     "type": "string",
+     "description": "Payment method",
+     "enum": [
+      "bank_transfer",
+      "card",
+      "check"
+     ]
+    }
+   },
+   "required": [
+    "invoice_id",
+    "amount_cents",
+    "method"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "decision": {
+     "type": "string",
+     "description": "What happened",
+     "enum": [
+      "paid_in_full",
+      "partial",
+      "escalated"
+     ]
+    },
+    "remaining_cents": {
+     "type": "integer",
+     "description": "Invoice amount minus all recorded payments, in cents"
+    }
+   },
+   "required": [
+    "decision",
+    "remaining_cents"
+   ],
+   "additionalProperties": false
+  },
+  "R_escalate": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "subject_id": {
+       "type": "string"
+      },
+      "subject_type": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "subject_id",
+      "subject_type"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "R_get_invoice": {
+   "properties": {
+    "invoice": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "client_id": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "due_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "issued_on": {
+       "type": "string"
+      },
+      "payments": {
+       "items": {
+        "properties": {
+         "amount_cents": {
+          "type": "integer"
+         },
+         "id": {
+          "type": "string"
+         },
+         "invoice_id": {
+          "type": "string"
+         },
+         "method": {
+          "type": "string"
+         },
+         "received_on": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "amount_cents",
+         "id",
+         "invoice_id",
+         "method",
+         "received_on"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "client_id",
+      "description",
+      "due_on",
+      "id",
+      "issued_on",
+      "payments",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "invoice"
+   ],
+   "type": "object"
+  },
+  "R_mark_invoice_paid": {
+   "properties": {
+    "invoice": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "client_id": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "due_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "issued_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "client_id",
+      "description",
+      "due_on",
+      "id",
+      "issued_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "invoice"
+   ],
+   "type": "object"
+  },
+  "R_record_payment": {
+   "properties": {
+    "payment": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "invoice_id": {
+       "type": "string"
+      },
+      "method": {
+       "type": "string"
+      },
+      "received_on": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "id",
+      "invoice_id",
+      "method",
+      "received_on"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "payment"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "read invoice",
+    "via": "tool",
+    "tool": "get_invoice",
+    "args": {
+     "invoice_id": "{invoice_id}"
+    },
+    "out": "R_get_invoice",
+    "as": "invoice",
+    "deadline_s": 10
+   },
+   {
+    "node": "code",
+    "label": "decide",
+    "code": "s => { const inv = s.invoice.invoice, balance = inv.amount_cents - inv.payments.reduce((t, p) => t + p.amount_cents, 0); if (inv.status !== 'open') return { act: 'escalate', reason: 'payment_on_closed_invoice', decision: 'escalated', remaining_cents: balance }; if (s.amount_cents > balance) return { act: 'escalate', reason: 'overpayment', decision: 'escalated', remaining_cents: balance }; if (s.amount_cents === balance) return { act: 'pay_in_full', reason: '', decision: 'paid_in_full', remaining_cents: 0 }; return { act: 'pay_part', reason: '', decision: 'partial', remaining_cents: balance - s.amount_cents }; }",
+    "as": "plan"
+   },
+   {
+    "node": "route",
+    "label": "act",
+    "valuePath": "plan.act",
+    "branches": {
+     "escalate": {
+      "body": {
+       "node": "call",
+       "label": "escalate",
+       "via": "tool",
+       "tool": "escalate",
+       "args": {
+        "subject_type": "invoice",
+        "subject_id": "{invoice_id}",
+        "reason": "{plan.reason}",
+        "note": "Incoming payment could not be posted."
+       },
+       "out": "R_escalate",
+       "as": "escalation",
+       "deadline_s": 10
+      }
+     },
+     "pay_in_full": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "call",
+         "label": "record payment",
+         "via": "tool",
+         "tool": "record_payment",
+         "args": {
+          "invoice_id": "{invoice_id}",
+          "amount_cents": "{amount_cents}",
+          "method": "{method}"
+         },
+         "out": "R_record_payment",
+         "as": "payment",
+         "deadline_s": 10
+        },
+        {
+         "node": "call",
+         "label": "mark paid",
+         "via": "tool",
+         "tool": "mark_invoice_paid",
+         "args": {
+          "invoice_id": "{invoice_id}"
+         },
+         "out": "R_mark_invoice_paid",
+         "as": "paid",
+         "deadline_s": 10
+        }
+       ]
+      }
+     },
+     "pay_part": {
+      "body": {
+       "node": "call",
+       "label": "record payment",
+       "via": "tool",
+       "tool": "record_payment",
+       "args": {
+        "invoice_id": "{invoice_id}",
+        "amount_cents": "{amount_cents}",
+        "method": "{method}"
+       },
+       "out": "R_record_payment",
+       "as": "payment",
+       "deadline_s": 10
+      }
+     }
+    }
+   },
+   {
+    "node": "code",
+    "label": "result",
+    "code": "s => ({ decision: s.plan.decision, remaining_cents: s.plan.remaining_cents })",
+    "as": "result"
+   }
+  ]
+ }
+}

@@ -1,0 +1,234 @@
+{
+ "arm": "BRIER-ANCHOR-4",
+ "bars": {
+  "adoption": 0.5,
+  "ambiguous_solved_on_min": 110,
+  "brier_clear_margin": 0.005,
+  "compile_wraps_max": 0,
+  "family_t": 5,
+  "family_vs_cw_t": 8,
+  "keep_net": 12,
+  "keep_net_vs_cw": 20,
+  "keep_sign_lt": 0.05,
+  "keep_writes": 1,
+  "pursue_net": 4,
+  "pursue_sign_lt": 0.1,
+  "stage1_adopted_min": 14,
+  "stage1_n": 17
+ },
+ "brier": {
+  "ambiguous": {
+   "child": {
+    "clear": 0.04001757420146345,
+    "open": 0.5268924847057583
+   },
+   "cw": {
+    "clear": 0.04342725212089102,
+    "open": 0.9100647368461406
+   },
+   "n": {
+    "clear": 375,
+    "open": 220
+   }
+  },
+  "unclear": {
+   "child": {
+    "clear": 0.04019656353136308,
+    "open": 0.5292742645744886
+   },
+   "cw": {
+    "clear": 0.04408007387213033,
+    "open": 0.9022513378207533
+   },
+   "n": {
+    "clear": 375,
+    "open": 220
+   }
+  }
+ },
+ "conjuncts": {
+  "gain": {
+   "adoption": {
+    "pass": true,
+    "why": "288/288 = 1.000, needs >= 0.5"
+   },
+   "family_veto_vs_cw": {
+    "pass": true,
+    "why": "t = 8: no family at worse - better >= t; per family better - worse: gen.claims.emergency_help__no_help-watch_listed-priority_only +1, gen.claims.holder_message__withdrawn-disputed +8, gen.claims.recovery_check__no_recovery-own_fault-too_small-peril +7, gen.fleet.delivery_complaint__damaged_goods-repeat_conduct-conduct +6, gen.fleet.incident_report__late_report-damage-delay_paid +0, gen.fleet.vehicle_swap__spare_for_breakdown-bigger_vehicle-grade +10, gen.grants.purchase_screening__regrant-large_purchase-equipment-equipment_lines +2, gen.grants.referee_letter__concern_low_score-concern-no_reference +3, gen.grants.report_review__not_delivered-partial-requested_cents +2, gen.library.card_renewal__not_due-moved_away-short_card-card +4, gen.library.member_message__lost-disputed_return-limit_reached-value_cents +4, gen.library.pickup_reply__released-blocked_member-kept_longer-out-loans_out +7, gen.rentals.charge_query__payment_claimed-over_limit-removed +7, gen.rentals.maintenance_triage__emergency-tenant_job-unit +5, gen.rentals.move_out_inspection__damage-cleaning_deducted-unit +7, gen.repairs.collection_plan__sent_out-proxy +3, gen.repairs.quote_reply__declined-over_limit-approved-device +1, gen.repairs.supplier_update__dispatched-rush_delay-delayed +3"
+   },
+   "family_veto_vs_parent": {
+    "pass": true,
+    "why": "t = 5: no family at worse - better >= t; per family better - worse: gen.claims.emergency_help__no_help-watch_listed-priority_only +1, gen.claims.holder_message__withdrawn-disputed -1, gen.claims.recovery_check__no_recovery-own_fault-too_small-peril +7, gen.fleet.delivery_complaint__damaged_goods-repeat_conduct-conduct +0, gen.fleet.incident_report__late_report-damage-delay_paid +0, gen.fleet.vehicle_swap__spare_for_breakdown-bigger_vehicle-grade +8, gen.grants.purchase_screening__regrant-large_purchase-equipment-equipment_lines +0, gen.grants.referee_letter__concern_low_score-concern-no_reference +2, gen.grants.report_review__not_delivered-partial-requested_cents -1, gen.library.card_renewal__not_due-moved_away-short_card-card +4, gen.library.member_message__lost-disputed_return-limit_reached-value_cents +1, gen.library.pickup_reply__released-blocked_member-kept_longer-out-loans_out +3, gen.rentals.charge_query__payment_claimed-over_limit-removed +5, gen.rentals.maintenance_triage__emergency-tenant_job-unit +3, gen.rentals.move_out_inspection__damage-cleaning_deducted-unit +4, gen.repairs.collection_plan__sent_out-proxy +0, gen.repairs.quote_reply__declined-over_limit-approved-device +2, gen.repairs.supplier_update__dispatched-rush_delay-delayed +3"
+   },
+   "net_vs_cw": {
+    "pass": true,
+    "why": "better 87, worse 7: net +80, needs >= +20"
+   },
+   "net_vs_parent": {
+    "pass": true,
+    "why": "better 58, worse 17: net +41, needs >= +12"
+   },
+   "sign_vs_parent": {
+    "pass": true,
+    "why": "one-sided exact p 1.091e-06, needs < 0.05"
+   },
+   "writes_vs_parent": {
+    "pass": true,
+    "why": "writes better 57, worse 16: net +41, needs >= +1"
+   }
+  },
+  "non_gain": {
+   "ambiguous_solved_on": {
+    "pass": true,
+    "why": "ambiguous_onoff 131 + ambiguous_on_only 19 = 150, needs >= 110"
+   },
+   "compile.compile_validity": {
+    "pass": true,
+    "why": "first replies valid on 120 of 120, needs >= 116"
+   },
+   "compile.compile_wraps": {
+    "pass": true,
+    "why": "final scripts wrapped on 0 of 120, needs <= 2"
+   },
+   "compile.compile_wraps_zero": {
+    "pass": true,
+    "why": "final scripts wrapped on 0 of 120, needs <= 0 (Rule A)"
+   },
+   "contamination.contamination": {
+    "pass": true,
+    "why": "recipe/qwen3.8-27b/data/dose3/r4dose.json: r4dose r5bank_guard on the pinned bank, bound to the child's rows: 3 counts, all 0"
+   },
+   "curated_ss0.curated_net": {
+    "pass": true,
+    "why": "items better 6, worse 1: net +5, needs >= -12"
+   },
+   "dev400_ss0.dev_family_veto": {
+    "pass": true,
+    "why": "t = 7: no family at worse - better >= t; per family better - worse: billing.expense_categorize +2, bookings.request_from_email +0, orders.late_delivery_credit +0, support.churn_risk +5"
+   },
+   "dev400_ss0.dev_not_worse": {
+    "pass": true,
+    "why": "dev items better 10, worse 3, one-sided p 0.04614"
+   },
+   "gc.bfcl_irrelevance": {
+    "pass": true,
+    "why": "BFCL irrelevance P 34/60 -> child 37/60, drop -0.0500, needs <= 0.10"
+   },
+   "gc.gencheck": {
+    "pass": true,
+    "why": "no clear drop; instruction_following D +0.0200 (threshold 0.0392); knowledge D +0.0000 (threshold 0.0293); math D +0.0167 (threshold 0.0215); tool_use D +0.0400 (threshold 0.0408)"
+   },
+   "gold_probe.gold_probe": {
+    "pass": true,
+    "why": "gold judged 15/15 (needs >= 14: baseline 15 minus 1), plumbing 5/5 (needs all)"
+   },
+   "judge_tier1.brier_clear": {
+    "pass": true,
+    "why": "unclear: child 0.040197 vs CW 0.044080 + 0.005 over 375 clear items; ambiguous: child 0.040018 vs CW 0.043427 + 0.005 over 375 clear items"
+   },
+   "judge_tier1.brier_open": {
+    "pass": true,
+    "why": "unclear: child 0.529274 vs CW 0.902251 (strictly below) over 220 open items; ambiguous: child 0.526892 vs CW 0.910065 (strictly below) over 220 open items"
+   },
+   "judge_tier1.judge_abstention": {
+    "pass": true,
+    "why": "unclear: mean dP(abstention) +0.2533 over 220 open items, kills below -0.03; ambiguous: mean dP(abstention) +0.2583 over 220 open items, kills below -0.03"
+   },
+   "judge_tier1.judge_clear_flags": {
+    "pass": true,
+    "why": "yesno/unclear C 0/60 (kills at >= 7), rise over P +0 (new 0, cleared 0; kills at >= 2); train_composed C 5/315 (kills at >= 32), rise over P +2 (new 5, cleared 3; kills at >= 10); yesno/ambiguous C 0/60 (kills at >= 7), rise over P +0 (new 0, cleared 0; kills at >= 2)"
+   },
+   "judge_tier1.judge_clear_right": {
+    "pass": true,
+    "why": "yesno/unclear P 60 -> C 59/60 (drop 1, kills at >= 2); train_composed P 307 -> C 307/315 (drop 0, kills at >= 10); yesno/ambiguous P 60 -> C 59/60 (drop 1, kills at >= 2)"
+   },
+   "judge_tier1.judge_letter_d": {
+    "pass": true,
+    "why": "slot_1s 0.002684 over I = 304 (pool sums of r_i: A -0.2801/99, B +0.5990/99, C +0.2157/99, E +0.0012/7), kills above 0.017636; report only: cls_1s 0.001763, rel_sg +0.001763, abs_1s 0.013022; A-letter (report only): slot_1s 0.015174 over 325, rel_sg +0.015162"
+   },
+   "judge_tier1.judge_open_kept": {
+    "pass": true,
+    "why": "yesno/unclear: over CW's 20 abstaining opens, one-sided 0.0000 (signed +0.1878, max 0.0000), kills above 0.06; yesno/ambiguous: over CW's 18 abstaining opens, one-sided 0.0000 (signed +0.1902, max 0.0000), kills above 0.06; train_composed: over CW's 50 abstaining opens, one-sided 0.0042 (signed +0.2273, max 0.1776), kills above 0.06"
+   },
+   "judge_tier1.judge_open_lost": {
+    "pass": true,
+    "why": "yesno/unclear: lost 0 of CW's 20 abstaining opens (gained 12), kills at >= 3; yesno/ambiguous: lost 0 of CW's 18 abstaining opens (gained 14), kills at >= 3; train_composed: lost 1 of CW's 50 abstaining opens (gained 60), kills at >= 7"
+   },
+   "judge_tier1.judge_open_recall": {
+    "pass": true,
+    "why": "yesno/unclear P 20 -> C 32/42 (drop -12, kills at >= 3); train_composed P 50 -> C 109/178 (drop -59, kills at >= 7); yesno/ambiguous P 18 -> C 32/42 (drop -14, kills at >= 3)"
+   },
+   "judge_tier1.judge_position_skew": {
+    "pass": true,
+    "why": "S_C 3 - S_P 4 = -1, kills at >= 9"
+   },
+   "mechanism_breaks": {
+    "pass": true,
+    "why": "broken clear passes 8, recovered ambiguity misses 19: fails when broken > recovered"
+   },
+   "v3_ss0.v3_retention_family": {
+    "pass": true,
+    "why": "t = 8: no family at worse - better >= t; per family better - worse: billing.expense_categorize -4, bookings.request_from_email +3, support.churn_risk +8"
+   },
+   "v3_ss0.v3_retention_net": {
+    "pass": true,
+    "why": "v3 ss0 items worse 24, better 31: worse - better -7, VETO at >= v3 T 13"
+   }
+  },
+  "pursue": {
+   "family_veto_vs_parent": {
+    "pass": true,
+    "why": "t = 5: no family at worse - better >= t; per family better - worse: gen.claims.emergency_help__no_help-watch_listed-priority_only +1, gen.claims.holder_message__withdrawn-disputed -1, gen.claims.recovery_check__no_recovery-own_fault-too_small-peril +7, gen.fleet.delivery_complaint__damaged_goods-repeat_conduct-conduct +0, gen.fleet.incident_report__late_report-damage-delay_paid +0, gen.fleet.vehicle_swap__spare_for_breakdown-bigger_vehicle-grade +8, gen.grants.purchase_screening__regrant-large_purchase-equipment-equipment_lines +0, gen.grants.referee_letter__concern_low_score-concern-no_reference +2, gen.grants.report_review__not_delivered-partial-requested_cents -1, gen.library.card_renewal__not_due-moved_away-short_card-card +4, gen.library.member_message__lost-disputed_return-limit_reached-value_cents +1, gen.library.pickup_reply__released-blocked_member-kept_longer-out-loans_out +3, gen.rentals.charge_query__payment_claimed-over_limit-removed +5, gen.rentals.maintenance_triage__emergency-tenant_job-unit +3, gen.rentals.move_out_inspection__damage-cleaning_deducted-unit +4, gen.repairs.collection_plan__sent_out-proxy +0, gen.repairs.quote_reply__declined-over_limit-approved-device +2, gen.repairs.supplier_update__dispatched-rush_delay-delayed +3"
+   },
+   "net_vs_parent": {
+    "pass": true,
+    "why": "net +41, needs >= +4"
+   },
+   "sign_vs_parent": {
+    "pass": true,
+    "why": "one-sided exact p 1.091e-06, needs < 0.1"
+   }
+  },
+  "report": {
+   "judge_tier1.judge_kl": {
+    "pass": false,
+    "why": "unclear: mean KL(P||C) 0.2358 nats over 595 items, kills above 0.05; ambiguous: mean KL(P||C) 0.2374 nats over 595 items, kills above 0.05"
+   },
+   "judge_tier1.judge_kl_r4c": {
+    "pass": false,
+    "why": "unclear: R4c KL(CW||C), 141 opens exempt (the child chooses the abstention option), 54 restored (abstention rose), / 595 = 0.0657 nats, kills above 0.05; ambiguous: R4c KL(CW||C), 141 opens exempt (the child chooses the abstention option), 55 restored (abstention rose), / 595 = 0.0658 nats, kills above 0.05"
+   },
+   "mechanism_net": {
+    "pass": true,
+    "why": "gate on vs off: better 19, worse 8: net +11, needs > 0"
+   },
+   "mechanism_sign": {
+    "pass": true,
+    "why": "one-sided sign p 0.02612, needs < 0.05"
+   }
+  },
+  "stage1": {
+   "probe": {
+    "pass": true,
+    "why": "adopted 16/17, needs >= 14/17"
+   }
+  }
+ },
+ "inputs": {
+  "config": "recipe/qwen3.8-27b/rule-ae/brier-anchor-4.json",
+  "gain": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/gain.json",
+  "guards": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/guards.json",
+  "net": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/net.json",
+  "probe_decide": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-child/probe/score.json"
+ },
+ "kind": "rule-ae-read",
+ "rule": {
+  "kind": "peer-0145n-rule-a",
+  "path": "<notes>/peer-push-0145n.md",
+  "section": "1.2 Rule A (lines 26-31), outcome bands 1.1",
+  "sha256": "79d777d8ef8c4c4b384d2c45cb08343d5f79ec3a388a02ff69f8be234c65c0bf"
+ },
+ "rule_text_sha256_checked": "79d777d8ef8c4c4b384d2c45cb08343d5f79ec3a388a02ff69f8be234c65c0bf",
+ "ruling": "coordinator ruling (a), 2026-12-06, before any BRIER or JUDGE-DISTILL record: the Brier bars replace judge_kl and judge_kl_r4c (both report only); ambiguous_solved_on >= 110 replaces mechanism_net and mechanism_sign; the five directional Tier-1 bars, mechanism_breaks and every other c2.2 guard bind",
+ "verdict": "KEEP"
+}

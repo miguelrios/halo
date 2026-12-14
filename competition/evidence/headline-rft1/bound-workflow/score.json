@@ -1,0 +1,184 @@
+{
+ "weights": "20261210-062943-rft1-replace76-72step-s42-Qwen3.8-27B@sha256:b4c35578595eaab1053a19dc89bf1d593afce244e6869696fd0539f2d81f523c",
+ "executor": "workflow",
+ "sampling_seeds": [
+  0,
+  1,
+  2
+ ],
+ "eval": "heldout_wf",
+ "runs": [
+  {
+   "stem": "heldout_wf__ss0",
+   "ok": true,
+   "check": "heldout_wf <out>/heldout_wf__ss0: model Qwen/Qwen3.8-27B, sampling_seed 0; meta matches; items match: items sha (ordered) 260f583cad2e, ids_sha256 (sorted, spec) 6a3fb9aee1aa; system prompt matches; errored 0, invalid 0; serving matches (weights 20261210-062943-rft1-replace76-72step-s42-Qwen3.8-27B@sha256:b4c35578595eaab1053a19dc89bf1d593afce244e6869696fd0539f2d81f523c)",
+   "cells": {
+    "all|heldout_family|judged": {
+     "items": 30,
+     "solved": 28,
+     "unseen": 109,
+     "unseen_n": 120
+    },
+    "all|heldout_family|judged|writes": {
+     "items": 28,
+     "solved": 26,
+     "unseen": 100,
+     "unseen_n": 111
+    },
+    "all|heldout_family|plumbing": {
+     "items": 45,
+     "solved": 44,
+     "unseen": 174,
+     "unseen_n": 180
+    },
+    "all|heldout_family|plumbing|writes": {
+     "items": 25,
+     "solved": 25,
+     "unseen": 86,
+     "unseen_n": 90
+    },
+    "unambiguous|heldout_family|judged": {
+     "items": 28,
+     "solved": 27,
+     "unseen": 101,
+     "unseen_n": 112
+    },
+    "unambiguous|heldout_family|judged|writes": {
+     "items": 26,
+     "solved": 25,
+     "unseen": 92,
+     "unseen_n": 103
+    },
+    "unambiguous|heldout_family|plumbing": {
+     "items": 45,
+     "solved": 44,
+     "unseen": 174,
+     "unseen_n": 180
+    },
+    "unambiguous|heldout_family|plumbing|writes": {
+     "items": 25,
+     "solved": 25,
+     "unseen": 86,
+     "unseen_n": 90
+    }
+   },
+   "unseen": 283,
+   "unseen_n": 300
+  },
+  {
+   "stem": "heldout_wf__ss1",
+   "ok": true,
+   "check": "heldout_wf <out>/heldout_wf__ss1: model Qwen/Qwen3.8-27B, sampling_seed 1; meta matches; items match: items sha (ordered) 260f583cad2e, ids_sha256 (sorted, spec) 6a3fb9aee1aa; system prompt matches; errored 0, invalid 0; serving matches (weights 20261210-062943-rft1-replace76-72step-s42-Qwen3.8-27B@sha256:b4c35578595eaab1053a19dc89bf1d593afce244e6869696fd0539f2d81f523c)",
+   "cells": {
+    "all|heldout_family|judged": {
+     "items": 30,
+     "solved": 27,
+     "unseen": 109,
+     "unseen_n": 120
+    },
+    "all|heldout_family|judged|writes": {
+     "items": 28,
+     "solved": 25,
+     "unseen": 100,
+     "unseen_n": 111
+    },
+    "all|heldout_family|plumbing": {
+     "items": 45,
+     "solved": 44,
+     "unseen": 175,
+     "unseen_n": 180
+    },
+    "all|heldout_family|plumbing|writes": {
+     "items": 25,
+     "solved": 24,
+     "unseen": 85,
+     "unseen_n": 90
+    },
+    "unambiguous|heldout_family|judged": {
+     "items": 28,
+     "solved": 26,
+     "unseen": 101,
+     "unseen_n": 112
+    },
+    "unambiguous|heldout_family|judged|writes": {
+     "items": 26,
+     "solved": 24,
+     "unseen": 92,
+     "unseen_n": 103
+    },
+    "unambiguous|heldout_family|plumbing": {
+     "items": 45,
+     "solved": 44,
+     "unseen": 175,
+     "unseen_n": 180
+    },
+    "unambiguous|heldout_family|plumbing|writes": {
+     "items": 25,
+     "solved": 24,
+     "unseen": 85,
+     "unseen_n": 90
+    }
+   },
+   "unseen": 284,
+   "unseen_n": 300
+  },
+  {
+   "stem": "heldout_wf__ss2",
+   "ok": true,
+   "check": "heldout_wf <out>/heldout_wf__ss2: model Qwen/Qwen3.8-27B, sampling_seed 2; meta matches; items match: items sha (ordered) 260f583cad2e, ids_sha256 (sorted, spec) 6a3fb9aee1aa; system prompt matches; errored 0, invalid 0; serving matches (weights 20261210-062943-rft1-replace76-72step-s42-Qwen3.8-27B@sha256:b4c35578595eaab1053a19dc89bf1d593afce244e6869696fd0539f2d81f523c)",
+   "cells": {
+    "all|heldout_family|judged": {
+     "items": 30,
+     "solved": 28,
+     "unseen": 111,
+     "unseen_n": 120
+    },
+    "all|heldout_family|judged|writes": {
+     "items": 28,
+     "solved": 26,
+     "unseen": 102,
+     "unseen_n": 111
+    },
+    "all|heldout_family|plumbing": {
+     "items": 45,
+     "solved": 45,
+     "unseen": 178,
+     "unseen_n": 180
+    },
+    "all|heldout_family|plumbing|writes": {
+     "items": 25,
+     "solved": 25,
+     "unseen": 88,
+     "unseen_n": 90
+    },
+    "unambiguous|heldout_family|judged": {
+     "items": 28,
+     "solved": 27,
+     "unseen": 103,
+     "unseen_n": 112
+    },
+    "unambiguous|heldout_family|judged|writes": {
+     "items": 26,
+     "solved": 25,
+     "unseen": 94,
+     "unseen_n": 103
+    },
+    "unambiguous|heldout_family|plumbing": {
+     "items": 45,
+     "solved": 45,
+     "unseen": 178,
+     "unseen_n": 180
+    },
+    "unambiguous|heldout_family|plumbing|writes": {
+     "items": 25,
+     "solved": 25,
+     "unseen": 88,
+     "unseen_n": 90
+    }
+   },
+   "unseen": 289,
+   "unseen_n": 300
+  }
+ ],
+ "ok": true
+}

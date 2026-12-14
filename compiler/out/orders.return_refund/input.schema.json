@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"order_id": {"type": "string", "description": "Order id"}, "order_item_id": {"type": "string", "description": "The returned line item"}}, "required": ["order_id", "order_item_id"], "additionalProperties": false}

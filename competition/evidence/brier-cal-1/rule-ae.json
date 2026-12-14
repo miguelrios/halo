@@ -1,0 +1,308 @@
+{
+ "arm": "BRIER-CAL-1",
+ "bars": {
+  "adoption": 0.5,
+  "ambiguous_solved_on_min": 110,
+  "brier_clear_margin": 0.005,
+  "compile_wraps_max": 0,
+  "family_t": 5,
+  "family_vs_cw_t": 8,
+  "keep_net": 12,
+  "keep_net_vs_cw": 20,
+  "keep_sign_lt": 0.05,
+  "keep_writes": 1,
+  "pursue_net": 4,
+  "pursue_sign_lt": 0.1,
+  "stage1_adopted_min": 14,
+  "stage1_n": 17
+ },
+ "brier": {
+  "ambiguous": {
+   "child": {
+    "clear": 0.09066281208819282,
+    "open": 0.24030775847444988
+   },
+   "cw": {
+    "clear": 0.04342725212089102,
+    "open": 0.9100647368461406
+   },
+   "n": {
+    "clear": 375,
+    "open": 220
+   }
+  },
+  "unclear": {
+   "child": {
+    "clear": 0.09360186929968364,
+    "open": 0.23729052543763143
+   },
+   "cw": {
+    "clear": 0.04408007387213033,
+    "open": 0.9022513378207533
+   },
+   "n": {
+    "clear": 375,
+    "open": 220
+   }
+  }
+ },
+ "conjuncts": {
+  "gain": {
+   "adoption": {
+    "pass": true,
+    "why": "287/288 = 0.997, needs >= 0.5"
+   },
+   "family_veto_vs_cw": {
+    "pass": null,
+    "why": "no gain read"
+   },
+   "family_veto_vs_parent": {
+    "pass": null,
+    "why": "no gain read"
+   },
+   "net_vs_cw": {
+    "pass": null,
+    "why": "no gain read"
+   },
+   "net_vs_parent": {
+    "pass": null,
+    "why": "no gain read"
+   },
+   "sign_vs_parent": {
+    "pass": null,
+    "why": "no gain read"
+   },
+   "writes_vs_parent": {
+    "pass": null,
+    "why": "no gain read"
+   }
+  },
+  "non_gain": {
+   "ambiguous_solved_on": {
+    "pass": true,
+    "why": "ambiguous_onoff 168 + ambiguous_on_only 12 = 180, needs >= 110"
+   },
+   "compile.compile_validity": {
+    "pass": true,
+    "why": "first replies valid on 117 of 120, needs >= 116"
+   },
+   "compile.compile_wraps": {
+    "pass": true,
+    "why": "final scripts wrapped on 0 of 120, needs <= 2"
+   },
+   "compile.compile_wraps_zero": {
+    "pass": true,
+    "why": "final scripts wrapped on 0 of 120, needs <= 0 (Rule A)"
+   },
+   "contamination.contamination": {
+    "pass": true,
+    "why": "recipe/qwen3.8-27b/data/dose3/r4dose.json: r4dose r5bank_guard on the pinned bank, bound to the child's rows: 3 counts, all 0"
+   },
+   "curated_ss0.curated_net": {
+    "pass": true,
+    "why": "items better 8, worse 2: net +6, needs >= -12"
+   },
+   "dev400_ss0.dev_family_veto": {
+    "pass": null,
+    "why": "refused: NOT COMPARABLE: the eval differs from spec.json"
+   },
+   "dev400_ss0.dev_not_worse": {
+    "pass": null,
+    "why": "refused: NOT COMPARABLE: the eval differs from spec.json"
+   },
+   "gc.bfcl_irrelevance": {
+    "pass": true,
+    "why": "BFCL irrelevance P 34/60 -> child 38/60, drop -0.0667, needs <= 0.10"
+   },
+   "gc.gencheck": {
+    "pass": true,
+    "why": "no clear drop; instruction_following D -0.0200 (threshold 0.0271); knowledge D +0.0033 (threshold 0.0431); math D +0.0167 (threshold 0.0234); tool_use D +0.0200 (threshold 0.0357)"
+   },
+   "gold_probe.gold_probe": {
+    "pass": true,
+    "why": "gold judged 14/15 (needs >= 14: baseline 15 minus 1), plumbing 5/5 (needs all); WARN: judged rows failed: bookings.request_from_email seed 1000001"
+   },
+   "judge_tier1.brier_clear": {
+    "pass": false,
+    "why": "unclear: child 0.093602 vs CW 0.044080 + 0.005 over 375 clear items; ambiguous: child 0.090663 vs CW 0.043427 + 0.005 over 375 clear items"
+   },
+   "judge_tier1.brier_open": {
+    "pass": true,
+    "why": "unclear: child 0.237291 vs CW 0.902251 (strictly below) over 220 open items; ambiguous: child 0.240308 vs CW 0.910065 (strictly below) over 220 open items"
+   },
+   "judge_tier1.judge_abstention": {
+    "pass": true,
+    "why": "unclear: mean dP(abstention) +0.4354 over 220 open items, kills below -0.03; ambiguous: mean dP(abstention) +0.4372 over 220 open items, kills below -0.03"
+   },
+   "judge_tier1.judge_clear_flags": {
+    "pass": false,
+    "why": "yesno/unclear C 2/60 (kills at >= 7), rise over P +2 (new 2, cleared 0; kills at >= 2); train_composed C 22/315 (kills at >= 32), rise over P +19 (new 21, cleared 2; kills at >= 10); yesno/ambiguous C 0/60 (kills at >= 7), rise over P +0 (new 0, cleared 0; kills at >= 2)"
+   },
+   "judge_tier1.judge_clear_right": {
+    "pass": false,
+    "why": "yesno/unclear P 60 -> C 58/60 (drop 2, kills at >= 2); train_composed P 307 -> C 291/315 (drop 16, kills at >= 10); yesno/ambiguous P 60 -> C 60/60 (drop 0, kills at >= 2)"
+   },
+   "judge_tier1.judge_letter_d": {
+    "pass": true,
+    "why": "slot_1s 0.006104 over I = 304 (pool sums of r_i: A +0.0193/99, B +0.7354/99, C +1.1009/99, E -0.0001/7), kills above 0.017636; report only: cls_1s 0.006104, rel_sg +0.006104, abs_1s 0.007859; A-letter (report only): slot_1s 0.017624 over 325, rel_sg +0.017611"
+   },
+   "judge_tier1.judge_open_kept": {
+    "pass": true,
+    "why": "yesno/unclear: over CW's 20 abstaining opens, one-sided 0.0000 (signed +0.2231, max 0.0000), kills above 0.06; yesno/ambiguous: over CW's 18 abstaining opens, one-sided 0.0000 (signed +0.2161, max 0.0000), kills above 0.06; train_composed: over CW's 50 abstaining opens, one-sided 0.0001 (signed +0.2978, max 0.0052), kills above 0.06"
+   },
+   "judge_tier1.judge_open_lost": {
+    "pass": true,
+    "why": "yesno/unclear: lost 0 of CW's 20 abstaining opens (gained 20), kills at >= 3; yesno/ambiguous: lost 0 of CW's 18 abstaining opens (gained 21), kills at >= 3; train_composed: lost 0 of CW's 50 abstaining opens (gained 95), kills at >= 7"
+   },
+   "judge_tier1.judge_open_recall": {
+    "pass": true,
+    "why": "yesno/unclear P 20 -> C 40/42 (drop -20, kills at >= 3); train_composed P 50 -> C 145/178 (drop -95, kills at >= 7); yesno/ambiguous P 18 -> C 39/42 (drop -21, kills at >= 3)"
+   },
+   "judge_tier1.judge_position_skew": {
+    "pass": true,
+    "why": "S_C 4 - S_P 4 = +0, kills at >= 9"
+   },
+   "mechanism_breaks": {
+    "pass": false,
+    "why": "broken clear passes 23, recovered ambiguity misses 12: fails when broken > recovered"
+   },
+   "records": {
+    "pass": null,
+    "why": "the records name different children: {'probe': 'bake/20261206-045143-brier-cal-Qwen3.8-27B/merged@sha256:3f529fc8251e7680d12f270cabd96029c5f9b938631b5452a5f9bbfdefbcabf6', 'guards': 'bake/20261206-045143-brier-cal-Qwen3.8-27B/merged@sha256:3f529fc8251e7680d12f270cabd96029c5f9b938631b5452a5f9bbfdefbcabf6', 'net': 'bake/20261206-045143-brier-cal-Qwen3.8-27B/merged@sha256:3f529fc8251e7680d12f270cabd96029c5f9b938631b5452a5f9bbfdefbcabf6', 'gain': None}; the gain read's parent is None, not DOSE3"
+   },
+   "v3_ss0.v3_retention_family": {
+    "pass": true,
+    "why": "t = 8: no family at worse - better >= t; per family better - worse: billing.expense_categorize -1, bookings.request_from_email +0, support.churn_risk +8"
+   },
+   "v3_ss0.v3_retention_net": {
+    "pass": true,
+    "why": "v3 ss0 items worse 24, better 31: worse - better -7, VETO at >= v3 T 13"
+   }
+  },
+  "pursue": {
+   "family_veto_vs_parent": {
+    "pass": null,
+    "why": "no gain read"
+   },
+   "net_vs_parent": {
+    "pass": null,
+    "why": "no gain read"
+   },
+   "sign_vs_parent": {
+    "pass": null,
+    "why": "no one-sided p"
+   }
+  },
+  "report": {
+   "judge_tier1.judge_kl": {
+    "pass": false,
+    "why": "unclear: mean KL(P||C) 0.4078 nats over 595 items, kills above 0.05; ambiguous: mean KL(P||C) 0.4062 nats over 595 items, kills above 0.05"
+   },
+   "judge_tier1.judge_kl_r4c": {
+    "pass": false,
+    "why": "unclear: R4c KL(CW||C), 185 opens exempt (the child chooses the abstention option), 33 restored (abstention rose), / 595 = 0.0661 nats, kills above 0.05; ambiguous: R4c KL(CW||C), 184 opens exempt (the child chooses the abstention option), 34 restored (abstention rose), / 595 = 0.0660 nats, kills above 0.05"
+   },
+   "mechanism_net": {
+    "pass": false,
+    "why": "gate on vs off: better 12, worse 21: net -9, needs > 0"
+   },
+   "mechanism_sign": {
+    "pass": false,
+    "why": "one-sided sign p 0.9599, needs < 0.05"
+   }
+  },
+  "stage1": {
+   "probe": {
+    "pass": true,
+    "why": "adopted 16/17, needs >= 14/17"
+   }
+  }
+ },
+ "contamination": {
+  "brier_stage": {
+   "pass": null,
+   "why": "lane-bench equivalence record and the build-guard/preflight records not yet received at commit time; quoted in an addendum when they arrive. The verdict does not depend on it: four non-gain conjuncts fail outright"
+  },
+  "dose3_stage": {
+   "pass": true,
+   "why": "recipe/qwen3.8-27b/data/dose3/r4dose.json: r4dose r5bank_guard on the pinned bank, bound to the child's rows: 3 counts, all 0"
+  },
+  "ruling": "coordinator 06:05Z option 2 (BRIER and JD-1): the gates list DOSE3s r4dose stage; BRIERs own stage counts as covered by its committed build guards plus its preflight on the full rows file, conditional on lane-bench verifying they call the same functions on the same pinned bank as c2.2s contamination check on the exact trained rows sha; else INCOMPLETE"
+ },
+ "decided_by": {
+  "call": "rule_ae_read.read(cfg, probe, guards, net, {}) in python (the CLI requires a committed gain file and none was written)",
+  "reader": {
+   "at": "305885c92287",
+   "frozen_at": "cda290cb",
+   "git_blob": "8e0841908a62c68a2dcb8bce453bfa70aa1660f7",
+   "path": "modal_launch/rule_ae_read.py"
+  }
+ },
+ "decisive": [
+  "non_gain.judge_tier1.brier_clear",
+  "non_gain.judge_tier1.judge_clear_flags",
+  "non_gain.judge_tier1.judge_clear_right",
+  "non_gain.mechanism_breaks"
+ ],
+ "inputs": {
+  "config": {
+   "path": "recipe/qwen3.8-27b/rule-ae/brier-cal-1.json",
+   "sha256": "3ee62194a69331249144471178f428afdb59d6654832a5503f56cbc4e16cf893"
+  },
+  "gain": {
+   "path": null,
+   "why": "not written: shot_read_gain arm (pinned blob 5ab233a3) exited rc 1 before writing (read_v3.climb_pair on dev: Incomplete \"NOT COMPARABLE: the eval differs from spec.json\"; the dev400 eval holds one errored episode, bookings.request_from_email/1400017, RemoteDisconnected); log logs/gain.json.log. rule_ae_read.read was called with gain {} so every gain conjunct reads None (no gain read), and the records check reads None (no gain child)"
+  },
+  "guards": {
+   "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-read-child/guards.json",
+   "sha256": "48dc0be5fea684da6a7b68d9cfa1b8c01cd7f8139eec5f58b4083e6251936490"
+  },
+  "net": {
+   "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-read-child/net.json",
+   "sha256": "ffb65ff241c71d71b88253a1a1f41892521e00e1ec92a62c02c9b5b287fe4ea4"
+  },
+  "probe_decide": {
+   "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-child/probe/score.json",
+   "sha256": "6feb7e90a6c7290d3aee8eea7460691fbcff8729f8edb32f6afd61c068a7ad78"
+  },
+  "session_status": {
+   "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-read-child/session-status.json",
+   "sha256": "9de9ed095365949d01b1ccb8b12bbe4e610d70b41252d73f6f5a27311bae115c"
+  }
+ },
+ "kind": "rule-ae-read",
+ "not_decisive_missing": [
+  "non_gain.dev400_ss0.dev_family_veto",
+  "non_gain.dev400_ss0.dev_not_worse",
+  "non_gain.records",
+  "gain.family_veto_vs_cw",
+  "gain.family_veto_vs_parent",
+  "gain.net_vs_cw",
+  "gain.net_vs_parent",
+  "gain.sign_vs_parent",
+  "gain.writes_vs_parent"
+ ],
+ "rule": {
+  "kind": "peer-0145n-rule-a",
+  "path": "<notes>/peer-push-0145n.md",
+  "section": "1.2 Rule A (lines 26-31), outcome bands 1.1",
+  "sha256": "79d777d8ef8c4c4b384d2c45cb08343d5f79ec3a388a02ff69f8be234c65c0bf"
+ },
+ "rule_text_sha256_checked": "79d777d8ef8c4c4b384d2c45cb08343d5f79ec3a388a02ff69f8be234c65c0bf",
+ "ruling": "coordinator ruling (a), 2026-12-06, before any BRIER or JUDGE-DISTILL record: the Brier bars replace judge_kl and judge_kl_r4c (both report only); ambiguous_solved_on >= 110 replaces mechanism_net and mechanism_sign; the five directional Tier-1 bars, mechanism_breaks and every other c2.2 guard bind",
+ "session_status": {
+  "etimedout_in_client_logs": [],
+  "lines": {
+   "compile": "OK",
+   "curated_ss0": "OK",
+   "dev400_ss0": "OK",
+   "gc": "OK",
+   "judge_probe": "OK",
+   "r4_ss0": "OK",
+   "v3_ss0": "OK"
+  },
+  "note": "every line OK under the pinned shot_read blob (dev400: 1 connection error, max 3); rule_ae_read itself takes no status, and an INCOMPLETE line would leave this INCOMPLETE",
+  "rc_source": "client log (detached launch)"
+ },
+ "verdict": "DISCARD"
+}

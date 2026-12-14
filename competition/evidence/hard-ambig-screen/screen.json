@@ -1,0 +1,82 @@
+{
+  "arm": "BRIER-ANCHOR-4-HARD-AMBIG",
+  "reader": "twin-reader (SCREEN)",
+  "config": {
+    "commit": "19a0af74",
+    "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-hard-ambig-child/screen-config.json"
+  },
+  "claim": {
+    "commit": "5a8bd84c",
+    "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-hard-ambig-child/launch-20261206-130518-brier-anchor-4-hard-ambig-Qwen3.8-27B.claim",
+    "sha256": "dbb83782c3574b39009be269bde3dd11e54925fbfd6f22d32a0eaf7b9012967b",
+    "blob": "c940a49fa47ee8f66be1c14113ee89f3aea70c94",
+    "tag": "20261206-130518-brier-anchor-4-hard-ambig-Qwen3.8-27B",
+    "code_commit": "77f71d598708fcd9f09adc6558d72416ff21c844",
+    "claim_screen_matches_bars": "the claim's screen equals d2839a66's and passes hard_ambig_screen.claim_screen_problems against these bars (BA4's text and field, 85/86, 31/46, no falsifier key); arm and rows_sha256 equal this config's",
+    "supersedes": {
+      "commit": "d2839a66",
+      "tag": "20261206-130147-brier-anchor-4-hard-ambig-Qwen3.8-27B",
+      "sha256": "e82f67333ce9ad0f73d9a7d1d670df8f45ad45c79ba9bc0162872f9bd6f98a24",
+      "pinned_at": "d9ff19d3",
+      "why": "superseded before any launch (no app, no outputs): the coordinator asked that the claim's disclosures cite r1-auditor's ee03f40e and 11eb0159; the claim keys that changed are adapter_kept, code_commit, disclosures, progress_key, tag and utc; the screen is unchanged"
+    }
+  },
+  "claim_roles": {
+    "auditor": "twin-auditor",
+    "build": "gptq-reader: launches and commits the record as written; reads its outputs no further than rc and paths",
+    "probe_scorer": "adapter-reader, cohort 1's scorer at f2515568",
+    "rule_a_read": "e3-reader: R1 rule_ae_read vs DOSE3 (ruling (a)), R2 shot_read_gain vs BA4, combiner f777d27e",
+    "screen": "twin-reader, from the committed fit record"
+  },
+  "build_record": {
+    "commit": "bae4ffd0",
+    "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-hard-ambig-child/brier__20261206-130518-brier-anchor-4-hard-ambig-Qwen3.8-27B.json",
+    "sha256": "b3c62eaebb7fc411737066104dba2a5a938bf3885e0d2a759fe22cd02087d6d3",
+    "tag": "20261206-130518-brier-anchor-4-hard-ambig-Qwen3.8-27B",
+    "arm": "BRIER-ANCHOR-4-HARD-AMBIG",
+    "status": "COMPLETE",
+    "rows_sha256": "5d7da374d919e8ee1b840f1fafa0bf8be89548ac53136c03517d06572128b992",
+    "fit_status": "COMPLETE",
+    "child_digest": "2ccbef70c003409750b362d3cf2038753d2891fa6afed4cdfb831b394ee817fd",
+    "child_serving": "bake/20261206-130518-brier-anchor-4-hard-ambig-Qwen3.8-27B/merged@sha256:2ccbef70c003409750b362d3cf2038753d2891fa6afed4cdfb831b394ee817fd"
+  },
+  "pinned": {
+    "text": "eval-split clears >= 85/86 AND unclears >= 31/46 (BA4's SCREEN, f75788d2, verbatim); PASS needs both. ADDENDUM-1 (f518e492) states no in-fit falsifier for HARD-AMBIG, so no third bar.",
+    "field": "fit.letter_drift.holdout.read_after",
+    "bars": {
+      "clear_rows_at_gold_min": 85,
+      "clear_rows": 86,
+      "unclear_rows_at_gold_min": 31,
+      "unclear_rows": 46
+    },
+    "verdict_rule": {
+      "PASS": "both bars hold",
+      "DISCARD": "the 85 or the 31 bar fails (BA4's text); no probe, no read",
+      "INCOMPLETE": "build or fit status not COMPLETE, or no read_after; nothing screened",
+      "refused": "denominators not 86/46, a count not an integer, record sha256 not the handed-over one, claim bytes not pinned, claim or record arm/rows/tag not this arm's, or the claim's screen not these bars"
+    },
+    "disclosed": [
+      "ADDENDUM-1's falsifiers are not in-fit screen fields: u_hard > 0.75 is the pre-check (read GO by brier-reader, 93e105b5: 63/95 = 0.6632); ambiguous_solved_on <= 150 and the ROC-move test are ss0/Rule A quantities; the 40-text audit is the admission check (r1-auditor 11eb0159: 3 of 40 settled, held). None enters this screen.",
+      "ADDENDUM-1's blind prediction 'In-fit screen unclears (easy holdout) 40 [36, 43]/46' is a prediction, not a bar. BETWEEN-SOFT's 41/46 falsifier (RESEARCH.md section 3.2 at 4bcd029f) belongs to that arm and is not carried here.",
+      "brier_mean of read_after is recorded report-only and enters no bar.",
+      "The eval split is BA4's (ADDENDUM-1 section 2 item 3: the 32-item holdout stays BA4's), so the denominators 86/46 are BA4's; the reader refuses any other."
+    ]
+  },
+  "interpreter": "python3.11 (Python 3.11.9)",
+  "values_read": {
+    "field": "fit.letter_drift.holdout.read_after",
+    "clear_rows_at_gold": 83,
+    "clear_rows": 86,
+    "unclear_rows_at_gold": 41,
+    "unclear_rows": 46,
+    "brier_mean_report_only": 0.104307,
+    "not_read": "every other field of the record beyond the identity fields above"
+  },
+  "verdict": "DISCARD",
+  "pass": false,
+  "checks": {
+    "clears_ge_85": false,
+    "unclears_ge_31": true
+  },
+  "next": "DISCARD: no probe, no read"
+}

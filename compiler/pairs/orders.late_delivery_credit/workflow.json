@@ -1,0 +1,429 @@
+{
+ "v": 2,
+ "name": "orders-late-delivery-credit-from-script",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Order id"
+    }
+   },
+   "required": [
+    "order_id"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "days_late": {
+     "type": "integer",
+     "description": "Days late, 0 if on time, early or not delivered"
+    },
+    "credit_cents": {
+     "type": "integer",
+     "description": "Credit granted now, in cents (0 if none)"
+    }
+   },
+   "required": [
+    "days_late",
+    "credit_cents"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_customer": {
+   "properties": {
+    "customer": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "tier": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "tier"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "customer"
+   ],
+   "type": "object"
+  },
+  "R_get_order": {
+   "properties": {
+    "order": {
+     "properties": {
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "id": {
+       "type": "string"
+      },
+      "items": {
+       "items": {
+        "properties": {
+         "category": {
+          "type": "string"
+         },
+         "final_sale": {
+          "type": "boolean"
+         },
+         "id": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "order_id": {
+          "type": "string"
+         },
+         "qty": {
+          "type": "integer"
+         },
+         "sku": {
+          "type": "string"
+         },
+         "unit_price_cents": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "category",
+         "final_sale",
+         "id",
+         "name",
+         "order_id",
+         "qty",
+         "sku",
+         "unit_price_cents"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "customer_id",
+      "delivered_on",
+      "id",
+      "items",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  },
+  "R_get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "approval_limit_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "late_credit_cap_cents": {
+       "type": "integer"
+      },
+      "late_credit_cents_per_day": {
+       "type": "integer"
+      },
+      "restocking_fee_pct": {
+       "type": "integer"
+      },
+      "return_window_days": {
+       "type": "integer"
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "approval_limit_cents",
+      "id",
+      "late_credit_cap_cents",
+      "late_credit_cents_per_day",
+      "restocking_fee_pct",
+      "return_window_days",
+      "text"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "R_issue_credit": {
+   "properties": {
+    "credit": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "customer_id": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "customer_id",
+      "id",
+      "order_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "credit"
+   ],
+   "type": "object"
+  },
+  "R_list_credits": {
+   "properties": {
+    "credits": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "customer_id": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "order_id": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "created_on",
+       "customer_id",
+       "id",
+       "order_id",
+       "reason"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "credits"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "L1 tools.get_order",
+    "via": "tool",
+    "tool": "get_order",
+    "args": {
+     "order_id": "{order_id}"
+    },
+    "out": "R_get_order",
+    "as": "get_order_1",
+    "deadline_s": 10
+   },
+   {
+    "node": "code",
+    "label": "L2-3 pure",
+    "code": "s => { const dates = (() => {\n  \"use strict\";\n  const DATE = /^(\\d{4})-(\\d{2})-(\\d{2})$/;\n  const leap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;\n  const monthDays = (y, m) => [31, leap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];\n  const parse = (value) => {\n    const match = typeof value === \"string\" ? DATE.exec(value) : null;\n    if (!match) return null;\n    const y = Number(match[1]), m = Number(match[2]), d = Number(match[3]);\n    return m >= 1 && m <= 12 && d >= 1 && d <= monthDays(y, m) ? [y, m, d] : null;\n  };\n  const show = (value) => (value === undefined ? \"undefined\" : JSON.stringify(value));\n  // Days since 1970-01-01 in the proleptic Gregorian calendar (H. Hinnant's days_from_civil), integers only.\n  const dayNumber = (fn, value) => {\n    const parts = parse(value);\n    if (!parts) throw new TypeError(\"dates.\" + fn + \": \" + show(value) + \" is not a YYYY-MM-DD calendar date\");\n    const [y, m, d] = parts;\n    const yy = m <= 2 ? y - 1 : y;\n    const era = Math.floor(yy / 400);\n    const yoe = yy - era * 400;\n    const doy = Math.floor((153 * (m > 2 ? m - 3 : m + 9) + 2) / 5) + d - 1;\n    return era * 146097 + yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy - 719468;\n  };\n  const fromDayNumber = (fn, n) => {\n    const z = n + 719468;\n    const era = Math.floor(z / 146097);\n    const doe = z - era * 146097;\n    const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);\n    const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));\n    const mp = Math.floor((5 * doy + 2) / 153);\n    const d = doy - Math.floor((153 * mp + 2) / 5) + 1;\n    const m = mp < 10 ? mp + 3 : mp - 9;\n    const y = yoe + era * 400 + (m <= 2 ? 1 : 0);\n    if (y < 0 || y > 9999) throw new RangeError(\"dates.\" + fn + \": the result is outside the years 0000 to 9999\");\n    return String(y).padStart(4, \"0\") + \"-\" + String(m).padStart(2, \"0\") + \"-\" + String(d).padStart(2, \"0\");\n  };\n  return Object.freeze({\n    /** Whether the value is a real calendar date written YYYY-MM-DD. */\n    isDate: (value) => parse(value) !== null,\n    /** Whole days from a to b: positive when b is later. */\n    daysBetween: (a, b) => dayNumber(\"daysBetween\", b) - dayNumber(\"daysBetween\", a),\n    /** The date n whole days after (or, negative, before) the given one. */\n    addDays: (date, n) => {\n      const start = dayNumber(\"addDays\", date);\n      if (!Number.isInteger(n)) throw new TypeError(\"dates.addDays: \" + show(n) + \" is not a whole number of days\");\n      return fromDayNumber(\"addDays\", start + n);\n    },\n    /** -1, 0 or 1 as a is before, the same as or after b. */\n    compare: (a, b) => Math.sign(dayNumber(\"compare\", a) - dayNumber(\"compare\", b)),\n    /** The ISO weekday: 1 for Monday to 7 for Sunday. */\n    weekday: (date) => ((((dayNumber(\"weekday\", date) % 7) + 7) % 7 + 3) % 7) + 1,\n  });\n})();\nconst order = s.get_order_1.order; const daysLate = order.delivered_on ? Math.max(0, dates.daysBetween(order.promised_by, order.delivered_on)) : 0; return { daysLate, if_L3: daysLate === 0 ? 'then' : 'else' }; }"
+   },
+   {
+    "node": "route",
+    "label": "L3 if",
+    "valuePath": "if_L3",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "code",
+       "label": "L3 return",
+       "code": "s => ({ days_late: 0, credit_cents: 0 })",
+       "as": "result"
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "parallel",
+         "label": "L5-9 Promise.all",
+         "branches": [
+          {
+           "node": "call",
+           "label": "L6 tools.list_credits",
+           "via": "tool",
+           "tool": "list_credits",
+           "args": {
+            "customer_id": "{get_order_1.order.customer_id}"
+           },
+           "out": "R_list_credits",
+           "as": "list_credits_1",
+           "deadline_s": 10
+          },
+          {
+           "node": "call",
+           "label": "L7 tools.get_customer",
+           "via": "tool",
+           "tool": "get_customer",
+           "args": {
+            "customer_id": "{get_order_1.order.customer_id}"
+           },
+           "out": "R_get_customer",
+           "as": "get_customer_1",
+           "deadline_s": 10
+          },
+          {
+           "node": "call",
+           "label": "L8 tools.get_policy",
+           "via": "tool",
+           "tool": "get_policy",
+           "args": {},
+           "out": "R_get_policy",
+           "as": "get_policy_1",
+           "deadline_s": 10
+          }
+         ]
+        },
+        {
+         "node": "code",
+         "label": "L10 pure",
+         "code": "s => { const order = s.get_order_1.order; const credits = s.list_credits_1.credits; return { if_L10: credits.some((c) => c.order_id === order.id && c.reason === 'late_delivery') ? 'then' : 'else' }; }"
+        },
+        {
+         "node": "route",
+         "label": "L10 if",
+         "valuePath": "if_L10",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "code",
+            "label": "L11 return",
+            "code": "s => ({ days_late: s.daysLate, credit_cents: 0 })",
+            "as": "result"
+           }
+          },
+          "else": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L14-15 pure",
+              "code": "s => { const customer = s.get_customer_1.customer; const policy = s.get_policy_1.policy; const perDay = policy.late_credit_cents_per_day * (customer.tier === 'gold' ? 2 : 1); const credit = Math.min(policy.late_credit_cap_cents, s.daysLate * perDay); return { perDay, credit }; }"
+             },
+             {
+              "node": "call",
+              "label": "L16 tools.issue_credit",
+              "via": "tool",
+              "tool": "issue_credit",
+              "args": {
+               "customer_id": "{get_order_1.order.customer_id}",
+               "order_id": "{get_order_1.order.id}",
+               "amount_cents": "{credit}",
+               "reason": "late_delivery"
+              },
+              "out": "R_issue_credit",
+              "as": "issue_credit_1",
+              "deadline_s": 10
+             },
+             {
+              "node": "code",
+              "label": "L17 return",
+              "code": "s => ({ days_late: s.daysLate, credit_cents: s.credit })",
+              "as": "result"
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

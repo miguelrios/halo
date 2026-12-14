@@ -1,0 +1,76 @@
+{
+ "eval": {
+  "families": 18,
+  "procedures": [
+   "gen.claims.emergency_help",
+   "gen.claims.holder_message",
+   "gen.claims.recovery_check",
+   "gen.fleet.delivery_complaint",
+   "gen.fleet.incident_report",
+   "gen.fleet.vehicle_swap",
+   "gen.grants.purchase_screening",
+   "gen.grants.referee_letter",
+   "gen.grants.report_review",
+   "gen.library.card_renewal",
+   "gen.library.member_message",
+   "gen.library.pickup_reply",
+   "gen.rentals.charge_query",
+   "gen.rentals.maintenance_triage",
+   "gen.rentals.move_out_inspection",
+   "gen.repairs.collection_plan",
+   "gen.repairs.quote_reply",
+   "gen.repairs.supplier_update"
+  ],
+  "runs": 1152,
+  "seed_min": 1091520001,
+  "seed_max": 1091712237
+ },
+ "brier": {
+  "families": 56,
+  "procedures": 20,
+  "seed_min": 400000,
+  "seed_max": 400099,
+  "shared_families_with_eval": 0,
+  "shared_procedures_with_eval": []
+ },
+ "judge_labels": {
+  "rows": 1200,
+  "families": 110,
+  "procedures": 38,
+  "seed_min": 400000,
+  "seed_max": 400099,
+  "shared_families_with_eval": 0,
+  "shared_procedures_with_eval": [
+   "gen.claims.emergency_help",
+   "gen.claims.holder_message",
+   "gen.claims.recovery_check",
+   "gen.fleet.delivery_complaint",
+   "gen.fleet.incident_report",
+   "gen.fleet.vehicle_swap",
+   "gen.grants.purchase_screening",
+   "gen.grants.referee_letter",
+   "gen.grants.report_review",
+   "gen.library.card_renewal",
+   "gen.library.member_message",
+   "gen.library.pickup_reply",
+   "gen.rentals.charge_query",
+   "gen.rentals.maintenance_triage",
+   "gen.rentals.move_out_inspection",
+   "gen.repairs.collection_plan",
+   "gen.repairs.quote_reply",
+   "gen.repairs.supplier_update"
+  ]
+ },
+ "dose3": {
+  "sources": {
+   "self-replay": 280,
+   "bmin-self-gated": 103
+  },
+  "scripts": 103,
+  "families": 38,
+  "procedures": 18,
+  "seed_max": 1098,
+  "shared_families_with_eval": 0,
+  "shared_procedures_with_eval": []
+ }
+}

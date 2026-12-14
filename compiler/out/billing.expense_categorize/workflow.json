@@ -1,0 +1,596 @@
+{
+ "v": 2,
+ "name": "billing.expense_categorize",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "expense_id": {
+     "type": "string",
+     "description": "Expense claim id"
+    }
+   },
+   "required": [
+    "expense_id"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "category": {
+     "type": "string",
+     "description": "Category chosen, 'unclear' if the description is ambiguous",
+     "enum": [
+      "travel",
+      "meals",
+      "software",
+      "office",
+      "other",
+      "unclear"
+     ]
+    },
+    "decision": {
+     "type": "string",
+     "description": "Outcome",
+     "enum": [
+      "approved",
+      "escalated"
+     ]
+    }
+   },
+   "required": [
+    "category",
+    "decision"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_expense": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  },
+  "Q_t2": {
+   "type": "object",
+   "properties": {
+    "category": {
+     "type": "string",
+     "enum": [
+      "travel",
+      "meals",
+      "software",
+      "office",
+      "other"
+     ],
+     "description": "Which expense category does this expense description belong to?",
+     "criteria": {
+      "travel": "Transport, lodging, mileage and fees of a business trip.",
+      "meals": "Food and drink.",
+      "software": "Software licenses and subscriptions.",
+      "office": "Office supplies and desk equipment.",
+      "other": "Anything that fits none of the other categories."
+     }
+    }
+   },
+   "required": [
+    "category"
+   ],
+   "additionalProperties": false
+  },
+  "R_escalate": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "subject_id": {
+       "type": "string"
+      },
+      "subject_type": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "subject_id",
+      "subject_type"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "R_set_expense_category": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  },
+  "R_get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "duplicate_window_days": {
+       "type": "integer"
+      },
+      "expense_limits_cents": {
+       "properties": {
+        "meals": {
+         "type": "integer"
+        },
+        "office": {
+         "type": "integer"
+        },
+        "other": {
+         "type": "integer"
+        },
+        "software": {
+         "type": "integer"
+        },
+        "travel": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "meals",
+        "office",
+        "other",
+        "software",
+        "travel"
+       ],
+       "type": "object"
+      },
+      "extension_days": {
+       "type": "integer"
+      },
+      "grace_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "late_fee_cap_cents": {
+       "type": "integer"
+      },
+      "late_fee_pct": {
+       "type": "integer"
+      },
+      "max_claim_age_days": {
+       "type": "integer"
+      },
+      "receipt_required_over_cents": {
+       "type": "integer"
+      },
+      "reminder_gap_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "duplicate_window_days",
+      "expense_limits_cents",
+      "extension_days",
+      "grace_days",
+      "id",
+      "late_fee_cap_cents",
+      "late_fee_pct",
+      "max_claim_age_days",
+      "receipt_required_over_cents",
+      "reminder_gap_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "R_decide_expense": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #2",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1\": ({ expense_id: input.expense_id }) };\n}"
+   },
+   {
+    "node": "call",
+    "label": "L1 tools.get_expense #1",
+    "via": "tool",
+    "tool": "get_expense",
+    "args": {
+     "expense_id": "{a1.expense_id}"
+    },
+    "out": "R_get_expense",
+    "as": "t1",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "L2 prepare #4",
+    "code": "(__s) => {\nconst { expense } = __s[\"t1\"];\nreturn { \"v_expense\": expense, \"a2\": ({ description: expense.description }) };\n}"
+   },
+   {
+    "node": "judge",
+    "label": "L2 models.classify #3",
+    "state": {
+     "description": "{a2.description}"
+    },
+    "out": "Q_t2",
+    "as": "t2",
+    "metadata": {
+     "classify_model": "JUDGE"
+    }
+   },
+   {
+    "node": "code",
+    "label": "L19 if #5",
+    "code": "(__s) => {\nconst __wm_answers = (raw) => ({ answers: Object.fromEntries(Object.entries((raw && raw.answers) || {}).map(([id, a]) => [id, a.type === \"noul\" ? { type: \"bool\", probability: a.noul } : a.type === \"score\" ? { type: \"score\", score: a.score, confidence: a.confidence } : { type: \"choice\", choice: a.choice, probabilities: a.probabilities, confidence: a.confidence }])), stopReason: \"stop\" });\nconst read = __wm_answers(__s[\"t2$answers\"]);\nconst { choice, confidence } = read.answers.category;\nreturn { \"v_read\": read, \"v_choice\": choice, \"v_confidence\": confidence, \"c697\": ((confidence < 0.6) ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L19 if #6",
+    "valuePath": "c697",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L20 prepare #8",
+         "code": "(__s) => {\nlet expense = __s[\"v_expense\"];\nreturn { \"v_expense\": expense, \"a3\": ({\n    subject_type: \"expense\", subject_id: expense.id, reason: \"needs_review\",\n    note: \"The description fits more than one category.\",\n  }) };\n}"
+        },
+        {
+         "node": "call",
+         "label": "L20 tools.escalate #7",
+         "via": "tool",
+         "tool": "escalate",
+         "args": {
+          "subject_type": "{a3.subject_type}",
+          "subject_id": "{a3.subject_id}",
+          "reason": "{a3.reason}",
+          "note": "{a3.note}"
+         },
+         "out": "R_escalate",
+         "as": "t3",
+         "deadline_s": 30
+        },
+        {
+         "node": "code",
+         "label": "L24 return #9",
+         "code": "(__s) => {\nreturn { \"result\": ({ category: \"unclear\", decision: \"escalated\" }) };\n}"
+        }
+       ]
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L27 prepare #11",
+         "code": "(__s) => {\nlet expense = __s[\"v_expense\"];\nlet choice = __s[\"v_choice\"];\nreturn { \"v_expense\": expense, \"v_choice\": choice, \"a4\": ({ expense_id: expense.id, category: choice }) };\n}"
+        },
+        {
+         "node": "call",
+         "label": "L27 tools.set_expense_category #10",
+         "via": "tool",
+         "tool": "set_expense_category",
+         "args": {
+          "expense_id": "{a4.expense_id}",
+          "category": "{a4.category}"
+         },
+         "out": "R_set_expense_category",
+         "as": "t4",
+         "deadline_s": 30
+        },
+        {
+         "node": "code",
+         "label": "L28 if #12",
+         "code": "(__s) => {\nlet choice = __s[\"v_choice\"];\nreturn { \"v_choice\": choice, \"c1027\": ((choice === \"other\") ? \"then\" : \"else\") };\n}"
+        },
+        {
+         "node": "route",
+         "label": "L28 if #13",
+         "valuePath": "c1027",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L29 prepare #15",
+              "code": "(__s) => {\nlet expense = __s[\"v_expense\"];\nreturn { \"v_expense\": expense, \"a5\": ({ subject_type: \"expense\", subject_id: expense.id, reason: \"needs_review\", note: \"Does not fit a standard category.\" }) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L29 tools.escalate #14",
+              "via": "tool",
+              "tool": "escalate",
+              "args": {
+               "subject_type": "{a5.subject_type}",
+               "subject_id": "{a5.subject_id}",
+               "reason": "{a5.reason}",
+               "note": "{a5.note}"
+              },
+              "out": "R_escalate",
+              "as": "t5",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L30 return #16",
+              "code": "(__s) => {\nreturn { \"result\": ({ category: \"other\", decision: \"escalated\" }) };\n}"
+             }
+            ]
+           }
+          },
+          "else": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "call",
+              "label": "L32 tools.get_policy #17",
+              "via": "tool",
+              "tool": "get_policy",
+              "args": {},
+              "out": "R_get_policy",
+              "as": "t6",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L33 if #18",
+              "code": "(__s) => {\nlet expense = __s[\"v_expense\"];\nlet choice = __s[\"v_choice\"];\nconst { policy } = __s[\"t6\"];\nreturn { \"v_expense\": expense, \"v_choice\": choice, \"v_policy\": policy, \"c1301\": ((expense.amount_cents > policy.expense_limits_cents[choice]) ? \"then\" : \"else\") };\n}"
+             },
+             {
+              "node": "route",
+              "label": "L33 if #19",
+              "valuePath": "c1301",
+              "branches": {
+               "then": {
+                "body": {
+                 "node": "chain",
+                 "steps": [
+                  {
+                   "node": "code",
+                   "label": "L34 prepare #21",
+                   "code": "(__s) => {\nlet expense = __s[\"v_expense\"];\nlet choice = __s[\"v_choice\"];\nreturn { \"v_expense\": expense, \"v_choice\": choice, \"a7\": ({ subject_type: \"expense\", subject_id: expense.id, reason: \"over_limit\", note: `Over the ${choice} limit.` }) };\n}"
+                  },
+                  {
+                   "node": "call",
+                   "label": "L34 tools.escalate #20",
+                   "via": "tool",
+                   "tool": "escalate",
+                   "args": {
+                    "subject_type": "{a7.subject_type}",
+                    "subject_id": "{a7.subject_id}",
+                    "reason": "{a7.reason}",
+                    "note": "{a7.note}"
+                   },
+                   "out": "R_escalate",
+                   "as": "t7",
+                   "deadline_s": 30
+                  },
+                  {
+                   "node": "code",
+                   "label": "L35 return #22",
+                   "code": "(__s) => {\nlet choice = __s[\"v_choice\"];\nreturn { \"result\": ({ category: choice, decision: \"escalated\" }) };\n}"
+                  }
+                 ]
+                }
+               },
+               "else": {
+                "body": {
+                 "node": "chain",
+                 "steps": [
+                  {
+                   "node": "code",
+                   "label": "L37 prepare #24",
+                   "code": "(__s) => {\nlet expense = __s[\"v_expense\"];\nreturn { \"v_expense\": expense, \"a8\": ({ expense_id: expense.id, decision: \"approved\" }) };\n}"
+                  },
+                  {
+                   "node": "call",
+                   "label": "L37 tools.decide_expense #23",
+                   "via": "tool",
+                   "tool": "decide_expense",
+                   "args": {
+                    "expense_id": "{a8.expense_id}",
+                    "decision": "{a8.decision}"
+                   },
+                   "out": "R_decide_expense",
+                   "as": "t8",
+                   "deadline_s": 30
+                  },
+                  {
+                   "node": "code",
+                   "label": "L38 return #25",
+                   "code": "(__s) => {\nlet choice = __s[\"v_choice\"];\nreturn { \"result\": ({ category: choice, decision: \"approved\" }) };\n}"
+                  }
+                 ]
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

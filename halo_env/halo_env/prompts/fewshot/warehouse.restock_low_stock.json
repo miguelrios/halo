@@ -1,0 +1,278 @@
+{
+  "family_id": "warehouse.restock_low_stock",
+  "app": "warehouse",
+  "request": "Every morning, reorder each item in the given warehouse whose stock is below its reorder point. Order enough to bring it back to its target level, and report the purchase orders you created.",
+  "inputs": {
+    "warehouse_id": "W-3"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "warehouse_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "warehouse_id"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "orders": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "po_id": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "po_id",
+            "sku",
+            "quantity"
+          ]
+        }
+      }
+    },
+    "required": [
+      "orders"
+    ]
+  },
+  "tools": [
+    {
+      "name": "list_stock",
+      "effect": "read",
+      "description": "List every item stocked in a warehouse.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "warehouse_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "warehouse_id"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "on_hand": {
+                  "type": "integer"
+                },
+                "reorder_point": {
+                  "type": "integer"
+                },
+                "target_level": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "sku",
+                "on_hand",
+                "reorder_point",
+                "target_level"
+              ]
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      }
+    },
+    {
+      "name": "get_supplier",
+      "effect": "read",
+      "description": "Look up the supplier of a SKU.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sku"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "supplier_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "lead_days": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "supplier_id",
+          "name",
+          "lead_days"
+        ]
+      }
+    },
+    {
+      "name": "create_purchase_order",
+      "effect": "write",
+      "description": "Order a quantity of a SKU for a warehouse.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "warehouse_id": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "warehouse_id",
+          "sku",
+          "quantity"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "po_id": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "po_id",
+          "sku",
+          "quantity"
+        ]
+      }
+    }
+  ],
+  "workflow": {
+    "v": 2,
+    "name": "restock-low-stock",
+    "schemas": {
+      "Input": {
+        "type": "object",
+        "properties": {
+          "warehouse_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "warehouse_id"
+        ]
+      },
+      "Output": {
+        "type": "object",
+        "properties": {
+          "orders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "po_id": {
+                  "type": "string"
+                },
+                "sku": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "po_id",
+                "sku",
+                "quantity"
+              ]
+            }
+          }
+        },
+        "required": [
+          "orders"
+        ]
+      }
+    },
+    "input": {
+      "schemaId": "Input"
+    },
+    "output": {
+      "schemaId": "Output",
+      "path": "result"
+    },
+    "root": {
+      "node": "chain",
+      "steps": [
+        {
+          "node": "call",
+          "label": "list-stock",
+          "via": "tool",
+          "tool": "list_stock",
+          "args": {
+            "warehouse_id": "{warehouse_id}"
+          },
+          "as": "stock"
+        },
+        {
+          "node": "code",
+          "label": "find-low",
+          "code": "(s) => ({ low: s.stock.items.filter((i) => i.on_hand < i.reorder_point).map((i) => ({ sku: i.sku, quantity: i.target_level - i.on_hand })) })"
+        },
+        {
+          "node": "map",
+          "label": "reorder",
+          "itemsPath": "low",
+          "as": "orders",
+          "resultPath": "po",
+          "body": {
+            "node": "call",
+            "label": "create-po",
+            "via": "tool",
+            "tool": "create_purchase_order",
+            "args": {
+              "warehouse_id": "{warehouse_id}",
+              "sku": "{item.sku}",
+              "quantity": "{item.quantity}"
+            },
+            "as": "po"
+          }
+        },
+        {
+          "node": "code",
+          "label": "result",
+          "code": "(s) => ({ result: { orders: s.orders } })"
+        }
+      ]
+    }
+  }
+}

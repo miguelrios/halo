@@ -1,0 +1,229 @@
+{
+ "grants.change|price_change": {
+  "blind": {
+   "price_change": 65,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 66
+ },
+ "grants.change|removal": {
+  "blind": {
+   "removal": 60
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 60
+ },
+ "grants.change|substitution": {
+  "blind": {
+   "substitution": 60
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 60
+ },
+ "grants.change|unclear": {
+  "blind": {
+   "price_change": 3,
+   "removal": 4,
+   "substitution": 3,
+   "unclear": 62
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 72
+ },
+ "grants.intent|revise": {
+  "blind": {
+   "revise": 60
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 60
+ },
+ "grants.intent|status": {
+  "blind": {
+   "status": 66
+  },
+  "kept": 60,
+  "rounds": 11,
+  "shared_with_judged": 2,
+  "written": 66
+ },
+ "grants.intent|unclear": {
+  "blind": {
+   "revise": 10,
+   "status": 34,
+   "unclear": 61,
+   "withdraw": 3
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 108
+ },
+ "grants.intent|withdraw": {
+  "blind": {
+   "withdraw": 60
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 60
+ },
+ "grants.interest|direct": {
+  "blind": {
+   "direct": 63,
+   "unclear": 3
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 66
+ },
+ "grants.interest|minor": {
+  "blind": {
+   "minor": 64,
+   "none": 1,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 66
+ },
+ "grants.interest|none": {
+  "blind": {
+   "none": 62,
+   "unclear": 16
+  },
+  "kept": 60,
+  "rounds": 11,
+  "shared_with_judged": 1,
+  "written": 78
+ },
+ "grants.interest|unclear": {
+  "blind": {
+   "direct": 31,
+   "minor": 78,
+   "none": 11,
+   "unclear": 60
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 180
+ },
+ "grants.nature|activities": {
+  "blind": {
+   "activities": 65,
+   "unclear": 7
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 72
+ },
+ "grants.nature|capital": {
+  "blind": {
+   "capital": 60
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 62
+ },
+ "grants.nature|regrant": {
+  "blind": {
+   "regrant": 63,
+   "unclear": 3
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 68
+ },
+ "grants.nature|unclear": {
+  "blind": {
+   "activities": 3,
+   "capital": 21,
+   "regrant": 24,
+   "unclear": 60
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 108
+ },
+ "grants.reference|no_opinion": {
+  "blind": {
+   "no_opinion": 60,
+   "reservations": 6
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 66
+ },
+ "grants.reference|reservations": {
+  "blind": {
+   "no_opinion": 1,
+   "reservations": 65
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 67
+ },
+ "grants.reference|supportive": {
+  "blind": {
+   "supportive": 66
+  },
+  "kept": 60,
+  "rounds": 11,
+  "shared_with_judged": 1,
+  "written": 66
+ },
+ "grants.reference|unclear": {
+  "blind": {
+   "no_opinion": 58,
+   "reservations": 47,
+   "supportive": 9,
+   "unclear": 60
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 176
+ },
+ "grants.report|delivered": {
+  "blind": {
+   "delivered": 60,
+   "partial": 3,
+   "unclear": 3
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 66
+ },
+ "grants.report|not_delivered": {
+  "blind": {
+   "not_delivered": 60
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 60
+ },
+ "grants.report|partial": {
+  "blind": {
+   "delivered": 1,
+   "not_delivered": 1,
+   "partial": 63,
+   "unclear": 2
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 67
+ },
+ "grants.report|unclear": {
+  "blind": {
+   "delivered": 12,
+   "not_delivered": 34,
+   "partial": 67,
+   "unclear": 61
+  },
+  "kept": 60,
+  "rounds": 11,
+  "written": 174
+ }
+}

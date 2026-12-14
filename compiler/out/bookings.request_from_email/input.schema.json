@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"member_id": {"type": "string", "description": "Member who wrote the message"}, "date": {"type": "string", "description": "Date of the meeting, YYYY-MM-DD"}, "message": {"type": "string", "description": "The member's message, verbatim"}}, "required": ["member_id", "date", "message"], "additionalProperties": false}

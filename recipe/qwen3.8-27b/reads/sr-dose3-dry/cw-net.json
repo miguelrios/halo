@@ -1,0 +1,36 @@
+{
+ "bar": {
+  "T": 20,
+  "t": 8
+ },
+ "cw": {
+  "files": {
+   "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json": "7b1a6e5f463b0ca31f4d9f0cd898dcc54b3d712d085bdb1cd293867dcbe5dd57",
+   "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.trajectories.jsonl": "10575bfca230d0614fdac6a585436e5519c0791dc1e2b82a8fd8131d46178bbd",
+   "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss1/r4__Qwen-Qwen3.8-27B__seed0.json": "c9ff34f3750dafd7d6d3e50dd6c4e6b277b4486eed532a0ef5a6deb79b21a48b",
+   "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss1/r4__Qwen-Qwen3.8-27B__seed0.trajectories.jsonl": "9071f0067bc75f7db66e10d55f1a1bff4db4dea8eda3145873014c0a218c1e00",
+   "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss2/r4__Qwen-Qwen3.8-27B__seed0.json": "7800d1a88596775da0eff1a2410f74088730d11025d168cd24a61282365d4dff",
+   "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss2/r4__Qwen-Qwen3.8-27B__seed0.trajectories.jsonl": "a999a4c61e2eb44b71ab3f7012dd478eadec0bfbe68a528ac67e4cda74ae8b8c"
+  },
+  "self_check": {
+   "better_worse": {
+    "ss0": [
+     0,
+     0
+    ],
+    "ss1": [
+     0,
+     0
+    ],
+    "ss2": [
+     0,
+     0
+    ]
+   },
+   "r4_net": "items better 0, worse 0, tied 288: net +0, needs >= T 20"
+  },
+  "serving": "bake/20261203-025104-rung4-dose-Qwen3.8-27B/merged-sft-s18@sha256:697d2e41a9cb088f07fa1f90e6f70de5d5c8440ee8d1a0ef796bb947addff759"
+ },
+ "reader": "modal_launch/gate_read.py (pairs, r4_conjuncts, adoption, mechanism, decide)",
+ "verdict": "SELF_CHECK_OK"
+}

@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"category": {"type": "string", "description": "Category chosen, 'unclear' if the description is ambiguous", "enum": ["travel", "meals", "software", "office", "other", "unclear"]}, "decision": {"type": "string", "description": "Outcome", "enum": ["approved", "escalated"]}}, "required": ["category", "decision"], "additionalProperties": false}

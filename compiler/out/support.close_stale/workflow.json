@@ -1,0 +1,448 @@
+{
+ "v": 2,
+ "name": "support.close_stale",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "team": {
+     "type": "string",
+     "description": "Team whose queue is cleaned",
+     "enum": [
+      "billing",
+      "technical",
+      "account_access",
+      "sales"
+     ]
+    },
+    "today": {
+     "type": "string",
+     "description": "Today's date, ISO format"
+    }
+   },
+   "required": [
+    "team",
+    "today"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "closed_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Ids of the tickets closed, any order"
+    },
+    "skipped_count": {
+     "type": "integer",
+     "description": "Stale tickets left open because they are exempt"
+    }
+   },
+   "required": [
+    "closed_ids",
+    "skipped_count"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_sla_policy": {
+   "properties": {
+    "sla_days": {
+     "properties": {
+      "high": {
+       "type": "integer"
+      },
+      "low": {
+       "type": "integer"
+      },
+      "normal": {
+       "type": "integer"
+      },
+      "urgent": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "high",
+      "low",
+      "normal",
+      "urgent"
+     ],
+     "type": "object"
+    },
+    "stale_days": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "sla_days",
+    "stale_days"
+   ],
+   "type": "object"
+  },
+  "R_list_tickets": {
+   "properties": {
+    "tickets": {
+     "items": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       },
+       "contact_id": {
+        "type": "string"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "last_customer_reply_on": {
+        "type": "string"
+       },
+       "priority": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "status": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "tags": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       "team": {
+        "type": [
+         "null",
+         "string"
+        ]
+       }
+      },
+      "required": [
+       "account_id",
+       "body",
+       "contact_id",
+       "created_on",
+       "id",
+       "last_customer_reply_on",
+       "priority",
+       "status",
+       "subject",
+       "tags",
+       "team"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "tickets"
+   ],
+   "type": "object"
+  },
+  "R_get_account": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "R_close_ticket": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "R_add_note": {
+   "properties": {
+    "note": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "ticket_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "created_on",
+      "id",
+      "ticket_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "note"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #3",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1_1\": ({ status: \"pending_customer\", team: input.team }) };\n}"
+   },
+   {
+    "node": "parallel",
+    "label": "L1 Promise.all #4",
+    "branches": [
+     {
+      "node": "call",
+      "label": "L2 tools.get_sla_policy #1",
+      "via": "tool",
+      "tool": "get_sla_policy",
+      "args": {},
+      "out": "R_get_sla_policy",
+      "as": "t1_0",
+      "deadline_s": 30
+     },
+     {
+      "node": "call",
+      "label": "L3 tools.list_tickets #2",
+      "via": "tool",
+      "tool": "list_tickets",
+      "args": {
+       "status": "{a1_1.status}",
+       "team": "{a1_1.team}"
+      },
+      "out": "R_list_tickets",
+      "as": "t1_1",
+      "deadline_s": 30
+     }
+    ]
+   },
+   {
+    "node": "code",
+    "label": "L10 prepare #5",
+    "code": "(__s) => {\nconst dates = (() => {\n  \"use strict\";\n  const DATE = /^(\\d{4})-(\\d{2})-(\\d{2})$/;\n  const leap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;\n  const monthDays = (y, m) => [31, leap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];\n  const parse = (value) => {\n    const match = typeof value === \"string\" ? DATE.exec(value) : null;\n    if (!match) return null;\n    const y = Number(match[1]), m = Number(match[2]), d = Number(match[3]);\n    return m >= 1 && m <= 12 && d >= 1 && d <= monthDays(y, m) ? [y, m, d] : null;\n  };\n  const show = (value) => (value === undefined ? \"undefined\" : JSON.stringify(value));\n  // Days since 1970-01-01 in the proleptic Gregorian calendar (H. Hinnant's days_from_civil), integers only.\n  const dayNumber = (fn, value) => {\n    const parts = parse(value);\n    if (!parts) throw new TypeError(\"dates.\" + fn + \": \" + show(value) + \" is not a YYYY-MM-DD calendar date\");\n    const [y, m, d] = parts;\n    const yy = m <= 2 ? y - 1 : y;\n    const era = Math.floor(yy / 400);\n    const yoe = yy - era * 400;\n    const doy = Math.floor((153 * (m > 2 ? m - 3 : m + 9) + 2) / 5) + d - 1;\n    return era * 146097 + yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy - 719468;\n  };\n  const fromDayNumber = (fn, n) => {\n    const z = n + 719468;\n    const era = Math.floor(z / 146097);\n    const doe = z - era * 146097;\n    const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);\n    const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));\n    const mp = Math.floor((5 * doy + 2) / 153);\n    const d = doy - Math.floor((153 * mp + 2) / 5) + 1;\n    const m = mp < 10 ? mp + 3 : mp - 9;\n    const y = yoe + era * 400 + (m <= 2 ? 1 : 0);\n    if (y < 0 || y > 9999) throw new RangeError(\"dates.\" + fn + \": the result is outside the years 0000 to 9999\");\n    return String(y).padStart(4, \"0\") + \"-\" + String(m).padStart(2, \"0\") + \"-\" + String(d).padStart(2, \"0\");\n  };\n  return Object.freeze({\n    /** Whether the value is a real calendar date written YYYY-MM-DD. */\n    isDate: (value) => parse(value) !== null,\n    /** Whole days from a to b: positive when b is later. */\n    daysBetween: (a, b) => dayNumber(\"daysBetween\", b) - dayNumber(\"daysBetween\", a),\n    /** The date n whole days after (or, negative, before) the given one. */\n    addDays: (date, n) => {\n      const start = dayNumber(\"addDays\", date);\n      if (!Number.isInteger(n)) throw new TypeError(\"dates.addDays: \" + show(n) + \" is not a whole number of days\");\n      return fromDayNumber(\"addDays\", start + n);\n    },\n    /** -1, 0 or 1 as a is before, the same as or after b. */\n    compare: (a, b) => Math.sign(dayNumber(\"compare\", a) - dayNumber(\"compare\", b)),\n    /** The ISO weekday: 1 for Monday to 7 for Sunday. */\n    weekday: (date) => ((((dayNumber(\"weekday\", date) % 7) + 7) % 7 + 3) % 7) + 1,\n  });\n})();\nconst input = __s.g_input;\nconst [{ stale_days: staleDays }, { tickets }] = [__s[\"t1_0\"], __s[\"t1_1\"]];\nconst stale = tickets.filter(\n  (t) => t.status === \"pending_customer\" && t.team === input.team && dates.daysBetween(t.last_customer_reply_on, input.today) > staleDays,\n);\nconst accountIds = stale.map((t) => t.account_id).filter((id, i, ids) => ids.indexOf(id) === i);\nreturn { \"v_staleDays\": staleDays, \"v_tickets\": tickets, \"v_stale\": stale, \"v_accountIds\": accountIds, \"pi2\": (Array.from(accountIds)) };\n}"
+   },
+   {
+    "node": "map",
+    "label": "L10 Promise.all map #9",
+    "itemsPath": "pi2",
+    "as": "t2",
+    "resultPath": "pr2",
+    "body": {
+     "node": "chain",
+     "steps": [
+      {
+       "node": "code",
+       "label": "L11 prepare #7",
+       "code": "(__s) => {\nconst id = __s.item;\nreturn { \"v_id\": id, \"a3\": ({ account_id: id }) };\n}"
+      },
+      {
+       "node": "call",
+       "label": "L11 tools.get_account #6",
+       "via": "tool",
+       "tool": "get_account",
+       "args": {
+        "account_id": "{a3.account_id}"
+       },
+       "out": "R_get_account",
+       "as": "t3",
+       "deadline_s": 30
+      },
+      {
+       "node": "code",
+       "label": "L12 return #8",
+       "code": "(__s) => {\nconst { account } = __s[\"t3\"];\nreturn { \"pr2\": (account) };\n}"
+      }
+     ]
+    }
+   },
+   {
+    "node": "code",
+    "label": "L18 for...of items #10",
+    "code": "(__s) => {\nlet stale = __s[\"v_stale\"];\nconst accounts = __s[\"t2\"];\nconst enterprise = accounts.filter((a) => a.plan === \"enterprise\").map((a) => a.id);\nconst exempt = (t) => t.tags.includes(\"hold\") || enterprise.includes(t.account_id);\nconst toClose = stale.filter((t) => !exempt(t));\nreturn { \"v_stale\": stale, \"v_accounts\": accounts, \"v_enterprise\": enterprise, \"v_toClose\": toClose, \"fi818\": (Array.from(toClose)) };\n}"
+   },
+   {
+    "node": "map",
+    "label": "L18 for...of #16",
+    "itemsPath": "fi818",
+    "as": "fm818",
+    "resultPath": "fr818",
+    "maxConcurrency": 1,
+    "body": {
+     "node": "chain",
+     "steps": [
+      {
+       "node": "code",
+       "label": "L19 prepare #12",
+       "code": "(__s) => {\nconst t = __s.item;\nreturn { \"v_t\": t, \"a4\": ({ ticket_id: t.id }) };\n}"
+      },
+      {
+       "node": "call",
+       "label": "L19 tools.close_ticket #11",
+       "via": "tool",
+       "tool": "close_ticket",
+       "args": {
+        "ticket_id": "{a4.ticket_id}"
+       },
+       "out": "R_close_ticket",
+       "as": "t4",
+       "deadline_s": 30
+      },
+      {
+       "node": "code",
+       "label": "L20 prepare #14",
+       "code": "(__s) => {\nlet staleDays = __s[\"v_staleDays\"];\nlet t = __s[\"v_t\"];\nreturn { \"v_staleDays\": staleDays, \"v_t\": t, \"a5\": ({ ticket_id: t.id, body: `Closed automatically: no customer reply for more than ${staleDays} days.` }) };\n}"
+      },
+      {
+       "node": "call",
+       "label": "L20 tools.add_note #13",
+       "via": "tool",
+       "tool": "add_note",
+       "args": {
+        "ticket_id": "{a5.ticket_id}",
+        "body": "{a5.body}"
+       },
+       "out": "R_add_note",
+       "as": "t5",
+       "deadline_s": 30
+      },
+      {
+       "node": "code",
+       "label": "L18 for...of item result #15",
+       "code": "(__s) => ({ \"fr818\": {  } })"
+      }
+     ]
+    }
+   },
+   {
+    "node": "code",
+    "label": "L22 return #17",
+    "code": "(__s) => {\nlet stale = __s[\"v_stale\"];\nlet toClose = __s[\"v_toClose\"];\nreturn { \"result\": ({ closed_ids: toClose.map((t) => t.id), skipped_count: stale.length - toClose.length }) };\n}"
+   }
+  ]
+ }
+}

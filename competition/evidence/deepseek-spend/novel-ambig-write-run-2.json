@@ -1,0 +1,614 @@
+{
+ "accepted": 65,
+ "calls": 1086,
+ "caps": {
+  "api_usd": 3.0,
+  "call_ceiling_usd": 0.0073371,
+  "call_stop_usd": 2.85,
+  "jobs": 16,
+  "submit_stop_usd": 2.6,
+  "written_per_topic": 420
+ },
+ "halted": null,
+ "index": {
+  "fragments": 170436,
+  "norms": 11365,
+  "rule": {
+   "min_sentence_words": 3,
+   "run_real_words": 4,
+   "run_words": 6,
+   "substring_min_chars": 20
+  },
+  "sources": [
+   {
+    "eval_texts_version": 2,
+    "source": "bank_eval_texts",
+    "specs": 41,
+    "texts": 1252
+   },
+   {
+    "path": "worlds/halo_worlds/banks/billing/train_texts_1017.jsonl",
+    "sha256": "40e981aee0ba12061cf4e5f6e10f2de9127341b8c9315036fca58ba65e197811",
+    "source": "bank_train_texts_1017",
+    "texts": 200
+   },
+   {
+    "path": "worlds/halo_worlds/banks/claims/train_texts_1017.jsonl",
+    "sha256": "d99c2a5c622411bde8ff9ee9b4256d60f43a56372e41281a1d9ec910e78fcb03",
+    "source": "bank_train_texts_1017",
+    "texts": 1425
+   },
+   {
+    "path": "worlds/halo_worlds/banks/fleet/train_texts_1017.jsonl",
+    "sha256": "b74e913a9afd941c4edf19efd3acac4b4618e8557bb4c590777a256d7fd8910a",
+    "source": "bank_train_texts_1017",
+    "texts": 1193
+   },
+   {
+    "path": "worlds/halo_worlds/banks/grants/train_texts_1017.jsonl",
+    "sha256": "bd57e5f2aec14caf5e1c199835f7ca1886bb4f6ff45b2a3513c7786c14743e7d",
+    "source": "bank_train_texts_1017",
+    "texts": 1426
+   },
+   {
+    "path": "worlds/halo_worlds/banks/library/train_texts_1017.jsonl",
+    "sha256": "4c7a67b8e5f20343b02b750ad39139723862cb959a74ce3760d0097c4cf7abc8",
+    "source": "bank_train_texts_1017",
+    "texts": 1402
+   },
+   {
+    "path": "worlds/halo_worlds/banks/orders/train_texts_1017.jsonl",
+    "sha256": "2e4947512fda12ff4b08f32d2d9bf8b9a818e67fef5f702008169fec97c9acbb",
+    "source": "bank_train_texts_1017",
+    "texts": 420
+   },
+   {
+    "path": "worlds/halo_worlds/banks/rentals/train_texts_1017.jsonl",
+    "sha256": "4b6c347e741ae0642154cfb404f082a1abf7e8db6a5c5afe3e11c2a2e636ac59",
+    "source": "bank_train_texts_1017",
+    "texts": 1426
+   },
+   {
+    "path": "worlds/halo_worlds/banks/repairs/train_texts_1017.jsonl",
+    "sha256": "4f9d5f1c08f703d0236d1e3241b6db40a2d17007c61f8ac94f0f4d0df04b2397",
+    "source": "bank_train_texts_1017",
+    "texts": 1433
+   },
+   {
+    "path": "worlds/halo_worlds/banks/support/train_texts_1017.jsonl",
+    "sha256": "bb6414aba62863f7c80fb6f97663c496d430743e5b31872d30e9ee0648340fa6",
+    "source": "bank_train_texts_1017",
+    "texts": 360
+   },
+   {
+    "path": "results/r4probe/probe-items.jsonl",
+    "sha256": "6095a376492db028966574f0276bcffb1a14f88ad2eb57ecb1493a11018b25be",
+    "source": "r4probe_items",
+    "state_strings": 1264
+   },
+   {
+    "path": "recipe/qwen3.8-27b/transfer-gap/items.jsonl",
+    "sha256": "09d107815653c555cc58d23c7d7d948feb8d346f3652e6a7e5a2bc5cd3266d66",
+    "source": "tg_items",
+    "state_strings": 1320
+   }
+  ]
+ },
+ "pairs": [
+  {
+   "accepted_run1": 2,
+   "accepted_run2": 2,
+   "pair": [
+    "chase",
+    "dispute"
+   ],
+   "slot": true,
+   "topic": "claims.intent",
+   "written_both_runs": 123,
+   "written_run2": 87
+  },
+  {
+   "accepted_run1": 1,
+   "accepted_run2": 3,
+   "pair": [
+    "withdraw",
+    "chase"
+   ],
+   "slot": true,
+   "topic": "claims.intent",
+   "written_both_runs": 186,
+   "written_run2": 150
+  },
+  {
+   "accepted_run1": 2,
+   "accepted_run2": 2,
+   "pair": [
+    "withdraw",
+    "dispute"
+   ],
+   "slot": true,
+   "topic": "claims.intent",
+   "written_both_runs": 105,
+   "written_run2": 69
+  },
+  {
+   "accepted_run1": 0,
+   "accepted_run2": 1,
+   "pair": [
+    "reservations",
+    "no_opinion"
+   ],
+   "slot": true,
+   "topic": "grants.reference",
+   "written_both_runs": 140,
+   "written_run2": 104
+  },
+  {
+   "accepted_run1": 1,
+   "accepted_run2": 1,
+   "pair": [
+    "supportive",
+    "no_opinion"
+   ],
+   "slot": true,
+   "topic": "grants.reference",
+   "written_both_runs": 140,
+   "written_run2": 104
+  },
+  {
+   "accepted_run1": 2,
+   "accepted_run2": 1,
+   "pair": [
+    "supportive",
+    "reservations"
+   ],
+   "slot": true,
+   "topic": "grants.reference",
+   "written_both_runs": 140,
+   "written_run2": 104
+  },
+  {
+   "accepted_run1": 2,
+   "accepted_run2": 5,
+   "pair": [
+    "collect",
+    "delay"
+   ],
+   "slot": true,
+   "topic": "library.pickup",
+   "written_both_runs": 52,
+   "written_run2": 18
+  },
+  {
+   "accepted_run1": 2,
+   "accepted_run2": 1,
+   "pair": [
+    "renew",
+    "lost_report"
+   ],
+   "slot": true,
+   "topic": "library.request",
+   "written_both_runs": 64,
+   "written_run2": 30
+  },
+  {
+   "accepted_run1": 4,
+   "accepted_run2": 6,
+   "pair": [
+    "renew",
+    "return_claim"
+   ],
+   "slot": false,
+   "topic": "library.request",
+   "written_both_runs": 82,
+   "written_run2": 48
+  },
+  {
+   "accepted_run1": 1,
+   "accepted_run2": 3,
+   "pair": [
+    "return_claim",
+    "lost_report"
+   ],
+   "slot": true,
+   "topic": "library.request",
+   "written_both_runs": 100,
+   "written_run2": 66
+  },
+  {
+   "accepted_run1": 5,
+   "accepted_run2": 10,
+   "pair": [
+    "local",
+    "moved_away"
+   ],
+   "slot": false,
+   "topic": "library.residency",
+   "written_both_runs": 68,
+   "written_run2": 36
+  },
+  {
+   "accepted_run1": 1,
+   "accepted_run2": 2,
+   "pair": [
+    "local",
+    "temporary"
+   ],
+   "slot": true,
+   "topic": "library.residency",
+   "written_both_runs": 50,
+   "written_run2": 18
+  },
+  {
+   "accepted_run1": 0,
+   "accepted_run2": 5,
+   "pair": [
+    "moved_away",
+    "temporary"
+   ],
+   "slot": true,
+   "topic": "library.residency",
+   "written_both_runs": 134,
+   "written_run2": 102
+  },
+  {
+   "accepted_run1": 1,
+   "accepted_run2": 2,
+   "pair": [
+    "already_paid",
+    "needs_time"
+   ],
+   "slot": true,
+   "topic": "rentals.claim",
+   "written_both_runs": 162,
+   "written_run2": 126
+  },
+  {
+   "accepted_run1": 7,
+   "accepted_run2": 2,
+   "pair": [
+    "already_paid",
+    "not_owed"
+   ],
+   "slot": false,
+   "topic": "rentals.claim",
+   "written_both_runs": 72,
+   "written_run2": 36
+  },
+  {
+   "accepted_run1": 1,
+   "accepted_run2": 2,
+   "pair": [
+    "not_owed",
+    "needs_time"
+   ],
+   "slot": true,
+   "topic": "rentals.claim",
+   "written_both_runs": 126,
+   "written_run2": 90
+  },
+  {
+   "accepted_run1": 3,
+   "accepted_run2": 1,
+   "pair": [
+    "in_order",
+    "needs_cleaning"
+   ],
+   "slot": true,
+   "topic": "rentals.condition",
+   "written_both_runs": 52,
+   "written_run2": 18
+  },
+  {
+   "accepted_run1": 1,
+   "accepted_run2": 3,
+   "pair": [
+    "emergency",
+    "routine"
+   ],
+   "slot": true,
+   "topic": "rentals.issue",
+   "written_both_runs": 99,
+   "written_run2": 63
+  },
+  {
+   "accepted_run1": 2,
+   "accepted_run2": 1,
+   "pair": [
+    "emergency",
+    "tenant_job"
+   ],
+   "slot": true,
+   "topic": "rentals.issue",
+   "written_both_runs": 63,
+   "written_run2": 27
+  },
+  {
+   "accepted_run1": 3,
+   "accepted_run2": 7,
+   "pair": [
+    "routine",
+    "tenant_job"
+   ],
+   "slot": false,
+   "topic": "rentals.issue",
+   "written_both_runs": 72,
+   "written_run2": 36
+  },
+  {
+   "accepted_run1": 6,
+   "accepted_run2": 4,
+   "pair": [
+    "accept",
+    "decline"
+   ],
+   "slot": false,
+   "topic": "repairs.reply",
+   "written_both_runs": 88,
+   "written_run2": 54
+  },
+  {
+   "accepted_run1": 0,
+   "accepted_run2": 1,
+   "pair": [
+    "accept",
+    "question"
+   ],
+   "slot": true,
+   "topic": "repairs.reply",
+   "written_both_runs": 166,
+   "written_run2": 132
+  },
+  {
+   "accepted_run1": 0,
+   "accepted_run2": 0,
+   "pair": [
+    "decline",
+    "question"
+   ],
+   "slot": true,
+   "topic": "repairs.reply",
+   "written_both_runs": 166,
+   "written_run2": 132
+  }
+ ],
+ "rounds": 18,
+ "run1_drafts": {
+  "path": "results/headroom/novel-ambig/drafts.jsonl",
+  "sha256": "dccf8da45a665c102ac2106d4764cb45c47fe5c3e87b407e3d4d26d1784b0a84",
+  "texts_in_self_index": 2040
+ },
+ "salt": "novel-ambig-check-v1|run2",
+ "slots": [
+  {
+   "accepted_run1": 1,
+   "accepted_run2": 3,
+   "pair": [
+    "withdraw",
+    "chase"
+   ],
+   "quota": 4,
+   "topic": "claims.intent"
+  },
+  {
+   "accepted_run1": 2,
+   "accepted_run2": 2,
+   "pair": [
+    "withdraw",
+    "dispute"
+   ],
+   "quota": 3,
+   "topic": "claims.intent"
+  },
+  {
+   "accepted_run1": 2,
+   "accepted_run2": 2,
+   "pair": [
+    "chase",
+    "dispute"
+   ],
+   "quota": 3,
+   "topic": "claims.intent"
+  },
+  {
+   "accepted_run1": 2,
+   "accepted_run2": 1,
+   "pair": [
+    "supportive",
+    "reservations"
+   ],
+   "quota": 4,
+   "topic": "grants.reference"
+  },
+  {
+   "accepted_run1": 1,
+   "accepted_run2": 1,
+   "pair": [
+    "supportive",
+    "no_opinion"
+   ],
+   "quota": 3,
+   "topic": "grants.reference"
+  },
+  {
+   "accepted_run1": 0,
+   "accepted_run2": 1,
+   "pair": [
+    "reservations",
+    "no_opinion"
+   ],
+   "quota": 3,
+   "topic": "grants.reference"
+  },
+  {
+   "accepted_run1": 2,
+   "accepted_run2": 5,
+   "pair": [
+    "collect",
+    "delay"
+   ],
+   "quota": 3,
+   "topic": "library.pickup"
+  },
+  {
+   "accepted_run1": 1,
+   "accepted_run2": 2,
+   "pair": [
+    "local",
+    "temporary"
+   ],
+   "quota": 3,
+   "topic": "library.residency"
+  },
+  {
+   "accepted_run1": 0,
+   "accepted_run2": 5,
+   "pair": [
+    "moved_away",
+    "temporary"
+   ],
+   "quota": 3,
+   "topic": "library.residency"
+  },
+  {
+   "accepted_run1": 2,
+   "accepted_run2": 1,
+   "pair": [
+    "renew",
+    "lost_report"
+   ],
+   "quota": 3,
+   "topic": "library.request"
+  },
+  {
+   "accepted_run1": 1,
+   "accepted_run2": 3,
+   "pair": [
+    "return_claim",
+    "lost_report"
+   ],
+   "quota": 3,
+   "topic": "library.request"
+  },
+  {
+   "accepted_run1": 3,
+   "accepted_run2": 1,
+   "pair": [
+    "in_order",
+    "needs_cleaning"
+   ],
+   "quota": 4,
+   "topic": "rentals.condition"
+  },
+  {
+   "accepted_run1": 1,
+   "accepted_run2": 3,
+   "pair": [
+    "emergency",
+    "routine"
+   ],
+   "quota": 4,
+   "topic": "rentals.issue"
+  },
+  {
+   "accepted_run1": 2,
+   "accepted_run2": 1,
+   "pair": [
+    "emergency",
+    "tenant_job"
+   ],
+   "quota": 3,
+   "topic": "rentals.issue"
+  },
+  {
+   "accepted_run1": 1,
+   "accepted_run2": 2,
+   "pair": [
+    "already_paid",
+    "needs_time"
+   ],
+   "quota": 3,
+   "topic": "rentals.claim"
+  },
+  {
+   "accepted_run1": 1,
+   "accepted_run2": 2,
+   "pair": [
+    "not_owed",
+    "needs_time"
+   ],
+   "quota": 3,
+   "topic": "rentals.claim"
+  },
+  {
+   "accepted_run1": 0,
+   "accepted_run2": 1,
+   "pair": [
+    "accept",
+    "question"
+   ],
+   "quota": 3,
+   "topic": "repairs.reply"
+  },
+  {
+   "accepted_run1": 0,
+   "accepted_run2": 0,
+   "pair": [
+    "decline",
+    "question"
+   ],
+   "quota": 3,
+   "topic": "repairs.reply"
+  }
+ ],
+ "spent_usd": 1.442403,
+ "topics": {
+  "claims.intent": {
+   "accepted_run1": 5,
+   "accepted_run2": 7
+  },
+  "grants.reference": {
+   "accepted_run1": 3,
+   "accepted_run2": 3
+  },
+  "library.pickup": {
+   "accepted_run1": 14,
+   "accepted_run2": 5
+  },
+  "library.request": {
+   "accepted_run1": 7,
+   "accepted_run2": 10
+  },
+  "library.residency": {
+   "accepted_run1": 6,
+   "accepted_run2": 17
+  },
+  "rentals.claim": {
+   "accepted_run1": 9,
+   "accepted_run2": 6
+  },
+  "rentals.condition": {
+   "accepted_run1": 12,
+   "accepted_run2": 1
+  },
+  "rentals.issue": {
+   "accepted_run1": 6,
+   "accepted_run2": 11
+  },
+  "repairs.reply": {
+   "accepted_run1": 6,
+   "accepted_run2": 5
+  }
+ },
+ "written_per_topic_both_runs": {
+  "claims.intent": 414,
+  "grants.reference": 420,
+  "library.pickup": 120,
+  "library.request": 246,
+  "library.residency": 252,
+  "rentals.claim": 360,
+  "rentals.condition": 120,
+  "rentals.issue": 234,
+  "repairs.reply": 420
+ }
+}

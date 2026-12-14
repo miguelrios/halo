@@ -1,0 +1,343 @@
+{
+ "v": 2,
+ "name": "orders.cancel_unshipped",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Order to cancel"
+    }
+   },
+   "required": [
+    "order_id"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "decision": {
+     "type": "string",
+     "description": "What happened",
+     "enum": [
+      "cancelled",
+      "too_late",
+      "already_cancelled"
+     ]
+    },
+    "refund_cents": {
+     "type": "integer",
+     "description": "Refund issued in cents, 0 if none"
+    }
+   },
+   "required": [
+    "decision",
+    "refund_cents"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_order": {
+   "properties": {
+    "order": {
+     "properties": {
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "id": {
+       "type": "string"
+      },
+      "items": {
+       "items": {
+        "properties": {
+         "category": {
+          "type": "string"
+         },
+         "final_sale": {
+          "type": "boolean"
+         },
+         "id": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "order_id": {
+          "type": "string"
+         },
+         "qty": {
+          "type": "integer"
+         },
+         "sku": {
+          "type": "string"
+         },
+         "unit_price_cents": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "category",
+         "final_sale",
+         "id",
+         "name",
+         "order_id",
+         "qty",
+         "sku",
+         "unit_price_cents"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "customer_id",
+      "delivered_on",
+      "id",
+      "items",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  },
+  "R_cancel_order": {
+   "properties": {
+    "order": {
+     "properties": {
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": "null"
+      },
+      "id": {
+       "type": "string"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "customer_id",
+      "delivered_on",
+      "id",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  },
+  "R_issue_refund": {
+   "properties": {
+    "refund": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "order_item_id": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "id",
+      "order_id",
+      "order_item_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "refund"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #2",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1\": ({ order_id: input.order_id }) };\n}"
+   },
+   {
+    "node": "call",
+    "label": "L1 tools.get_order #1",
+    "via": "tool",
+    "tool": "get_order",
+    "args": {
+     "order_id": "{a1.order_id}"
+    },
+    "out": "R_get_order",
+    "as": "t1",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "L2 if #3",
+    "code": "(__s) => {\nconst { order } = __s[\"t1\"];\nreturn { \"v_order\": order, \"c71\": ((order.status === \"cancelled\") ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L2 if #4",
+    "valuePath": "c71",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "code",
+       "label": "L2 return #5",
+       "code": "(__s) => {\nreturn { \"result\": ({ decision: \"already_cancelled\", refund_cents: 0 }) };\n}"
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L3 if #6",
+         "code": "(__s) => {\nlet order = __s[\"v_order\"];\nreturn { \"v_order\": order, \"c164\": ((order.status !== \"paid\") ? \"then\" : \"else\") };\n}"
+        },
+        {
+         "node": "route",
+         "label": "L3 if #7",
+         "valuePath": "c164",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "code",
+            "label": "L3 return #8",
+            "code": "(__s) => {\nreturn { \"result\": ({ decision: \"too_late\", refund_cents: 0 }) };\n}"
+           }
+          },
+          "else": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L6 prepare #10",
+              "code": "(__s) => {\nlet order = __s[\"v_order\"];\nconst total = order.items.reduce((n, i) => n + i.qty * i.unit_price_cents, 0) + order.shipping_cents;\nreturn { \"v_order\": order, \"v_total\": total, \"a2\": ({ order_id: order.id }) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L6 tools.cancel_order #9",
+              "via": "tool",
+              "tool": "cancel_order",
+              "args": {
+               "order_id": "{a2.order_id}"
+              },
+              "out": "R_cancel_order",
+              "as": "t2",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L7 prepare #12",
+              "code": "(__s) => {\nlet order = __s[\"v_order\"];\nlet total = __s[\"v_total\"];\nreturn { \"v_order\": order, \"v_total\": total, \"a3\": ({ order_id: order.id, amount_cents: total, reason: \"cancellation\" }) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L7 tools.issue_refund #11",
+              "via": "tool",
+              "tool": "issue_refund",
+              "args": {
+               "order_id": "{a3.order_id}",
+               "amount_cents": "{a3.amount_cents}",
+               "reason": "{a3.reason}"
+              },
+              "out": "R_issue_refund",
+              "as": "t3",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L8 return #13",
+              "code": "(__s) => {\nlet total = __s[\"v_total\"];\nreturn { \"result\": ({ decision: \"cancelled\", refund_cents: total }) };\n}"
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

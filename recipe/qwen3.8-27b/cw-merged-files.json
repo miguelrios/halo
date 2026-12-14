@@ -1,0 +1,33 @@
+{
+ "about": "CW's merged files by sha256 (merged-sft-s18), copied from its merge record results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/merge__20261203-025104-rung4-dose-Qwen3.8-27B__merged-sft-s18.json (merged.files_sha256); their digest is CW's 697d2e41. merge --of r4_sft compares a rebuild with them file by file.",
+ "digest": "697d2e41a9cb088f07fa1f90e6f70de5d5c8440ee8d1a0ef796bb947addff759",
+ "files_sha256": {
+  ".gitattributes": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+  "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+  "README.md": "7c24f46af1e0024e6ce9b799df6f4865f9200acf3b6f92b6530c37248cc9e821",
+  "chat_template.jinja": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+  "config.json": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+  "crc32.txt": "b42dd291f5f98b05807e458f5b47849969a9b3326acbf0c97d28b05826740b83",
+  "generation_config.json": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+  "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+  "model-00001-of-00012.safetensors": "b4738107ebec04203b18ba5e015a248dbba48b5f4b44d990ff7f29748773135e",
+  "model-00002-of-00012.safetensors": "1f9c614faea184ec6fd63cc0665307fdacb79602c72f95af9be4f0a95b54266b",
+  "model-00003-of-00012.safetensors": "4ce45b0c4d78b39cfd1d3e6163cbd294fe1d44cb93145570a2975bd7be6872c8",
+  "model-00004-of-00012.safetensors": "ab9df25f8f228a0e9e6a1aa1d5a28bb31a11bf96f8daa6cdd5772da62eab8193",
+  "model-00005-of-00012.safetensors": "647d96a971138cbd920f12cf2a409baa7075123b04093bc756cd497dab976e7e",
+  "model-00006-of-00012.safetensors": "26531697d1595ef0ce645e2bd10e747c6fe8d9f4e0e3768414f6ce6cfb82103f",
+  "model-00007-of-00012.safetensors": "e1b20fd908ba29de0c6949d12a43bd5616048df2b5ec72016058a5bd2a3aeb2d",
+  "model-00008-of-00012.safetensors": "2e35ebab9f87d0734da44a6a8567e2042b2035e2e4ea8e6b3da0168979a23c85",
+  "model-00009-of-00012.safetensors": "5adb554a3ecb3d5c2c057981a8e30031fa7f8b1a7af42babc31357d241e46a96",
+  "model-00010-of-00012.safetensors": "07c2c095dab53212f1167d19e6e7b5675b4325124c25249644fdf1f3b1db1b0c",
+  "model-00011-of-00012.safetensors": "b1b86d253e8ffc41bf2add5c8476cd571ad4d3eb994187e58b88ce9bb67534df",
+  "model-00012-of-00012.safetensors": "1d3479509e21494658f9b64d317f5ea8e55c4025d28c702d6c4d0b356ce8ea06",
+  "model.safetensors.index.json": "80b5a39b6b3615d83d32711badb896548f591382c2fe0060a4993b27ca933abc",
+  "original_adapter_config/adapter_config.json": "9d42076c989e675ca5b8885db9432d613da079405a400a30966c88944b1a632e",
+  "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+  "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+  "tokenizer_config.json": "207c03c41a06a9c3b0cc527d8a56115159c1eac6b59a4ffae85b646e773d074e",
+  "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+  "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+ }
+}

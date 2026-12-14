@@ -1,0 +1,21 @@
+{
+ "check": "rows_provenance",
+ "ok": true,
+ "rows": 1440,
+ "rows_sha256": "0823e283eacf270b88dcb7f043b5caca5da9a9e79b15be4cacc95cfe632e031b",
+ "worlds_fingerprint": "9858c47c01182e9e",
+ "train_seed_limit": 1000000,
+ "script_rows": 1224,
+ "seeds_checked": 9144,
+ "max_seed": 730641,
+ "eval_bank_keys": 1412,
+ "sources": {
+  "composed | answer by program": 864,
+  "general:HuggingFaceTB/smoltalk | answer by Qwen/Qwen2.5-72B-Instruct": 54,
+  "general:nvidia/Nemotron-Post-Training-Dataset-v1 | answer by DeepSeek-R1-0528": 108,
+  "general:nvidia/Nemotron-Post-Training-Dataset-v1 | answer by Qwen3-235B-A22B": 54,
+  "teacher:deepseek-ai/DeepSeek-V4.1-Flash-1017 | answer by deepseek-ai/DeepSeek-V4.1-Flash-1017": 360
+ },
+ "findings_by_check": {},
+ "findings": []
+}

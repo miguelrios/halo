@@ -1,0 +1,55 @@
+{
+ "ok": true,
+ "diagnostics": [],
+ "facts": {
+  "tools": [
+   {
+    "name": "list_maintenance",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     2
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "list_reservations",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     3
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "get_room",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     4
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "create_reservation",
+    "effect": "write",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     13
+    ],
+    "inLoop": false
+   }
+  ],
+  "writes": [
+   "create_reservation"
+  ],
+  "handovers": [],
+  "modelCalls": [],
+  "loops": [],
+  "effectSites": 4
+ }
+}

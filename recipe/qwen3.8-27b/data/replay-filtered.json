@@ -1,0 +1,282 @@
+{
+ "kind": "replay-filter",
+ "version": 1,
+ "rules": [
+  "review_flag",
+  "abstention_with_tool_call",
+  "review_flag_v2"
+ ],
+ "v2": {
+  "path": "recipe/qwen3.8-27b/data/replay-flags-v2.json",
+  "sha256": "16c8da35559eed4c7f90fbdc64c49abcd66a7425eb56bf434960eed6221e7d8d",
+  "ids": 57
+ },
+ "source": {
+  "path": "recipe/qwen3.8-27b/data/replay-280.messages.jsonl",
+  "sha256": "b2046acab55e6e97d23594973a2cab3eaba03314a4322513ce4bc0fe6afe84f7",
+  "rows": 280
+ },
+ "out": {
+  "path": "recipe/qwen3.8-27b/data/replay-filtered.messages.jsonl",
+  "sha256": "234e4ec55836051e11916d5a7df78d99e39242dcd5724c0d5fee38ec0b0a9af9",
+  "rows": 201
+ },
+ "dropped": {
+  "replay320/instruction_following/008": [
+   "review_flag"
+  ],
+  "replay320/instruction_following/016": [
+   "review_flag_v2"
+  ],
+  "replay320/instruction_following/018": [
+   "review_flag"
+  ],
+  "replay320/instruction_following/020": [
+   "review_flag_v2"
+  ],
+  "replay320/instruction_following/034": [
+   "review_flag_v2"
+  ],
+  "replay320/instruction_following/036": [
+   "review_flag"
+  ],
+  "replay320/instruction_following/038": [
+   "review_flag"
+  ],
+  "replay320/instruction_following/045": [
+   "review_flag_v2"
+  ],
+  "replay320/instruction_following/055": [
+   "review_flag_v2"
+  ],
+  "replay320/instruction_following/060": [
+   "review_flag_v2"
+  ],
+  "replay320/instruction_following/078": [
+   "review_flag"
+  ],
+  "replay320/instruction_following/079": [
+   "review_flag"
+  ],
+  "replay320/instruction_following/081": [
+   "review_flag"
+  ],
+  "replay320/instruction_following/087": [
+   "review_flag_v2"
+  ],
+  "replay320/instruction_following/092": [
+   "review_flag_v2"
+  ],
+  "replay320/instruction_following/102": [
+   "review_flag_v2"
+  ],
+  "replay320/instruction_following/105": [
+   "review_flag_v2"
+  ],
+  "replay320/instruction_following/116": [
+   "review_flag"
+  ],
+  "replay320/knowledge/000": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/001": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/002": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/006": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/007": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/008": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/009": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/010": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/012": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/013": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/014": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/019": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/020": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/021": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/024": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/026": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/028": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/031": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/033": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/035": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/036": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/037": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/038": [
+   "review_flag_v2"
+  ],
+  "replay320/knowledge/039": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/abstention/000": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/abstention/001": [
+   "review_flag",
+   "abstention_with_tool_call"
+  ],
+  "replay320/tool_use/abstention/002": [
+   "review_flag",
+   "abstention_with_tool_call"
+  ],
+  "replay320/tool_use/abstention/004": [
+   "review_flag",
+   "abstention_with_tool_call"
+  ],
+  "replay320/tool_use/abstention/005": [
+   "review_flag",
+   "abstention_with_tool_call"
+  ],
+  "replay320/tool_use/abstention/008": [
+   "review_flag",
+   "abstention_with_tool_call"
+  ],
+  "replay320/tool_use/abstention/010": [
+   "review_flag",
+   "abstention_with_tool_call"
+  ],
+  "replay320/tool_use/abstention/014": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/abstention/023": [
+   "review_flag",
+   "abstention_with_tool_call"
+  ],
+  "replay320/tool_use/abstention/026": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/abstention/028": [
+   "review_flag",
+   "abstention_with_tool_call"
+  ],
+  "replay320/tool_use/abstention/030": [
+   "review_flag",
+   "abstention_with_tool_call"
+  ],
+  "replay320/tool_use/abstention/035": [
+   "review_flag",
+   "abstention_with_tool_call"
+  ],
+  "replay320/tool_use/abstention/036": [
+   "review_flag",
+   "abstention_with_tool_call"
+  ],
+  "replay320/tool_use/abstention/037": [
+   "review_flag",
+   "abstention_with_tool_call"
+  ],
+  "replay320/tool_use/abstention/038": [
+   "review_flag",
+   "abstention_with_tool_call"
+  ],
+  "replay320/tool_use/abstention/039": [
+   "review_flag",
+   "abstention_with_tool_call"
+  ],
+  "replay320/tool_use/call/008": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/014": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/015": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/016": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/022": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/029": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/031": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/038": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/039": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/042": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/049": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/050": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/051": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/066": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/068": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/069": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/070": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/071": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/077": [
+   "review_flag_v2"
+  ],
+  "replay320/tool_use/call/079": [
+   "review_flag_v2"
+  ]
+ },
+ "dropped_by_rule": {
+  "review_flag": 22,
+  "abstention_with_tool_call": 14,
+  "review_flag_v2": 57
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "method": {
+  "n": 8,
+  "tokens": "lowercase \\w+ words",
+  "template_min_items": 5,
+  "replay_prompts": 280,
+  "replay_ids_prefixes": [
+   [
+    "instruction_following",
+    120
+   ],
+   [
+    "knowledge",
+    40
+   ],
+   [
+    "tool_use",
+    120
+   ]
+  ]
+ },
+ "sources": {
+  "general_check": {
+   "commit": "f4b288cebebc",
+   "path": "halo_env/halo_env/general_check/items.jsonl",
+   "items": 400
+  },
+  "guard_panel_bank": {
+   "commit": "bd75e20bb268",
+   "path": "bench/panel/items-v2.jsonl",
+   "items": 2540
+  }
+ },
+ "sets": {
+  "general_check/cais/mmlu": {
+   "items": 100,
+   "items_with_any_shared_8gram": 0,
+   "items_with_shared_non_template_8gram": 0,
+   "items_half_or_more_8grams_in_replay": 0,
+   "max_item_coverage": 0.0,
+   "replay_prompts_with_any_shared_8gram": 0,
+   "replay_prompts_with_shared_non_template_8gram": 0,
+   "exact_normalised_duplicates": 0,
+   "template_8grams_in_set": 0,
+   "items_whose_function_schemas_share_an_8gram_with_replay_tool_schemas": null,
+   "max_function_schema_coverage": null
+  },
+  "general_check/google/IFEval": {
+   "items": 100,
+   "items_with_any_shared_8gram": 2,
+   "items_with_shared_non_template_8gram": 2,
+   "items_half_or_more_8grams_in_replay": 0,
+   "max_item_coverage": 0.1,
+   "replay_prompts_with_any_shared_8gram": 2,
+   "replay_prompts_with_shared_non_template_8gram": 2,
+   "exact_normalised_duplicates": 0,
+   "template_8grams_in_set": 3,
+   "items_whose_function_schemas_share_an_8gram_with_replay_tool_schemas": null,
+   "max_function_schema_coverage": null
+  },
+  "general_check/gorilla-llm/Berkeley-Function-Calling-Leaderboard": {
+   "items": 100,
+   "items_with_any_shared_8gram": 0,
+   "items_with_shared_non_template_8gram": 0,
+   "items_half_or_more_8grams_in_replay": 0,
+   "max_item_coverage": 0.0,
+   "replay_prompts_with_any_shared_8gram": 0,
+   "replay_prompts_with_shared_non_template_8gram": 0,
+   "exact_normalised_duplicates": 0,
+   "template_8grams_in_set": 0,
+   "items_whose_function_schemas_share_an_8gram_with_replay_tool_schemas": 0,
+   "max_function_schema_coverage": null
+  },
+  "general_check/openai/gsm8k": {
+   "items": 100,
+   "items_with_any_shared_8gram": 0,
+   "items_with_shared_non_template_8gram": 0,
+   "items_half_or_more_8grams_in_replay": 0,
+   "max_item_coverage": 0.0,
+   "replay_prompts_with_any_shared_8gram": 0,
+   "replay_prompts_with_shared_non_template_8gram": 0,
+   "exact_normalised_duplicates": 0,
+   "template_8grams_in_set": 0,
+   "items_whose_function_schemas_share_an_8gram_with_replay_tool_schemas": null,
+   "max_function_schema_coverage": null
+  },
+  "guard_panel_bank/bfcl_v4": {
+   "items": 740,
+   "items_with_any_shared_8gram": 1,
+   "items_with_shared_non_template_8gram": 1,
+   "items_half_or_more_8grams_in_replay": 0,
+   "max_item_coverage": 0.0385,
+   "replay_prompts_with_any_shared_8gram": 1,
+   "replay_prompts_with_shared_non_template_8gram": 1,
+   "exact_normalised_duplicates": 0,
+   "template_8grams_in_set": 1,
+   "items_whose_function_schemas_share_an_8gram_with_replay_tool_schemas": 9,
+   "max_function_schema_coverage": 0.0258
+  },
+  "guard_panel_bank/ifbench": {
+   "items": 300,
+   "items_with_any_shared_8gram": 0,
+   "items_with_shared_non_template_8gram": 0,
+   "items_half_or_more_8grams_in_replay": 0,
+   "max_item_coverage": 0.0,
+   "replay_prompts_with_any_shared_8gram": 0,
+   "replay_prompts_with_shared_non_template_8gram": 0,
+   "exact_normalised_duplicates": 0,
+   "template_8grams_in_set": 234,
+   "items_whose_function_schemas_share_an_8gram_with_replay_tool_schemas": null,
+   "max_function_schema_coverage": null
+  },
+  "guard_panel_bank/math500": {
+   "items": 500,
+   "items_with_any_shared_8gram": 0,
+   "items_with_shared_non_template_8gram": 0,
+   "items_half_or_more_8grams_in_replay": 0,
+   "max_item_coverage": 0.0,
+   "replay_prompts_with_any_shared_8gram": 0,
+   "replay_prompts_with_shared_non_template_8gram": 0,
+   "exact_normalised_duplicates": 0,
+   "template_8grams_in_set": 0,
+   "items_whose_function_schemas_share_an_8gram_with_replay_tool_schemas": null,
+   "max_function_schema_coverage": null
+  },
+  "guard_panel_bank/mmlu_pro": {
+   "items": 1000,
+   "items_with_any_shared_8gram": 0,
+   "items_with_shared_non_template_8gram": 0,
+   "items_half_or_more_8grams_in_replay": 0,
+   "max_item_coverage": 0.0,
+   "replay_prompts_with_any_shared_8gram": 0,
+   "replay_prompts_with_shared_non_template_8gram": 0,
+   "exact_normalised_duplicates": 0,
+   "template_8grams_in_set": 3,
+   "items_whose_function_schemas_share_an_8gram_with_replay_tool_schemas": null,
+   "max_function_schema_coverage": null
+  }
+ },
+ "general_check_ids_match_ba4_record_02c9279a": {
+  "record_ids": 400,
+  "item_ids": 400,
+  "record_minus_items": 0,
+  "items_minus_record": 0
+ },
+ "not_on_disk": {
+  "When2Call": "committed records hold prompt hashes only, no text",
+  "BFCL act-or-hold twins": "committed files hold item ids and hashes only, no text",
+  "full IFEval / GSM8K / BFCL beyond the general-check sample": "no local copy"
+ }
+}

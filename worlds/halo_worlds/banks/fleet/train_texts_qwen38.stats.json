@@ -1,0 +1,204 @@
+{
+ "fleet.complaint|damaged_goods": {
+  "blind": {
+   "damaged_goods": 64,
+   "unclear": 2
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 66
+ },
+ "fleet.complaint|driver_conduct": {
+  "blind": {
+   "damaged_goods": 1,
+   "driver_conduct": 61,
+   "late": 1,
+   "unclear": 3
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 67
+ },
+ "fleet.complaint|late": {
+  "blind": {
+   "late": 60
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 60
+ },
+ "fleet.complaint|unclear": {
+  "blind": {
+   "damaged_goods": 46,
+   "driver_conduct": 31,
+   "late": 16,
+   "unclear": 63
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 156
+ },
+ "fleet.incident|clean": {
+  "blind": {
+   "clean": 62,
+   "delay": 4,
+   "unclear": 6
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 72
+ },
+ "fleet.incident|damage": {
+  "blind": {
+   "damage": 65,
+   "delay": 1
+  },
+  "kept": 60,
+  "rounds": 17,
+  "shared_with_judged": 1,
+  "written": 66
+ },
+ "fleet.incident|delay": {
+  "blind": {
+   "damage": 1,
+   "delay": 64,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 17,
+  "shared_with_judged": 1,
+  "written": 66
+ },
+ "fleet.incident|unclear": {
+  "blind": {
+   "clean": 57,
+   "damage": 127,
+   "delay": 125,
+   "unclear": 51
+  },
+  "kept": 51,
+  "rounds": 17,
+  "written": 360
+ },
+ "fleet.intent|change": {
+  "blind": {
+   "change": 62,
+   "unclear": 2,
+   "withdraw": 2
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 66
+ },
+ "fleet.intent|ready": {
+  "blind": {
+   "change": 4,
+   "ready": 61,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 17,
+  "shared_with_judged": 1,
+  "written": 66
+ },
+ "fleet.intent|unclear": {
+  "blind": {
+   "change": 284,
+   "ready": 21,
+   "unclear": 41,
+   "withdraw": 32
+  },
+  "kept": 40,
+  "rounds": 17,
+  "shared_with_judged": 1,
+  "written": 379
+ },
+ "fleet.intent|withdraw": {
+  "blind": {
+   "change": 3,
+   "unclear": 1,
+   "withdraw": 62
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 67
+ },
+ "fleet.purpose|personal": {
+  "blind": {
+   "personal": 65,
+   "work": 1
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 66
+ },
+ "fleet.purpose|unclear": {
+  "blind": {
+   "personal": 16,
+   "unclear": 63,
+   "vehicle_fault": 151,
+   "work": 34
+  },
+  "kept": 60,
+  "rounds": 17,
+  "shared_with_judged": 1,
+  "written": 265
+ },
+ "fleet.purpose|vehicle_fault": {
+  "blind": {
+   "vehicle_fault": 60
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 61
+ },
+ "fleet.purpose|work": {
+  "blind": {
+   "unclear": 2,
+   "vehicle_fault": 2,
+   "work": 62
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 67
+ },
+ "fleet.reason|breakdown": {
+  "blind": {
+   "breakdown": 64,
+   "preference": 1,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 66
+ },
+ "fleet.reason|capacity": {
+  "blind": {
+   "capacity": 60
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 61
+ },
+ "fleet.reason|preference": {
+  "blind": {
+   "capacity": 2,
+   "preference": 63,
+   "unclear": 7
+  },
+  "kept": 60,
+  "rounds": 17,
+  "written": 72
+ },
+ "fleet.reason|unclear": {
+  "blind": {
+   "breakdown": 134,
+   "capacity": 97,
+   "preference": 82,
+   "unclear": 47
+  },
+  "kept": 47,
+  "rounds": 17,
+  "written": 361
+ }
+}

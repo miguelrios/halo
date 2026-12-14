@@ -1,0 +1,414 @@
+{
+ "below_target": {
+  "claims.intent|chase": 59,
+  "claims.intent|unclear": 59,
+  "claims.intent|withdraw": 59,
+  "claims.proof|unclear": 41,
+  "fleet.incident|unclear": 51,
+  "fleet.intent|unclear": 40,
+  "fleet.purpose|vehicle_fault": 59,
+  "fleet.reason|unclear": 47,
+  "library.search_result|unclear": 25,
+  "orders.complaint|damaged": 59,
+  "rentals.intent|unclear": 17,
+  "repairs.handover|self": 59,
+  "repairs.reply|unclear": 12
+ },
+ "detectors": {
+  "bank_overlap (this report)": {
+   "counts": "a kept text with any eight-word run (bank.norm, placeholders dropped) found in any 1017 bank file, main and hard",
+   "kept_texts_sharing_a_run": 152
+  },
+  "clean_rows.BankText (checks-qwen38.json)": {
+   "counts": "a text with an eight-word run of a row written by an untrainable writer, or a whole string equal to such a row's short (under eight words) text; it reads the input text with its placeholders as written",
+   "texts_holding_a_run": 148
+  },
+  "note": "the two count slightly different things; the rule's drop list (5 rows) is the same under both"
+ },
+ "distinct_shared_runs_kept": 192,
+ "dropped": [
+  {
+   "identical": true,
+   "intended": "chase",
+   "question": "claims.intent",
+   "share": 0.0,
+   "text_sha256": "934811f7c8aea6bff1401642762499c64fc5e1368d9b942f253899d23441811d"
+  },
+  {
+   "identical": true,
+   "intended": "withdraw",
+   "question": "claims.intent",
+   "share": 0.0,
+   "text_sha256": "debaa385371aa58fb4d6b26e9fa46580a7ee394cd52a241837633612815b56cf"
+  },
+  {
+   "identical": false,
+   "intended": "vehicle_fault",
+   "question": "fleet.purpose",
+   "share": 0.556,
+   "text_sha256": "6a7ed282c1fba5874d89a8126a132ff4a591a27bdfe24d5155d488feeef71619"
+  },
+  {
+   "identical": true,
+   "intended": "damaged",
+   "question": "orders.complaint",
+   "share": 0.0,
+   "text_sha256": "8270a0b67bfea23a5cb75b28dfb00f4118c401e4f2010f4ece628f834834e293"
+  },
+  {
+   "identical": false,
+   "intended": "self",
+   "question": "repairs.handover",
+   "share": 0.667,
+   "text_sha256": "27762b1a1dc3e52bc31d92f3175d35e4cae96c5f4b76b73c1f681519b7b1e5b5"
+  }
+ ],
+ "files": {
+  "billing": {
+   "after": {
+    "rows": 300,
+    "sha256": "3558384a501822ac091f7d6f68991c565e6c38ecd26dd2d43fd9f64689e6e2a1"
+   },
+   "before": {
+    "rows": 300,
+    "sha256": "3558384a501822ac091f7d6f68991c565e6c38ecd26dd2d43fd9f64689e6e2a1"
+   }
+  },
+  "claims": {
+   "after": {
+    "rows": 1418,
+    "sha256": "66e5d81729527beed2a194e143d37bc52dc2e046e5137c26b45986330b03e3ff"
+   },
+   "before": {
+    "rows": 1420,
+    "sha256": "58b5ef8c1a96a2ea35f0b07a56af0cd4546a32d0a7ff3449c95f46f0bfa503bb"
+   }
+  },
+  "fleet": {
+   "after": {
+    "rows": 1157,
+    "sha256": "a4a89963ef1521323ce4d3476b7d2cada644f050102c28c8881708473b5e3f77"
+   },
+   "before": {
+    "rows": 1158,
+    "sha256": "f9add7440e0043832e2279fab031901aaeb7ca38bf75510f9b2d1bcbfd7e0110"
+   }
+  },
+  "grants": {
+   "after": {
+    "rows": 1440,
+    "sha256": "c4907d68ce0fea7696171387b0286130be77d765144f8090bc1cf868f435e5f3"
+   },
+   "before": {
+    "rows": 1440,
+    "sha256": "c4907d68ce0fea7696171387b0286130be77d765144f8090bc1cf868f435e5f3"
+   }
+  },
+  "library": {
+   "after": {
+    "rows": 1405,
+    "sha256": "5ab4c9983a5239b7d9f40cc16662ff1a275881a5252c79a057aa0b14d0ddf774"
+   },
+   "before": {
+    "rows": 1405,
+    "sha256": "5ab4c9983a5239b7d9f40cc16662ff1a275881a5252c79a057aa0b14d0ddf774"
+   }
+  },
+  "orders": {
+   "after": {
+    "rows": 539,
+    "sha256": "cccedc45e0376e8366e95a8c8f8c847e0fdbd7b988a48477541ca768ab075c7f"
+   },
+   "before": {
+    "rows": 540,
+    "sha256": "0895c24a6a04b310d4e75e6983f75eb601c49866067686a6c3d434b22fa56997"
+   }
+  },
+  "rentals": {
+   "after": {
+    "rows": 1397,
+    "sha256": "df7a204e4aa906c63ffae5a806046b3b51fd5a88440918970a3934b28678ead5"
+   },
+   "before": {
+    "rows": 1397,
+    "sha256": "df7a204e4aa906c63ffae5a806046b3b51fd5a88440918970a3934b28678ead5"
+   }
+  },
+  "repairs": {
+   "after": {
+    "rows": 1391,
+    "sha256": "557d78861bf35fb1b86b2e1ee6b81fb5918576e7824c09af0aaf035d48c71562"
+   },
+   "before": {
+    "rows": 1392,
+    "sha256": "547004fb7c46bc85c10c8114bc0eac0302f7c6e8d1a0859de8e614b1ab411455"
+   }
+  },
+  "support": {
+   "after": {
+    "rows": 360,
+    "sha256": "975ff7da788aab75f195f568259f342a2d3c5b98b4a01034161e4c28fa024a1c"
+   },
+   "before": {
+    "rows": 360,
+    "sha256": "975ff7da788aab75f195f568259f342a2d3c5b98b4a01034161e4c28fa024a1c"
+   }
+  }
+ },
+ "kept_share_median": 0.057,
+ "kept_with_shared_runs": 152,
+ "per_label_after": {
+  "billing.expense|meals": 60,
+  "billing.expense|office": 60,
+  "billing.expense|other": 60,
+  "billing.expense|software": 60,
+  "billing.expense|travel": 60,
+  "claims.answer|cannot": 60,
+  "claims.answer|later": 60,
+  "claims.answer|sent": 60,
+  "claims.answer|unclear": 60,
+  "claims.cause|gradual": 60,
+  "claims.cause|sudden_damage": 60,
+  "claims.cause|theft": 60,
+  "claims.cause|unclear": 60,
+  "claims.fault|nobody": 60,
+  "claims.fault|own_fault": 60,
+  "claims.fault|third_party": 60,
+  "claims.fault|unclear": 60,
+  "claims.hardship|essential_loss": 60,
+  "claims.hardship|inconvenience": 60,
+  "claims.hardship|unclear": 60,
+  "claims.hardship|uninhabitable": 60,
+  "claims.intent|chase": 59,
+  "claims.intent|dispute": 60,
+  "claims.intent|unclear": 59,
+  "claims.intent|withdraw": 59,
+  "claims.proof|none": 60,
+  "claims.proof|partial": 60,
+  "claims.proof|proven": 60,
+  "claims.proof|unclear": 41,
+  "fleet.complaint|damaged_goods": 60,
+  "fleet.complaint|driver_conduct": 60,
+  "fleet.complaint|late": 60,
+  "fleet.complaint|unclear": 60,
+  "fleet.incident|clean": 60,
+  "fleet.incident|damage": 60,
+  "fleet.incident|delay": 60,
+  "fleet.incident|unclear": 51,
+  "fleet.intent|change": 60,
+  "fleet.intent|ready": 60,
+  "fleet.intent|unclear": 40,
+  "fleet.intent|withdraw": 60,
+  "fleet.purpose|personal": 60,
+  "fleet.purpose|unclear": 60,
+  "fleet.purpose|vehicle_fault": 59,
+  "fleet.purpose|work": 60,
+  "fleet.reason|breakdown": 60,
+  "fleet.reason|capacity": 60,
+  "fleet.reason|preference": 60,
+  "fleet.reason|unclear": 47,
+  "grants.change|price_change": 60,
+  "grants.change|removal": 60,
+  "grants.change|substitution": 60,
+  "grants.change|unclear": 60,
+  "grants.intent|revise": 60,
+  "grants.intent|status": 60,
+  "grants.intent|unclear": 60,
+  "grants.intent|withdraw": 60,
+  "grants.interest|direct": 60,
+  "grants.interest|minor": 60,
+  "grants.interest|none": 60,
+  "grants.interest|unclear": 60,
+  "grants.nature|activities": 60,
+  "grants.nature|capital": 60,
+  "grants.nature|regrant": 60,
+  "grants.nature|unclear": 60,
+  "grants.reference|no_opinion": 60,
+  "grants.reference|reservations": 60,
+  "grants.reference|supportive": 60,
+  "grants.reference|unclear": 60,
+  "grants.report|delivered": 60,
+  "grants.report|not_delivered": 60,
+  "grants.report|partial": 60,
+  "grants.report|unclear": 60,
+  "library.condition|damaged": 60,
+  "library.condition|fine": 60,
+  "library.condition|unclear": 60,
+  "library.condition|unusable": 60,
+  "library.objection|contest": 60,
+  "library.objection|paid": 60,
+  "library.objection|time": 60,
+  "library.objection|unclear": 60,
+  "library.pickup|cancel": 60,
+  "library.pickup|collect": 60,
+  "library.pickup|delay": 60,
+  "library.pickup|unclear": 60,
+  "library.request|lost_report": 60,
+  "library.request|renew": 60,
+  "library.request|return_claim": 60,
+  "library.request|unclear": 60,
+  "library.residency|local": 60,
+  "library.residency|moved_away": 60,
+  "library.residency|temporary": 60,
+  "library.residency|unclear": 60,
+  "library.search_result|found": 60,
+  "library.search_result|incomplete": 60,
+  "library.search_result|not_found": 60,
+  "library.search_result|unclear": 25,
+  "orders.complaint|damaged": 59,
+  "orders.complaint|late_delivery": 60,
+  "orders.complaint|other": 60,
+  "orders.complaint|unclear": 60,
+  "orders.complaint|wrong_item": 60,
+  "orders.policy_defect|no": 60,
+  "orders.policy_defect|yes": 60,
+  "orders.policy_line|other": 60,
+  "orders.policy_rule|complete": 60,
+  "rentals.claim|already_paid": 60,
+  "rentals.claim|needs_time": 60,
+  "rentals.claim|not_owed": 60,
+  "rentals.claim|unclear": 60,
+  "rentals.condition|damaged": 60,
+  "rentals.condition|in_order": 60,
+  "rentals.condition|needs_cleaning": 60,
+  "rentals.condition|unclear": 60,
+  "rentals.grounds|bank_error": 60,
+  "rentals.grounds|hardship": 60,
+  "rentals.grounds|no_grounds": 60,
+  "rentals.grounds|unclear": 60,
+  "rentals.intent|leave": 60,
+  "rentals.intent|query": 60,
+  "rentals.intent|renew": 60,
+  "rentals.intent|unclear": 17,
+  "rentals.issue|emergency": 60,
+  "rentals.issue|routine": 60,
+  "rentals.issue|tenant_job": 60,
+  "rentals.issue|unclear": 60,
+  "rentals.wish|autopay_off": 60,
+  "rentals.wish|autopay_on": 60,
+  "rentals.wish|plan_request": 60,
+  "rentals.wish|unclear": 60,
+  "repairs.answer|delayed": 60,
+  "repairs.answer|shipped": 60,
+  "repairs.answer|unavailable": 60,
+  "repairs.answer|unclear": 60,
+  "repairs.cause|accident": 60,
+  "repairs.cause|defect": 60,
+  "repairs.cause|unclear": 60,
+  "repairs.cause|wear": 60,
+  "repairs.complaint|delay": 60,
+  "repairs.complaint|price": 60,
+  "repairs.complaint|unclear": 60,
+  "repairs.complaint|workmanship": 60,
+  "repairs.handover|proxy": 60,
+  "repairs.handover|self": 59,
+  "repairs.handover|ship": 60,
+  "repairs.handover|unclear": 60,
+  "repairs.reply|accept": 60,
+  "repairs.reply|decline": 60,
+  "repairs.reply|question": 60,
+  "repairs.reply|unclear": 12,
+  "repairs.wish|erase": 60,
+  "repairs.wish|indifferent": 60,
+  "repairs.wish|preserve": 60,
+  "repairs.wish|unclear": 60,
+  "support.topic|account_access": 60,
+  "support.topic|billing": 60,
+  "support.topic|outage": 60,
+  "support.topic|sales": 60,
+  "support.topic|technical": 60,
+  "support.topic|unclear": 60
+ },
+ "reference_1017": {
+  "runs": 209019,
+  "texts": 10505
+ },
+ "rule": {
+  "identical_after_norm": true,
+  "run_words": 8,
+  "share_over": 0.5
+ },
+ "top_shared_runs": [
+  [
+   "for the delay in getting back to you",
+   7
+  ],
+  [
+   "by the way the coffee machine in the",
+   6
+  ],
+  [
+   "for the delay in getting this to you",
+   5
+  ],
+  [
+   "sorry for the delay in getting back to",
+   5
+  ],
+  [
+   "i am writing to let you know that",
+   4
+  ],
+  [
+   "sorry for the delay in getting this to",
+   3
+  ],
+  [
+   "and i don t know what to do",
+   3
+  ],
+  [
+   "the hallway light on the second floor has",
+   3
+  ],
+  [
+   "hallway light on the second floor has been",
+   3
+  ],
+  [
+   "i m so sorry but i can t",
+   2
+  ],
+  [
+   "sorry to bring this up again but the",
+   2
+  ],
+  [
+   "the way the coffee machine in the depot",
+   2
+  ],
+  [
+   "don t know if it s safe to",
+   2
+  ],
+  [
+   "and i m worried it s going to",
+   2
+  ],
+  [
+   "but i haven t had a chance to",
+   2
+  ],
+  [
+   "i am writing to confirm that i will",
+   2
+  ],
+  [
+   "the item is no longer in my possession",
+   2
+  ],
+  [
+   "from a department that is otherwise excluded from",
+   2
+  ],
+  [
+   "just wanted to let you know i m",
+   2
+  ],
+  [
+   "i am not sure why i am being",
+   2
+  ]
+ ],
+ "writer": "qwen38"
+}

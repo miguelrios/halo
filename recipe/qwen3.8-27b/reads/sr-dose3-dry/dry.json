@@ -1,0 +1,34 @@
+{
+ "files": {
+  "cw-guards.json": "ce3b04250689ab448dd096c8dbc8012951721c73cd6e46c212cddfd18006c1b4",
+  "cw-guards.log": "ed1f127a70e724e3892c4a734ad2eb6733dea5fe95aae777cc663699e3348e92",
+  "cw-net.json": "70505911108803fa34519c346d0ffcd72e10f15d3ae0259301294c57ba300e5d",
+  "cw-net.log": "73712046d04662d6150044df5ab34fbee7601a732879ea5c67bdf18e31840382",
+  "dose3-gain.json": "b79c9fcec860251639ffc1dc1ef856c0f086365df0a1b0285989563d8edf5f8a",
+  "dose3-guards.json": "21d39f0d6e03640e3327d045980fcb343b032c05000da8a86612725af36798b3",
+  "dose3-guards.log": "6b65033529851e0572b25fda5ac9cbe525529df53cb413a342c94b00dfcbde20",
+  "prepared-gain-bars.json": "d5b2cfed47f439fd881e522d21e02beb8a41f5fa121b03f15983d5c94ead4903",
+  "prepared-gain-parent.json": "249240e700eabf7046ddb0ed1c04719c7c0f58c579d2590018a55e9ae524e15c",
+  "prepared-spec.json": "7c9bc7b818dc2c69080b3e72a99c98640fb7b11fdc304e706f30ea5d03414d5d",
+  "prepared-spec.net.json": "b263c13bd3e6001f0940fd842787e79dd1e5abeaf71069cd5efe658a7ca748f3",
+  "rcs": "045be31a2e52b9a3b0b51a4792f26dfb9ce91718774f89d2e7ff02bcc50cf511",
+  "spec-dose3.json": "c222fe46d9a64ed7da09492f146ccce7c9267fc2b0d79dbafd9832d8ccae4c3d",
+  "sr-dose3.dry.standard.json": "7066ac86d636add272ae61c6b8867795d2f431794fbae35db1a6a0ef32d6e9e4",
+  "ss0-launch.template.json": "77bb152e64f5f7f204734601ade30b70823f6f9784a69329583637be4b3a0498"
+ },
+ "launch_template": {
+  "from": "INTERP-1 b635881f lines (sha256 96bbd643), weights/outs/expect-digest swapped; outs and serving equal lane-sync's request",
+  "path": "ss0-launch.template.json",
+  "sha256": "77bb152e64f5f7f204734601ade30b70823f6f9784a69329583637be4b3a0498"
+ },
+ "not_run": "replay, status and decide need SR-DOSE3's session outputs; the same launch tree (967f4de5) ran FP32-SOUP-1's sessions through every step to DECIDED at 9b820457",
+ "steps": {
+  "cw-guards": "guard_read --cw-self-check: rc 1 VERDICT BLOCKED, guards identical to the 00:30Z CW self-check record; the two INCOMPLETEs are CW-as-child only (v3: child weights are the parent side's; contamination: CW's own r4-dose gate record predates R5GUARD-WIRE). SR-DOSE3's gate is dose3/r4dose.json, read PASS below.",
+  "cw-net": "guard_read --net --cw-self-check: rc 0 VERDICT SELF_CHECK_OK",
+  "dose3-gain": "pinned shot_read_gain blob 5ab233a3 arm --spec spec-dose3.json with SR-DOSE3's prepared gain-parent/bars: rc 0; vs parent DOSE3 288 tied, net +0 (the identity check)",
+  "dose3-guards": "guard_read --spec spec-dose3.json (SR-DOSE3's prepared spec with DOSE3's committed records as the child, same gate): rc 0, every guard group reads (compile, dev, curated, gc, v3, judge_probe, gold_probe, contamination PASS on dose3/r4dose.json r5bank_guard 3 counts all 0)",
+  "prepare": "standard_decide prepare on the dry config + launch template: OK (spec.json, spec.net.json, gain-parent.json, gain-bars.json written; copies prepared-*)"
+ },
+ "tree": "throwaway detached worktree at 61fa1c67 (reader pin rev 3 d44424dc, driver standard_decide blob 4b8789f5) plus two throwaway commits: the launch file below and the dry config",
+ "what": "SR-DOSE3 dry read on committed records, before any SR-DOSE3 session (registration 05:11Z, preflight item 2)"
+}

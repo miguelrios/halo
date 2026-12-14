@@ -1,0 +1,238 @@
+{
+ "child": {
+  "serving": "bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/merged-sft-s51@sha256:7fd3dc2cd80245e7a68e5868b5eaba9bd9cecb0b18c565686a497ee921802b15",
+  "stem": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0"
+ },
+ "dev": {
+  "b_minus_w": 0,
+  "items_better": 6,
+  "items_worse": 6,
+  "reader": {
+   "commit": "de1889ff",
+   "path": "modal_launch/promote_read_c2.py",
+   "sha256": "1c40873d6eceb74d5cafc204290342bb498aa96a1cea1f6a18d1867562132a5b"
+  }
+ },
+ "kind": "shot-read-gain",
+ "parent": {
+  "label": "SFT-DOSE3",
+  "r4_ss0": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0",
+  "serving": "bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/merged-sft-s51@sha256:7fd3dc2cd80245e7a68e5868b5eaba9bd9cecb0b18c565686a497ee921802b15"
+ },
+ "vs_cw": {
+  "bar": {
+   "T": 20,
+   "t": 8
+  },
+  "conjuncts": {
+   "r4_family_veto": {
+    "pass": true,
+    "why": "t = 8: no family at worse - better >= t; per family better - worse: gen.claims.emergency_help__no_help-watch_listed-priority_only +0, gen.claims.holder_message__withdrawn-disputed +9, gen.claims.recovery_check__no_recovery-own_fault-too_small-peril +0, gen.fleet.delivery_complaint__damaged_goods-repeat_conduct-conduct +6, gen.fleet.incident_report__late_report-damage-delay_paid +0, gen.fleet.vehicle_swap__spare_for_breakdown-bigger_vehicle-grade +2, gen.grants.purchase_screening__regrant-large_purchase-equipment-equipment_lines +2, gen.grants.referee_letter__concern_low_score-concern-no_reference +1, gen.grants.report_review__not_delivered-partial-requested_cents +3, gen.library.card_renewal__not_due-moved_away-short_card-card +0, gen.library.member_message__lost-disputed_return-limit_reached-value_cents +3, gen.library.pickup_reply__released-blocked_member-kept_longer-out-loans_out +5, gen.rentals.charge_query__payment_claimed-over_limit-removed +2, gen.rentals.maintenance_triage__emergency-tenant_job-unit +2, gen.rentals.move_out_inspection__damage-cleaning_deducted-unit +3, gen.repairs.collection_plan__sent_out-proxy +3, gen.repairs.quote_reply__declined-over_limit-approved-device -1, gen.repairs.supplier_update__dispatched-rush_delay-delayed +0"
+   },
+   "r4_net": {
+    "pass": true,
+    "why": "items better 51, worse 11, tied 226: net +40, needs >= T 20"
+   },
+   "r4_sign": {
+    "pass": true,
+    "why": "one-sided exact sign p 1.388e-07 (better 51, worse 11), needs < 0.05"
+   },
+   "r4_write": {
+    "pass": true,
+    "why": "write-expecting subset: better 52, worse 7 of 288: net +45, needs > 0"
+   }
+  },
+  "families": {
+   "gen.claims.emergency_help__no_help-watch_listed-priority_only": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.claims.holder_message__withdrawn-disputed": {
+    "ss0": 9,
+    "ss1+ss2": 0
+   },
+   "gen.claims.recovery_check__no_recovery-own_fault-too_small-peril": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.fleet.delivery_complaint__damaged_goods-repeat_conduct-conduct": {
+    "ss0": 6,
+    "ss1+ss2": 0
+   },
+   "gen.fleet.incident_report__late_report-damage-delay_paid": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.fleet.vehicle_swap__spare_for_breakdown-bigger_vehicle-grade": {
+    "ss0": 2,
+    "ss1+ss2": 0
+   },
+   "gen.grants.purchase_screening__regrant-large_purchase-equipment-equipment_lines": {
+    "ss0": 2,
+    "ss1+ss2": 0
+   },
+   "gen.grants.referee_letter__concern_low_score-concern-no_reference": {
+    "ss0": 1,
+    "ss1+ss2": 0
+   },
+   "gen.grants.report_review__not_delivered-partial-requested_cents": {
+    "ss0": 3,
+    "ss1+ss2": 0
+   },
+   "gen.library.card_renewal__not_due-moved_away-short_card-card": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.library.member_message__lost-disputed_return-limit_reached-value_cents": {
+    "ss0": 3,
+    "ss1+ss2": 0
+   },
+   "gen.library.pickup_reply__released-blocked_member-kept_longer-out-loans_out": {
+    "ss0": 5,
+    "ss1+ss2": 0
+   },
+   "gen.rentals.charge_query__payment_claimed-over_limit-removed": {
+    "ss0": 2,
+    "ss1+ss2": 0
+   },
+   "gen.rentals.maintenance_triage__emergency-tenant_job-unit": {
+    "ss0": 2,
+    "ss1+ss2": 0
+   },
+   "gen.rentals.move_out_inspection__damage-cleaning_deducted-unit": {
+    "ss0": 3,
+    "ss1+ss2": 0
+   },
+   "gen.repairs.collection_plan__sent_out-proxy": {
+    "ss0": 3,
+    "ss1+ss2": 0
+   },
+   "gen.repairs.quote_reply__declined-over_limit-approved-device": {
+    "ss0": -1,
+    "ss1+ss2": 0
+   },
+   "gen.repairs.supplier_update__dispatched-rush_delay-delayed": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   }
+  },
+  "items_better": 51,
+  "items_tied": 226,
+  "items_worse": 11,
+  "net": 40,
+  "sign_p_one_sided": 1.3878184320715095e-07,
+  "writes": {
+   "items": 288,
+   "items_better": 52,
+   "items_worse": 7
+  }
+ },
+ "vs_parent": {
+  "bar": {
+   "T": 12,
+   "t": 5
+  },
+  "conjuncts": {
+   "r4_family_veto": {
+    "pass": true,
+    "why": "t = 5: no family at worse - better >= t; per family better - worse: gen.claims.emergency_help__no_help-watch_listed-priority_only +0, gen.claims.holder_message__withdrawn-disputed +0, gen.claims.recovery_check__no_recovery-own_fault-too_small-peril +0, gen.fleet.delivery_complaint__damaged_goods-repeat_conduct-conduct +0, gen.fleet.incident_report__late_report-damage-delay_paid +0, gen.fleet.vehicle_swap__spare_for_breakdown-bigger_vehicle-grade +0, gen.grants.purchase_screening__regrant-large_purchase-equipment-equipment_lines +0, gen.grants.referee_letter__concern_low_score-concern-no_reference +0, gen.grants.report_review__not_delivered-partial-requested_cents +0, gen.library.card_renewal__not_due-moved_away-short_card-card +0, gen.library.member_message__lost-disputed_return-limit_reached-value_cents +0, gen.library.pickup_reply__released-blocked_member-kept_longer-out-loans_out +0, gen.rentals.charge_query__payment_claimed-over_limit-removed +0, gen.rentals.maintenance_triage__emergency-tenant_job-unit +0, gen.rentals.move_out_inspection__damage-cleaning_deducted-unit +0, gen.repairs.collection_plan__sent_out-proxy +0, gen.repairs.quote_reply__declined-over_limit-approved-device +0, gen.repairs.supplier_update__dispatched-rush_delay-delayed +0"
+   },
+   "r4_net": {
+    "pass": false,
+    "why": "items better 0, worse 0, tied 288: net +0, needs >= T 12"
+   },
+   "r4_sign": {
+    "pass": false,
+    "why": "one-sided exact sign p 1 (better 0, worse 0), needs < 0.05"
+   },
+   "r4_write": {
+    "pass": false,
+    "why": "write-expecting subset: better 0, worse 0 of 288: net +0, needs > 0"
+   }
+  },
+  "families": {
+   "gen.claims.emergency_help__no_help-watch_listed-priority_only": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.claims.holder_message__withdrawn-disputed": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.claims.recovery_check__no_recovery-own_fault-too_small-peril": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.fleet.delivery_complaint__damaged_goods-repeat_conduct-conduct": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.fleet.incident_report__late_report-damage-delay_paid": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.fleet.vehicle_swap__spare_for_breakdown-bigger_vehicle-grade": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.grants.purchase_screening__regrant-large_purchase-equipment-equipment_lines": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.grants.referee_letter__concern_low_score-concern-no_reference": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.grants.report_review__not_delivered-partial-requested_cents": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.library.card_renewal__not_due-moved_away-short_card-card": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.library.member_message__lost-disputed_return-limit_reached-value_cents": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.library.pickup_reply__released-blocked_member-kept_longer-out-loans_out": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.rentals.charge_query__payment_claimed-over_limit-removed": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.rentals.maintenance_triage__emergency-tenant_job-unit": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.rentals.move_out_inspection__damage-cleaning_deducted-unit": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.repairs.collection_plan__sent_out-proxy": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.repairs.quote_reply__declined-over_limit-approved-device": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.repairs.supplier_update__dispatched-rush_delay-delayed": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   }
+  },
+  "items_better": 0,
+  "items_tied": 288,
+  "items_worse": 0,
+  "net": 0,
+  "sign_p_one_sided": 1.0,
+  "writes": {
+   "items": 288,
+   "items_better": 0,
+   "items_worse": 0
+  }
+ }
+}

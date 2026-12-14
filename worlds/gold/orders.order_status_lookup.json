@@ -1,0 +1,280 @@
+{
+ "v": 2,
+ "name": "orders-order-status-lookup",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string",
+     "description": "Customer email address"
+    }
+   },
+   "required": [
+    "email"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Id of the most recent order"
+    },
+    "status": {
+     "type": "string",
+     "description": "Its status"
+    },
+    "total_cents": {
+     "type": "integer",
+     "description": "Order total in cents"
+    },
+    "item_count": {
+     "type": "integer",
+     "description": "Total units across its line items"
+    }
+   },
+   "required": [
+    "order_id",
+    "status",
+    "total_cents",
+    "item_count"
+   ],
+   "additionalProperties": false
+  },
+  "R_find_customer": {
+   "properties": {
+    "customer": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "tier": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "tier"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "customer"
+   ],
+   "type": "object"
+  },
+  "R_get_order": {
+   "properties": {
+    "order": {
+     "properties": {
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "id": {
+       "type": "string"
+      },
+      "items": {
+       "items": {
+        "properties": {
+         "category": {
+          "type": "string"
+         },
+         "final_sale": {
+          "type": "boolean"
+         },
+         "id": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "order_id": {
+          "type": "string"
+         },
+         "qty": {
+          "type": "integer"
+         },
+         "sku": {
+          "type": "string"
+         },
+         "unit_price_cents": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "category",
+         "final_sale",
+         "id",
+         "name",
+         "order_id",
+         "qty",
+         "sku",
+         "unit_price_cents"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "customer_id",
+      "delivered_on",
+      "id",
+      "items",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  },
+  "R_list_orders": {
+   "properties": {
+    "orders": {
+     "items": {
+      "properties": {
+       "customer_id": {
+        "type": "string"
+       },
+       "delivered_on": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "id": {
+        "type": "string"
+       },
+       "placed_on": {
+        "type": "string"
+       },
+       "promised_by": {
+        "type": "string"
+       },
+       "shipping_cents": {
+        "type": "integer"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "customer_id",
+       "delivered_on",
+       "id",
+       "placed_on",
+       "promised_by",
+       "shipping_cents",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "orders"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "find customer",
+    "via": "tool",
+    "tool": "find_customer",
+    "args": {
+     "email": "{email}"
+    },
+    "out": "R_find_customer",
+    "as": "customer",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "list orders",
+    "via": "tool",
+    "tool": "list_orders",
+    "args": {
+     "customer_id": "{customer.customer.id}"
+    },
+    "out": "R_list_orders",
+    "as": "orders",
+    "deadline_s": 10
+   },
+   {
+    "node": "code",
+    "label": "latest order",
+    "code": "s => s.orders.orders.reduce((a, b) => (b.placed_on > a.placed_on ? b : a)).id",
+    "as": "latest_id"
+   },
+   {
+    "node": "call",
+    "label": "read order",
+    "via": "tool",
+    "tool": "get_order",
+    "args": {
+     "order_id": "{latest_id}"
+    },
+    "out": "R_get_order",
+    "as": "order",
+    "deadline_s": 10
+   },
+   {
+    "node": "code",
+    "label": "result",
+    "code": "s => { const o = s.order.order; return { order_id: o.id, status: o.status, total_cents: o.items.reduce((t, i) => t + i.qty * i.unit_price_cents, 0) + o.shipping_cents, item_count: o.items.reduce((t, i) => t + i.qty, 0) }; }",
+    "as": "result"
+   }
+  ]
+ }
+}

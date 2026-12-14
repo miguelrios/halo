@@ -1,0 +1,107 @@
+{
+ "kind": "brier-anchor-4-audit",
+ "version": 1,
+ "auditor": "ba4-auditor (did not launch, screen, score or read this arm)",
+ "audited": {
+  "branch": "ba4-reader/read",
+  "head": "001f8ead1d8bd27ae567de5c404decb16f77b025",
+  "reader": "brier-reader",
+  "config": "results/brier-anchor-4/read/read-config.json (9779bc82, sha256 d4d8974a)",
+  "addenda": ["6c8c4965 addendum-1 (sha256 59b38e80) + contamination-equivalence.json (sha256 c7b92220)", "f95f05be addendum-2"],
+  "precedent_shape": "brier-auditor d4af1ea2 (BRIER-ALPHA)"
+ },
+ "interpreter": {
+  "path": "python3.11",
+  "version": "Python 3.11.9",
+  "used_for": "every re-run and recount below; no other interpreter was used"
+ },
+ "tree": "throwaway detached worktree of 001f8ead at <scratch>/wt (and one of ea0ffca8 at <scratch>/wt-probe for the probe re-score); outputs to <scratch>/out; TMPDIR <scratch>/tmp; env per the read config (PYTHONPATH halo_env:worlds:bridge:modal_launch:recipe:$HALO_ROOT, HALO_ROOT, HALO_COMP_ROOT, HALO_NODE node v22.23.2). No GPU, no Modal, no push",
+ "item1_order_and_pins": {
+  "first_ss0_output_on_any_ref": "ce47585c 10:27:47Z (ba4-launcher/ss0-read). git log --all --diff-filter=A over the 37 unfenced carried output paths, and git log --all over each output directory (r4, v3, dev-ss0, cur-ss0, gencheck-s123, judge-probe, logs/client, brier-anchor-4-ks-compile-child), find nothing earlier. Carries: 349ba16b 10:28:13Z (lane-i2/brier-anchor-4), 02c9279a 10:28:32Z (the read)",
+  "order": "da248502 10:11:55Z carries, 9779bc82 10:12:50Z config, 6c8c4965 10:15:16Z addendum 1 + contamination record, 03dbdc46 10:15:44Z claim + launch file, launch 10:16:01Z, fae347d8 10:16:27Z app ids, f95f05be 10:16:47Z addendum 2, ce47585c 10:27:47Z outputs, then 02c9279a and steps 39e7503a..001f8ead (10:28:48Z-10:35:18Z). Author = committer time on every read commit; the read branch is linear (13 commits, one parent each); none of ce47585c, 349ba16b, fae347d8, 03dbdc46 is an ancestor of 9779bc82, 6c8c4965 or f95f05be. Config, both addenda and the contamination record predate every ss0 output on every ref",
+  "each_step_commit": "every read commit only adds files (A only); step argv in <scratch>/step.sh and step3.out equal the config's per step; reader rc files 2:0 3:0 4:1 5:0 6:0 7:0 9:0 match the commit messages",
+  "launch_file_and_claim": "ss0-launch.json sha256 1f326967 and read-ss0.claim sha256 ef23dc7c at 001f8ead and at 03dbdc46: equal to addendum 2's pins; git diff 03dbdc46 001f8ead on both paths empty",
+  "launch_vs_template": "token by token against BRIER-CAL-1's launched file (2eaab3c1, sha256 eaa5230f, recomputed): same 7 lines and lengths; only --weights and --out differ on every line, plus --expect-digest on compile (3f529fc8 -> ab529299); top level differs in arm, child, note, source only; caps_ttl_s and gpu equal",
+  "carry_byte_equal": "git diff ce47585c 02c9279a over the read and compile dirs: no M or D (the 45 ce47585c files are identical); launch-apps.json equal to fae347d8's; probe/launch.log equal to ea0ffca8's; the 7 committed client logs are byte-equal to <scratch>/*.log",
+  "code_outside_results": "git diff da248502^..001f8ead outside results/: only recipe/qwen3.8-27b/rule-ae/brier-anchor-4.json (an input, sha256 15132699 pinned). Reader blobs at 001f8ead and 9779bc82: gate_onoff 0df7594f, guard_read 4f282409, rule_ae_read 8e084190, served_check c301774b, standard_decide 4b8789f5: all equal the config's pins; shot_read_gain 5ab233a3 = 76dce0df:modal_launch/shot_read_gain.py, and the reader's scratch copy is byte-equal; promote_read_c2.py sha256 1c40873d = c2.2",
+  "inputs_sha256": "all 10 config inputs_sha256 match at 001f8ead; addendum 1 'of' and contamination sha256, addendum 2 'of'/'after' sha256 match",
+  "mounted_session_code": "git diff ca87f0f6 03dbdc46 and git diff 2eaab3c1 03dbdc46 outside results/: both empty; modal_launch/halo_modal.py blob d6386557 at 03dbdc46, 2eaab3c1 and ca87f0f6 (2eaab3c1 is BRIER-CAL-1's read launch commit, parent ca87f0f6)",
+  "rule_config": "brier-anchor-4.json differs from brier-cal-1.json only in arm; spec.json and spec.net.json differ from BRIER-CAL-1's only in compile/out/probe/replay_out paths, label, serving and source; gain-bars.json and gain-parent.json identical",
+  "result": "PASS"
+ },
+ "item2_identity": {
+  "served": "step 2 re-run: served-check.json byte-equal, 7/7 OK on ab529299. Independently: the r4, v3, dev400 and curated .json meta and every trajectories meta line, judge-probe json meta, gencheck summary meta, ks-compile.json meta and ks-compile.record.json serving all name bake/20261206-090752-brier-anchor-4-Qwen3.8-27B/merged@sha256:ab529299...; ks-compile.record.json expect_weights = ...@sha256:ab529299 (the launch line's --expect-digest)",
+  "session_records": "not opened (fence: session__). Their binding was checked by the readers' own code in my re-runs: gate_read.session_binding and read_r4._ss0_session ran inside steps 4-6, which are byte-equal and pass",
+  "session_ids": "each ss0 line's records carry one session id on every row, distinct per line: r4 eb13bda4, v3 8479929e, dev400 11a6be4a, curated 57e1c305. fae347d8 and the launch file name app ids, not session ids; the session ids tie to the apps only through the session records",
+  "app_ids": "the app URL in each committed client log equals launch-apps.json (fae347d8): r4 ap-aVf3zwWQ..., v3 ap-pCj9KrBM..., dev400 ap-M86KgI1Q..., curated ap-IOpThbwt..., gc ap-D5Fs8chW..., compile ap-e4LuCno5..., judge_probe ap-auCbXWjW...; probe launch.log ap-fnqyM4Ig... = ffc9b587's",
+  "child_is_cal1_plus_w_kl": "build record 8bc64bb9 vs BRIER-CAL-1's record cde5d1ce: fit.cfg differs only in loss.w_kl 1.0 -> 4.0; launch_facts differ only in recipe.loss.w_kl; items 573, clear 383, retention 383, seed 42, 72 steps, schedule_sha256 c8474345, lora_init_sha256 111f6fee, lora_modules 256, reference rows 2333 / sha256 dc9dd689 / forward_tokens 487137 all equal (reference wall s differs); rows 702de78b and parent/reference/fold_base 7fd3dc2c equal; adapter base as loaded equal. Build claim 4d6e92b1 recipe vs 24a784da's claim recipe: only loss.w_kl [1.0, 4.0], as config_diff_vs_variant_of states. Record status COMPLETE, work_commit 4d6e92b1, child digest ab529299",
+  "build_code": "code_commit 6a2c736e vs BRIER-CAL-1's dbb8ea0b differ in modal_launch/brier_modal.py, brier_train.py, test_brier_modal.py only: brier_train.cfg_for gains a loss_over argument (refuses denominators); brier_modal sets arm constants, LOSS_OVER {w_kl: 4.0}, VARIANT_OF/EXPECTED_DIFF with a refusing variant_diff, a 72-min cap, the projection guard off, and probe_verdict's n. No other training-path change. 6a2c736e..4d6e92b1 outside results/: empty",
+  "result": "PASS"
+ },
+ "item3_reruns": {
+  "step2_served_check": "rc 0; served-check.json BYTE-EQUAL; stdout equal to the reader's step2.log",
+  "step3_replay": {
+   "rc": "0 (10:38:25Z-10:41:52Z, local CPU, background, rc file)",
+   "byte_equal": ["logs/replay-onoff.log", "replay-onoff/gate-onoff.unedit.json"],
+   "not_byte_equal": ["gate-onoff.js.gate-off.{json,md,trajectories.jsonl}", "gate-onoff.js.tau-off.{json,md,trajectories.jsonl}"],
+   "why": "the only differing fields: json episodes[].policy.wall_s, episodes[].workflow.wall_s, meta.wall_s and summary latency_s; trajectories record.runs[].counters.wall_ms, judge_calls[].ms, meta.wall_s (wall-clock timings) and judge_calls[].request.run (the bridge's RPC run handle); md only column 10 's / solved'. Every other field identical. Same classes as d4af1ea2's BRIER-ALPHA replay"
+  },
+  "step4_guards": "rc 1 (BLOCKED, as committed); guards.json and logs/guards.json.log BYTE-EQUAL",
+  "step5_net": "rc 0; net.json and logs/net.json.log BYTE-EQUAL",
+  "step6_gain": "rc 0 (pinned blob 5ab233a3 written to scratch, git hash-object checked); gain.json and the empty logs/gain.json.log BYTE-EQUAL",
+  "step7_status": "rc 0 (links to the carried client logs); session-status.json and logs/session-status.json.log BYTE-EQUAL; 7/7 OK, connection_errors 0, rc 0 per line. The launcher's scratch rc files (not committed) read rc=0 on all 7 lines",
+  "step8_probe": "re-scored: python -B modal_launch/brier_modal.py score <build record> in a clean detached tree at ea0ffca8, rc 0: stdout BYTE-EQUAL to b283dcf7's score.json",
+  "step9_rule_ae": "rule_ae_read reads its inputs from HEAD only; run on the committed inputs, which steps 4-8 recompute byte-equal: rule-ae.json and logs/rule-ae.log BYTE-EQUAL, rc 0, KEEP",
+  "step1_transport": "re-grepped the 8 client logs for the config's pattern: 0 hits each",
+  "mismatches": "none in any decision field; replay timing fields and bridge run handles only"
+ },
+ "item4_recount": {
+  "method": "my own script (<scratch>/recount.py, no halo_env import) over the committed .json episodes and .trajectories.jsonl: per main item (no slice), sum of eval-seed passes; better when the child's sum is higher (paired.compare's item rule, reimplemented); exact one-sided sign p = P(X >= better | n = better + worse, 1/2)",
+  "r4_vs_DOSE3": "better 58, worse 17, tied 213: net +41; one-sided exact p 1.0911639826879274e-06; max family W - B 1 (< 5). MATCHES gain.json and rule-ae.json",
+  "r4_vs_CW": "better 87, worse 7, tied 194: net +80; max family W - B 0 (< 8). MATCHES",
+  "dev_not_worse": "dev400 split dev vs CW: better 10, worse 3, tied 67 (B >= W passes); one-sided p 0.046142578125; families B - W billing +2, bookings 0, orders 0, churn +5. MATCHES",
+  "v3": "vs CW: better 31, worse 24, tied 185, W - B -7 (< 13); bookings.request_from_email better 18 worse 15 (B - W +3), billing.expense_categorize 3/7 (-4), support.churn_risk 10/2 (+8); max family W - B 4 (< 8). MATCHES",
+  "compile": "ks-compile.json: 120 episodes, first_reply.valid on 120, served ab529299. MATCHES (wraps 0 is c2.2's count, re-run byte-equal)",
+  "brier": "my own script (<scratch>/brier.py) on results/r4probe/probe-items.jsonl (sha256 6095a376, the pin), CW's probe run (rung4-child, served 697d2e41) and the child's (served ab529299), views yesno/<label> + train_composed, position slice out: unclear child clear 0.04019656353136308 vs CW 0.04408007387213033, open 0.5292742645744886 vs 0.9022513378207533; ambiguous child clear 0.04001757420146345 vs CW 0.04342725212089102, open 0.5268924847057583 vs 0.9100647368461406; n 375 clear / 220 open per view. Bit-identical to rule-ae.json",
+  "mismatches": "none"
+ },
+ "item5_rule_text": {
+  "rule_text": "<notes>/peer-push-0145n.md sha256 79d777d8 (recomputed; matches rule_ae_read.RULE_DOCS and rule-ae.json rule_text_sha256_checked)",
+  "keep_band_1_1": "KEEP needs stage 1 >= 14/17, net vs DOSE3 >= +12, sign p bar (< 0.05 in Rule A), writes >= +1, r4_family_veto < 5, net_vs_cw >= +20, family_veto_vs_cw < 8, adoption >= 0.50, and every binding non-gain guard. rule_ae_read BARS equal these exactly (keep_net 12, keep_sign_lt 0.05, keep_writes 1, family_t 5, keep_net_vs_cw 20, family_vs_cw_t 8, adoption 0.5, stage1 14/17); arm_verdict returns KEEP only when stage1, every non_gain and every gain conjunct is True",
+  "binding_conjuncts_by_text": {
+   "stage1": "16/17 >= 14 (probe.adopted; the legacy 'bar': 10 / 'PURSUE' word in score.json is not read, as 1.1 requires)",
+   "primary": "net +41 >= 12; p 1.09e-06 < 0.05; writes +41 (57/16) >= 1; family veto vs DOSE3 max W - B 1 < 5; net vs CW +80 >= 20; family veto vs CW max 0 < 8; adoption 288/288 = 1.0 >= 0.5",
+   "cohort2_guards": "compile_wraps 0 = 0; compile_validity 120/120 (text 115, reader 116 per the 04:49Z ruling; passes both); dev_not_worse 10 >= 3; dev_family_veto max W - B 0 < 7; curated_net +5 >= -12; v3_retention_net W - B -7 < 13; v3_retention_family max W - B 4 < 8; gold_probe 15/15 >= 14, plumbing 5/5; gencheck PASS; bfcl_irrelevance drop -0.05 <= 0.10; contamination 0 (DOSE3 stage by c2.2; BA4's own stage by item 6)",
+   "tier1": "judge_open_recall, judge_clear_flags, judge_clear_right, judge_position_skew, judge_abstention (+0.2533 / +0.2583 >= -0.03) all True; c2.2's other binding judge checks judge_open_kept, judge_open_lost, judge_letter_d True; brier_clear 0.040197 <= 0.049080 and 0.040018 <= 0.048427; brier_open 0.529274 < 0.902251 and 0.526892 < 0.910065",
+   "mechanism": "mechanism_breaks 8 <= 19; ambiguous_solved_on 131 + 19 = 150 >= 110"
+  },
+  "report_only_by_text": "Rule A item 1 replaces judge_kl <= 0.05 with the Brier bars and logs judge_kl as report-only telemetry; item 2 replaces (mechanism_net > 0, mechanism_sign < 0.05) with ambiguous_solved_on >= 110. Coordinator ruling 04:49Z (rung-2), before any BRIER record and before BA4's claim (09:08Z): judge_kl and judge_kl_r4c REPORT-ONLY under Rules A and E. guards.json's only failing c2.2 conjunct is judge_probe.judge_retention, 'failed: judge_kl_r4c'; its tier-1 parts are judge_kl and judge_kl_r4c (False, report-only) and eight others (True, binding). rule_ae_read skips the judge_retention aggregate and rebuilds it from those parts: REPORT_ONLY = (judge_kl, judge_kl_r4c), MECH_REPORT_ONLY = (mechanism_net, mechanism_sign), written under conjuncts.report, never read by arm_verdict. mechanism_net (+11) and mechanism_sign (p 0.026) pass anyway",
+  "dependence": "the KEEP rests on ruling (a): if judge_kl_r4c bound, 0.0657 > 0.05 would fail it and the verdict would be DISCARD. judge_kl is 0.2358 / 0.2374, about 4.7x the replaced bar: the child's judge distribution moved far from CW, which the Brier bars accept by design (open-item Brier fell from ~0.90 to ~0.53, clear-item Brier also fell)",
+  "result": "KEEP holds by the text and ruling (a), with the bars exactly as applied"
+ },
+ "item6_contamination": {
+  "rows": "recipe/qwen3.8-27b/brier/v1.rows.jsonl at 4d6e92b1 sha256 702de78b (recomputed) = build record 8bc64bb9 rows_sha256 = launch_facts.cpu_preflight.rows_sha256 = BRIER-CAL-1's rows",
+  "preflight": "8bc64bb9 launch_facts.cpu_preflight ok true, counts items 0, judge_position 0, r4bank_guard 0, r5bank_guard 0, retention 0, train_fence 0; guard_drops 588 (r4bank 576, r5bank 23), yes_no 7",
+  "build_guard_record": "recipe/qwen3.8-27b/brier/v1.rows-manifest.json at 4d6e92b1 sha256 8b55f44a (recomputed): kept_rows_conflicts 0, retention_conflicts 0, r5bank bank_items 288, manifest_sha256 f81b984e, canon 7dac23a6, train_fence_blocks [8]: equal to the equivalence record",
+  "pinned_bank": "replay_launch.R5BANK_PIN at 9779bc82 (blob 0488e976, same in the fit tree) = manifest f81b984e, canon 7dac23a6, 288 items: equal to the build guard record. The bank manifest itself was not opened (as the reader did not)",
+  "functions": "fit-tree blobs at 4d6e92b1: brier_rows b6ff9819, brier_preflight 9e8ed314, train_preflight aab9791f, train_fence ba2ef8b0 (all equal to BRIER-CAL-1's fit tree 24a784da); r5bank_worlds a4b9a2c9 and replay_launch 0488e976 same blob in fit and read trees; r4bank_guard (84fd635e vs c9ff5150) and r5bank_guard (6a2765b3 vs 2e2ad4fc) differ in blob but their ASTs with docstrings removed are identical (docstring wording only). c22_check promote_read_c2.py sha256 1c40873d",
+  "vs_f1701d96": "field by field against BRIER-CAL-1's record (sha256 5357a0bb recomputed): differences only in arm, commit fields, record paths, preflight record sha256 (the BA4 build record), the not_done wording (auditor -> reader), the ruling text and the added shape_and_parent",
+  "result": "PASS: the equivalence record's facts match 8bc64bb9's own guards and the committed code"
+ },
+ "item7_probe": {
+  "carry": "score.json at 21572a8d / 001f8ead: git diff b283dcf7 001f8ead on the path empty (byte-equal)",
+  "binding": "score.json: arm BRIER-ANCHOR-4, served and child.serving ab529299, n 17, adopted 16 (per_prompt 16 of 17 adopted), probe.bar 14, probe.verdict PASS, scorer recipe/gate_probe.py at 160a2e61 sha256 f2515568 (recomputed from 160a2e61), session_id 6abc1435413c4d888a44425a5a1e7b59 = launch claim (ffc9b587) session_id = launch-BRIER-ANCHOR-4.app.json session_id; claim sha256 a2c974d6 recomputed; files_sha256 of the three gate-probe outputs recomputed from ea0ffca8 and equal; gate-probe trajectories meta weights ab529299; app <modal app> in probe/launch.log",
+  "rescore": "byte-equal (item 3 step 8)",
+  "result": "PASS"
+ },
+ "disclosures": [
+  "addendum 2 says the rc files are carried with the outputs; neither ce47585c nor 02c9279a commits them. Their values are quoted in ce47585c's message, and the launcher's scratch rc files (<scratch>/*.rc) read rc=0 on all 7 lines. Step 7 reads rc from the client logs, as the config says. No decision effect",
+  "the probe outputs (ea0ffca8, 10:09:15Z) and probe score (b283dcf7, 10:10:37Z) predate the read config (10:12:50Z), whose text quotes the 16/17. The stage-1 bar and scorer are fixed by Rule A 1.1 and by brier-cal-1.json (arm-only change), so no read choice could depend on it. The brief's order condition (config before ss0 outputs) holds",
+  "recipe/gate_probe.py in the read tree is blob 7fb0aed3, not f2515568; the scorer loads f2515568 from 160a2e61 through interp_modal.scorer, and the re-score is byte-equal",
+  "the read config and spec name launch-i2 as the ss0 launcher; addendum 1 ruling (2) substitutes ba4-launcher before any claim",
+  "the committed client logs carry host mount paths as written (ba4-launcher disclosed this at 10:28Z)",
+  "fences: I opened no fence-named path and ran no glob over results/. The readers I re-ran (steps 4-6, the probe score) read session__ and gold_probe files through their own code, as the committed read did. Git listed fenced file names in name-status output; no content was printed",
+  "I read files in the launcher's and reader's scratch (<scratch>/ss0, <scratch>/ba4) read-only"
+ ],
+ "verdict": "AGREE KEEP"
+}

@@ -1,0 +1,36 @@
+diff --git a/worlds/halo_worlds/bank.py b/worlds/halo_worlds/bank.py
+index 62f5df8..4e95b1b 100644
+--- a/worlds/halo_worlds/bank.py
++++ b/worlds/halo_worlds/bank.py
+@@ -29,6 +29,9 @@ The hand-written texts are at version 2 and frozen. Version 1 is the state befor
+ reworded the ambiguous texts of orders `defect` and support `churn`, the "no" texts of the bookings video question
+ and one inventory note, because they lacked or contradicted the fact the question turns on. Results measured before
+ 4aa2330 refer to version 1. No text changes after a model's answers have been read.
++
++Version 3 rewords one `local` text of the library `residency` question, which named a former address and so
++read as a move as much as a stay; it now names the address on file. Results measured before it refer to version 2.
+ """
+ from __future__ import annotations
+ 
+@@ -40,7 +43,7 @@ from pathlib import Path
+ ROOT = Path(__file__).with_name("banks")
+ FILE = "train_texts_1017.jsonl"
+ UNCLEAR = "unclear"
+-EVAL_TEXTS_VERSION = 2  # hand-written texts as of commit 4aa2330; frozen
++EVAL_TEXTS_VERSION = 3  # hand-written texts as of commit 4aa2330 plus the library residency rewording; frozen
+ SPECS: dict[str, dict] = {}
+ _ROWS: dict[str, dict[str, list]] | None = None
+ 
+diff --git a/worlds/halo_worlds/compose/apps/library.py b/worlds/halo_worlds/compose/apps/library.py
+index 0ea75ad..09efadd 100644
+--- a/worlds/halo_worlds/compose/apps/library.py
++++ b/worlds/halo_worlds/compose/apps/library.py
+@@ -263,7 +263,7 @@ DECL = {
+                     "Has not moved. Brought the council letter as proof.",
+                     "Bought a house in the east quarter this spring, which is within our boundary.",
+                     "Was abroad for a semester and is back at the family home in town for good.",
+-                    "Lease document shows the old riverside address, no end date on it.",
++                    "Lease document for the same riverside flat as on file, no end date on it.",
+                     "<text withheld: sha256 3975bfee7e914ac8>",
+                     "<text withheld: sha256 642eea4cc33f2085>",
+                 ]),

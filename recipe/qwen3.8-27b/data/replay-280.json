@@ -1,0 +1,138 @@
+{
+ "tag": "20261202-174040-rung3-replay-Qwen3.8-27B",
+ "parent": "base",
+ "model": "Qwen/Qwen3.8-27B",
+ "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+ "work_commit": "bf3fdbb9a3c83f129f55cecb07d403ae78ce5ff7",
+ "prompts": "results/replay320/prompts.jsonl",
+ "prompts_sha256": "00b8dfde2cca78c523e85f1be9c77725e3049cfec6f52994d237fdd5b82dfeec",
+ "decoding": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "max_tokens": 4096
+ },
+ "chat_template_kwargs": {
+  "enable_thinking": false
+ },
+ "seed": {
+  "run_seed": 1,
+  "rule": "int.from_bytes(sha256(f'{item_id}#{seed}').digest()[:8], 'big') % 2**31"
+ },
+ "concurrency": 32,
+ "on_truncated": "drop",
+ "drop_limits": {
+  "total": 14,
+  "stratum_fraction": 0.1
+ },
+ "serve": [
+  "--enable-auto-tool-choice",
+  "--tool-call-parser",
+  "qwen3_xml",
+  "--reasoning-parser",
+  "qwen3",
+  "--default-chat-template-kwargs",
+  "{\"enable_thinking\": false}",
+  "--max-model-len",
+  "32768",
+  "--max-num-seqs",
+  "256"
+ ],
+ "gpu_memory_utilization": 0.9,
+ "schema_sha256": "17be13ede222738742f9948a7d2326997c05885428129dc6aa9c1b58f7c04ab3",
+ "serving": {
+  "weights": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "served_model_name": "Qwen/Qwen3.8-27B",
+  "dtype": "bfloat16",
+  "max_model_len": 32768,
+  "vllm_version": "0.32.0",
+  "chat_template_sha256": "ccd62a46e6118c63528730cd3e21a738c142ae390ac10566529f08d321ce7d86",
+  "sampling_defaults": {
+   "temperature": 1.0,
+   "top_k": 20,
+   "top_p": 0.95
+  },
+  "launch_args": [
+   "vllm",
+   "serve",
+   "Qwen/Qwen3.8-27B",
+   "--served-model-name",
+   "Qwen/Qwen3.8-27B",
+   "--host",
+   "0.0.0.0",
+   "--port",
+   "8000",
+   "--max-model-len",
+   "32768",
+   "--gpu-memory-utilization",
+   "0.9",
+   "--enable-prefix-caching",
+   "--return-tokens-as-token-ids",
+   "--logprobs-mode",
+   "processed_logprobs",
+   "--default-chat-template-kwargs",
+   "{\"enable_thinking\": false}",
+   "--enable-auto-tool-choice",
+   "--tool-call-parser",
+   "qwen3_xml",
+   "--reasoning-parser",
+   "qwen3",
+   "--chat-template",
+   "/opt/halo-templates/qwen3/qwen3.8-reasoning-effort.jinja",
+   "--max-num-seqs",
+   "256"
+  ]
+ },
+ "reference": {
+  "path": "results/bakeoff/Qwen-Qwen3.8-27B/gencheck-base-s123/session__Qwen-Qwen3.8-27B.json",
+  "weights": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "chat_template_sha256": "ccd62a46e6118c63528730cd3e21a738c142ae390ac10566529f08d321ce7d86"
+ },
+ "finish_reasons": {
+  "stop": 190,
+  "tool_calls": 90
+ },
+ "dropped_truncated": [],
+ "dropped_parse": [],
+ "by_stratum": {
+  "instruction_following": {
+   "prompts": 120,
+   "truncated": 0,
+   "parse": 0,
+   "rows": 120
+  },
+  "knowledge": {
+   "prompts": 40,
+   "truncated": 0,
+   "parse": 0,
+   "rows": 40
+  },
+  "tool_use/abstention": {
+   "prompts": 40,
+   "truncated": 0,
+   "parse": 0,
+   "rows": 40
+  },
+  "tool_use/call": {
+   "prompts": 80,
+   "truncated": 0,
+   "parse": 0,
+   "rows": 80
+  }
+ },
+ "tool_call_rows": 90,
+ "rows": 280,
+ "rows_path": "replay__20261202-174040-rung3-replay-Qwen3.8-27B.messages.jsonl",
+ "rows_sha256": "b2046acab55e6e97d23594973a2cab3eaba03314a4322513ce4bc0fe6afe84f7",
+ "code": {
+  "head": "bf3fdbb9a3c83f129f55cecb07d403ae78ce5ff7",
+  "dirty": [],
+  "mounted_code_sha256": "5d28ac8da490b91ecf58796ecce67abef4a8f15c5c52bdc82b70027f8c7a8857"
+ },
+ "wall_s": 90.7,
+ "gpu_container_s": 281.3,
+ "server_result": {
+  "rc": null,
+  "startup_s": 185.2,
+  "served_s": 276.3
+ }
+}

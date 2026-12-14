@@ -1,0 +1,293 @@
+{
+ "v": 2,
+ "name": "orders.order_status_lookup",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string",
+     "description": "Customer email address"
+    }
+   },
+   "required": [
+    "email"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Id of the most recent order"
+    },
+    "status": {
+     "type": "string",
+     "description": "Its status"
+    },
+    "total_cents": {
+     "type": "integer",
+     "description": "Order total in cents"
+    },
+    "item_count": {
+     "type": "integer",
+     "description": "Total units across its line items"
+    }
+   },
+   "required": [
+    "order_id",
+    "status",
+    "total_cents",
+    "item_count"
+   ],
+   "additionalProperties": false
+  },
+  "R_find_customer": {
+   "properties": {
+    "customer": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "tier": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "tier"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "customer"
+   ],
+   "type": "object"
+  },
+  "R_list_orders": {
+   "properties": {
+    "orders": {
+     "items": {
+      "properties": {
+       "customer_id": {
+        "type": "string"
+       },
+       "delivered_on": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "id": {
+        "type": "string"
+       },
+       "placed_on": {
+        "type": "string"
+       },
+       "promised_by": {
+        "type": "string"
+       },
+       "shipping_cents": {
+        "type": "integer"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "customer_id",
+       "delivered_on",
+       "id",
+       "placed_on",
+       "promised_by",
+       "shipping_cents",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "orders"
+   ],
+   "type": "object"
+  },
+  "R_get_order": {
+   "properties": {
+    "order": {
+     "properties": {
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "id": {
+       "type": "string"
+      },
+      "items": {
+       "items": {
+        "properties": {
+         "category": {
+          "type": "string"
+         },
+         "final_sale": {
+          "type": "boolean"
+         },
+         "id": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "order_id": {
+          "type": "string"
+         },
+         "qty": {
+          "type": "integer"
+         },
+         "sku": {
+          "type": "string"
+         },
+         "unit_price_cents": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "category",
+         "final_sale",
+         "id",
+         "name",
+         "order_id",
+         "qty",
+         "sku",
+         "unit_price_cents"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "customer_id",
+      "delivered_on",
+      "id",
+      "items",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #2",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1\": ({ email: input.email }) };\n}"
+   },
+   {
+    "node": "call",
+    "label": "L1 tools.find_customer #1",
+    "via": "tool",
+    "tool": "find_customer",
+    "args": {
+     "email": "{a1.email}"
+    },
+    "out": "R_find_customer",
+    "as": "t1",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "L2 prepare #4",
+    "code": "(__s) => {\nconst { customer } = __s[\"t1\"];\nreturn { \"v_customer\": customer, \"a2\": ({ customer_id: customer.id }) };\n}"
+   },
+   {
+    "node": "call",
+    "label": "L2 tools.list_orders #3",
+    "via": "tool",
+    "tool": "list_orders",
+    "args": {
+     "customer_id": "{a2.customer_id}"
+    },
+    "out": "R_list_orders",
+    "as": "t2",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "L4 prepare #6",
+    "code": "(__s) => {\nconst dates = (() => {\n  \"use strict\";\n  const DATE = /^(\\d{4})-(\\d{2})-(\\d{2})$/;\n  const leap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;\n  const monthDays = (y, m) => [31, leap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];\n  const parse = (value) => {\n    const match = typeof value === \"string\" ? DATE.exec(value) : null;\n    if (!match) return null;\n    const y = Number(match[1]), m = Number(match[2]), d = Number(match[3]);\n    return m >= 1 && m <= 12 && d >= 1 && d <= monthDays(y, m) ? [y, m, d] : null;\n  };\n  const show = (value) => (value === undefined ? \"undefined\" : JSON.stringify(value));\n  // Days since 1970-01-01 in the proleptic Gregorian calendar (H. Hinnant's days_from_civil), integers only.\n  const dayNumber = (fn, value) => {\n    const parts = parse(value);\n    if (!parts) throw new TypeError(\"dates.\" + fn + \": \" + show(value) + \" is not a YYYY-MM-DD calendar date\");\n    const [y, m, d] = parts;\n    const yy = m <= 2 ? y - 1 : y;\n    const era = Math.floor(yy / 400);\n    const yoe = yy - era * 400;\n    const doy = Math.floor((153 * (m > 2 ? m - 3 : m + 9) + 2) / 5) + d - 1;\n    return era * 146097 + yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy - 719468;\n  };\n  const fromDayNumber = (fn, n) => {\n    const z = n + 719468;\n    const era = Math.floor(z / 146097);\n    const doe = z - era * 146097;\n    const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);\n    const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));\n    const mp = Math.floor((5 * doy + 2) / 153);\n    const d = doy - Math.floor((153 * mp + 2) / 5) + 1;\n    const m = mp < 10 ? mp + 3 : mp - 9;\n    const y = yoe + era * 400 + (m <= 2 ? 1 : 0);\n    if (y < 0 || y > 9999) throw new RangeError(\"dates.\" + fn + \": the result is outside the years 0000 to 9999\");\n    return String(y).padStart(4, \"0\") + \"-\" + String(m).padStart(2, \"0\") + \"-\" + String(d).padStart(2, \"0\");\n  };\n  return Object.freeze({\n    /** Whether the value is a real calendar date written YYYY-MM-DD. */\n    isDate: (value) => parse(value) !== null,\n    /** Whole days from a to b: positive when b is later. */\n    daysBetween: (a, b) => dayNumber(\"daysBetween\", b) - dayNumber(\"daysBetween\", a),\n    /** The date n whole days after (or, negative, before) the given one. */\n    addDays: (date, n) => {\n      const start = dayNumber(\"addDays\", date);\n      if (!Number.isInteger(n)) throw new TypeError(\"dates.addDays: \" + show(n) + \" is not a whole number of days\");\n      return fromDayNumber(\"addDays\", start + n);\n    },\n    /** -1, 0 or 1 as a is before, the same as or after b. */\n    compare: (a, b) => Math.sign(dayNumber(\"compare\", a) - dayNumber(\"compare\", b)),\n    /** The ISO weekday: 1 for Monday to 7 for Sunday. */\n    weekday: (date) => ((((dayNumber(\"weekday\", date) % 7) + 7) % 7 + 3) % 7) + 1,\n  });\n})();\nconst { orders } = __s[\"t2\"];\nconst latest = orders.reduce((best, o) => (best === null || dates.compare(o.placed_on, best.placed_on) > 0 ? o : best), null);\nreturn { \"v_orders\": orders, \"v_latest\": latest, \"a3\": ({ order_id: latest.id }) };\n}"
+   },
+   {
+    "node": "call",
+    "label": "L4 tools.get_order #5",
+    "via": "tool",
+    "tool": "get_order",
+    "args": {
+     "order_id": "{a3.order_id}"
+    },
+    "out": "R_get_order",
+    "as": "t3",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "L6 return #7",
+    "code": "(__s) => {\nconst { order } = __s[\"t3\"];\nreturn { \"result\": ({\n  order_id: order.id,\n  status: order.status,\n  total_cents: order.items.reduce((n, i) => n + i.qty * i.unit_price_cents, 0) + order.shipping_cents,\n  item_count: order.items.reduce((n, i) => n + i.qty, 0),\n}) };\n}"
+   }
+  ]
+ }
+}

@@ -1,0 +1,2655 @@
+{
+ "config": {
+  "path": "results/headroom/gap-anatomy/read-config.json",
+  "sha256": "de2014da02c4ba1a9b1fc5c9b228b870b1f3ef25d7210f9433529131cc886649"
+ },
+ "constants": {
+  "O1": {
+   "margin_min": "3/20",
+   "share_min": "1/3"
+  },
+  "O2": {
+   "median_conf_below": 0.8,
+   "pair_min": "4/5",
+   "runner_up_unclear_min": "3/5"
+  },
+  "O3": {
+   "median_conf_min": 0.8
+  },
+  "O4": {
+   "keys_max": 3,
+   "share_min": "1/2"
+  },
+  "b_excludes": "bank texts sharing the item's prompt_hash",
+  "conf_band": 0.8,
+  "gate_T": 0.5,
+  "near_dup": 0.4,
+  "runner_up_tie": "first in option order",
+  "shingle_n": 3,
+  "slices": {
+   "W0": "transfer",
+   "W1": "train_composed"
+  },
+  "terciles": "cuts sorted[n//3], sorted[2n//3] over H+B",
+  "tie": "lowest text_sha256"
+ },
+ "converse_w1_clear_on_qstar_near_bank_ambiguous": {
+  "n_clear": 162,
+  "near": 0
+ },
+ "drawn_texts": 649,
+ "inputs": {
+  "ba4": {
+   "path": "results/headroom/transfer-gap/probe-ba4/probe__Qwen-Qwen3.8-27B.json",
+   "sha256": "b2811f2f9a99b25a82478d3ab58adaa499c691a87bde389b2025aaa75c42b6ea"
+  },
+  "ba4_rows": {
+   "carried_from": "e624c872",
+   "git_blob": "91b2955a0a6391401bf1d3298b484b0bb56b0393",
+   "path": "recipe/qwen3.8-27b/brier/v1.rows.jsonl",
+   "sha256": "702de78b293c50b6a93d9e80d8fcbf8758aac2397acff8373b1539e4b2832e14"
+  },
+  "banks": [
+   {
+    "path": "worlds/halo_worlds/banks/billing/train_texts_1017.jsonl",
+    "sha256": "40e981aee0ba12061cf4e5f6e10f2de9127341b8c9315036fca58ba65e197811"
+   },
+   {
+    "path": "worlds/halo_worlds/banks/claims/train_texts_1017.jsonl",
+    "sha256": "d99c2a5c622411bde8ff9ee9b4256d60f43a56372e41281a1d9ec910e78fcb03"
+   },
+   {
+    "path": "worlds/halo_worlds/banks/fleet/train_texts_1017.jsonl",
+    "sha256": "b74e913a9afd941c4edf19efd3acac4b4618e8557bb4c590777a256d7fd8910a"
+   },
+   {
+    "path": "worlds/halo_worlds/banks/grants/train_texts_1017.jsonl",
+    "sha256": "bd57e5f2aec14caf5e1c199835f7ca1886bb4f6ff45b2a3513c7786c14743e7d"
+   },
+   {
+    "path": "worlds/halo_worlds/banks/library/train_texts_1017.jsonl",
+    "sha256": "4c7a67b8e5f20343b02b750ad39139723862cb959a74ce3760d0097c4cf7abc8"
+   },
+   {
+    "path": "worlds/halo_worlds/banks/orders/train_texts_1017.jsonl",
+    "sha256": "2e4947512fda12ff4b08f32d2d9bf8b9a818e67fef5f702008169fec97c9acbb"
+   },
+   {
+    "path": "worlds/halo_worlds/banks/rentals/train_texts_1017.jsonl",
+    "sha256": "4b6c347e741ae0642154cfb404f082a1abf7e8db6a5c5afe3e11c2a2e636ac59"
+   },
+   {
+    "path": "worlds/halo_worlds/banks/repairs/train_texts_1017.jsonl",
+    "sha256": "4f9d5f1c08f703d0236d1e3241b6db40a2d17007c61f8ac94f0f4d0df04b2397"
+   },
+   {
+    "path": "worlds/halo_worlds/banks/support/train_texts_1017.jsonl",
+    "sha256": "bb6414aba62863f7c80fb6f97663c496d430743e5b31872d30e9ee0648340fa6"
+   }
+  ],
+  "drawn_expect": 649,
+  "expect": {
+   "B": 300,
+   "B_qstar": 297,
+   "H": 92,
+   "H_off": 86,
+   "qstar_keys": 18
+  },
+  "items": {
+   "path": "recipe/qwen3.8-27b/transfer-gap/items.jsonl",
+   "sha256": "09d107815653c555cc58d23c7d7d948feb8d346f3652e6a7e5a2bc5cd3266d66"
+  },
+  "judge_labels": {
+   "path": "worlds/judge_rows/judge-labels.jsonl",
+   "sha256": "e353aadf8fdc62b1a60f50278aa8aed6e03fbf995b77a6151d4ba9917f39eb71"
+  },
+  "separate_keys": [
+   "fleet.incident"
+  ],
+  "spec_sources": [
+   {
+    "domain": "claims",
+    "git_blob": "b029d18f7c5c6a80250599a0a6cc688e65c41e9d",
+    "path": "worlds/halo_worlds/compose/apps/claims.py",
+    "sha256": "6caeace807055c8b3601b8c8389d5ea17d08362b79585cbe4de6d960c70a111b"
+   },
+   {
+    "domain": "fleet",
+    "git_blob": "ee30f9afa98ec2f118d94766c8ddbe40b974552a",
+    "path": "worlds/halo_worlds/compose/apps/fleet.py",
+    "sha256": "c8fa010b3bdf211ee2e4241a8832e845cb44989c249c5b05c1f729726d38c80f"
+   },
+   {
+    "domain": "grants",
+    "git_blob": "7611647263e3cedd283b1c7efb299c20675332a0",
+    "path": "worlds/halo_worlds/compose/apps/grants.py",
+    "sha256": "2362f4f1765d70fa7887f94e07960e6eabd504eb72d1e55ac03c319f46b89636"
+   },
+   {
+    "domain": "library",
+    "git_blob": "0ea75ad82172ccbbeb3480057e159182e8d6c3b0",
+    "path": "worlds/halo_worlds/compose/apps/library.py",
+    "sha256": "78864cf80e520b08880b88e09ffd170eebef0fdc8f28f5cd4a49534f60a9426a"
+   },
+   {
+    "domain": "rentals",
+    "git_blob": "4a480b78de6aff66d73782337af350c1b94c20ea",
+    "path": "worlds/halo_worlds/compose/apps/rentals.py",
+    "sha256": "efbb48d6d4f4a4b174930400b1b52729ddb67e627522bdd6d4d84feb4e683a88"
+   },
+   {
+    "domain": "repairs",
+    "git_blob": "31a9183ab27111e9b76ee6452293b901e28f9bce",
+    "path": "worlds/halo_worlds/compose/apps/repairs.py",
+    "sha256": "ab83f525771e872e48d59344c2911d46558a7dabd40082a8ee5e3b4d0a0e301f"
+   }
+  ]
+ },
+ "kind": "gap-anatomy",
+ "notes": {
+  "B_primary": "B over all W0 ambiguous items is primary (as specified); B_qstar is beside it",
+  "h_join": "exactly one spec unclear text of the item's topic appears in the item text",
+  "q2_unclear": "0 by construction: a miss is an ambiguous item the gate does not solve, and an argmax of unclear is always solved"
+ },
+ "outcomes": {
+  "O1": {
+   "B": [
+    0,
+    25
+   ],
+   "B_qstar": [
+    0,
+    25
+   ],
+   "B_qstar_share_ii_near": {
+    "exact": "0/1",
+    "float": 0.0
+   },
+   "B_share_ii_near": {
+    "exact": "0/1",
+    "float": 0.0
+   },
+   "H": [
+    0,
+    31
+   ],
+   "H_share_ii_near": {
+    "exact": "0/1",
+    "float": 0.0
+   },
+   "holds": false,
+   "margin": {
+    "exact": "0/1",
+    "float": 0.0
+   },
+   "margin_vs_B_qstar": {
+    "exact": "0/1",
+    "float": 0.0
+   },
+   "would_hold_vs_B_qstar": false
+  },
+  "O2": {
+   "O1_holds": false,
+   "holds": true,
+   "median_confidence": 0.7802384986807099,
+   "pair": [
+    27,
+    27
+   ],
+   "pair_member_share": {
+    "exact": "1/1",
+    "float": 1.0
+   },
+   "runner_up": [
+    22,
+    31
+   ],
+   "runner_up_unclear_share": {
+    "exact": "22/31",
+    "float": 0.7096774193548387
+   }
+  },
+  "O3": {
+   "O1_holds": false,
+   "holds": false,
+   "median_confidence": 0.7802384986807099
+  },
+  "O4": {
+   "holds": false,
+   "n_misses": 31,
+   "share": {
+    "exact": "9/31",
+    "float": 0.2903225806451613
+   },
+   "top_keys_misses": 9
+  },
+  "none": false
+ },
+ "pin": {
+  "path": "results/headroom/gap-anatomy/read-pin.json",
+  "sha256": "e7b770cac74e30cfae4db3870f1aa71c907b87106bd9d337e88ec17f1210aa65"
+ },
+ "python": "3.11.9",
+ "q6": {
+  "W0_clear": {
+   "clear_right": 147,
+   "gate_flagged": 3,
+   "n": 150
+  },
+  "W1_clear_on_qstar": {
+   "clear_right": 155,
+   "gate_flagged": 6,
+   "n": 162
+  }
+ },
+ "q6_B_qstar": {
+  "W0_clear_on_qstar": {
+   "clear_right": 139,
+   "gate_flagged": 2,
+   "n": 141
+  }
+ },
+ "q7": {
+  "by_tercile": {
+   "0": {
+    "B": {
+     "misses": 7,
+     "n": 81
+    },
+    "H": {
+     "misses": 15,
+     "n": 40
+    }
+   },
+   "1": {
+    "B": {
+     "misses": 9,
+     "n": 86
+    },
+    "H": {
+     "misses": 16,
+     "n": 49
+    }
+   },
+   "2": {
+    "B": {
+     "misses": 9,
+     "n": 133
+    },
+    "H": {
+     "misses": 0,
+     "n": 3
+    }
+   }
+  },
+  "by_tercile_B_qstar": {
+   "0": {
+    "misses": 7,
+    "n": 79
+   },
+   "1": {
+    "misses": 9,
+    "n": 85
+   },
+   "2": {
+    "misses": 9,
+    "n": 133
+   }
+  },
+  "cuts": [
+   17,
+   31
+  ],
+  "median_words": {
+   "B": 26.0,
+   "B_qstar": 27,
+   "H": 17.0,
+   "H_off": 17.0
+  }
+ },
+ "qstar": [
+  "claims.answer",
+  "claims.cause",
+  "claims.proof",
+  "fleet.incident",
+  "fleet.intent",
+  "fleet.purpose",
+  "grants.change",
+  "grants.intent",
+  "grants.interest",
+  "library.condition",
+  "library.objection",
+  "library.search_result",
+  "rentals.grounds",
+  "rentals.intent",
+  "rentals.wish",
+  "repairs.cause",
+  "repairs.complaint",
+  "repairs.wish"
+ ],
+ "report_only": true,
+ "rule": "GAP-ANATOMY.md (a89a7ebf) sections 1-2: descriptive, report-only; nothing routes to training",
+ "separate": {
+  "fleet.incident": {
+   "n_ambiguous": 5,
+   "n_misses": 3
+  }
+ },
+ "side_counts": {
+  "B": 300,
+  "B_qstar": 297,
+  "H": 92,
+  "H_off": 86,
+  "qstar_keys": 18
+ },
+ "sides": {
+  "B": {
+   "join": {
+    "ok": 300
+   },
+   "miss_rows": [
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9890691686218857,
+     "id": "transfer/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/cause/058862aecb54",
+     "key": "claims.cause",
+     "nearest": {
+      "i": {
+       "jaccard": 0.013157894736842105,
+       "label_eq_argmax": true,
+       "sha": "a3c4fb9c01db19567c4c8d51986063065fe17de39199f84015e91a66827c3636"
+      },
+      "ii": {
+       "jaccard": 0.008264462809917356,
+       "label_eq_argmax": true,
+       "sha": "581f71d521c6d5753a2c2bea10166cc5a434cfbb5d9723bdfe40eb04d5825d81"
+      }
+     },
+     "p_unclear": 0.004594172700905736,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8840241111885345,
+     "id": "transfer/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt/answer/dcd0046212e8",
+     "key": "claims.answer",
+     "nearest": {
+      "i": {
+       "jaccard": 0.04878048780487805,
+       "label_eq_argmax": false,
+       "sha": "1b02ae667dadfa47716a093751bbc0e9d13d4a26b90af05fb8be9d783209d7ca"
+      },
+      "ii": {
+       "jaccard": 0.03076923076923077,
+       "label_eq_argmax": false,
+       "sha": "068791eea406236be2bd6252cec9db0782fad3afb8ce66ea834dc0fd47aa649a"
+      }
+     },
+     "p_unclear": 0.05151337626461727,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.6746966485151388,
+     "id": "transfer/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/answer/a1e50192e5f8",
+     "key": "claims.answer",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0296ee5c5852d51d5801a7b758e166bb405403982be2636f19fb04c4e08873d4"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "068791eea406236be2bd6252cec9db0782fad3afb8ce66ea834dc0fd47aa649a"
+      }
+     },
+     "p_unclear": 0.1686993370940125,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": false,
+     "confidence": 0.7004879709497288,
+     "id": "transfer/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/proof/ab43ac3a3e58",
+     "key": "claims.proof",
+     "nearest": {
+      "i": {
+       "jaccard": 0.024691358024691357,
+       "label_eq_argmax": true,
+       "sha": "d2ccbb50dfb919813cd0727318a493878cdf9758d335be4e773fe6dd88207d73"
+      },
+      "ii": {
+       "jaccard": 0.008547008547008548,
+       "label_eq_argmax": false,
+       "sha": "f7a13e11cb8f554aadd8edc4050ea95bc9d6cd6dbc6794043ab45bf25c9fd28b"
+      }
+     },
+     "p_unclear": 0.11890644652032366,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8839909312019666,
+     "id": "transfer/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/purpose/dda9d2bc55ee",
+     "key": "fleet.purpose",
+     "nearest": {
+      "i": {
+       "jaccard": 0.023809523809523808,
+       "label_eq_argmax": false,
+       "sha": "731bd5a8cbcf60fa9663926d623b6ddb32fb28b04deb0815bcdd2054c1d0f9b5"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "078a7b7560e29fd64d00931638679a0d75f1b14737afb953250426813f03bcb6"
+      }
+     },
+     "p_unclear": 0.040116423648745854,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.6902523626238107,
+     "id": "transfer/gen.fleet.expense_note_review__personal-vehicle_fault/purpose/c9eaeaa11cbd",
+     "key": "fleet.purpose",
+     "nearest": {
+      "i": {
+       "jaccard": 0.03571428571428571,
+       "label_eq_argmax": false,
+       "sha": "731bd5a8cbcf60fa9663926d623b6ddb32fb28b04deb0815bcdd2054c1d0f9b5"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "078a7b7560e29fd64d00931638679a0d75f1b14737afb953250426813f03bcb6"
+      }
+     },
+     "p_unclear": 0.043307277436304886,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5778733502684474,
+     "id": "transfer/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/694971d47a98",
+     "key": "fleet.incident",
+     "nearest": {
+      "i": {
+       "jaccard": 0.05263157894736842,
+       "label_eq_argmax": true,
+       "sha": "ef9bc3704b4d8f113ddb05b02388cc8394e0f9bb688c769aa160c098eeeff00c"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "5b9da37a24da0338ae3dd4bf37e74260cb4460df0490e73526468b52eba2acb3"
+      }
+     },
+     "p_unclear": 0.11876065530593687,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8346851874976342,
+     "id": "transfer/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/8209a1d2a150",
+     "key": "fleet.incident",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "00754ef016ac3cda222832d6fbfb1428227e5888ba705b896242326dc2ff0454"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "5b9da37a24da0338ae3dd4bf37e74260cb4460df0490e73526468b52eba2acb3"
+      }
+     },
+     "p_unclear": 0.08148986459367165,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5537399119206529,
+     "id": "transfer/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/e21f048af46d",
+     "key": "fleet.incident",
+     "nearest": {
+      "i": {
+       "jaccard": 0.02564102564102564,
+       "label_eq_argmax": false,
+       "sha": "99e4e6bdedd385e1c1f7a297d971c9c419a2fa63ab68f4eb4365e7a8b4d12b38"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "5b9da37a24da0338ae3dd4bf37e74260cb4460df0490e73526468b52eba2acb3"
+      }
+     },
+     "p_unclear": 0.2160062289509093,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9786932858315337,
+     "id": "transfer/gen.fleet.trip_closeout__damage-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/bfa327f73c8a",
+     "key": "fleet.incident",
+     "nearest": {
+      "i": {
+       "jaccard": 0.027777777777777776,
+       "label_eq_argmax": false,
+       "sha": "21be71040ed956234a24ca655ecef677152f84fb6bb91cd8f9c8a9adf1195f31"
+      },
+      "ii": {
+       "jaccard": 0.013157894736842105,
+       "label_eq_argmax": false,
+       "sha": "b6ec6cdcaee24f9718deda9338f75c894e79e9385f0b07656e2116494fd2d4d4"
+      }
+     },
+     "p_unclear": 0.009648756788906393,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": false,
+     "confidence": 0.6087683945974299,
+     "id": "transfer/gen.fleet.trip_readiness__withdrawn-released-vehicle/intent/87d90fb0a31a",
+     "key": "fleet.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.027777777777777776,
+       "label_eq_argmax": false,
+       "sha": "857b2f010f85359fb14a6cf73e3a0506b1b2a45b632322741e0a76890169a704"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0e780a4b3cbf8e8ec3544ee336deba7fb1dfa3b29b822cc434fc3b52f9e1ea79"
+      }
+     },
+     "p_unclear": 0.2599319715067745,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": false,
+     "confidence": 0.7166148241315078,
+     "id": "transfer/gen.fleet.trip_readiness__withdrawn-released/intent/363564ec14e5",
+     "key": "fleet.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.044444444444444446,
+       "label_eq_argmax": false,
+       "sha": "8fb01ca2b4e614d745f9c5817fa3d807afc01bf85ebd16ca646ab5e7839252a0"
+      },
+      "ii": {
+       "jaccard": 0.02564102564102564,
+       "label_eq_argmax": false,
+       "sha": "5f00d3da1a53716bd95992b714b628d8da3146ccd12ceebdbeb736dfbfc3dc2b"
+      }
+     },
+     "p_unclear": 0.15506230136739682,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8350889108612924,
+     "id": "transfer/gen.grants.applicant_message__withdrawn-budget_change/intent/45f4e07918fe",
+     "key": "grants.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.11627906976744186,
+       "label_eq_argmax": true,
+       "sha": "d9770a33ca2511480ff6ba9a896a75ebcb6b72042ad6c808435ba0de7460166a"
+      },
+      "ii": {
+       "jaccard": 0.029411764705882353,
+       "label_eq_argmax": true,
+       "sha": "e00a454622e675952ae52857ae53c91d755534fd7e3d1acec48106ddcb4181e0"
+      }
+     },
+     "p_unclear": 0.1185993426409385,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": false,
+     "confidence": 0.518360630463632,
+     "id": "transfer/gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/intent/7e7e6a9e2e01",
+     "key": "grants.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.17647058823529413,
+       "label_eq_argmax": false,
+       "sha": "81decc2615331e32201a550e3f048b82ba025c0b7e07a21da1247a781a6b6aec"
+      },
+      "ii": {
+       "jaccard": 0.047619047619047616,
+       "label_eq_argmax": true,
+       "sha": "e00a454622e675952ae52857ae53c91d755534fd7e3d1acec48106ddcb4181e0"
+      }
+     },
+     "p_unclear": 0.34190401629110456,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5147792777831746,
+     "id": "transfer/gen.library.fee_objection__payment_claimed-written_off-disputed/objection/27d91bf45670",
+     "key": "library.objection",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0087bd0d4c9feef8d1f52d06da2ea62046d1a986166527e59e1a88840b0ab0f9"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "13819531cfb9fe868c2fd55d3027516ec40883534623822178780a14d6c57258"
+      }
+     },
+     "p_unclear": 0.3004698740280255,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8022154846975882,
+     "id": "transfer/gen.library.fee_objection__payment_claimed-written_off-disputed/objection/a2f60468be8a",
+     "key": "library.objection",
+     "nearest": {
+      "i": {
+       "jaccard": 0.038461538461538464,
+       "label_eq_argmax": true,
+       "sha": "b319040388b649e9ead26834746dd77709e6a4526babc4eaa08cb653f1919612"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "13819531cfb9fe868c2fd55d3027516ec40883534623822178780a14d6c57258"
+      }
+     },
+     "p_unclear": 0.11525384423926127,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": false,
+     "confidence": 0.8870261848079598,
+     "id": "transfer/gen.library.return_inspection__replaced-staff_no_fee-repair_charged/condition/1bd632a0f66d",
+     "key": "library.condition",
+     "nearest": {
+      "i": {
+       "jaccard": 0.031746031746031744,
+       "label_eq_argmax": false,
+       "sha": "efdfec31750b0bccc7be7534759372806b6ae78017a3a32b500e61e819c591c4"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "018e38615fdf1bb90172fdea37257f4c7a537eacdf9f9553e73a473b335de7ac"
+      }
+     },
+     "p_unclear": 0.04557198528502883,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5505500817000882,
+     "id": "transfer/gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/condition/6f5e8bd134b4",
+     "key": "library.condition",
+     "nearest": {
+      "i": {
+       "jaccard": 0.037037037037037035,
+       "label_eq_argmax": true,
+       "sha": "1663e74bef1a5986797cb560aea0f697ec5ca9fe6241ec3eb9feaa474825c6ad"
+      },
+      "ii": {
+       "jaccard": 0.03125,
+       "label_eq_argmax": true,
+       "sha": "2c4d2675f164f84c34ea374ec0ce1363212059ec720efd8bd772c5b4b43379b7"
+      }
+     },
+     "p_unclear": 0.3131532387850917,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.581549937434655,
+     "id": "transfer/gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/condition/c3f195c55b70",
+     "key": "library.condition",
+     "nearest": {
+      "i": {
+       "jaccard": 0.043478260869565216,
+       "label_eq_argmax": true,
+       "sha": "94a26c3cd2c930fdbcf30086621abd7469761b652c6258eba694c935aa937536"
+      },
+      "ii": {
+       "jaccard": 0.022222222222222223,
+       "label_eq_argmax": false,
+       "sha": "605b86ce0ab296db2c8fe9a0dcf06c2df1ece969b697a4c4fcd71d518c48048e"
+      }
+     },
+     "p_unclear": 0.17349238938484507,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9718939831543211,
+     "id": "transfer/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/wish/c576a0d41f8c",
+     "key": "rentals.wish",
+     "nearest": {
+      "i": {
+       "jaccard": 0.05,
+       "label_eq_argmax": true,
+       "sha": "82c1333f0ad4c714aba910c6d2fa68597d10f55dad4fd0d07cd23aaa52d7496e"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "064717fd46c3f9674a5c7c0d2966b0c66d1ff527d5e98fa731bd230801969b88"
+      }
+     },
+     "p_unclear": 0.008468975174708045,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9233543857682109,
+     "id": "transfer/gen.rentals.renewal_reply__short_notice-notice-renewed-unit/intent/2d1d4f92c0fd",
+     "key": "rentals.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "00ce1db15d57c904bedaa789980bc02f4732033deb7eb82f74685bfa2e402fe8"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "1601c5bf2c591c97cf5f0201a992eab2a77a7d7c35085b1fda754565c273e29d"
+      }
+     },
+     "p_unclear": 0.005604224213235247,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.911723941618403,
+     "id": "transfer/gen.repairs.data_handling__backup_too_large-backup-locked_device-wipe-storage_gb/wish/ad766dcd797a",
+     "key": "repairs.wish",
+     "nearest": {
+      "i": {
+       "jaccard": 0.037037037037037035,
+       "label_eq_argmax": true,
+       "sha": "dc2eb8b9f03a5da0841d5d29d5c47888e443857b257322f59d99be162ef58149"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0801d4c05b9a8647115160dcc46d1037b51bae47f5cd43f309ec5e2e9fede7c2"
+      }
+     },
+     "p_unclear": 0.04102622938997954,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9963748053728937,
+     "id": "transfer/gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/wish/a54773d00b72",
+     "key": "repairs.wish",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0625,
+       "label_eq_argmax": true,
+       "sha": "ed925489c49d107e926b9209a6e7e35278db0f225526d16355e490a077653f08"
+      },
+      "ii": {
+       "jaccard": 0.022222222222222223,
+       "label_eq_argmax": true,
+       "sha": "0801d4c05b9a8647115160dcc46d1037b51bae47f5cd43f309ec5e2e9fede7c2"
+      }
+     },
+     "p_unclear": 0.0009092528668837419,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.7366690965012093,
+     "id": "transfer/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/cause/775aa1f4da32",
+     "key": "repairs.cause",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "01216f72b6bec3abf90aa45024d7866fed3a7172abd85c94a84aa6ba25aa2cbd"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "047f41d93bf82567d327292223b6b9e4996732a72d7b124c82657fa7037b273a"
+      }
+     },
+     "p_unclear": 0.15802880875902,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5684012458516873,
+     "id": "transfer/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/cause/238b193fc8d5",
+     "key": "repairs.cause",
+     "nearest": {
+      "i": {
+       "jaccard": 0.018518518518518517,
+       "label_eq_argmax": false,
+       "sha": "618de26941a5105dacbb6215ce0473861b66ff966396dbad6fe05e6f7e77df4c"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "047f41d93bf82567d327292223b6b9e4996732a72d7b124c82657fa7037b273a"
+      }
+     },
+     "p_unclear": 0.17100039080742818,
+     "runner_up_unclear": true
+    }
+   ],
+   "n_ambiguous": 300,
+   "q1": {
+    "miss_ids": [
+     "transfer/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/cause/058862aecb54",
+     "transfer/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt/answer/dcd0046212e8",
+     "transfer/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/answer/a1e50192e5f8",
+     "transfer/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/proof/ab43ac3a3e58",
+     "transfer/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/purpose/dda9d2bc55ee",
+     "transfer/gen.fleet.expense_note_review__personal-vehicle_fault/purpose/c9eaeaa11cbd",
+     "transfer/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/694971d47a98",
+     "transfer/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/8209a1d2a150",
+     "transfer/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/e21f048af46d",
+     "transfer/gen.fleet.trip_closeout__damage-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/bfa327f73c8a",
+     "transfer/gen.fleet.trip_readiness__withdrawn-released-vehicle/intent/87d90fb0a31a",
+     "transfer/gen.fleet.trip_readiness__withdrawn-released/intent/363564ec14e5",
+     "transfer/gen.grants.applicant_message__withdrawn-budget_change/intent/45f4e07918fe",
+     "transfer/gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/intent/7e7e6a9e2e01",
+     "transfer/gen.library.fee_objection__payment_claimed-written_off-disputed/objection/27d91bf45670",
+     "transfer/gen.library.fee_objection__payment_claimed-written_off-disputed/objection/a2f60468be8a",
+     "transfer/gen.library.return_inspection__replaced-staff_no_fee-repair_charged/condition/1bd632a0f66d",
+     "transfer/gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/condition/6f5e8bd134b4",
+     "transfer/gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/condition/c3f195c55b70",
+     "transfer/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/wish/c576a0d41f8c",
+     "transfer/gen.rentals.renewal_reply__short_notice-notice-renewed-unit/intent/2d1d4f92c0fd",
+     "transfer/gen.repairs.data_handling__backup_too_large-backup-locked_device-wipe-storage_gb/wish/ad766dcd797a",
+     "transfer/gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/wish/a54773d00b72",
+     "transfer/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/cause/775aa1f4da32",
+     "transfer/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/cause/238b193fc8d5"
+    ],
+    "misses_per_key": {
+     "claims.answer": 2,
+     "claims.cause": 1,
+     "claims.proof": 1,
+     "fleet.incident": 4,
+     "fleet.intent": 2,
+     "fleet.purpose": 2,
+     "grants.intent": 2,
+     "library.condition": 3,
+     "library.objection": 2,
+     "rentals.intent": 1,
+     "rentals.wish": 1,
+     "repairs.cause": 2,
+     "repairs.wish": 2
+    },
+    "n_misses": 25
+   },
+   "q2": {
+    "joined_misses": 25,
+    "no_pair": 0,
+    "other_definite": 5,
+    "pair_member": 20,
+    "unclear": 0
+   },
+   "q3": {
+    "conf_0.5_0.8": 13,
+    "conf_0.8_1": 12,
+    "joined": {
+     "median_confidence": 0.7366690965012093,
+     "runner_up_unclear": 21
+    },
+    "median_confidence": 0.7366690965012093,
+    "median_p_unclear": 0.1185993426409385,
+    "runner_up_unclear": 21
+   },
+   "q4": {
+    "i": {
+     "eq_label": 12,
+     "eq_label_near": 0,
+     "no_nearest": 0
+    },
+    "ii": {
+     "eq_label": 7,
+     "eq_label_near": 0,
+     "no_nearest": 0
+    }
+   },
+   "q5": {
+    "i": 0,
+    "ii": 0
+   }
+  },
+  "B_qstar": {
+   "join": {
+    "ok": 297
+   },
+   "miss_rows": [
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9890691686218857,
+     "id": "transfer/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/cause/058862aecb54",
+     "key": "claims.cause",
+     "nearest": {
+      "i": {
+       "jaccard": 0.013157894736842105,
+       "label_eq_argmax": true,
+       "sha": "a3c4fb9c01db19567c4c8d51986063065fe17de39199f84015e91a66827c3636"
+      },
+      "ii": {
+       "jaccard": 0.008264462809917356,
+       "label_eq_argmax": true,
+       "sha": "581f71d521c6d5753a2c2bea10166cc5a434cfbb5d9723bdfe40eb04d5825d81"
+      }
+     },
+     "p_unclear": 0.004594172700905736,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8840241111885345,
+     "id": "transfer/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt/answer/dcd0046212e8",
+     "key": "claims.answer",
+     "nearest": {
+      "i": {
+       "jaccard": 0.04878048780487805,
+       "label_eq_argmax": false,
+       "sha": "1b02ae667dadfa47716a093751bbc0e9d13d4a26b90af05fb8be9d783209d7ca"
+      },
+      "ii": {
+       "jaccard": 0.03076923076923077,
+       "label_eq_argmax": false,
+       "sha": "068791eea406236be2bd6252cec9db0782fad3afb8ce66ea834dc0fd47aa649a"
+      }
+     },
+     "p_unclear": 0.05151337626461727,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.6746966485151388,
+     "id": "transfer/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/answer/a1e50192e5f8",
+     "key": "claims.answer",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0296ee5c5852d51d5801a7b758e166bb405403982be2636f19fb04c4e08873d4"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "068791eea406236be2bd6252cec9db0782fad3afb8ce66ea834dc0fd47aa649a"
+      }
+     },
+     "p_unclear": 0.1686993370940125,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": false,
+     "confidence": 0.7004879709497288,
+     "id": "transfer/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/proof/ab43ac3a3e58",
+     "key": "claims.proof",
+     "nearest": {
+      "i": {
+       "jaccard": 0.024691358024691357,
+       "label_eq_argmax": true,
+       "sha": "d2ccbb50dfb919813cd0727318a493878cdf9758d335be4e773fe6dd88207d73"
+      },
+      "ii": {
+       "jaccard": 0.008547008547008548,
+       "label_eq_argmax": false,
+       "sha": "f7a13e11cb8f554aadd8edc4050ea95bc9d6cd6dbc6794043ab45bf25c9fd28b"
+      }
+     },
+     "p_unclear": 0.11890644652032366,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8839909312019666,
+     "id": "transfer/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/purpose/dda9d2bc55ee",
+     "key": "fleet.purpose",
+     "nearest": {
+      "i": {
+       "jaccard": 0.023809523809523808,
+       "label_eq_argmax": false,
+       "sha": "731bd5a8cbcf60fa9663926d623b6ddb32fb28b04deb0815bcdd2054c1d0f9b5"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "078a7b7560e29fd64d00931638679a0d75f1b14737afb953250426813f03bcb6"
+      }
+     },
+     "p_unclear": 0.040116423648745854,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.6902523626238107,
+     "id": "transfer/gen.fleet.expense_note_review__personal-vehicle_fault/purpose/c9eaeaa11cbd",
+     "key": "fleet.purpose",
+     "nearest": {
+      "i": {
+       "jaccard": 0.03571428571428571,
+       "label_eq_argmax": false,
+       "sha": "731bd5a8cbcf60fa9663926d623b6ddb32fb28b04deb0815bcdd2054c1d0f9b5"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "078a7b7560e29fd64d00931638679a0d75f1b14737afb953250426813f03bcb6"
+      }
+     },
+     "p_unclear": 0.043307277436304886,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5778733502684474,
+     "id": "transfer/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/694971d47a98",
+     "key": "fleet.incident",
+     "nearest": {
+      "i": {
+       "jaccard": 0.05263157894736842,
+       "label_eq_argmax": true,
+       "sha": "ef9bc3704b4d8f113ddb05b02388cc8394e0f9bb688c769aa160c098eeeff00c"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "5b9da37a24da0338ae3dd4bf37e74260cb4460df0490e73526468b52eba2acb3"
+      }
+     },
+     "p_unclear": 0.11876065530593687,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8346851874976342,
+     "id": "transfer/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/8209a1d2a150",
+     "key": "fleet.incident",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "00754ef016ac3cda222832d6fbfb1428227e5888ba705b896242326dc2ff0454"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "5b9da37a24da0338ae3dd4bf37e74260cb4460df0490e73526468b52eba2acb3"
+      }
+     },
+     "p_unclear": 0.08148986459367165,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5537399119206529,
+     "id": "transfer/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/e21f048af46d",
+     "key": "fleet.incident",
+     "nearest": {
+      "i": {
+       "jaccard": 0.02564102564102564,
+       "label_eq_argmax": false,
+       "sha": "99e4e6bdedd385e1c1f7a297d971c9c419a2fa63ab68f4eb4365e7a8b4d12b38"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "5b9da37a24da0338ae3dd4bf37e74260cb4460df0490e73526468b52eba2acb3"
+      }
+     },
+     "p_unclear": 0.2160062289509093,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9786932858315337,
+     "id": "transfer/gen.fleet.trip_closeout__damage-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/bfa327f73c8a",
+     "key": "fleet.incident",
+     "nearest": {
+      "i": {
+       "jaccard": 0.027777777777777776,
+       "label_eq_argmax": false,
+       "sha": "21be71040ed956234a24ca655ecef677152f84fb6bb91cd8f9c8a9adf1195f31"
+      },
+      "ii": {
+       "jaccard": 0.013157894736842105,
+       "label_eq_argmax": false,
+       "sha": "b6ec6cdcaee24f9718deda9338f75c894e79e9385f0b07656e2116494fd2d4d4"
+      }
+     },
+     "p_unclear": 0.009648756788906393,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": false,
+     "confidence": 0.6087683945974299,
+     "id": "transfer/gen.fleet.trip_readiness__withdrawn-released-vehicle/intent/87d90fb0a31a",
+     "key": "fleet.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.027777777777777776,
+       "label_eq_argmax": false,
+       "sha": "857b2f010f85359fb14a6cf73e3a0506b1b2a45b632322741e0a76890169a704"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0e780a4b3cbf8e8ec3544ee336deba7fb1dfa3b29b822cc434fc3b52f9e1ea79"
+      }
+     },
+     "p_unclear": 0.2599319715067745,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": false,
+     "confidence": 0.7166148241315078,
+     "id": "transfer/gen.fleet.trip_readiness__withdrawn-released/intent/363564ec14e5",
+     "key": "fleet.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.044444444444444446,
+       "label_eq_argmax": false,
+       "sha": "8fb01ca2b4e614d745f9c5817fa3d807afc01bf85ebd16ca646ab5e7839252a0"
+      },
+      "ii": {
+       "jaccard": 0.02564102564102564,
+       "label_eq_argmax": false,
+       "sha": "5f00d3da1a53716bd95992b714b628d8da3146ccd12ceebdbeb736dfbfc3dc2b"
+      }
+     },
+     "p_unclear": 0.15506230136739682,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8350889108612924,
+     "id": "transfer/gen.grants.applicant_message__withdrawn-budget_change/intent/45f4e07918fe",
+     "key": "grants.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.11627906976744186,
+       "label_eq_argmax": true,
+       "sha": "d9770a33ca2511480ff6ba9a896a75ebcb6b72042ad6c808435ba0de7460166a"
+      },
+      "ii": {
+       "jaccard": 0.029411764705882353,
+       "label_eq_argmax": true,
+       "sha": "e00a454622e675952ae52857ae53c91d755534fd7e3d1acec48106ddcb4181e0"
+      }
+     },
+     "p_unclear": 0.1185993426409385,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": false,
+     "confidence": 0.518360630463632,
+     "id": "transfer/gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/intent/7e7e6a9e2e01",
+     "key": "grants.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.17647058823529413,
+       "label_eq_argmax": false,
+       "sha": "81decc2615331e32201a550e3f048b82ba025c0b7e07a21da1247a781a6b6aec"
+      },
+      "ii": {
+       "jaccard": 0.047619047619047616,
+       "label_eq_argmax": true,
+       "sha": "e00a454622e675952ae52857ae53c91d755534fd7e3d1acec48106ddcb4181e0"
+      }
+     },
+     "p_unclear": 0.34190401629110456,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5147792777831746,
+     "id": "transfer/gen.library.fee_objection__payment_claimed-written_off-disputed/objection/27d91bf45670",
+     "key": "library.objection",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0087bd0d4c9feef8d1f52d06da2ea62046d1a986166527e59e1a88840b0ab0f9"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "13819531cfb9fe868c2fd55d3027516ec40883534623822178780a14d6c57258"
+      }
+     },
+     "p_unclear": 0.3004698740280255,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8022154846975882,
+     "id": "transfer/gen.library.fee_objection__payment_claimed-written_off-disputed/objection/a2f60468be8a",
+     "key": "library.objection",
+     "nearest": {
+      "i": {
+       "jaccard": 0.038461538461538464,
+       "label_eq_argmax": true,
+       "sha": "b319040388b649e9ead26834746dd77709e6a4526babc4eaa08cb653f1919612"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "13819531cfb9fe868c2fd55d3027516ec40883534623822178780a14d6c57258"
+      }
+     },
+     "p_unclear": 0.11525384423926127,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": false,
+     "confidence": 0.8870261848079598,
+     "id": "transfer/gen.library.return_inspection__replaced-staff_no_fee-repair_charged/condition/1bd632a0f66d",
+     "key": "library.condition",
+     "nearest": {
+      "i": {
+       "jaccard": 0.031746031746031744,
+       "label_eq_argmax": false,
+       "sha": "efdfec31750b0bccc7be7534759372806b6ae78017a3a32b500e61e819c591c4"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "018e38615fdf1bb90172fdea37257f4c7a537eacdf9f9553e73a473b335de7ac"
+      }
+     },
+     "p_unclear": 0.04557198528502883,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5505500817000882,
+     "id": "transfer/gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/condition/6f5e8bd134b4",
+     "key": "library.condition",
+     "nearest": {
+      "i": {
+       "jaccard": 0.037037037037037035,
+       "label_eq_argmax": true,
+       "sha": "1663e74bef1a5986797cb560aea0f697ec5ca9fe6241ec3eb9feaa474825c6ad"
+      },
+      "ii": {
+       "jaccard": 0.03125,
+       "label_eq_argmax": true,
+       "sha": "2c4d2675f164f84c34ea374ec0ce1363212059ec720efd8bd772c5b4b43379b7"
+      }
+     },
+     "p_unclear": 0.3131532387850917,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.581549937434655,
+     "id": "transfer/gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/condition/c3f195c55b70",
+     "key": "library.condition",
+     "nearest": {
+      "i": {
+       "jaccard": 0.043478260869565216,
+       "label_eq_argmax": true,
+       "sha": "94a26c3cd2c930fdbcf30086621abd7469761b652c6258eba694c935aa937536"
+      },
+      "ii": {
+       "jaccard": 0.022222222222222223,
+       "label_eq_argmax": false,
+       "sha": "605b86ce0ab296db2c8fe9a0dcf06c2df1ece969b697a4c4fcd71d518c48048e"
+      }
+     },
+     "p_unclear": 0.17349238938484507,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9718939831543211,
+     "id": "transfer/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/wish/c576a0d41f8c",
+     "key": "rentals.wish",
+     "nearest": {
+      "i": {
+       "jaccard": 0.05,
+       "label_eq_argmax": true,
+       "sha": "82c1333f0ad4c714aba910c6d2fa68597d10f55dad4fd0d07cd23aaa52d7496e"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "064717fd46c3f9674a5c7c0d2966b0c66d1ff527d5e98fa731bd230801969b88"
+      }
+     },
+     "p_unclear": 0.008468975174708045,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9233543857682109,
+     "id": "transfer/gen.rentals.renewal_reply__short_notice-notice-renewed-unit/intent/2d1d4f92c0fd",
+     "key": "rentals.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "00ce1db15d57c904bedaa789980bc02f4732033deb7eb82f74685bfa2e402fe8"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "1601c5bf2c591c97cf5f0201a992eab2a77a7d7c35085b1fda754565c273e29d"
+      }
+     },
+     "p_unclear": 0.005604224213235247,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.911723941618403,
+     "id": "transfer/gen.repairs.data_handling__backup_too_large-backup-locked_device-wipe-storage_gb/wish/ad766dcd797a",
+     "key": "repairs.wish",
+     "nearest": {
+      "i": {
+       "jaccard": 0.037037037037037035,
+       "label_eq_argmax": true,
+       "sha": "dc2eb8b9f03a5da0841d5d29d5c47888e443857b257322f59d99be162ef58149"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0801d4c05b9a8647115160dcc46d1037b51bae47f5cd43f309ec5e2e9fede7c2"
+      }
+     },
+     "p_unclear": 0.04102622938997954,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9963748053728937,
+     "id": "transfer/gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/wish/a54773d00b72",
+     "key": "repairs.wish",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0625,
+       "label_eq_argmax": true,
+       "sha": "ed925489c49d107e926b9209a6e7e35278db0f225526d16355e490a077653f08"
+      },
+      "ii": {
+       "jaccard": 0.022222222222222223,
+       "label_eq_argmax": true,
+       "sha": "0801d4c05b9a8647115160dcc46d1037b51bae47f5cd43f309ec5e2e9fede7c2"
+      }
+     },
+     "p_unclear": 0.0009092528668837419,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.7366690965012093,
+     "id": "transfer/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/cause/775aa1f4da32",
+     "key": "repairs.cause",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "01216f72b6bec3abf90aa45024d7866fed3a7172abd85c94a84aa6ba25aa2cbd"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "047f41d93bf82567d327292223b6b9e4996732a72d7b124c82657fa7037b273a"
+      }
+     },
+     "p_unclear": 0.15802880875902,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5684012458516873,
+     "id": "transfer/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/cause/238b193fc8d5",
+     "key": "repairs.cause",
+     "nearest": {
+      "i": {
+       "jaccard": 0.018518518518518517,
+       "label_eq_argmax": false,
+       "sha": "618de26941a5105dacbb6215ce0473861b66ff966396dbad6fe05e6f7e77df4c"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "047f41d93bf82567d327292223b6b9e4996732a72d7b124c82657fa7037b273a"
+      }
+     },
+     "p_unclear": 0.17100039080742818,
+     "runner_up_unclear": true
+    }
+   ],
+   "n_ambiguous": 297,
+   "q1": {
+    "miss_ids": [
+     "transfer/gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril/cause/058862aecb54",
+     "transfer/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt/answer/dcd0046212e8",
+     "transfer/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/answer/a1e50192e5f8",
+     "transfer/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/proof/ab43ac3a3e58",
+     "transfer/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/purpose/dda9d2bc55ee",
+     "transfer/gen.fleet.expense_note_review__personal-vehicle_fault/purpose/c9eaeaa11cbd",
+     "transfer/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/694971d47a98",
+     "transfer/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/8209a1d2a150",
+     "transfer/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/e21f048af46d",
+     "transfer/gen.fleet.trip_closeout__damage-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/bfa327f73c8a",
+     "transfer/gen.fleet.trip_readiness__withdrawn-released-vehicle/intent/87d90fb0a31a",
+     "transfer/gen.fleet.trip_readiness__withdrawn-released/intent/363564ec14e5",
+     "transfer/gen.grants.applicant_message__withdrawn-budget_change/intent/45f4e07918fe",
+     "transfer/gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/intent/7e7e6a9e2e01",
+     "transfer/gen.library.fee_objection__payment_claimed-written_off-disputed/objection/27d91bf45670",
+     "transfer/gen.library.fee_objection__payment_claimed-written_off-disputed/objection/a2f60468be8a",
+     "transfer/gen.library.return_inspection__replaced-staff_no_fee-repair_charged/condition/1bd632a0f66d",
+     "transfer/gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/condition/6f5e8bd134b4",
+     "transfer/gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents/condition/c3f195c55b70",
+     "transfer/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/wish/c576a0d41f8c",
+     "transfer/gen.rentals.renewal_reply__short_notice-notice-renewed-unit/intent/2d1d4f92c0fd",
+     "transfer/gen.repairs.data_handling__backup_too_large-backup-locked_device-wipe-storage_gb/wish/ad766dcd797a",
+     "transfer/gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/wish/a54773d00b72",
+     "transfer/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection/cause/775aa1f4da32",
+     "transfer/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/cause/238b193fc8d5"
+    ],
+    "misses_per_key": {
+     "claims.answer": 2,
+     "claims.cause": 1,
+     "claims.proof": 1,
+     "fleet.incident": 4,
+     "fleet.intent": 2,
+     "fleet.purpose": 2,
+     "grants.intent": 2,
+     "library.condition": 3,
+     "library.objection": 2,
+     "rentals.intent": 1,
+     "rentals.wish": 1,
+     "repairs.cause": 2,
+     "repairs.wish": 2
+    },
+    "n_misses": 25
+   },
+   "q2": {
+    "joined_misses": 25,
+    "no_pair": 0,
+    "other_definite": 5,
+    "pair_member": 20,
+    "unclear": 0
+   },
+   "q3": {
+    "conf_0.5_0.8": 13,
+    "conf_0.8_1": 12,
+    "joined": {
+     "median_confidence": 0.7366690965012093,
+     "runner_up_unclear": 21
+    },
+    "median_confidence": 0.7366690965012093,
+    "median_p_unclear": 0.1185993426409385,
+    "runner_up_unclear": 21
+   },
+   "q4": {
+    "i": {
+     "eq_label": 12,
+     "eq_label_near": 0,
+     "no_nearest": 0
+    },
+    "ii": {
+     "eq_label": 7,
+     "eq_label_near": 0,
+     "no_nearest": 0
+    }
+   },
+   "q5": {
+    "i": 0,
+    "ii": 0
+   }
+  },
+  "H": {
+   "join": {
+    "no_pair": 9,
+    "ok": 83
+   },
+   "miss_rows": [
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.7232020176218094,
+     "id": "train_composed/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/answer/f4744f8ea12b",
+     "key": "claims.answer",
+     "nearest": {
+      "i": {
+       "jaccard": 0.02564102564102564,
+       "label_eq_argmax": false,
+       "sha": "5570d3549c46d5c517eeaaaa281be7bb89a0b07548bf6c8df0fa1b7750a00419"
+      },
+      "ii": {
+       "jaccard": 0.02564102564102564,
+       "label_eq_argmax": false,
+       "sha": "5570d3549c46d5c517eeaaaa281be7bb89a0b07548bf6c8df0fa1b7750a00419"
+      }
+     },
+     "p_unclear": 0.15604055158041422,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5361884548351995,
+     "id": "train_composed/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/proof/91c2865b0e61",
+     "key": "claims.proof",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "00ff77b31b77d867a096303438ba1229881f00453d72707c0309e3eaa952d596"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0a702eecd7cbc4f9239ed02092e416e89cddef2f22734e8242ed41af9bb65001"
+      }
+     },
+     "p_unclear": 0.08825381524802864,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8791121728401917,
+     "id": "train_composed/gen.claims.proof_followup__claim_closed-accepted-out_of_time-part_proof-category/proof/2137e74c9a0a",
+     "key": "claims.proof",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "00ff77b31b77d867a096303438ba1229881f00453d72707c0309e3eaa952d596"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0a702eecd7cbc4f9239ed02092e416e89cddef2f22734e8242ed41af9bb65001"
+      }
+     },
+     "p_unclear": 0.06586767594085645,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5267357203256533,
+     "id": "train_composed/gen.claims.proof_followup__claim_closed-accepted-out_of_time-part_proof-category/proof/b03ed76b861e",
+     "key": "claims.proof",
+     "nearest": {
+      "i": {
+       "jaccard": 0.022222222222222223,
+       "label_eq_argmax": false,
+       "sha": "967b5a940d464ffdec044b019bfe30ae9cfd05dc052510f9e99751942f1e8ae6"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0a702eecd7cbc4f9239ed02092e416e89cddef2f22734e8242ed41af9bb65001"
+      }
+     },
+     "p_unclear": 0.11209578901196207,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.636158245952502,
+     "id": "train_composed/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/purpose/df37fe74408f",
+     "key": "fleet.purpose",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "02e645739fadc087f5f18b9dde62bd84f9a9d8f281854186841b38add724b627"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "078a7b7560e29fd64d00931638679a0d75f1b14737afb953250426813f03bcb6"
+      }
+     },
+     "p_unclear": 0.12635803032915874,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.7844849426005269,
+     "id": "train_composed/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/purpose/e1d337664c02",
+     "key": "fleet.purpose",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "02e645739fadc087f5f18b9dde62bd84f9a9d8f281854186841b38add724b627"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "078a7b7560e29fd64d00931638679a0d75f1b14737afb953250426813f03bcb6"
+      }
+     },
+     "p_unclear": 0.06073819721798623,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9138992892046733,
+     "id": "train_composed/gen.fleet.incident_report__late_report-damage-delay_paid-delay_noted-days_since_end/incident/45e159aafdb6",
+     "key": "fleet.incident",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "00754ef016ac3cda222832d6fbfb1428227e5888ba705b896242326dc2ff0454"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "5b9da37a24da0338ae3dd4bf37e74260cb4460df0490e73526468b52eba2acb3"
+      }
+     },
+     "p_unclear": 0.0219983512552346,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.7882206600539717,
+     "id": "train_composed/gen.fleet.trip_closeout__damage-nothing_to_pay-delay_compensated-approved-with_receipt/incident/07d9161f1858",
+     "key": "fleet.incident",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "00754ef016ac3cda222832d6fbfb1428227e5888ba705b896242326dc2ff0454"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "5b9da37a24da0338ae3dd4bf37e74260cb4460df0490e73526468b52eba2acb3"
+      }
+     },
+     "p_unclear": 0.004413775640299083,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8733159040562714,
+     "id": "train_composed/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/7358f5df3bef",
+     "key": "fleet.incident",
+     "nearest": {
+      "i": {
+       "jaccard": 0.045454545454545456,
+       "label_eq_argmax": true,
+       "sha": "c699f00c9d2a0e3f2f80c90d6801c7520afcde6ee02c3d79b0c8ebe1f60fd89b"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "5b9da37a24da0338ae3dd4bf37e74260cb4460df0490e73526468b52eba2acb3"
+      }
+     },
+     "p_unclear": 0.07428885402480477,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.7575407784617175,
+     "id": "train_composed/gen.fleet.trip_readiness__withdrawn-released-vehicle/intent/ab93d76391ee",
+     "key": "fleet.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0273ac8074952cf5a83a00a5a121d2537a90b734332d4ca9dbc9d6febba30734"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0e780a4b3cbf8e8ec3544ee336deba7fb1dfa3b29b822cc434fc3b52f9e1ea79"
+      }
+     },
+     "p_unclear": 0.0977099638683515,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": null,
+     "confidence": 0.6170208641158815,
+     "id": "train_composed/gen.fleet.trip_readiness__withdrawn-released/intent/d12cc9edf4c7",
+     "key": "fleet.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0273ac8074952cf5a83a00a5a121d2537a90b734332d4ca9dbc9d6febba30734"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0e780a4b3cbf8e8ec3544ee336deba7fb1dfa3b29b822cc434fc3b52f9e1ea79"
+      }
+     },
+     "p_unclear": 0.07511985124547944,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": null,
+     "confidence": 0.7475247936878668,
+     "id": "train_composed/gen.fleet.trip_readiness__withdrawn-suspended_driver-licence_expired-released-route/intent/e6d2271e0d4c",
+     "key": "fleet.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.03125,
+       "label_eq_argmax": true,
+       "sha": "e6af32e7af2969f25eb1e559f240edb302e17ad8b3b68ea31110518a7b91a2ce"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0e780a4b3cbf8e8ec3544ee336deba7fb1dfa3b29b822cc434fc3b52f9e1ea79"
+      }
+     },
+     "p_unclear": 0.10970724224907498,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5688409681793516,
+     "id": "train_composed/gen.grants.applicant_message__withdrawn-budget_change/intent/d597a75ab28f",
+     "key": "grants.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "013d57d66a11b3eea24ac2a9b141696d221d672d41ebf0915542b2e90a2caf0b"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "1a1c4f19b0135682b7c54309de1f883d4a17fb7b2ecfc457614e00f5f3cb9c89"
+      }
+     },
+     "p_unclear": 0.2820643287634928,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.7802384986807099,
+     "id": "train_composed/gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/intent/10aa0d978f70",
+     "key": "grants.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.017241379310344827,
+       "label_eq_argmax": false,
+       "sha": "1b8eb3c40b9f23fb966012c2b89b3d486e1af9405d0cdc662a4ae1f3cfb80380"
+      },
+      "ii": {
+       "jaccard": 0.017241379310344827,
+       "label_eq_argmax": false,
+       "sha": "1b8eb3c40b9f23fb966012c2b89b3d486e1af9405d0cdc662a4ae1f3cfb80380"
+      }
+     },
+     "p_unclear": 0.14514212732809506,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.7104288801490947,
+     "id": "train_composed/gen.grants.line_change_request__removed-substitution-already_cut/change/34ead234de15",
+     "key": "grants.change",
+     "nearest": {
+      "i": {
+       "jaccard": 0.02702702702702703,
+       "label_eq_argmax": false,
+       "sha": "73495ac5ffdb2e89be2791af5ed6308c24c124f546003366a8154aa3854f0e44"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "0012bf604b091753afa065ba3ee58d8f8b1bbf08abc033b078bffa7109d0285d"
+      }
+     },
+     "p_unclear": 0.120059975804261,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9179634390518431,
+     "id": "train_composed/gen.grants.panel_declaration__direct_conflict-minor_interest-pending-sizeable-pending/interest/a2a969efac99",
+     "key": "grants.interest",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "030868dbf2f2b61437d407a5ab805be4952dd09172d900a99fbf3cb3013a1116"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "030868dbf2f2b61437d407a5ab805be4952dd09172d900a99fbf3cb3013a1116"
+      }
+     },
+     "p_unclear": 0.0467273338528718,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5035374517216183,
+     "id": "train_composed/gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/interest/3e5b4dac2f42",
+     "key": "grants.interest",
+     "nearest": {
+      "i": {
+       "jaccard": 0.030303030303030304,
+       "label_eq_argmax": true,
+       "sha": "3243b859263358fd90157064355f6b7f66c36dabe8539c4c8f455b116ac81e0f"
+      },
+      "ii": {
+       "jaccard": 0.01818181818181818,
+       "label_eq_argmax": true,
+       "sha": "cb831d4a5205927fea734db49a9f79ffeeb74927b6cea6458f5e6a29332b3424"
+      }
+     },
+     "p_unclear": 0.29649296790680896,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9673680452084152,
+     "id": "train_composed/gen.library.claimed_return__found-search_again-value_cents/search_result/223c65bdd546",
+     "key": "library.search_result",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "002ae071e10aeed64ee43f85bd6628695617596ddf2977f9be19b232e83ef521"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "15a434f8be008e1df2c7cfbd1bb5a61f8d2abcc6d716fe65448798a2c098a22a"
+      }
+     },
+     "p_unclear": 0.00657279001593282,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8599350267282589,
+     "id": "train_composed/gen.library.claimed_return__found-search_again/search_result/58af79b8d3ef",
+     "key": "library.search_result",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "002ae071e10aeed64ee43f85bd6628695617596ddf2977f9be19b232e83ef521"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "15a434f8be008e1df2c7cfbd1bb5a61f8d2abcc6d716fe65448798a2c098a22a"
+      }
+     },
+     "p_unclear": 0.07345799494335109,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9155363711034495,
+     "id": "train_composed/gen.library.claimed_return__found-search_again/search_result/df7f7d5d081a",
+     "key": "library.search_result",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "002ae071e10aeed64ee43f85bd6628695617596ddf2977f9be19b232e83ef521"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "15a434f8be008e1df2c7cfbd1bb5a61f8d2abcc6d716fe65448798a2c098a22a"
+      }
+     },
+     "p_unclear": 0.010404955472206524,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8985132411021794,
+     "id": "train_composed/gen.library.fee_objection__payment_claimed-written_off-item_lost-disputed-amount_cents/objection/02db539acc3c",
+     "key": "library.objection",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0087bd0d4c9feef8d1f52d06da2ea62046d1a986166527e59e1a88840b0ab0f9"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "13819531cfb9fe868c2fd55d3027516ec40883534623822178780a14d6c57258"
+      }
+     },
+     "p_unclear": 0.05906516935454956,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": null,
+     "confidence": 0.5143746957098033,
+     "id": "train_composed/gen.library.fee_objection__payment_claimed-written_off-item_lost-disputed-amount_cents/objection/8461b14005e6",
+     "key": "library.objection",
+     "nearest": {
+      "i": {
+       "jaccard": 0.030303030303030304,
+       "label_eq_argmax": true,
+       "sha": "842d7f3536a27b192c4e841c1b4934ae6eb64ed0d25b89ce19ea8e1963247e6b"
+      },
+      "ii": {
+       "jaccard": 0.010869565217391304,
+       "label_eq_argmax": false,
+       "sha": "996c77fd4540bbd4218fe38f1058fbb8da9d2d71ba10cbdb37ddc7d1ee8e163b"
+      }
+     },
+     "p_unclear": 0.34031173957378064,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8541997427899973,
+     "id": "train_composed/gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/grounds/8e43cc2e813d",
+     "key": "rentals.grounds",
+     "nearest": {
+      "i": {
+       "jaccard": 0.01818181818181818,
+       "label_eq_argmax": false,
+       "sha": "47225f2e76f75e13db5cc82babb03b773f122016eb62282156941c37339f2ca0"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "093932fb5903fdad645d7632370af5eff1f73215d0f95d396ac55ff481c37b2e"
+      }
+     },
+     "p_unclear": 0.030475454396946863,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.6791157629993085,
+     "id": "train_composed/gen.rentals.payment_setup__already_automatic-autopay_started-plan_refused-nothing_owed-plan_started-standing/wish/193c04088dcb",
+     "key": "rentals.wish",
+     "nearest": {
+      "i": {
+       "jaccard": 0.029411764705882353,
+       "label_eq_argmax": true,
+       "sha": "82c1333f0ad4c714aba910c6d2fa68597d10f55dad4fd0d07cd23aaa52d7496e"
+      },
+      "ii": {
+       "jaccard": 0.0136986301369863,
+       "label_eq_argmax": true,
+       "sha": "fda696fc7a482b480a4f3eda1ff2f67a6df63647fc30512647061b051b813e62"
+      }
+     },
+     "p_unclear": 0.2175591385498996,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.842515045603069,
+     "id": "train_composed/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/wish/2fdd6fd9a988",
+     "key": "rentals.wish",
+     "nearest": {
+      "i": {
+       "jaccard": 0.04878048780487805,
+       "label_eq_argmax": false,
+       "sha": "1f42ae1602f652b89f735eb9d66cbbd3469cadedf9c4af511dfc241fbe7ccb0a"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "064717fd46c3f9674a5c7c0d2966b0c66d1ff527d5e98fa731bd230801969b88"
+      }
+     },
+     "p_unclear": 0.08203380876112262,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.757519916256093,
+     "id": "train_composed/gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit/intent/ccbd14f48b91",
+     "key": "rentals.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "00ce1db15d57c904bedaa789980bc02f4732033deb7eb82f74685bfa2e402fe8"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "1601c5bf2c591c97cf5f0201a992eab2a77a7d7c35085b1fda754565c273e29d"
+      }
+     },
+     "p_unclear": 0.161103127288129,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5202339579268783,
+     "id": "train_composed/gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit/intent/d51062d78cc1",
+     "key": "rentals.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "00ce1db15d57c904bedaa789980bc02f4732033deb7eb82f74685bfa2e402fe8"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "1601c5bf2c591c97cf5f0201a992eab2a77a7d7c35085b1fda754565c273e29d"
+      }
+     },
+     "p_unclear": 0.30239399576490505,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8360350372949962,
+     "id": "train_composed/gen.rentals.renewal_reply__short_notice-notice-renewed-unit/intent/f432866a909f",
+     "key": "rentals.intent",
+     "nearest": {
+      "i": {
+       "jaccard": 0.037037037037037035,
+       "label_eq_argmax": false,
+       "sha": "1601c5bf2c591c97cf5f0201a992eab2a77a7d7c35085b1fda754565c273e29d"
+      },
+      "ii": {
+       "jaccard": 0.037037037037037035,
+       "label_eq_argmax": false,
+       "sha": "1601c5bf2c591c97cf5f0201a992eab2a77a7d7c35085b1fda754565c273e29d"
+      }
+     },
+     "p_unclear": 0.02648185218617787,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8594229475285582,
+     "id": "train_composed/gen.repairs.complaint_handling__redo-price_review-price_noted-delay_credit-quote_cents/complaint/575e6400786d",
+     "key": "repairs.complaint",
+     "nearest": {
+      "i": {
+       "jaccard": 0.02631578947368421,
+       "label_eq_argmax": false,
+       "sha": "b70797db44d75e6c8257afc7042f6c91f8423c8cfdee46a9b554febc196e2944"
+      },
+      "ii": {
+       "jaccard": 0.0196078431372549,
+       "label_eq_argmax": false,
+       "sha": "81eb18e18c96f354a7e2970ef6bb76206af154d8bb383abaef90d9a060bfb101"
+      }
+     },
+     "p_unclear": 0.08321179394572031,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": null,
+     "confidence": 0.8788331436967928,
+     "id": "train_composed/gen.repairs.complaint_handling__redo-price_review-price_noted-quote_cents/complaint/74b26712f7f5",
+     "key": "repairs.complaint",
+     "nearest": {
+      "i": {
+       "jaccard": 0.058823529411764705,
+       "label_eq_argmax": true,
+       "sha": "e5bdd81767a57fb64f2459ab56c1da2c5cef803022b7baa0c31b68d49cd12186"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "066c4cdd482a5490617070d19583895a1e12af6072f48bc504072cd1d8e4eff3"
+      }
+     },
+     "p_unclear": 0.07462897641475232,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5251480389585672,
+     "id": "train_composed/gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/wish/a7c075abf462",
+     "key": "repairs.wish",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "00adc85e2f0cbbcd1c55aeba55b4a1185c444bfe72028367cce43904abfcd4aa"
+      },
+      "ii": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0801d4c05b9a8647115160dcc46d1037b51bae47f5cd43f309ec5e2e9fede7c2"
+      }
+     },
+     "p_unclear": 0.34465560017481767,
+     "runner_up_unclear": true
+    }
+   ],
+   "n_ambiguous": 92,
+   "q1": {
+    "miss_ids": [
+     "train_composed/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/answer/f4744f8ea12b",
+     "train_composed/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/proof/91c2865b0e61",
+     "train_composed/gen.claims.proof_followup__claim_closed-accepted-out_of_time-part_proof-category/proof/2137e74c9a0a",
+     "train_composed/gen.claims.proof_followup__claim_closed-accepted-out_of_time-part_proof-category/proof/b03ed76b861e",
+     "train_composed/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/purpose/df37fe74408f",
+     "train_composed/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/purpose/e1d337664c02",
+     "train_composed/gen.fleet.incident_report__late_report-damage-delay_paid-delay_noted-days_since_end/incident/45e159aafdb6",
+     "train_composed/gen.fleet.trip_closeout__damage-nothing_to_pay-delay_compensated-approved-with_receipt/incident/07d9161f1858",
+     "train_composed/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/incident/7358f5df3bef",
+     "train_composed/gen.fleet.trip_readiness__withdrawn-released-vehicle/intent/ab93d76391ee",
+     "train_composed/gen.fleet.trip_readiness__withdrawn-released/intent/d12cc9edf4c7",
+     "train_composed/gen.fleet.trip_readiness__withdrawn-suspended_driver-licence_expired-released-route/intent/e6d2271e0d4c",
+     "train_composed/gen.grants.applicant_message__withdrawn-budget_change/intent/d597a75ab28f",
+     "train_composed/gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/intent/10aa0d978f70",
+     "train_composed/gen.grants.line_change_request__removed-substitution-already_cut/change/34ead234de15",
+     "train_composed/gen.grants.panel_declaration__direct_conflict-minor_interest-pending-sizeable-pending/interest/a2a969efac99",
+     "train_composed/gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/interest/3e5b4dac2f42",
+     "train_composed/gen.library.claimed_return__found-search_again-value_cents/search_result/223c65bdd546",
+     "train_composed/gen.library.claimed_return__found-search_again/search_result/58af79b8d3ef",
+     "train_composed/gen.library.claimed_return__found-search_again/search_result/df7f7d5d081a",
+     "train_composed/gen.library.fee_objection__payment_claimed-written_off-item_lost-disputed-amount_cents/objection/02db539acc3c",
+     "train_composed/gen.library.fee_objection__payment_claimed-written_off-item_lost-disputed-amount_cents/objection/8461b14005e6",
+     "train_composed/gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/grounds/8e43cc2e813d",
+     "train_composed/gen.rentals.payment_setup__already_automatic-autopay_started-plan_refused-nothing_owed-plan_started-standing/wish/193c04088dcb",
+     "train_composed/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/wish/2fdd6fd9a988",
+     "train_composed/gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit/intent/ccbd14f48b91",
+     "train_composed/gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit/intent/d51062d78cc1",
+     "train_composed/gen.rentals.renewal_reply__short_notice-notice-renewed-unit/intent/f432866a909f",
+     "train_composed/gen.repairs.complaint_handling__redo-price_review-price_noted-delay_credit-quote_cents/complaint/575e6400786d",
+     "train_composed/gen.repairs.complaint_handling__redo-price_review-price_noted-quote_cents/complaint/74b26712f7f5",
+     "train_composed/gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb/wish/a7c075abf462"
+    ],
+    "misses_per_key": {
+     "claims.answer": 1,
+     "claims.proof": 3,
+     "fleet.incident": 3,
+     "fleet.intent": 3,
+     "fleet.purpose": 2,
+     "grants.change": 1,
+     "grants.intent": 2,
+     "grants.interest": 2,
+     "library.objection": 2,
+     "library.search_result": 3,
+     "rentals.grounds": 1,
+     "rentals.intent": 3,
+     "rentals.wish": 2,
+     "repairs.complaint": 2,
+     "repairs.wish": 1
+    },
+    "n_misses": 31
+   },
+   "q2": {
+    "joined_misses": 27,
+    "no_pair": 4,
+    "other_definite": 0,
+    "pair_member": 27,
+    "unclear": 0
+   },
+   "q3": {
+    "conf_0.5_0.8": 18,
+    "conf_0.8_1": 13,
+    "joined": {
+     "median_confidence": 0.7844849426005269,
+     "runner_up_unclear": 19
+    },
+    "median_confidence": 0.7802384986807099,
+    "median_p_unclear": 0.08321179394572031,
+    "runner_up_unclear": 22
+   },
+   "q4": {
+    "i": {
+     "eq_label": 10,
+     "eq_label_near": 0,
+     "no_nearest": 0
+    },
+    "ii": {
+     "eq_label": 9,
+     "eq_label_near": 0,
+     "no_nearest": 0
+    }
+   },
+   "q5": {
+    "i": 0,
+    "ii": 0
+   }
+  },
+  "H_off": {
+   "join": {
+    "no_pair": 9,
+    "ok": 77
+   },
+   "miss_rows": [
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5912770452778658,
+     "id": "train_composed/gen.claims.emergency_help__claim_closed-no_help/hardship/5da011c445b0",
+     "key": "claims.hardship",
+     "nearest": {
+      "i": {
+       "jaccard": 0.034482758620689655,
+       "label_eq_argmax": false,
+       "sha": "4d9e665e54d2fbbf45a4c85c1d5aad1dc60ffebb663c55158da3f9a20a0c984e"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.10634793698250175,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": null,
+     "confidence": 0.8621756240039585,
+     "id": "train_composed/gen.claims.emergency_help__no_help-watch_listed-priority_only-advance_cents/hardship/a8e7dbaa3547",
+     "key": "claims.hardship",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0043ae57cf62d78b7603137f974494dfd54a44a67f0f93fc6e53e204f2c4501f"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.057317209425383896,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9542425073078187,
+     "id": "train_composed/gen.fleet.delivery_complaint__damaged_goods-conduct-late_priority-vehicle/complaint/dc34ef5f7421",
+     "key": "fleet.complaint",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0211bac31b0280102bb4bf0a2e790c39f7b4d5d0e7ee17826e0ede8f37ee8078"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.01769032109133173,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": null,
+     "confidence": 0.8011749222299712,
+     "id": "train_composed/gen.fleet.vehicle_swap__suspended-spare_for_breakdown-grade_limit-bigger_vehicle-grade/reason/5463e937f809",
+     "key": "fleet.reason",
+     "nearest": {
+      "i": {
+       "jaccard": 0.029411764705882353,
+       "label_eq_argmax": false,
+       "sha": "b9f45a86a20420b3ce36707bc96fc7391bd28e551a74175e975d78698e1f8324"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.0791416710233761,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5100612678469131,
+     "id": "train_composed/gen.grants.purchase_screening__regrant-large_purchase-low_score-equipment-not_cut/nature/2252ea9dd214",
+     "key": "grants.nature",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "01e1b8c6e958abbddb3be6a182b67fc1e25f6d5c4e68731b2968b81864941bcf"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.23268887427263626,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9720120581104567,
+     "id": "train_composed/gen.grants.referee_letter__concern-no_reference-new_score/reference/0da0cd95d979",
+     "key": "grants.reference",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0053e7110fba1beae8a90fe0f9cbddb9f4b29f6e31af74f9e5c8f84472f0ce51"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.012323215536047526,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8957549611047222,
+     "id": "train_composed/gen.grants.referee_letter__concern-no_reference-new_score/reference/68a5c5227e69",
+     "key": "grants.reference",
+     "nearest": {
+      "i": {
+       "jaccard": 0.047619047619047616,
+       "label_eq_argmax": true,
+       "sha": "586667a62117d321825dfd7a887dda67d86cddddcf8ba2d84c1030e628252842"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.05201437842917529,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.7602962918797104,
+     "id": "train_composed/gen.grants.referee_letter__concern-no_reference-new_score/reference/f98029c60c3a",
+     "key": "grants.reference",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": true,
+       "sha": "0053e7110fba1beae8a90fe0f9cbddb9f4b29f6e31af74f9e5c8f84472f0ce51"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.07629774980215252,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9740671645840829,
+     "id": "train_composed/gen.grants.referee_letter__concern_low_score-concern-no_reference-new_score/reference/145e5210451d",
+     "key": "grants.reference",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "0053e7110fba1beae8a90fe0f9cbddb9f4b29f6e31af74f9e5c8f84472f0ce51"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.009612383577363973,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.6965507296046232,
+     "id": "train_composed/gen.grants.report_review__not_delivered-partial_repeat-partial-requested_cents/report/2d69aa539182",
+     "key": "grants.report",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "00113df6d3be4f3a5a413f50314496e64f6a2ec1a2a03c527acdec26fc151ee7"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.10453926325455723,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8554171617640322,
+     "id": "train_composed/gen.grants.report_review__not_delivered-partial_repeat-partial-requested_cents/report/b877ba764e63",
+     "key": "grants.report",
+     "nearest": {
+      "i": {
+       "jaccard": 0.017241379310344827,
+       "label_eq_argmax": true,
+       "sha": "67a2db785a2edcd0e6cc3d1b6fb0e02e9f375fb04718a5ec7b2a97fbf3e5f94a"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.06458784900724567,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.6614761470669777,
+     "id": "train_composed/gen.grants.report_review__not_delivered-partial_repeat-partial/report/683fb89289b3",
+     "key": "grants.report",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "00113df6d3be4f3a5a413f50314496e64f6a2ec1a2a03c527acdec26fc151ee7"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.04769432432963391,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8365657748082108,
+     "id": "train_composed/gen.library.pickup_reply__released-blocked_member-kept_longer-out/pickup/df315f12a53e",
+     "key": "library.pickup",
+     "nearest": {
+      "i": {
+       "jaccard": 0.06557377049180328,
+       "label_eq_argmax": false,
+       "sha": "312e9b2dd7b192b219825eac1dc6397f90da19f8ae8901485aea2c237eaa958c"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.09248848513082959,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.978267458332005,
+     "id": "train_composed/gen.rentals.charge_query__already_settled-payment_claimed-over_limit-removed-kind/claim/1bb6cb533b5c",
+     "key": "rentals.claim",
+     "nearest": {
+      "i": {
+       "jaccard": 0.04878048780487805,
+       "label_eq_argmax": false,
+       "sha": "4862c882574154114519e65471c5e662daac40c329beccfd06cdbac7ef092cfc"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.012384917693316354,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9914225018582706,
+     "id": "train_composed/gen.rentals.charge_query__already_settled-payment_claimed-over_limit-removed-lease_ended-amount_cents/claim/2ac96667363f",
+     "key": "rentals.claim",
+     "nearest": {
+      "i": {
+       "jaccard": 0.13333333333333333,
+       "label_eq_argmax": false,
+       "sha": "9caba82d6c43dfa0f5f11bca184a3c26717f47a8165430a8a25953bbede5dbab"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.004059871274738129,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.8057121313682175,
+     "id": "train_composed/gen.rentals.move_out_inspection__damage-deposit_short-cleaning_deducted-held_for_arrears-unit/condition/002b7f1b49e4",
+     "key": "rentals.condition",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "015de676969f34962aaf9985092e71b841cfa1b30c7316099f6ceb70ae422984"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.054613808034931315,
+     "runner_up_unclear": false
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.6723149099893321,
+     "id": "train_composed/gen.rentals.move_out_inspection__damage-deposit_short-cleaning_deducted-held_for_arrears/condition/a29317ec927d",
+     "key": "rentals.condition",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "015de676969f34962aaf9985092e71b841cfa1b30c7316099f6ceb70ae422984"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.16830403980799963,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5590155284343217,
+     "id": "train_composed/gen.repairs.collection_plan__pay_first-sent_out-proxy-device/handover/31caeb5316a2",
+     "key": "repairs.handover",
+     "nearest": {
+      "i": {
+       "jaccard": 0.08333333333333333,
+       "label_eq_argmax": false,
+       "sha": "8b3cf97724fd98d0b19beb97f1a8ba89d42994225c6c5879df2ce0678d85ac73"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.21728130790112826,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.9385807158208331,
+     "id": "train_composed/gen.repairs.quote_reply__declined-account_hold-approved-quote_cents/reply/b2b691e4b14b",
+     "key": "repairs.reply",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "01e18c469b6f5f7bc63cc39d0a2897a9d26a4ed0f744240c9134742ab0c97fa4"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.02880488729216064,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.5091735484055818,
+     "id": "train_composed/gen.repairs.quote_reply__declined-account_hold-approved/reply/97d070e59b29",
+     "key": "repairs.reply",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "01e18c469b6f5f7bc63cc39d0a2897a9d26a4ed0f744240c9134742ab0c97fa4"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.3382182909105217,
+     "runner_up_unclear": true
+    },
+    {
+     "chosen_in_pair": true,
+     "confidence": 0.6204041475350528,
+     "id": "train_composed/gen.repairs.quote_reply__declined-account_hold-over_limit-approved-device/reply/e9447b27216e",
+     "key": "repairs.reply",
+     "nearest": {
+      "i": {
+       "jaccard": 0.0,
+       "label_eq_argmax": false,
+       "sha": "01e18c469b6f5f7bc63cc39d0a2897a9d26a4ed0f744240c9134742ab0c97fa4"
+      },
+      "ii": null
+     },
+     "p_unclear": 0.1808678610518623,
+     "runner_up_unclear": true
+    }
+   ],
+   "n_ambiguous": 86,
+   "q1": {
+    "miss_ids": [
+     "train_composed/gen.claims.emergency_help__claim_closed-no_help/hardship/5da011c445b0",
+     "train_composed/gen.claims.emergency_help__no_help-watch_listed-priority_only-advance_cents/hardship/a8e7dbaa3547",
+     "train_composed/gen.fleet.delivery_complaint__damaged_goods-conduct-late_priority-vehicle/complaint/dc34ef5f7421",
+     "train_composed/gen.fleet.vehicle_swap__suspended-spare_for_breakdown-grade_limit-bigger_vehicle-grade/reason/5463e937f809",
+     "train_composed/gen.grants.purchase_screening__regrant-large_purchase-low_score-equipment-not_cut/nature/2252ea9dd214",
+     "train_composed/gen.grants.referee_letter__concern-no_reference-new_score/reference/0da0cd95d979",
+     "train_composed/gen.grants.referee_letter__concern-no_reference-new_score/reference/68a5c5227e69",
+     "train_composed/gen.grants.referee_letter__concern-no_reference-new_score/reference/f98029c60c3a",
+     "train_composed/gen.grants.referee_letter__concern_low_score-concern-no_reference-new_score/reference/145e5210451d",
+     "train_composed/gen.grants.report_review__not_delivered-partial_repeat-partial-requested_cents/report/2d69aa539182",
+     "train_composed/gen.grants.report_review__not_delivered-partial_repeat-partial-requested_cents/report/b877ba764e63",
+     "train_composed/gen.grants.report_review__not_delivered-partial_repeat-partial/report/683fb89289b3",
+     "train_composed/gen.library.pickup_reply__released-blocked_member-kept_longer-out/pickup/df315f12a53e",
+     "train_composed/gen.rentals.charge_query__already_settled-payment_claimed-over_limit-removed-kind/claim/1bb6cb533b5c",
+     "train_composed/gen.rentals.charge_query__already_settled-payment_claimed-over_limit-removed-lease_ended-amount_cents/claim/2ac96667363f",
+     "train_composed/gen.rentals.move_out_inspection__damage-deposit_short-cleaning_deducted-held_for_arrears-unit/condition/002b7f1b49e4",
+     "train_composed/gen.rentals.move_out_inspection__damage-deposit_short-cleaning_deducted-held_for_arrears/condition/a29317ec927d",
+     "train_composed/gen.repairs.collection_plan__pay_first-sent_out-proxy-device/handover/31caeb5316a2",
+     "train_composed/gen.repairs.quote_reply__declined-account_hold-approved-quote_cents/reply/b2b691e4b14b",
+     "train_composed/gen.repairs.quote_reply__declined-account_hold-approved/reply/97d070e59b29",
+     "train_composed/gen.repairs.quote_reply__declined-account_hold-over_limit-approved-device/reply/e9447b27216e"
+    ],
+    "misses_per_key": {
+     "claims.hardship": 2,
+     "fleet.complaint": 1,
+     "fleet.reason": 1,
+     "grants.nature": 1,
+     "grants.reference": 4,
+     "grants.report": 3,
+     "library.pickup": 1,
+     "rentals.claim": 2,
+     "rentals.condition": 2,
+     "repairs.handover": 1,
+     "repairs.reply": 3
+    },
+    "n_misses": 21
+   },
+   "q2": {
+    "joined_misses": 19,
+    "no_pair": 2,
+    "other_definite": 0,
+    "pair_member": 19,
+    "unclear": 0
+   },
+   "q3": {
+    "conf_0.5_0.8": 9,
+    "conf_0.8_1": 12,
+    "joined": {
+     "median_confidence": 0.8057121313682175,
+     "runner_up_unclear": 14
+    },
+    "median_confidence": 0.8057121313682175,
+    "median_p_unclear": 0.06458784900724567,
+    "runner_up_unclear": 16
+   },
+   "q4": {
+    "i": {
+     "eq_label": 3,
+     "eq_label_near": 0,
+     "no_nearest": 0
+    },
+    "ii": {
+     "eq_label": 0,
+     "eq_label_near": 0,
+     "no_nearest": 21
+    }
+   },
+   "q5": {
+    "i": 0,
+    "ii": 0
+   }
+  }
+ }
+}

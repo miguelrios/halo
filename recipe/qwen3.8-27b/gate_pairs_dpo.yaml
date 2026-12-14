@@ -1,0 +1,52 @@
+# GATE-PAIRS DPO on the GATE child. Written by recipe/gate_pairs.py config; don't edit by hand.
+# model_name_or_path is gate_lines.GATE_CHILD's weights (the child's merge); with use_peft the adapter-free
+# base, the child, is the reference. The launch must check the weights' digest is GATE_CHILD's first.
+model_name_or_path: <GATE_CHILD.weights>
+chat_template: modal_launch/templates/qwen3.8-sft-thinking-off.jinja
+force_chat_template: true
+dataset:
+- recipe/qwen3.8-27b/data/gate-pairs/pairs.jsonl
+test_size: 0.01
+loss_type:
+- sigmoid
+- sft
+loss_weights:
+- 1.0
+- 1.0
+beta: 0.1
+precompute_ref_log_probs: true
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 2
+num_train_epochs: 2
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 2
+max_length: 8192
+truncation_mode: keep_start
+seed: 42
+data_seed: 42
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+attn_implementation: flash_attention_2
+fsdp_reshard_after_forward: true
+output_dir: checkpoints/qwen3.8-27b/gate-pairs-dpo
+save_strategy: epoch
+save_only_model: true
+eval_strategy: epoch
+generate_eval_examples: false
+logging_steps: 1
+logging_first_step: true
+report_to: none

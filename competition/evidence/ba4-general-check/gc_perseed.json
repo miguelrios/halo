@@ -1,0 +1,142 @@
+{
+ "stock": {
+  "commit": "1b0dbdfaf3a7",
+  "path": "results/bakeoff/Qwen-Qwen3.8-27B/gencheck-base-s123/general_check__Qwen-Qwen3.8-27B/items.jsonl",
+  "acc": {
+   "instruction_following|pooled": [
+    0.86,
+    300
+   ],
+   "instruction_following|1": [
+    0.87,
+    100
+   ],
+   "instruction_following|2": [
+    0.83,
+    100
+   ],
+   "instruction_following|3": [
+    0.88,
+    100
+   ],
+   "knowledge|pooled": [
+    0.8867,
+    300
+   ],
+   "knowledge|1": [
+    0.88,
+    100
+   ],
+   "knowledge|2": [
+    0.89,
+    100
+   ],
+   "knowledge|3": [
+    0.89,
+    100
+   ],
+   "math|pooled": [
+    0.9567,
+    300
+   ],
+   "math|1": [
+    0.94,
+    100
+   ],
+   "math|2": [
+    0.96,
+    100
+   ],
+   "math|3": [
+    0.97,
+    100
+   ],
+   "tool_use|pooled": [
+    0.8567,
+    300
+   ],
+   "tool_use|1": [
+    0.86,
+    100
+   ],
+   "tool_use|2": [
+    0.86,
+    100
+   ],
+   "tool_use|3": [
+    0.85,
+    100
+   ]
+  }
+ },
+ "BA4": {
+  "commit": "02c9279abbed",
+  "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/items.jsonl",
+  "acc": {
+   "instruction_following|pooled": [
+    0.88,
+    300
+   ],
+   "instruction_following|1": [
+    0.86,
+    100
+   ],
+   "instruction_following|2": [
+    0.89,
+    100
+   ],
+   "instruction_following|3": [
+    0.89,
+    100
+   ],
+   "knowledge|pooled": [
+    0.8867,
+    300
+   ],
+   "knowledge|1": [
+    0.89,
+    100
+   ],
+   "knowledge|2": [
+    0.87,
+    100
+   ],
+   "knowledge|3": [
+    0.9,
+    100
+   ],
+   "math|pooled": [
+    0.9733,
+    300
+   ],
+   "math|1": [
+    0.98,
+    100
+   ],
+   "math|2": [
+    0.97,
+    100
+   ],
+   "math|3": [
+    0.97,
+    100
+   ],
+   "tool_use|pooled": [
+    0.8967,
+    300
+   ],
+   "tool_use|1": [
+    0.9,
+    100
+   ],
+   "tool_use|2": [
+    0.88,
+    100
+   ],
+   "tool_use|3": [
+    0.91,
+    100
+   ]
+  }
+ }
+}

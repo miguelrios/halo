@@ -1,0 +1,566 @@
+{
+ "about": "The files the submission overlay takes from this repo's commit (halo_env/halo_env/fork_tree.py). A path ending in / is a directory; any other path is one file, and a file named in include ships even inside an excluded directory. Everything not included is left out; replace lists the Halo files the overlay writes over, each bound to the sha256 of Halo's file it was reviewed against; pending_lead lists what is left out until the lead decides.",
+ "include": [
+  "halo_env/",
+  "worlds/",
+  "bridge/",
+  "compiler/",
+  "recipe/",
+  "modal_launch/templates/qwen3.8-sft-thinking-off.jinja",
+  "modal_launch/bake_train.py",
+  "modal_launch/chain_check.py",
+  "modal_launch/env_preflight.py",
+  "modal_launch/gap_dump.py",
+  "modal_launch/brier_local.py",
+  "modal_launch/test_brier_local.py",
+  "modal_launch/brier_loss.py",
+  "modal_launch/brier_modal.py",
+  "modal_launch/brier_preflight.py",
+  "modal_launch/brier_rows.py",
+  "modal_launch/brier_train.py",
+  "modal_launch/calib_content.py",
+  "modal_launch/calib_rows.py",
+  "modal_launch/calib_tok.py",
+  "modal_launch/twin_control.py",
+  "modal_launch/twin_loss.py",
+  "modal_launch/twin_rule.py",
+  "modal_launch/twin_train.py",
+  "modal_launch/witness_manifest.py",
+  "modal_launch/witness_oracle.py",
+  "modal_launch/witness_pilot.py",
+  "modal_launch/witness_views.py",
+  "modal_launch/grpo_modal.py",
+  "modal_launch/proc_tree.py",
+  "modal_launch/drift.py",
+  "modal_launch/rft1_sample_modal.py",
+  "modal_launch/soup2_merge_modal.py",
+  "modal_launch/kv_report.py",
+  "competition/",
+  "results/r4read/20261203-025104-rung4-dose-Qwen3.8-27B/read.json",
+  "results/r4read/20261203-025104-rung4-dose-Qwen3.8-27B/headroom.json",
+  "results/r4read/20261203-025104-rung4-dose-Qwen3.8-27B/report-tables.json",
+  "results/r4read/20261203-025104-rung4-dose-Qwen3.8-27B/screen.json",
+  "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/merge__20261203-025104-rung4-dose-Qwen3.8-27B__merged-sft-s18.json",
+  "results/bakeoff/Qwen-Qwen3.8-27B/gencheck-base-s123/general_check__Qwen-Qwen3.8-27B/summary.md",
+  "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.md",
+  "halo/kernels/gated_delta_backward.py",
+  "halo/kernels/fla_launch.py"
+ ],
+ "exclude": [
+  "halo_env/data/",
+  "recipe/tests/test_runtime_options.py",
+  "recipe/tests/test_script_lint.py",
+  "recipe/tests/test_r4dose_prefer.py",
+  "recipe/tests/test_valid_jev3.py",
+  "recipe/tests/test_valid_jev3_chain_sh.py",
+  "recipe/tests/test_vj3_chain.py",
+  "recipe/tests/test_rft1.py",
+  "recipe/tests/test_rft1_chain_sh.py",
+  "recipe/tests/test_rft1_chain.py",
+  "recipe/tests/test_soup2.py",
+  "recipe/tests/test_soup2_chain_sh.py",
+  "halo_env/tests/test_train_manifest.py",
+  "halo_env/tests/test_train_fence.py",
+  "halo_env/tests/test_bound_sessions.py",
+  "recipe/tests/test_gate.py",
+  "recipe/gate_pairs_v2.py",
+  "recipe/tests/test_gate_pairs.py",
+  "recipe/tests/test_step_opd.py",
+  "recipe/step_opd.py",
+  "recipe/tests/test_gate_probe.py",
+  "recipe/tests/test_step_opd_astra.py",
+  "recipe/self_pairs_lines.py",
+  "recipe/selfpairs.py",
+  "recipe/step_opd_dry.py",
+  "recipe/tests/test_self_pairs_lines.py",
+  "recipe/tests/test_selfpairs.py",
+  "recipe/gate_pairs_v2_gate_record.py",
+  "recipe/tests/test_gate_pairs_v2_gate_record.py",
+  "recipe/tests/test_gate_pairs_v2.py",
+  "recipe/tests/test_opd_pairs_lines.py",
+  "halo_env/results/c5b/smoke_js_pairs.json",
+  "competition/OPEN.md",
+  "competition/writeup-draft.md",
+  "competition/rebuild-rule.source.md",
+  "competition/cw-inputs.json",
+  "recipe/qwen3.8-27b/data/r5-judge-candidate/",
+  "bridge/UPSTREAM-FRICTION.md",
+  "bridge/experiments/e4/PLAN.md",
+  "compiler/pairs/billing.expense_categorize/NOTES.md",
+  "compiler/pairs/bookings.request_from_email/NOTES.md",
+  "halo_env/README.md",
+  "halo_env/cards/general-check/README.md",
+  "halo_env/cards/grpo-env-q3b/README.md",
+  "halo_env/cards/sft-q3b-js/README.md",
+  "halo_env/formats/tests/test_eval_format.py",
+  "halo_env/halo_env/demo_p.py",
+  "halo_env/scripts/j3_family_wording.py",
+  "halo_env/scripts/killscreen_label_sim.py",
+  "halo_env/scripts/killscreen_position_sim.py",
+  "halo_env/scripts/killscreen_unclear_bar_sim.py",
+  "halo_env/scripts/killscreen_x_lookup_sim.py",
+  "halo_env/tests/test_demo_p.py",
+  "halo_env/tests/test_emission.py",
+  "halo_env/tests/test_equivalence.py",
+  "halo_env/tests/test_fs2_wiring.py",
+  "halo_env/tests/test_general_check.py",
+  "halo_env/tests/test_grpo_card.py",
+  "halo_env/tests/test_headline.py",
+  "halo_env/tests/test_hf_stage.py",
+  "halo_env/tests/test_js_format.py",
+  "halo_env/tests/test_keep_v2.py",
+  "halo_env/tests/test_keep_v21.py",
+  "halo_env/tests/test_killscreen.py",
+  "halo_env/tests/test_pair_columns.py",
+  "halo_env/tests/test_r4bank.py",
+  "halo_env/tests/test_react_unseen.py",
+  "halo_env/tests/test_read_v3.py",
+  "halo_env/tests/test_real_bridge.py",
+  "halo_env/tests/test_replay320.py",
+  "halo_env/tests/test_residual.py",
+  "halo_env/tests/test_script_verify.py",
+  "halo_env/tests/test_sft_build.py",
+  "halo_env/tests/test_sft_gate.py",
+  "halo_env/tests/test_sft_scripts.py",
+  "recipe/tests/test_cat_lora.py",
+  "recipe/tests/test_recipe_judge_rows.py",
+  "recipe/verify/fold_modal.py",
+  "worlds/difficulty-knobs.md",
+  "halo_env/tests/test_j3_family_wording.py",
+  "halo_env/tests/test_killscreen_unclear_bar_sim.py",
+  "halo_env/tests/test_killscreen_x_lookup_sim.py",
+  "worlds/gold_js_heldout/",
+  "worlds/judge_rows/probe-items-heldout.jsonl",
+  "worlds/tests/eval_items.sha256.json",
+  "worlds/tests/test_script.py",
+  "worlds/tests/test_judge_rows.py",
+  "worlds/tests/test_judged_text.py",
+  "worlds/tools/judge_probe.py",
+  "halo_env/tests/test_bmin_select.py",
+  "halo_env/tests/test_bmin_verify.py",
+  "halo_env/tests/test_contrast_screen.py",
+  "halo_env/tests/test_r4bank_guard.py",
+  "halo_env/tests/test_r5bank_guard.py",
+  "halo_env/tests/test_read_r4.py",
+  "halo_env/tests/test_r4_report_tables.py",
+  "recipe/tests/test_r4dose_bank.py",
+  "recipe/tests/test_token_mix_bank.py",
+  "halo_env/tests/test_r4cal.py",
+  "halo_env/cards/eval-q3b/gold-r4_wf.json",
+  "halo_env/cards/eval-q3b/gold-r5_wf.json",
+  "halo_env/tests/test_r4spec.py",
+  "halo_env/tests/test_r5spec.py",
+  "halo_env/tests/test_r5cal.py",
+  "halo_env/halo_env/r4_report_tables.py",
+  "worlds/audit/null_scripts.json",
+  "worlds/audit/matcher-6-vs-8.after-bank-rule.json",
+  "worlds/audit/matcher-6-vs-8.grpo-7279e570.json",
+  "worlds/audit/matcher-6-vs-8.json",
+  "worlds/audit/matcher-6-vs-8.judge-e353aadf.json",
+  "worlds/audit/matcher-6-vs-8.pre-pools.json",
+  "worlds/audit/matcher-6-vs-8.sft-0823e283.json",
+  "halo_env/tests/test_r4harvest.py",
+  "halo_env/tests/test_residual_manifest.py",
+  "worlds/tests/test_j3_probe_positions.py",
+  "halo_env/tests/test_fork_tree.py",
+  "halo_env/tests/test_recipe_as_shipped.py",
+  "halo_env/tests/test_read_r4_sign_boundary.py",
+  "worlds/halo_worlds/banks/claims/train_texts_1017_hard.jsonl",
+  "worlds/halo_worlds/banks/claims/train_texts_1017_hard.stats.json",
+  "worlds/halo_worlds/banks/claims/train_texts_1017_hard_clear.jsonl",
+  "worlds/halo_worlds/banks/claims/train_texts_1017_hard_clear.stats.json",
+  "worlds/halo_worlds/banks/fleet/train_texts_1017_hard.jsonl",
+  "worlds/halo_worlds/banks/fleet/train_texts_1017_hard.stats.json",
+  "worlds/halo_worlds/banks/fleet/train_texts_1017_hard_clear.jsonl",
+  "worlds/halo_worlds/banks/fleet/train_texts_1017_hard_clear.stats.json",
+  "worlds/halo_worlds/banks/grants/train_texts_1017_hard.jsonl",
+  "worlds/halo_worlds/banks/grants/train_texts_1017_hard.stats.json",
+  "worlds/halo_worlds/banks/grants/train_texts_1017_hard_clear.jsonl",
+  "worlds/halo_worlds/banks/grants/train_texts_1017_hard_clear.stats.json",
+  "worlds/halo_worlds/banks/library/train_texts_1017_hard.jsonl",
+  "worlds/halo_worlds/banks/library/train_texts_1017_hard.stats.json",
+  "worlds/halo_worlds/banks/library/train_texts_1017_hard_clear.jsonl",
+  "worlds/halo_worlds/banks/library/train_texts_1017_hard_clear.stats.json",
+  "worlds/halo_worlds/banks/rentals/train_texts_1017_hard.jsonl",
+  "worlds/halo_worlds/banks/rentals/train_texts_1017_hard.stats.json",
+  "worlds/halo_worlds/banks/rentals/train_texts_1017_hard_clear.jsonl",
+  "worlds/halo_worlds/banks/rentals/train_texts_1017_hard_clear.stats.json",
+  "worlds/halo_worlds/banks/repairs/train_texts_1017_hard.jsonl",
+  "worlds/halo_worlds/banks/repairs/train_texts_1017_hard.stats.json",
+  "worlds/halo_worlds/banks/repairs/train_texts_1017_hard_clear.jsonl",
+  "worlds/halo_worlds/banks/repairs/train_texts_1017_hard_clear.stats.json",
+  "worlds/halo_worlds/banks/support/train_texts_1017_hard.jsonl",
+  "worlds/halo_worlds/banks/support/train_texts_1017_hard.stats.json",
+  "worlds/halo_worlds/banks/support/train_texts_1017_hard_clear.jsonl",
+  "worlds/halo_worlds/banks/support/train_texts_1017_hard_clear.stats.json",
+  "worlds/halo_worlds/banks/billing/train_texts_1017.jsonl",
+  "worlds/halo_worlds/banks/billing/train_texts_1017.stats.json",
+  "worlds/halo_worlds/banks/claims/train_texts_1017.jsonl",
+  "worlds/halo_worlds/banks/claims/train_texts_1017.stats.json",
+  "worlds/halo_worlds/banks/fleet/train_texts_1017.jsonl",
+  "worlds/halo_worlds/banks/fleet/train_texts_1017.stats.json",
+  "worlds/halo_worlds/banks/grants/train_texts_1017.jsonl",
+  "worlds/halo_worlds/banks/grants/train_texts_1017.stats.json",
+  "worlds/halo_worlds/banks/library/train_texts_1017.jsonl",
+  "worlds/halo_worlds/banks/library/train_texts_1017.stats.json",
+  "worlds/halo_worlds/banks/orders/train_texts_1017.jsonl",
+  "worlds/halo_worlds/banks/orders/train_texts_1017.stats.json",
+  "worlds/halo_worlds/banks/rentals/train_texts_1017.jsonl",
+  "worlds/halo_worlds/banks/rentals/train_texts_1017.stats.json",
+  "worlds/halo_worlds/banks/repairs/train_texts_1017.jsonl",
+  "worlds/halo_worlds/banks/repairs/train_texts_1017.stats.json",
+  "worlds/halo_worlds/banks/support/train_texts_1017.jsonl",
+  "worlds/halo_worlds/banks/support/train_texts_1017.stats.json",
+  "recipe/qwen3.8-27b/data/gate-pairs/",
+  "recipe/qwen3.8-27b/data/gate-pairs-v2/",
+  "recipe/qwen3.8-27b/data/self-pairs/",
+  "recipe/qwen3.8-27b/data/r4-dose/",
+  "recipe/qwen3.8-27b/witness/v3.1.manifest.json",
+  "worlds/halo_worlds/compose/paraphrases.deepseek-v4-flash.json",
+  "recipe/qwen3.8-27b/judge-distill/",
+  "recipe/qwen3.8-27b/brier/hard-clear.needs.json",
+  "recipe/qwen3.8-27b/brier/hard.needs.json",
+  "recipe/qwen3.8-27b/brier/hard.precheck-items.jsonl",
+  "recipe/qwen3.8-27b/brier/hard.rows-check.json",
+  "recipe/qwen3.8-27b/brier/hard.rows-manifest.json",
+  "recipe/qwen3.8-27b/brier/hard.rows.jsonl",
+  "recipe/qwen3.8-27b/brier/onpol.rows-manifest.json",
+  "recipe/qwen3.8-27b/brier/onpol.rows.jsonl",
+  "recipe/qwen3.8-27b/calib/v1.rule.md",
+  "recipe/qwen3.8-27b/twin/v1.rule.md",
+  "recipe/qwen3.8-27b/gate/v1.rule.md",
+  "recipe/qwen3.8-27b/gate-pairs/RULE.draft.md",
+  "recipe/qwen3.8-27b/rule-ae/brier-a25.json",
+  "recipe/qwen3.8-27b/rule-ae/brier-a50.json",
+  "recipe/qwen3.8-27b/rule-ae/brier-cal-1.json",
+  "recipe/qwen3.8-27b/rule-ae/judge-distill-1.json",
+  "recipe/qwen3.8-27b/witness/v1.manifest.json",
+  "recipe/qwen3.8-27b/witness/v2.manifest.json",
+  "recipe/qwen3.8-27b/witness/v3.manifest.json",
+  "recipe/qwen3.8-27b/reads/fp32-soup-1.standard.json",
+  "recipe/qwen3.8-27b/reads/r4-ss0-reader-pin.json",
+  "recipe/qwen3.8-27b/reads/sr-dose3.standard.json",
+  "recipe/qwen3.8-27b/reads/sr-dose3-dry/sr-dose3.dry.standard.json",
+  "recipe/qwen3.8-27b/reads/sr-ref-reset-dry/sr-ref-reset.dry.standard.json",
+  "recipe/qwen3.8-27b/data/gate-pairs-v2/pairs.json",
+  "recipe/qwen3.8-27b/data/self-pairs/pairs.json",
+  "worlds/judge_rows/probe-items.jsonl",
+  "recipe/qwen3.8-27b/transfer-gap/items.jsonl",
+  "competition/submission.cw-staging.yaml",
+  "competition/SUBMISSION.cw-staging.md",
+  "competition/cards/model/README.cw-staging.md",
+  "recipe/qwen3.8-27b/data/judge-rows.jsonl",
+  "results/clean-step2/"
+ ],
+ "replace": [
+  {
+   "path": "competition/submission.yaml",
+   "base_sha256": "6358d576aeedb607302692115165a0fcdeb23469b1e5cb8fecfe9020dac1b05b",
+   "reason": "the filled competition file written over Halo's blank template; the overlay writes it only while Halo's file is the template it was reviewed against at the base commit"
+  },
+  {
+   "path": "competition/SUBMISSION.md",
+   "base_sha256": "89c5c8607bd625a57413a0e461b61adc9074ff0e31d936f7929685ebc62ed901",
+   "reason": "the filled competition file written over Halo's blank template; the overlay writes it only while Halo's file is the template it was reviewed against at the base commit"
+  },
+  {
+   "path": "halo/kernels/fla_launch.py",
+   "base_sha256": "afea783cb71a38e719651f472fae7c0333b5f7f90b486b25bdd41e43bd9c4dbc",
+   "reason": "Halo's competition-branch file at d18283633 (b88c7fa): apply_fla_launch_options registers halo/kernels/gated_delta_backward.py's torch gated chunk backward, so the BA4 stages train on the stock Hopper image without installing tilelang; written only while Halo's file is the base commit's"
+  }
+ ],
+ "eval_data": "eval_data",
+ "pending_lead": [
+  "the 10 spec.json-pinned baseline files under results/bakeoff/Qwen-Qwen3.8-27B/ (only build_spec reads them; the curated trajectories carry train-family eval prompts in full, the heldout ones the base's held-out replies; the two .log files need force_add and an exemption for the container output directory they name)",
+  "modal_launch/, except the files the recipe reads (run_stage's commands, inputs.json, make_configs) and the ones bake_train imports",
+  "results/, except the evidence files competition/submission.yaml lists under artifacts; pair_v2's test reads results/bakeoff/floor.json",
+  "CONTRACT.md",
+  "EXPLORATION.md",
+  "HILLCLIMB.md",
+  "WORKFLOW-MODE.md"
+ ],
+ "scrub_exempt": [
+  {
+   "path": "halo_env/codemode_host/node_modules/quickjs-wasi/README.md",
+   "token": "/tmp/wasi-sdk",
+   "reason": "upstream quickjs-wasi's own build instructions and scripts, vendored unchanged (codemode_host/THIRD_PARTY_NOTICES.md); not this machine"
+  },
+  {
+   "path": "halo_env/codemode_host/node_modules/quickjs-wasi/package.json",
+   "token": "/tmp/qjs-O2.wasm",
+   "reason": "upstream quickjs-wasi's own build instructions and scripts, vendored unchanged (codemode_host/THIRD_PARTY_NOTICES.md); not this machine"
+  },
+  {
+   "path": "halo_env/codemode_host/node_modules/quickjs-wasi/package.json",
+   "token": "/tmp/qjs-Oz.wasm",
+   "reason": "upstream quickjs-wasi's own build instructions and scripts, vendored unchanged (codemode_host/THIRD_PARTY_NOTICES.md); not this machine"
+  },
+  {
+   "path": "recipe/verify/compose_lambda.py",
+   "token": "ubuntu",
+   "reason": "the default login user of a Lambda Cloud instance (SSH_USER, the grader-box rehearsal); not this machine"
+  },
+  {
+   "path": "modal_launch/bake_train.py",
+   "token": "/tmp/chain",
+   "reason": "a path inside the Modal or training container, not this machine"
+  },
+  {
+   "path": "modal_launch/bake_train.py",
+   "token": "/tmp/diag",
+   "reason": "a path inside the Modal or training container, not this machine"
+  },
+  {
+   "path": "modal_launch/bake_train.py",
+   "token": "/tmp/drift",
+   "reason": "a path inside the Modal or training container, not this machine"
+  },
+  {
+   "path": "modal_launch/bake_train.py",
+   "token": "/tmp/probe-ds",
+   "reason": "a path inside the Modal or training container, not this machine"
+  },
+  {
+   "path": "modal_launch/bake_train.py",
+   "token": "/tmp/probe-server.log",
+   "reason": "a path inside the Modal or training container, not this machine"
+  },
+  {
+   "path": "modal_launch/grpo_modal.py",
+   "token": "/tmp/pins.txt",
+   "reason": "a path inside the Modal or training container, not this machine"
+  },
+  {
+   "path": "modal_launch/grpo_modal.py",
+   "token": "/tmp/pins_after.txt",
+   "reason": "a path inside the Modal or training container, not this machine"
+  },
+  {
+   "path": "modal_launch/grpo_modal.py",
+   "token": "/tmp/server.log",
+   "reason": "a path inside the Modal or training container, not this machine"
+  },
+  {
+   "path": "bridge/README.md",
+   "token": "~/.cache/agentrun-bridge",
+   "reason": "the bridge's default Node cache on whichever machine runs it, documented for users; not this machine"
+  },
+  {
+   "path": "recipe/README.md",
+   "token": "~/uvv",
+   "reason": "a path in the home directory of the grader's GPU box, set up by the recipe's documented commands; not this machine"
+  },
+  {
+   "path": "recipe/README.md",
+   "token": "~/whv",
+   "reason": "a path in the home directory of the grader's GPU box, set up by the recipe's documented commands; not this machine"
+  },
+  {
+   "path": "recipe/README.md",
+   "token": "$HOME/whv",
+   "reason": "a path in the home directory of the grader's GPU box, set up by the recipe's documented commands; not this machine"
+  },
+  {
+   "path": "recipe/README.md",
+   "token": "$HOME/.local/bin",
+   "reason": "a path in the home directory of the grader's GPU box, set up by the recipe's documented commands; not this machine"
+  },
+  {
+   "path": "recipe/verify/compose_lambda.py",
+   "token": "~/uvv",
+   "reason": "a path in the home directory of the grader's GPU box, set up by the recipe's documented commands; not this machine"
+  },
+  {
+   "path": "recipe/verify/compose_lambda.py",
+   "token": "~/whv",
+   "reason": "a path in the home directory of the grader's GPU box, set up by the recipe's documented commands; not this machine"
+  },
+  {
+   "path": "recipe/verify/compose_lambda.py",
+   "token": "$HOME/whv",
+   "reason": "a path in the home directory of the grader's GPU box, set up by the recipe's documented commands; not this machine"
+  },
+  {
+   "path": "recipe/verify/compose_lambda.py",
+   "token": "$HOME/.local/bin",
+   "reason": "a path in the home directory of the grader's GPU box, set up by the recipe's documented commands; not this machine"
+  },
+  {
+   "path": "recipe/verify/compose_lambda.py",
+   "token": "$HOME/scratch",
+   "reason": "a path in the home directory of the grader's GPU box, set up by the recipe's documented commands; not this machine"
+  },
+  {
+   "path": "recipe/verify/compose_lambda.py",
+   "token": "~/halo[-]comp",
+   "reason": "the pattern this script's own leak check refuses (a character class, so it doesn't match itself); not a path"
+  },
+  {
+   "path": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/merge__20261203-025104-rung4-dose-Qwen3.8-27B__merged-sft-s18.json",
+   "token": "/tmp/chain",
+   "reason": "the merge's output directory inside the Modal training container (the captured merge log), not this machine; committed evidence bytes, shipped unchanged"
+  },
+  {
+   "path": "competition/evidence/ba4-fit-record/brier__20261206-090752-brier-anchor-4-Qwen3.8-27B.json",
+   "token": "/tmp/chain",
+   "reason": "the training container's output directory inside Modal, not this machine; committed evidence bytes, shipped unchanged"
+  },
+  {
+   "path": "competition/evidence/gpu-ledger/records/brier__20261206-090752-brier-anchor-4-Qwen3.8-27B.json",
+   "token": "/tmp/chain",
+   "reason": "the training container's output directory inside Modal, not this machine; committed evidence bytes, shipped unchanged"
+  },
+  {
+   "path": "competition/evidence/gpu-ledger/records/merge__20261205-212620-rung4-gate-dose3-Qwen3.8-27B__merged-sft-s51.json",
+   "token": "/tmp/chain",
+   "reason": "the training container's output directory inside Modal, not this machine; committed evidence bytes, shipped unchanged"
+  },
+  {
+   "path": "competition/evidence/gpu-ledger/records/v2__20261206-233540-rebuild-1-Qwen3.8-27B.brier_fit.json",
+   "token": "/tmp/rebuild-v2",
+   "reason": "the training container's output directory inside Modal, not this machine; committed evidence bytes, shipped unchanged"
+  },
+  {
+   "path": "competition/evidence/gpu-ledger/records/v2__20261206-233540-rebuild-1-Qwen3.8-27B.dose3_sft.json",
+   "token": "/tmp/rebuild-v2",
+   "reason": "the training container's output directory inside Modal, not this machine; committed evidence bytes, shipped unchanged"
+  },
+  {
+   "path": "competition/evidence/gpu-ledger/records/v2__20261206-233540-rebuild-1-Qwen3.8-27B.merge_brier_fit.json",
+   "token": "/tmp/rebuild-v2",
+   "reason": "the training container's output directory inside Modal, not this machine; committed evidence bytes, shipped unchanged"
+  },
+  {
+   "path": "competition/evidence/gpu-ledger/records/v2__20261206-233540-rebuild-1-Qwen3.8-27B.merge_dose3_sft.json",
+   "token": "/tmp/rebuild-v2",
+   "reason": "the training container's output directory inside Modal, not this machine; committed evidence bytes, shipped unchanged"
+  }
+ ],
+ "force_add": [
+  "halo_env/codemode_host/node_modules/",
+  "recipe/gate/node_modules/",
+  "recipe/qwen3.8-27b/reads/sr-dose3-dry/cw-guards.log",
+  "recipe/qwen3.8-27b/reads/sr-dose3-dry/cw-net.log",
+  "recipe/qwen3.8-27b/reads/sr-dose3-dry/dose3-guards.log",
+  "recipe/qwen3.8-27b/reads/sr-ref-reset-dry/ref-reset-guards.log",
+  "competition/evidence/ba4-e3-read/displace.json.log",
+  "competition/evidence/ba4-rule-a/rule-ae.log"
+ ],
+ "provenance": [
+  {
+   "path": "recipe/qwen3.8-27b/data/replay-280.messages.jsonl",
+   "commit": "fb54a1b",
+   "source": "results/bakeoff/Qwen-Qwen3.8-27B/rung3-replay/replay__20261202-174040-rung3-replay-Qwen3.8-27B.messages.jsonl"
+  },
+  {
+   "path": "recipe/qwen3.8-27b/data/replay-280.json",
+   "commit": "fb54a1b",
+   "source": "results/bakeoff/Qwen-Qwen3.8-27B/rung3-replay/replay__20261202-174040-rung3-replay-Qwen3.8-27B.json"
+  },
+  {
+   "path": "recipe/qwen3.8-27b/data/replay-prompts.jsonl",
+   "commit": "0cd38f3",
+   "source": "results/replay320/prompts.jsonl"
+  }
+ ],
+ "dev_banks": [
+  {
+   "bank": "v3_wf",
+   "reason": "the judged dev bank (evalspec.py names v3_wf the v3 judged dev bank); its gold ships as disclosed dev overlap"
+  }
+ ],
+ "named_not_loaded": [
+  {
+   "path": "halo_env/halo_env/fork_tree.py",
+   "names": "worlds/judge_rows/probe-items-heldout.jsonl",
+   "reason": "the build's HELDOUT list names it to refuse it; nothing loads it"
+  },
+  {
+   "path": "halo_env/halo_env/fork_tree.py",
+   "names": "worlds/tests/eval_items.sha256.json",
+   "reason": "the build's HELDOUT list names it to refuse it; nothing loads it"
+  },
+  {
+   "path": "halo_env/cards/eval-q3b/evalspec.py",
+   "names": "halo_env/cards/eval-q3b/gold-r4_wf.json",
+   "reason": "R4_GOLD names the held-out r4_wf gold in the bank table; only a read of the r4_wf bank loads it, and that needs results/r4bank/manifest.json, which the fork doesn't carry"
+  },
+  {
+   "path": "halo_env/cards/eval-q3b/evalspec.py",
+   "names": "halo_env/cards/eval-q3b/gold-r5_wf.json",
+   "reason": "R5_GOLD names the held-out r5_wf gold in the bank table; only a read of the r5_wf bank loads it, and that needs results/r5bank/manifest.json, which the fork doesn't carry"
+  },
+  {
+   "path": "halo_env/tests/test_cw_inputs.py",
+   "names": "competition/submission.cw-staging.yaml",
+   "reason": "CW's staging manifest, held back from the fork: the tests that read it skip when it is absent"
+  },
+  {
+   "path": "halo_env/tests/test_submission_text.py",
+   "names": "competition/submission.cw-staging.yaml",
+   "reason": "CW's staging manifest, held back from the fork: the tests that read it skip when it is absent"
+  },
+  {
+   "path": "competition/evidence/cw-fail/cw_fail.py",
+   "names": "recipe/qwen3.8-27b/data/r4-dose/messages.jsonl",
+   "reason": "BA4-era data that carries 1017-written text, held out of the clean fork (lead ruling, 2026-12-09); this module names it for the recorded BA4 runs, and no clean-path command reads it"
+  },
+  {
+   "path": "halo_env/halo_env/cw_rows.py",
+   "names": "recipe/qwen3.8-27b/data/r4-dose/messages.jsonl",
+   "reason": "BA4-era data that carries 1017-written text, held out of the clean fork (lead ruling, 2026-12-09); this module names it for the recorded BA4 runs, and no clean-path command reads it"
+  },
+  {
+   "path": "halo_env/halo_env/cw_rows.py",
+   "names": "recipe/qwen3.8-27b/data/r4-dose/scripts.jsonl",
+   "reason": "BA4-era data that carries 1017-written text, held out of the clean fork (lead ruling, 2026-12-09); this module names it for the recorded BA4 runs, and no clean-path command reads it"
+  },
+  {
+   "path": "modal_launch/bake_train.py",
+   "names": "recipe/qwen3.8-27b/data/r4-dose/r4dose.json",
+   "reason": "BA4-era data that carries 1017-written text, held out of the clean fork (lead ruling, 2026-12-09); this module names it for the recorded BA4 runs, and no clean-path command reads it"
+  },
+  {
+   "path": "modal_launch/calib_rows.py",
+   "names": "recipe/qwen3.8-27b/witness/v3.1.manifest.json",
+   "reason": "BA4-era data that carries 1017-written text, held out of the clean fork (lead ruling, 2026-12-09); this module names it for the recorded BA4 runs, and no clean-path command reads it"
+  },
+  {
+   "path": "modal_launch/witness_manifest.py",
+   "names": "recipe/qwen3.8-27b/data/r4-dose/messages.jsonl",
+   "reason": "BA4-era data that carries 1017-written text, held out of the clean fork (lead ruling, 2026-12-09); this module names it for the recorded BA4 runs, and no clean-path command reads it"
+  },
+  {
+   "path": "recipe/gate_probe.py",
+   "names": "recipe/qwen3.8-27b/data/r4-dose/messages.jsonl",
+   "reason": "BA4-era data that carries 1017-written text, held out of the clean fork (lead ruling, 2026-12-09); this module names it for the recorded BA4 runs, and no clean-path command reads it"
+  },
+  {
+   "path": "recipe/gate_probe.py",
+   "names": "recipe/qwen3.8-27b/data/r4-dose/r4dose.json",
+   "reason": "BA4-era data that carries 1017-written text, held out of the clean fork (lead ruling, 2026-12-09); this module names it for the recorded BA4 runs, and no clean-path command reads it"
+  },
+  {
+   "path": "recipe/gate_project.py",
+   "names": "recipe/qwen3.8-27b/data/r4-dose/messages.jsonl",
+   "reason": "BA4-era data that carries 1017-written text, held out of the clean fork (lead ruling, 2026-12-09); this module names it for the recorded BA4 runs, and no clean-path command reads it"
+  },
+  {
+   "path": "recipe/gate_project.py",
+   "names": "recipe/qwen3.8-27b/data/r4-dose/r4dose.json",
+   "reason": "BA4-era data that carries 1017-written text, held out of the clean fork (lead ruling, 2026-12-09); this module names it for the recorded BA4 runs, and no clean-path command reads it"
+  },
+  {
+   "path": "recipe/tests/test_recipe_order.py",
+   "names": "recipe/qwen3.8-27b/data/r4-dose/messages.jsonl",
+   "reason": "BA4-era data that carries 1017-written text, held out of the clean fork (lead ruling, 2026-12-09); this module names it for the recorded BA4 runs, and no clean-path command reads it"
+  }
+ ],
+ "heldout_exempt": [
+  {
+   "path": "halo_env/cards/eval-q3b/spec.json",
+   "rule": "banks-section",
+   "reason": "pinned runtime spec; its banks.r4_wf and banks.r5_wf sections stay until the release owner decides whether they ship"
+  }
+ ]
+}

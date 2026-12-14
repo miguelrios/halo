@@ -1,0 +1,75 @@
+{
+ "80acd015_note": {
+  "evidence": "3a point 4: 61/89 and 5/157 were on unguarded items, used only as the arm-0 target, replaced by dose-reader's clean counts",
+  "result": "PASS"
+ },
+ "addendum_3a": "a50633a5301f8fdd25a74cc2f0e900df751389d9",
+ "fit_rule": {
+  "evidence": "75 clean fit-clear of 158: 1 -> 0.475 -> 0, 2 -> 0.949 -> 0 (toward stricter); both steps read fit_clear_flag_rise <= 0, the else step collapses; no lock -> DISCARD, as the coordinator ruled 19:28Z",
+  "result": "PASS",
+  "scaled": {
+   "<=1": {
+    "exact": 0.47468354430379744,
+    "floor": 0
+   },
+   "<=2": {
+    "exact": 0.9493670886075949,
+    "floor": 0
+   }
+  }
+ },
+ "kind": "verify-stage1-addendum-3a-audit",
+ "pre_claim_conditions_from_3d6fe5b2_stand": true,
+ "reads_list_spot_check": {
+  "commits": 63,
+  "effect": "none on 3a.4's answers (selection yes, ship-gate input yes, training row none found): each omission is a decide in a lineage 3a already counts; within 3a.3's stated limit",
+  "ids_in_3a": 67,
+  "likely_omissions": {
+   "04a0fe49": "DOSE3-DPO-B (rung 5b): net read on c2.2 and the standard-rule decide, DISCARD",
+   "4857749c": "cohort 2: REF-RESET gate_read decide with replay_onoff, PURSUE (same class as bf55fb4c, which 3a lists)",
+   "b0b7620a": "shot read DOSE-EPOCH: DECIDED E5 and E8 DISCARD (3a lists the E5/E8 output carries a6c407c0, ec1472e4, not this decide)",
+   "d12dcece": "cohort 2: INTERP-0.65 gate_read decide with replay_onoff, PURSUE (same class as bf55fb4c)"
+  },
+  "method": "git log --all subjects since 12-02/12-03 for the readers (read_r4, promote_read, guard_read, judge_pair, rule_ae_read, rule_f_read, displace_read, standard-rule decide, killscreen) and verdict words, minus 3a's ids",
+  "non_commit_file_checks": {
+   "0823e283": {
+    "commit": "HEAD",
+    "path": "halo_env/data/sft-q3b-js-train6h/messages.jsonl",
+    "sha256_prefix_matches": true
+   },
+   "43374ed9": {
+    "commit": "d981ec17",
+    "path": "recipe/qwen3.8-27b/data/dose3/scripts.jsonl",
+    "sha256_prefix_matches": true
+   },
+   "6095a376": {
+    "commit": "HEAD",
+    "path": "results/r4probe/probe-items.jsonl",
+    "sha256_prefix_matches": true
+   },
+   "702de78b": {
+    "commit": "HEAD",
+    "path": "recipe/qwen3.8-27b/brier/v1.rows.jsonl",
+    "sha256_prefix_matches": true
+   }
+  },
+  "non_commit_ids": [
+   "0823e283",
+   "43374ed9",
+   "6095a376",
+   "702de78b"
+  ],
+  "not_counted_as_omissions": "per-step commits of listed reads (e.g. c4e4eace/8466a3fc for 001f8ead, 7927a7a0/63a3ee16 for E3, 2c94da5a/61f76020 for BA4-ON-SOUP, d179e490/be9f52f3 for BRIER-ALPHA), audits, configs, and screens on eval panels (HARD-AMBIG, BETWEEN-SOFT, BRIER-ON-RR)",
+  "result": "PASS with omissions noted",
+  "subjects": "every one of the 63 commits exists (rev-parse) and its subject agrees with 3a's label for it (plan, arm, verdict word); names and commits only, no aggregate computed"
+ },
+ "tie_order": {
+  "evidence": "1B over 1A, as addendum 2 point 3 pins it",
+  "result": "PASS"
+ },
+ "verdict": "PASS",
+ "w1_identity": {
+  "evidence": "own check: W1 493 ids all in the r4probe train_composed panel (493, probe-items sha256 6095a376 at HEAD), request equal on 493 of 493; 258 excluded ids all in the panel",
+  "result": "PASS"
+ }
+}

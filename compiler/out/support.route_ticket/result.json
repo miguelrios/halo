@@ -1,0 +1,94 @@
+{
+ "ok": true,
+ "diagnostics": [],
+ "facts": {
+  "tools": [
+   {
+    "name": "get_ticket",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     1
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "escalate_ticket",
+    "effect": "write",
+    "handover": true,
+    "calls": 1,
+    "lines": [
+     19
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "get_account",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     41
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "assign_ticket",
+    "effect": "write",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     45
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "set_priority",
+    "effect": "write",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     46
+    ],
+    "inLoop": false
+   }
+  ],
+  "writes": [
+   "escalate_ticket",
+   "assign_ticket",
+   "set_priority"
+  ],
+  "handovers": [
+   "escalate_ticket"
+  ],
+  "modelCalls": [
+   {
+    "kind": "classify",
+    "line": 2,
+    "model": "JUDGE",
+    "questions": [
+     {
+      "id": "topic",
+      "type": "choice"
+     }
+    ],
+    "inLoop": false
+   },
+   {
+    "kind": "classify",
+    "line": 26,
+    "model": "JUDGE",
+    "questions": [
+     {
+      "id": "outage",
+      "type": "bool"
+     }
+    ],
+    "inLoop": false
+   }
+  ],
+  "loops": [],
+  "effectSites": 7
+ }
+}

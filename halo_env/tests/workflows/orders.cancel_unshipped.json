@@ -1,0 +1,305 @@
+{
+ "v": 2,
+ "name": "cancel-unshipped",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Order to cancel"
+    }
+   },
+   "required": [
+    "order_id"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "decision": {
+     "type": "string",
+     "description": "What happened",
+     "enum": [
+      "cancelled",
+      "too_late",
+      "already_cancelled"
+     ]
+    },
+    "refund_cents": {
+     "type": "integer",
+     "description": "Refund issued in cents, 0 if none"
+    }
+   },
+   "required": [
+    "decision",
+    "refund_cents"
+   ],
+   "additionalProperties": false
+  },
+  "OrderRes": {
+   "properties": {
+    "order": {
+     "properties": {
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "id": {
+       "type": "string"
+      },
+      "items": {
+       "items": {
+        "properties": {
+         "category": {
+          "type": "string"
+         },
+         "final_sale": {
+          "type": "boolean"
+         },
+         "id": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "order_id": {
+          "type": "string"
+         },
+         "qty": {
+          "type": "integer"
+         },
+         "sku": {
+          "type": "string"
+         },
+         "unit_price_cents": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "category",
+         "final_sale",
+         "id",
+         "name",
+         "order_id",
+         "qty",
+         "sku",
+         "unit_price_cents"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "customer_id",
+      "delivered_on",
+      "id",
+      "items",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  },
+  "CancelRes": {
+   "properties": {
+    "order": {
+     "properties": {
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": "null"
+      },
+      "id": {
+       "type": "string"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "customer_id",
+      "delivered_on",
+      "id",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  },
+  "RefundRes": {
+   "properties": {
+    "refund": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "order_item_id": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "id",
+      "order_id",
+      "order_item_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "refund"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "get-order",
+    "via": "tool",
+    "tool": "get_order",
+    "args": {
+     "order_id": "{order_id}"
+    },
+    "out": "OrderRes",
+    "as": "got",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "plan",
+    "code": "(s) => { const o = s.got.order; const total = o.items.reduce((a, i) => a + i.qty * i.unit_price_cents, 0) + o.shipping_cents; const branch = o.status === 'paid' ? 'cancel' : (o.status === 'cancelled' ? 'already' : 'late'); return { total, branch }; }"
+   },
+   {
+    "node": "route",
+    "label": "by-status",
+    "valuePath": "branch",
+    "as": "routed",
+    "branches": {
+     "cancel": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "call",
+         "label": "cancel",
+         "via": "tool",
+         "tool": "cancel_order",
+         "args": {
+          "order_id": "{order_id}"
+         },
+         "out": "CancelRes",
+         "as": "cancelled",
+         "deadline_s": 30
+        },
+        {
+         "node": "call",
+         "label": "refund",
+         "via": "tool",
+         "tool": "issue_refund",
+         "args": {
+          "order_id": "{order_id}",
+          "amount_cents": "{total}",
+          "reason": "cancellation"
+         },
+         "out": "RefundRes",
+         "as": "refund",
+         "deadline_s": 30
+        },
+        {
+         "node": "code",
+         "label": "result-cancelled",
+         "code": "(s) => ({ result: { decision: 'cancelled', refund_cents: s.total } })"
+        }
+       ]
+      }
+     },
+     "already": {
+      "body": {
+       "node": "code",
+       "label": "result-already",
+       "code": "(s) => ({ result: { decision: 'already_cancelled', refund_cents: 0 } })"
+      }
+     },
+     "late": {
+      "body": {
+       "node": "code",
+       "label": "result-late",
+       "code": "(s) => ({ result: { decision: 'too_late', refund_cents: 0 } })"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

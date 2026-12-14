@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"breached_ids": {"type": "array", "items": {"type": "string"}, "description": "Ids of the tickets flagged in this sweep, any order"}, "count": {"type": "integer", "description": "How many tickets were flagged"}}, "required": ["breached_ids", "count"], "additionalProperties": false}

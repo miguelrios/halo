@@ -1,0 +1,481 @@
+{
+ "v": 2,
+ "name": "billing-expense-categorize",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "expense_id": {
+     "type": "string",
+     "description": "Expense claim id"
+    }
+   },
+   "required": [
+    "expense_id"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "category": {
+     "type": "string",
+     "description": "Category chosen, 'unclear' if the description is ambiguous",
+     "enum": [
+      "travel",
+      "meals",
+      "software",
+      "office",
+      "other",
+      "unclear"
+     ]
+    },
+    "decision": {
+     "type": "string",
+     "description": "Outcome",
+     "enum": [
+      "approved",
+      "escalated"
+     ]
+    }
+   },
+   "required": [
+    "category",
+    "decision"
+   ],
+   "additionalProperties": false
+  },
+  "Category": {
+   "type": "object",
+   "properties": {
+    "category": {
+     "type": "string",
+     "enum": [
+      "travel",
+      "meals",
+      "software",
+      "office",
+      "other"
+     ],
+     "description": "Which expense category does this description belong to: travel (transport, lodging, mileage and fees of a business trip), meals (food and drink), software (licenses and subscriptions), office (supplies and desk equipment), or other?"
+    }
+   },
+   "required": [
+    "category"
+   ],
+   "additionalProperties": false
+  },
+  "R_decide_expense": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  },
+  "R_escalate": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "subject_id": {
+       "type": "string"
+      },
+      "subject_type": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "subject_id",
+      "subject_type"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "R_get_expense": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  },
+  "R_get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "duplicate_window_days": {
+       "type": "integer"
+      },
+      "expense_limits_cents": {
+       "properties": {
+        "meals": {
+         "type": "integer"
+        },
+        "office": {
+         "type": "integer"
+        },
+        "other": {
+         "type": "integer"
+        },
+        "software": {
+         "type": "integer"
+        },
+        "travel": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "meals",
+        "office",
+        "other",
+        "software",
+        "travel"
+       ],
+       "type": "object"
+      },
+      "extension_days": {
+       "type": "integer"
+      },
+      "grace_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "late_fee_cap_cents": {
+       "type": "integer"
+      },
+      "late_fee_pct": {
+       "type": "integer"
+      },
+      "max_claim_age_days": {
+       "type": "integer"
+      },
+      "receipt_required_over_cents": {
+       "type": "integer"
+      },
+      "reminder_gap_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "duplicate_window_days",
+      "expense_limits_cents",
+      "extension_days",
+      "grace_days",
+      "id",
+      "late_fee_cap_cents",
+      "late_fee_pct",
+      "max_claim_age_days",
+      "receipt_required_over_cents",
+      "reminder_gap_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "R_set_expense_category": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "read claim",
+    "via": "tool",
+    "tool": "get_expense",
+    "args": {
+     "expense_id": "{expense_id}"
+    },
+    "out": "R_get_expense",
+    "as": "expense",
+    "deadline_s": 10
+   },
+   {
+    "node": "judge",
+    "label": "categorize",
+    "state": {
+     "description": "{expense.expense.description}"
+    },
+    "out": "Category",
+    "as": "read"
+   },
+   {
+    "node": "call",
+    "label": "read policy",
+    "via": "tool",
+    "tool": "get_policy",
+    "args": {},
+    "out": "R_get_policy",
+    "as": "policy",
+    "deadline_s": 10
+   },
+   {
+    "node": "code",
+    "label": "decide",
+    "code": "s => { const c = s.read.category; if (s['read$answers'].confidence.category < 0.7) return { act: 'review', category: 'unclear', reason: 'needs_review', decision: 'escalated' }; if (c === 'other') return { act: 'escalate', category: c, reason: 'needs_review', decision: 'escalated' }; if (s.expense.expense.amount_cents > s.policy.policy.expense_limits_cents[c]) return { act: 'escalate', category: c, reason: 'over_limit', decision: 'escalated' }; return { act: 'approve', category: c, reason: '', decision: 'approved' }; }",
+    "as": "plan"
+   },
+   {
+    "node": "route",
+    "label": "act",
+    "valuePath": "plan.act",
+    "branches": {
+     "review": {
+      "body": {
+       "node": "call",
+       "label": "hand over",
+       "via": "tool",
+       "tool": "escalate",
+       "args": {
+        "subject_type": "expense",
+        "subject_id": "{expense_id}",
+        "reason": "needs_review",
+        "note": "The description fits more than one category."
+       },
+       "out": "R_escalate",
+       "as": "escalation",
+       "deadline_s": 10
+      }
+     },
+     "escalate": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "call",
+         "label": "set category",
+         "via": "tool",
+         "tool": "set_expense_category",
+         "args": {
+          "expense_id": "{expense_id}",
+          "category": "{plan.category}"
+         },
+         "out": "R_set_expense_category",
+         "as": "categorized",
+         "deadline_s": 10
+        },
+        {
+         "node": "call",
+         "label": "escalate",
+         "via": "tool",
+         "tool": "escalate",
+         "args": {
+          "subject_type": "expense",
+          "subject_id": "{expense_id}",
+          "reason": "{plan.reason}",
+          "note": "Needs a manager's decision."
+         },
+         "out": "R_escalate",
+         "as": "escalation",
+         "deadline_s": 10
+        }
+       ]
+      }
+     },
+     "approve": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "call",
+         "label": "set category",
+         "via": "tool",
+         "tool": "set_expense_category",
+         "args": {
+          "expense_id": "{expense_id}",
+          "category": "{plan.category}"
+         },
+         "out": "R_set_expense_category",
+         "as": "categorized",
+         "deadline_s": 10
+        },
+        {
+         "node": "call",
+         "label": "approve",
+         "via": "tool",
+         "tool": "decide_expense",
+         "args": {
+          "expense_id": "{expense_id}",
+          "decision": "approved"
+         },
+         "out": "R_decide_expense",
+         "as": "decided",
+         "deadline_s": 10
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "node": "code",
+    "label": "result",
+    "code": "s => ({ category: s.plan.category, decision: s.plan.decision })",
+    "as": "result"
+   }
+  ]
+ }
+}

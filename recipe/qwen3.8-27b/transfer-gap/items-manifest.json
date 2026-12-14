@@ -1,0 +1,153 @@
+{
+ "by_slice": {
+  "dev": 201,
+  "train_composed": 493,
+  "transfer": 450,
+  "transfer_sib": 150
+ },
+ "bytes": 1500255,
+ "carried": {
+  "dev": 201,
+  "how": "each the probe's own object by id, with one key added: question (domain.qid)",
+  "source": "worlds/judge_rows/probe-items.jsonl",
+  "train_composed": 493
+ },
+ "design": "results/headroom/TRANSFER-GAP.md sec. 3 at 973c3bb6",
+ "exclusions": {
+  "ba4_questions": [
+   "claims.answer",
+   "claims.cause",
+   "claims.proof",
+   "fleet.incident",
+   "fleet.intent",
+   "fleet.purpose",
+   "grants.change",
+   "grants.intent",
+   "grants.interest",
+   "library.condition",
+   "library.objection",
+   "library.search_result",
+   "orders.complaint",
+   "orders.policy_defect",
+   "orders.policy_rule",
+   "rentals.grounds",
+   "rentals.intent",
+   "rentals.wish",
+   "repairs.cause",
+   "repairs.complaint",
+   "repairs.wish",
+   "support.topic"
+  ],
+  "ba4_rows": {
+   "path": "recipe/qwen3.8-27b/brier/v1.rows.jsonl",
+   "sha256": "702de78b293c50b6a93d9e80d8fcbf8758aac2397acff8373b1539e4b2832e14"
+  },
+  "guards": {
+   "r4bank_manifest_sha256": "5f4b7fbc475464f8c555ff11d86f8938bf312c983a2df5ecc08270f580e9cc05",
+   "r5bank": {
+    "bank_items": 288,
+    "bank_manifest": "results/r5bank/manifest.json",
+    "canon_sha256": "7dac23a609879d4949078fd44614a94d20d47db6dc8db478615021b77a5b1fef",
+    "checks": "halo_env.r5bank_worlds.training_conflicts and text_conflicts (frozen matcher, gate's eight-word rule, bank texts as served): what refuse_training and refuse_shared_text raise on",
+    "manifest_sha256": "f81b984e71e201f315dcc2964fb1873445bd145c88ec3e6d6534f9588edff065"
+   },
+   "train_fence_blocks": [
+    8
+   ]
+  },
+  "judge_labels": "worlds/judge_rows/judge-labels.jsonl",
+  "t_slice": 200,
+  "t_slice_note": "PROBE-DISTILL 096aa370 sec. 1.1 clauses 1-2 only; PROBE-HEADROOM items and hard texts not read"
+ },
+ "file_sha256": "09d107815653c555cc58d23c7d7d948feb8d346f3652e6a7e5a2bc5cd3266d66",
+ "items": 1294,
+ "items_sha256": "68876a5a1520b1a6458b607e89b89b3993460e321e436e782752c2a3eb5e92d1",
+ "kind": "transfer-gap-items",
+ "namespace": "transfer-gap-v1",
+ "pool": {
+  "candidates": 28080,
+  "eligible_ambiguous": 433,
+  "eligible_ambiguous_non_sibling": 317,
+  "eligible_ambiguous_sibling": 116,
+  "eligible_clear": 2625,
+  "eligible_clear_non_sibling": 1391,
+  "eligible_clear_sibling": 1234,
+  "eligible_texts": 3058,
+  "not_eligible": {
+   "guard conflict": 793,
+   "not a choice question with unclear on offer": 720,
+   "not exactly one bank draw": 720,
+   "question not BA4's": 12240,
+   "text drawn in judge-labels": 354,
+   "text in BA4's rows bytes": 1535,
+   "text in PROBE-DISTILL's T slice": 611,
+   "text not verbatim once in the request": 1885
+  }
+ },
+ "script_runs": {
+  "dropped": {},
+  "runs": 27360,
+  "runs_passed": 27360
+ },
+ "seeds": {
+  "n": 240,
+  "start": 410000
+ },
+ "sibling": {
+  "drawn_texts": 649,
+  "items": 605,
+  "multi_draw_items": 22,
+  "sibling_batches": 512,
+  "sibling_texts": 2422
+ },
+ "transfer": {
+  "ambiguous": 300,
+  "by_question": {
+   "claims.answer": 19,
+   "claims.cause": 25,
+   "claims.proof": 27,
+   "fleet.incident": 40,
+   "fleet.intent": 22,
+   "fleet.purpose": 25,
+   "grants.change": 20,
+   "grants.intent": 26,
+   "grants.interest": 23,
+   "library.condition": 33,
+   "library.objection": 33,
+   "library.search_result": 14,
+   "rentals.grounds": 22,
+   "rentals.intent": 16,
+   "rentals.wish": 19,
+   "repairs.cause": 24,
+   "repairs.complaint": 18,
+   "repairs.wish": 32,
+   "support.topic": 12
+  },
+  "clear": 150
+ },
+ "transfer_sib": {
+  "ambiguous": 100,
+  "by_question": {
+   "claims.answer": 2,
+   "claims.cause": 13,
+   "claims.proof": 11,
+   "fleet.incident": 1,
+   "fleet.intent": 8,
+   "fleet.purpose": 8,
+   "grants.change": 13,
+   "grants.intent": 8,
+   "grants.interest": 9,
+   "library.condition": 7,
+   "library.objection": 2,
+   "library.search_result": 7,
+   "rentals.grounds": 7,
+   "rentals.intent": 8,
+   "rentals.wish": 11,
+   "repairs.cause": 10,
+   "repairs.complaint": 12,
+   "repairs.wish": 11,
+   "support.topic": 2
+  },
+  "clear": 50
+ }
+}

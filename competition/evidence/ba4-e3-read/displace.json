@@ -1,0 +1,64 @@
+{
+ "arm": "BRIER-ANCHOR-4-E3",
+ "bars": {
+  "family_veto_lt": 5,
+  "net_min": 12,
+  "sign_p_lt": 0.05,
+  "writes_net_min": 1
+ },
+ "cell_bar": {
+  "T": 12,
+  "t": 5
+ },
+ "child_serving": "bake/20261206-110740-brier-anchor-4-e3-Qwen3.8-27B/merged@sha256:e045decdfa5c23cc904a9c9327c51a676786e7959ecc3cc53d81e1f340139922",
+ "combiner_git_blob": "f777d27e019761913c0dcd3bc24e28fd638e1756",
+ "decision": "DISCARD",
+ "incumbent": {
+  "label": "BRIER-ANCHOR-4",
+  "r4_ss0": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0",
+  "serving": "bake/20261206-090752-brier-anchor-4-Qwen3.8-27B/merged@sha256:ab529299b98964d38506d97e9acd1ca0d4cdf39c38678c1daee0658dd71ed99b"
+ },
+ "inputs": {
+  "gain": {
+   "git_blob": "3f81e9f48dba68a614b7a1aac3a80f4d33080c43",
+   "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-e3-read-child/gain-vs-ba4.json"
+  },
+  "rule_ae": {
+   "git_blob": "fee72e1866cf82e3f8f23d01ea5847b6a6e3a07a",
+   "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-e3-read-child/rule-ae.json"
+  }
+ },
+ "kind": "displace-read",
+ "r1": {
+  "verdict": "DISCARD"
+ },
+ "r2": {
+  "conjuncts": {
+   "family_veto": {
+    "pass": false,
+    "why": "max_f (W_f - B_f) = +12 (gen.grants.referee_letter__concern_low_score-concern-no_reference), needs < 5"
+   },
+   "net": {
+    "pass": false,
+    "why": "better 22, worse 36: net -14, needs >= 12"
+   },
+   "sign": {
+    "pass": false,
+    "why": "one-sided exact sign p 0.9760298379641665, needs < 0.05"
+   },
+   "writes": {
+    "pass": false,
+    "why": "writes better 19, worse 34 of 288: net -15, needs >= 1"
+   }
+  },
+  "disagree": [],
+  "pass": false,
+  "reader_conjuncts": {
+   "family_veto": false,
+   "net": false,
+   "sign": false,
+   "writes": false
+  }
+ },
+ "why": "R1 (Rule A as written) reads DISCARD, not KEEP"
+}

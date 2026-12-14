@@ -1,0 +1,621 @@
+[
+ {
+  "name": "add_note",
+  "description": "Add an internal note to a ticket (not visible to the customer).",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "description": "Ticket id"
+    },
+    "body": {
+     "type": "string",
+     "description": "Note text"
+    }
+   },
+   "required": [
+    "ticket_id",
+    "body"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "note": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "ticket_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "created_on",
+      "id",
+      "ticket_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "note"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "add_tag",
+  "description": "Add one tag to a ticket.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "description": "Ticket id"
+    },
+    "tag": {
+     "type": "string",
+     "description": "Tag, lowercase with underscores"
+    }
+   },
+   "required": [
+    "ticket_id",
+    "tag"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "close_ticket",
+  "description": "Close a ticket.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "description": "Ticket id"
+    }
+   },
+   "required": [
+    "ticket_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "delete_ticket",
+  "description": "Permanently delete a ticket.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "description": "Ticket id"
+    }
+   },
+   "required": [
+    "ticket_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "deleted": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "deleted"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "get_account",
+  "description": "Fetch one customer account by id.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "account_id": {
+     "type": "string",
+     "description": "Account id, e.g. ACC-3301"
+    }
+   },
+   "required": [
+    "account_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "get_sla_policy",
+  "description": "Read the helpdesk's current service levels: allowed ticket age in days per priority, and the stale-ticket limit.",
+  "parameters": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "sla_days": {
+     "properties": {
+      "high": {
+       "type": "integer"
+      },
+      "low": {
+       "type": "integer"
+      },
+      "normal": {
+       "type": "integer"
+      },
+      "urgent": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "high",
+      "low",
+      "normal",
+      "urgent"
+     ],
+     "type": "object"
+    },
+    "stale_days": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "sla_days",
+    "stale_days"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "list_tickets",
+  "description": "List tickets, optionally filtered by status and/or team. Oldest first.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "description": "Only tickets with this status",
+     "enum": [
+      "open",
+      "pending_customer",
+      "closed"
+     ]
+    },
+    "team": {
+     "type": "string",
+     "description": "Only tickets assigned to this team",
+     "enum": [
+      "billing",
+      "technical",
+      "account_access",
+      "sales"
+     ]
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "tickets": {
+     "items": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       },
+       "contact_id": {
+        "type": "string"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "last_customer_reply_on": {
+        "type": "string"
+       },
+       "priority": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "status": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "tags": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       "team": {
+        "type": [
+         "null",
+         "string"
+        ]
+       }
+      },
+      "required": [
+       "account_id",
+       "body",
+       "contact_id",
+       "created_on",
+       "id",
+       "last_customer_reply_on",
+       "priority",
+       "status",
+       "subject",
+       "tags",
+       "team"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "tickets"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "merge_tickets",
+  "description": "Merge a duplicate ticket into another one; the source is closed and tagged.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "source_ticket_id": {
+     "type": "string",
+     "description": "Ticket to merge away"
+    },
+    "target_ticket_id": {
+     "type": "string",
+     "description": "Ticket that stays"
+    }
+   },
+   "required": [
+    "source_ticket_id",
+    "target_ticket_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "post_reply",
+  "description": "Send a public reply to the customer on a ticket.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "description": "Ticket id"
+    },
+    "body": {
+     "type": "string",
+     "description": "Reply text"
+    }
+   },
+   "required": [
+    "ticket_id",
+    "body"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "reply": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "ticket_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "created_on",
+      "id",
+      "ticket_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reply"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ }
+]

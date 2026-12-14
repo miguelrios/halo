@@ -1,0 +1,5 @@
+{
+ "label": "REF-RESET",
+ "r4_ss0": "results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0",
+ "serving": "bake/20261205-232558-ref-reset-Qwen3.8-27B/merged@sha256:0d57a61ca3508b3dd857e88e2ce0636b9b4b77521c80872bd7a72ea95190b2ba"
+}

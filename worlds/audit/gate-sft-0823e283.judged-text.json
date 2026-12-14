@@ -1,0 +1,27 @@
+{
+ "check": "judged_text",
+ "ok": true,
+ "cases": 0,
+ "worlds_fingerprint": "9858c47c01182e9e",
+ "judged_fragments": 7345,
+ "sources": [
+  {
+   "source": "../halo_env/data/sft-q3b-js-train6h/messages.jsonl",
+   "kind": "rows",
+   "units": 1440,
+   "findings": [],
+   "recorded_worlds_fingerprint": [
+    "9858c47c01182e9e"
+   ],
+   "stale": false,
+   "cases": 0
+  },
+  {
+   "source": "../halo_env/data/sft-q3b-js-train6h/messages.jsonl",
+   "kind": "row_worlds",
+   "units": 2964,
+   "findings": [],
+   "cases": 0
+  }
+ ]
+}

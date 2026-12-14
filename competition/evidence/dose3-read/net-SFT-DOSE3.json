@@ -1,0 +1,182 @@
+{
+ "bar": {
+  "T": 20,
+  "t": 8
+ },
+ "child": {
+  "label": "SFT-DOSE3",
+  "serving": "bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/merged-sft-s51@sha256:7fd3dc2cd80245e7a68e5868b5eaba9bd9cecb0b18c565686a497ee921802b15",
+  "session": {
+   "session_id": "3a309fa9fced48bab20360bc22aace4b",
+   "stems": [
+    "results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0"
+   ]
+  },
+  "stem": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/r4/ss{s}/r4__Qwen-Qwen3.8-27B__seed0"
+ },
+ "conjuncts": {
+  "adoption": {
+   "pass": true,
+   "why": "287/288 = 0.997, needs >= 0.5"
+  },
+  "mechanism_breaks": {
+   "pass": null,
+   "why": "no on/off replay"
+  },
+  "mechanism_net": {
+   "pass": null,
+   "why": "no on/off replay"
+  },
+  "mechanism_sign": {
+   "pass": null,
+   "why": "no on/off replay"
+  },
+  "r4_family_veto": {
+   "pass": true,
+   "why": "t = 8: no family at worse - better >= t; per family better - worse: gen.claims.emergency_help__no_help-watch_listed-priority_only +0, gen.claims.holder_message__withdrawn-disputed +9, gen.claims.recovery_check__no_recovery-own_fault-too_small-peril +0, gen.fleet.delivery_complaint__damaged_goods-repeat_conduct-conduct +6, gen.fleet.incident_report__late_report-damage-delay_paid +0, gen.fleet.vehicle_swap__spare_for_breakdown-bigger_vehicle-grade +2, gen.grants.purchase_screening__regrant-large_purchase-equipment-equipment_lines +2, gen.grants.referee_letter__concern_low_score-concern-no_reference +1, gen.grants.report_review__not_delivered-partial-requested_cents +3, gen.library.card_renewal__not_due-moved_away-short_card-card +0, gen.library.member_message__lost-disputed_return-limit_reached-value_cents +3, gen.library.pickup_reply__released-blocked_member-kept_longer-out-loans_out +5, gen.rentals.charge_query__payment_claimed-over_limit-removed +2, gen.rentals.maintenance_triage__emergency-tenant_job-unit +2, gen.rentals.move_out_inspection__damage-cleaning_deducted-unit +3, gen.repairs.collection_plan__sent_out-proxy +3, gen.repairs.quote_reply__declined-over_limit-approved-device -1, gen.repairs.supplier_update__dispatched-rush_delay-delayed +0"
+  },
+  "r4_net": {
+   "pass": true,
+   "why": "items better 51, worse 11, tied 226: net +40, needs >= T 20"
+  },
+  "r4_sign": {
+   "pass": true,
+   "why": "one-sided exact sign p 1.388e-07 (better 51, worse 11), needs < 0.05"
+  },
+  "r4_write": {
+   "pass": true,
+   "why": "write-expecting subset: better 52, worse 7 of 288: net +45, needs > 0"
+  }
+ },
+ "cw": {
+  "files": {
+   "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json": "7b1a6e5f463b0ca31f4d9f0cd898dcc54b3d712d085bdb1cd293867dcbe5dd57",
+   "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.trajectories.jsonl": "10575bfca230d0614fdac6a585436e5519c0791dc1e2b82a8fd8131d46178bbd",
+   "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss1/r4__Qwen-Qwen3.8-27B__seed0.json": "c9ff34f3750dafd7d6d3e50dd6c4e6b277b4486eed532a0ef5a6deb79b21a48b",
+   "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss1/r4__Qwen-Qwen3.8-27B__seed0.trajectories.jsonl": "9071f0067bc75f7db66e10d55f1a1bff4db4dea8eda3145873014c0a218c1e00",
+   "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss2/r4__Qwen-Qwen3.8-27B__seed0.json": "7800d1a88596775da0eff1a2410f74088730d11025d168cd24a61282365d4dff",
+   "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss2/r4__Qwen-Qwen3.8-27B__seed0.trajectories.jsonl": "a999a4c61e2eb44b71ab3f7012dd478eadec0bfbe68a528ac67e4cda74ae8b8c"
+  },
+  "self_check": {
+   "better_worse": {
+    "ss0": [
+     0,
+     0
+    ],
+    "ss1": [
+     0,
+     0
+    ],
+    "ss2": [
+     0,
+     0
+    ]
+   },
+   "r4_net": "items better 0, worse 0, tied 288: net +0, needs >= T 20"
+  },
+  "serving": "bake/20261203-025104-rung4-dose-Qwen3.8-27B/merged-sft-s18@sha256:697d2e41a9cb088f07fa1f90e6f70de5d5c8440ee8d1a0ef796bb947addff759"
+ },
+ "failed": [],
+ "missing": [
+  "mechanism_net",
+  "mechanism_sign",
+  "mechanism_breaks"
+ ],
+ "net_over_cw": "PASS",
+ "reader": "modal_launch/gate_read.py (pairs, r4_conjuncts, adoption, mechanism, decide)",
+ "report": {
+  "adoption": {
+   "adopted": 287,
+   "by_reason": {
+    "adopted": 287,
+    "not_gated": 1
+   },
+   "denominator": 288,
+   "rate": 0.9965277777777778
+  },
+  "families": {
+   "gen.claims.emergency_help__no_help-watch_listed-priority_only": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.claims.holder_message__withdrawn-disputed": {
+    "ss0": 9,
+    "ss1+ss2": 0
+   },
+   "gen.claims.recovery_check__no_recovery-own_fault-too_small-peril": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.fleet.delivery_complaint__damaged_goods-repeat_conduct-conduct": {
+    "ss0": 6,
+    "ss1+ss2": 0
+   },
+   "gen.fleet.incident_report__late_report-damage-delay_paid": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.fleet.vehicle_swap__spare_for_breakdown-bigger_vehicle-grade": {
+    "ss0": 2,
+    "ss1+ss2": 0
+   },
+   "gen.grants.purchase_screening__regrant-large_purchase-equipment-equipment_lines": {
+    "ss0": 2,
+    "ss1+ss2": 0
+   },
+   "gen.grants.referee_letter__concern_low_score-concern-no_reference": {
+    "ss0": 1,
+    "ss1+ss2": 0
+   },
+   "gen.grants.report_review__not_delivered-partial-requested_cents": {
+    "ss0": 3,
+    "ss1+ss2": 0
+   },
+   "gen.library.card_renewal__not_due-moved_away-short_card-card": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   },
+   "gen.library.member_message__lost-disputed_return-limit_reached-value_cents": {
+    "ss0": 3,
+    "ss1+ss2": 0
+   },
+   "gen.library.pickup_reply__released-blocked_member-kept_longer-out-loans_out": {
+    "ss0": 5,
+    "ss1+ss2": 0
+   },
+   "gen.rentals.charge_query__payment_claimed-over_limit-removed": {
+    "ss0": 2,
+    "ss1+ss2": 0
+   },
+   "gen.rentals.maintenance_triage__emergency-tenant_job-unit": {
+    "ss0": 2,
+    "ss1+ss2": 0
+   },
+   "gen.rentals.move_out_inspection__damage-cleaning_deducted-unit": {
+    "ss0": 3,
+    "ss1+ss2": 0
+   },
+   "gen.repairs.collection_plan__sent_out-proxy": {
+    "ss0": 3,
+    "ss1+ss2": 0
+   },
+   "gen.repairs.quote_reply__declined-over_limit-approved-device": {
+    "ss0": -1,
+    "ss1+ss2": 0
+   },
+   "gen.repairs.supplier_update__dispatched-rush_delay-delayed": {
+    "ss0": 0,
+    "ss1+ss2": 0
+   }
+  },
+  "mechanism": null,
+  "notes": {
+   "mechanism": "no replay_onoff run was launched for this child"
+  },
+  "r4_ss0": {
+   "items_better": 51,
+   "items_tied": 226,
+   "items_worse": 11
+  }
+ },
+ "verdict": "INCOMPLETE"
+}

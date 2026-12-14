@@ -1,0 +1,619 @@
+{
+ "v": 2,
+ "name": "support.refund_request",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "description": "Ticket with the refund request"
+    },
+    "today": {
+     "type": "string",
+     "description": "Today's date, ISO format"
+    }
+   },
+   "required": [
+    "ticket_id",
+    "today"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "decision": {
+     "type": "string",
+     "description": "Outcome",
+     "enum": [
+      "credited",
+      "denied",
+      "escalated"
+     ]
+    },
+    "invoice_id": {
+     "type": "string",
+     "description": "The account's last invoice"
+    },
+    "amount_cents": {
+     "type": "integer",
+     "description": "Amount credited in cents, 0 unless credited"
+    }
+   },
+   "required": [
+    "decision",
+    "invoice_id",
+    "amount_cents"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_ticket": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "R_get_account": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "R_list_invoices": {
+   "properties": {
+    "invoices": {
+     "items": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "amount_cents": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "issued_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "account_id",
+       "amount_cents",
+       "id",
+       "issued_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "invoices"
+   ],
+   "type": "object"
+  },
+  "R_list_credit_notes": {
+   "properties": {
+    "credit_notes": {
+     "items": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "amount_cents": {
+        "type": "integer"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "account_id",
+       "amount_cents",
+       "created_on",
+       "id",
+       "invoice_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "credit_notes"
+   ],
+   "type": "object"
+  },
+  "R_get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "churn_mrr_threshold_cents": {
+       "type": "integer"
+      },
+      "refund_limit_cents": {
+       "type": "integer"
+      },
+      "refund_window_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "churn_mrr_threshold_cents",
+      "refund_limit_cents",
+      "refund_window_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "R_add_tag": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "R_escalate_ticket": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "ticket_id": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "ticket_id",
+      "to"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "R_create_credit_note": {
+   "properties": {
+    "credit_note": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "invoice_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_id",
+      "amount_cents",
+      "created_on",
+      "id",
+      "invoice_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "credit_note"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #2",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1\": ({ ticket_id: input.ticket_id }) };\n}"
+   },
+   {
+    "node": "call",
+    "label": "L1 tools.get_ticket #1",
+    "via": "tool",
+    "tool": "get_ticket",
+    "args": {
+     "ticket_id": "{a1.ticket_id}"
+    },
+    "out": "R_get_ticket",
+    "as": "t1",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "L2 prepare #7",
+    "code": "(__s) => {\nconst { ticket } = __s[\"t1\"];\nreturn { \"v_ticket\": ticket, \"a2_0\": ({ account_id: ticket.account_id }), \"a2_1\": ({ account_id: ticket.account_id }), \"a2_2\": ({ account_id: ticket.account_id }) };\n}"
+   },
+   {
+    "node": "parallel",
+    "label": "L2 Promise.all #8",
+    "branches": [
+     {
+      "node": "call",
+      "label": "L3 tools.get_account #3",
+      "via": "tool",
+      "tool": "get_account",
+      "args": {
+       "account_id": "{a2_0.account_id}"
+      },
+      "out": "R_get_account",
+      "as": "t2_0",
+      "deadline_s": 30
+     },
+     {
+      "node": "call",
+      "label": "L4 tools.list_invoices #4",
+      "via": "tool",
+      "tool": "list_invoices",
+      "args": {
+       "account_id": "{a2_1.account_id}"
+      },
+      "out": "R_list_invoices",
+      "as": "t2_1",
+      "deadline_s": 30
+     },
+     {
+      "node": "call",
+      "label": "L5 tools.list_credit_notes #5",
+      "via": "tool",
+      "tool": "list_credit_notes",
+      "args": {
+       "account_id": "{a2_2.account_id}"
+      },
+      "out": "R_list_credit_notes",
+      "as": "t2_2",
+      "deadline_s": 30
+     },
+     {
+      "node": "call",
+      "label": "L6 tools.get_policy #6",
+      "via": "tool",
+      "tool": "get_policy",
+      "args": {},
+      "out": "R_get_policy",
+      "as": "t2_3",
+      "deadline_s": 30
+     }
+    ]
+   },
+   {
+    "node": "code",
+    "label": "L12 if #9",
+    "code": "(__s) => {\nconst dates = (() => {\n  \"use strict\";\n  const DATE = /^(\\d{4})-(\\d{2})-(\\d{2})$/;\n  const leap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;\n  const monthDays = (y, m) => [31, leap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];\n  const parse = (value) => {\n    const match = typeof value === \"string\" ? DATE.exec(value) : null;\n    if (!match) return null;\n    const y = Number(match[1]), m = Number(match[2]), d = Number(match[3]);\n    return m >= 1 && m <= 12 && d >= 1 && d <= monthDays(y, m) ? [y, m, d] : null;\n  };\n  const show = (value) => (value === undefined ? \"undefined\" : JSON.stringify(value));\n  // Days since 1970-01-01 in the proleptic Gregorian calendar (H. Hinnant's days_from_civil), integers only.\n  const dayNumber = (fn, value) => {\n    const parts = parse(value);\n    if (!parts) throw new TypeError(\"dates.\" + fn + \": \" + show(value) + \" is not a YYYY-MM-DD calendar date\");\n    const [y, m, d] = parts;\n    const yy = m <= 2 ? y - 1 : y;\n    const era = Math.floor(yy / 400);\n    const yoe = yy - era * 400;\n    const doy = Math.floor((153 * (m > 2 ? m - 3 : m + 9) + 2) / 5) + d - 1;\n    return era * 146097 + yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy - 719468;\n  };\n  const fromDayNumber = (fn, n) => {\n    const z = n + 719468;\n    const era = Math.floor(z / 146097);\n    const doe = z - era * 146097;\n    const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);\n    const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));\n    const mp = Math.floor((5 * doy + 2) / 153);\n    const d = doy - Math.floor((153 * mp + 2) / 5) + 1;\n    const m = mp < 10 ? mp + 3 : mp - 9;\n    const y = yoe + era * 400 + (m <= 2 ? 1 : 0);\n    if (y < 0 || y > 9999) throw new RangeError(\"dates.\" + fn + \": the result is outside the years 0000 to 9999\");\n    return String(y).padStart(4, \"0\") + \"-\" + String(m).padStart(2, \"0\") + \"-\" + String(d).padStart(2, \"0\");\n  };\n  return Object.freeze({\n    /** Whether the value is a real calendar date written YYYY-MM-DD. */\n    isDate: (value) => parse(value) !== null,\n    /** Whole days from a to b: positive when b is later. */\n    daysBetween: (a, b) => dayNumber(\"daysBetween\", b) - dayNumber(\"daysBetween\", a),\n    /** The date n whole days after (or, negative, before) the given one. */\n    addDays: (date, n) => {\n      const start = dayNumber(\"addDays\", date);\n      if (!Number.isInteger(n)) throw new TypeError(\"dates.addDays: \" + show(n) + \" is not a whole number of days\");\n      return fromDayNumber(\"addDays\", start + n);\n    },\n    /** -1, 0 or 1 as a is before, the same as or after b. */\n    compare: (a, b) => Math.sign(dayNumber(\"compare\", a) - dayNumber(\"compare\", b)),\n    /** The ISO weekday: 1 for Monday to 7 for Sunday. */\n    weekday: (date) => ((((dayNumber(\"weekday\", date) % 7) + 7) % 7 + 3) % 7) + 1,\n  });\n})();\nconst input = __s.g_input;\nconst [{ account }, { invoices }, { credit_notes: creditNotes }, { policy }] = [__s[\"t2_0\"], __s[\"t2_1\"], __s[\"t2_2\"], __s[\"t2_3\"]];\nconst invoice = invoices.reduce((best, i) => (best === null || dates.compare(i.issued_on, best.issued_on) > 0 ? i : best), null);\nconst credited = creditNotes.some((c) => c.invoice_id === invoice.id);\nconst tooOld = dates.daysBetween(invoice.issued_on, input.today) > policy.refund_window_days;\nreturn { \"v_account\": account, \"v_invoices\": invoices, \"v_creditNotes\": creditNotes, \"v_policy\": policy, \"v_invoice\": invoice, \"v_credited\": credited, \"v_tooOld\": tooOld, \"c674\": ((credited || tooOld) ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L12 if #10",
+    "valuePath": "c674",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L13 prepare #12",
+         "code": "(__s) => {\nlet ticket = __s[\"v_ticket\"];\nreturn { \"v_ticket\": ticket, \"a3\": ({ ticket_id: ticket.id, tag: \"refund_denied\" }) };\n}"
+        },
+        {
+         "node": "call",
+         "label": "L13 tools.add_tag #11",
+         "via": "tool",
+         "tool": "add_tag",
+         "args": {
+          "ticket_id": "{a3.ticket_id}",
+          "tag": "{a3.tag}"
+         },
+         "out": "R_add_tag",
+         "as": "t3",
+         "deadline_s": 30
+        },
+        {
+         "node": "code",
+         "label": "L14 return #13",
+         "code": "(__s) => {\nlet invoice = __s[\"v_invoice\"];\nreturn { \"result\": ({ decision: \"denied\", invoice_id: invoice.id, amount_cents: 0 }) };\n}"
+        }
+       ]
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L16 if #14",
+         "code": "(__s) => {\nlet account = __s[\"v_account\"];\nlet policy = __s[\"v_policy\"];\nlet invoice = __s[\"v_invoice\"];\nreturn { \"v_account\": account, \"v_policy\": policy, \"v_invoice\": invoice, \"c847\": ((account.plan === \"enterprise\" || invoice.amount_cents > policy.refund_limit_cents) ? \"then\" : \"else\") };\n}"
+        },
+        {
+         "node": "route",
+         "label": "L16 if #15",
+         "valuePath": "c847",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L17 prepare #17",
+              "code": "(__s) => {\nlet ticket = __s[\"v_ticket\"];\nlet invoice = __s[\"v_invoice\"];\nreturn { \"v_ticket\": ticket, \"v_invoice\": invoice, \"a4\": ({\n    ticket_id: ticket.id, to: \"finance\", reason: \"outside_policy\",\n    note: `Refund of invoice ${invoice.id} needs finance approval.`,\n  }) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L17 tools.escalate_ticket #16",
+              "via": "tool",
+              "tool": "escalate_ticket",
+              "args": {
+               "ticket_id": "{a4.ticket_id}",
+               "to": "{a4.to}",
+               "reason": "{a4.reason}",
+               "note": "{a4.note}"
+              },
+              "out": "R_escalate_ticket",
+              "as": "t4",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L21 return #18",
+              "code": "(__s) => {\nlet invoice = __s[\"v_invoice\"];\nreturn { \"result\": ({ decision: \"escalated\", invoice_id: invoice.id, amount_cents: 0 }) };\n}"
+             }
+            ]
+           }
+          },
+          "else": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L23 prepare #20",
+              "code": "(__s) => {\nlet account = __s[\"v_account\"];\nlet invoice = __s[\"v_invoice\"];\nreturn { \"v_account\": account, \"v_invoice\": invoice, \"a5\": ({ account_id: account.id, invoice_id: invoice.id, amount_cents: invoice.amount_cents }) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L23 tools.create_credit_note #19",
+              "via": "tool",
+              "tool": "create_credit_note",
+              "args": {
+               "account_id": "{a5.account_id}",
+               "invoice_id": "{a5.invoice_id}",
+               "amount_cents": "{a5.amount_cents}"
+              },
+              "out": "R_create_credit_note",
+              "as": "t5",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L24 return #21",
+              "code": "(__s) => {\nlet invoice = __s[\"v_invoice\"];\nreturn { \"result\": ({ decision: \"credited\", invoice_id: invoice.id, amount_cents: invoice.amount_cents }) };\n}"
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

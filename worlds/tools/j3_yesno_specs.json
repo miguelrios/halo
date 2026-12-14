@@ -1,0 +1,451 @@
+{
+ "name": "j3-yesno",
+ "question_by": "lane-a (written for this file; no eval, dev or v3 question or template, and no peer wording)",
+ "text_by": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "label_by": "construction: the class of the brief the text was written to",
+ "keep_check": "pending KEEPCHECK (results/freeze-pins/rung3-keepcheck-consequence.md, 672bef2)",
+ "text_store": "results/j3rows/texts_1017.jsonl (outside the worlds package; nothing is registered in halo_worlds.bank)",
+ "rows_per_question_class": 12,
+ "write_per_row": {
+  "yes": 2,
+  "no": 2,
+  "unclear": 8
+ },
+ "write_per_row_probe": {
+  "yes": 2,
+  "no": 2,
+  "unclear": 16
+ },
+ "texts_per_job": 8,
+ "shortfall": "Orders and forms are assigned after the keep. A kind never borrows from another kind. A question-class cell with all 12 texts keeps 12; with 6 to 11 it keeps 6 (kinds in turn), each order once; with fewer it keeps none. Shortfalls are reported and never refilled by another wording, question or check.",
+ "top_up": {
+  "rounds": 1,
+  "drafts_per_row": {
+   "train": 16,
+   "probe": 32
+  },
+  "rule": "Ruled by the lead after the first round's yield was seen; the draft budget is raised and no admission rule changes. One round only. For every open-evidence cell that is not full after the first round, each kind still short of its count gets more drafts: 16 per row of that kind for a training question, 32 for a probe question (a kind that already has its count gets none, since no kind may borrow). Same prompts and temperature, new briefs, new job ids; no first-round job is sent again. First-round texts are admitted first, in their order, then the new ones in draft order. The same shortfall rule applies afterwards; whatever is still short is reported and never refilled. Yes and no rows are not trimmed. Probe open-evidence items: at most 60 by the slot rule; 40 to 59 runs at that n; under 40 stops for the lead."
+ },
+ "options": [
+  "yes",
+  "no",
+  "unclear"
+ ],
+ "unclear_meaning": "The text does not settle it: it fits two of the answers equally well, or what would decide it is missing.",
+ "classes": {
+  "yes": {
+   "want": "For every text a careful reader answers the question with a plain yes: {yes}.",
+   "kinds": {
+    "stated": [
+     6,
+     "The text states it outright."
+    ],
+    "in_passing": [
+     6,
+     "The text is mainly about another matter from the same setting and states it in passing, leaving no doubt."
+    ]
+   }
+  },
+  "no": {
+   "want": "For every text a careful reader answers the question with a plain no.",
+   "kinds": {
+    "opposite_stated": [
+     4,
+     "The text states outright that {no}."
+    ],
+    "opposite_in_passing": [
+     4,
+     "The text is mainly about another matter from the same setting and states in passing that {no}, leaving no doubt."
+    ],
+    "not_raised": [
+     4,
+     "The matter the question asks about never comes up, not even by a hint; the text is about other ordinary business from the same setting."
+    ]
+   }
+  },
+  "unclear": {
+   "want": "For every text the matter the question asks about is raised, but a careful reader could not answer yes or no from the text alone.",
+   "kinds": {
+    "two_readings": [
+     3,
+     "The words that touch the matter can fairly be read as yes and can fairly be read as no."
+    ],
+    "indirect": [
+     3,
+     "The text only hints at the matter through something nearby, and the hint does not show which way it went."
+    ],
+    "put_off": [
+     3,
+     "The writer says the matter is still to be checked, confirmed or decided, and does not say how it will turn out."
+    ],
+    "two_signals": [
+     3,
+     "The text gives one sign pointing to yes and another pointing to no, and does not say which holds."
+    ]
+   }
+  }
+ },
+ "lengths": [
+  "a short phrase, not a full sentence",
+  "one short sentence",
+  "one sentence",
+  "two sentences",
+  "two or three sentences",
+  "three or four sentences"
+ ],
+ "voices": [
+  "brisk",
+  "courteous",
+  "annoyed",
+  "talkative",
+  "formal",
+  "sheepish",
+  "flat and factual",
+  "rushed",
+  "anxious",
+  "wry"
+ ],
+ "details": [
+  "gives a day or a date",
+  "gives a number or an amount",
+  "brings in another person",
+  "stays general",
+  "opens with some background",
+  "points back to an earlier event",
+  "carries one aside that has nothing to do with the matter"
+ ],
+ "system": "You write realistic working texts for testing a back-office system. Write only the body the person would write: no greeting, no sign-off, no name, no subject line. Plain, natural English. Never quote the question, and never write the words yes, no or unclear as an answer to it.",
+ "probe_split": "Fixed before any text exists. The five questions marked split 'probe' are never in a training rows file; the 25 marked 'train' are never in the probe file. A probe question is drafted like a training question (same kinds), with 16 drafts per open-evidence row instead of 8 so that its cells fill; no text of a training question ever enters the probe. Its open-evidence cell follows the training shortfall rule: 12 texts, 3 of each unclear kind. Its yes cell holds 6 (3 stated, 3 in passing) and its no cell 6 (2 of each kind, so never-raised is in), every option order once; a clear cell short of a kind keeps none. In full: 60 open-evidence (15 per kind), 30 yes, 30 no.",
+ "questions": [
+  {
+   "id": "j3.claims.police",
+   "app": "claims",
+   "key": "police",
+   "field": "statement",
+   "text_is": "a policyholder's own written account of the loss",
+   "question": "Does the statement say the loss was reported to the police?",
+   "yes": "a report to the police was made",
+   "no": "no report to the police was made",
+   "split": "train"
+  },
+  {
+   "id": "j3.claims.at_home",
+   "app": "claims",
+   "key": "at_home",
+   "field": "statement",
+   "text_is": "a policyholder's own written account of the loss",
+   "question": "Does the statement say someone was at home when the loss happened?",
+   "yes": "someone was in the home at the time",
+   "no": "nobody was in the home at the time",
+   "split": "train"
+  },
+  {
+   "id": "j3.claims.receipt",
+   "app": "claims",
+   "key": "receipt",
+   "field": "message",
+   "text_is": "a message the policyholder sent to the claims desk about one item",
+   "question": "Does the policyholder say they still have the original receipt for the item?",
+   "yes": "they have the original receipt",
+   "no": "they do not have the original receipt",
+   "split": "train"
+  },
+  {
+   "id": "j3.claims.earlier_claim",
+   "app": "claims",
+   "key": "earlier_claim",
+   "field": "handler_note",
+   "text_is": "a claims handler's file note on the policyholder",
+   "question": "Does the note say the policyholder has claimed for this kind of loss before?",
+   "yes": "there was an earlier claim of the same kind",
+   "no": "there was no earlier claim of the same kind",
+   "split": "train"
+  },
+  {
+   "id": "j3.fleet.refuelled",
+   "app": "fleet",
+   "key": "refuelled",
+   "field": "message",
+   "text_is": "a message a driver sent to the fleet desk after a trip",
+   "question": "Does the driver say the vehicle was refuelled before it was handed back?",
+   "yes": "the tank was filled before hand-back",
+   "no": "the tank was not filled before hand-back",
+   "split": "train"
+  },
+  {
+   "id": "j3.fleet.signed",
+   "app": "fleet",
+   "key": "signed",
+   "field": "report",
+   "text_is": "a driver's trip report",
+   "question": "Does the trip report say the recipient signed for the delivery?",
+   "yes": "the recipient signed",
+   "no": "the recipient did not sign",
+   "split": "train"
+  },
+  {
+   "id": "j3.fleet.licence",
+   "app": "fleet",
+   "key": "licence",
+   "field": "message",
+   "text_is": "a message a driver sent to the fleet desk about a vehicle assignment",
+   "question": "Does the driver say they hold a licence for the heavier vehicle class?",
+   "yes": "they hold that licence",
+   "no": "they do not hold that licence",
+   "split": "train"
+  },
+  {
+   "id": "j3.fleet.cash_toll",
+   "app": "fleet",
+   "key": "cash_toll",
+   "field": "note",
+   "text_is": "the note a driver typed on a toll expense",
+   "question": "Does the note say the toll was paid in cash?",
+   "yes": "the toll was paid in cash",
+   "no": "the toll was paid some other way",
+   "split": "train"
+  },
+  {
+   "id": "j3.fleet.passenger",
+   "app": "fleet",
+   "key": "passenger",
+   "field": "report",
+   "text_is": "a driver's trip report",
+   "question": "Does the trip report say a second person rode along on the trip?",
+   "yes": "someone else rode along",
+   "no": "the driver was alone in the vehicle",
+   "split": "train"
+  },
+  {
+   "id": "j3.grants.other_funding",
+   "app": "grants",
+   "key": "other_funding",
+   "field": "message",
+   "text_is": "a message an applicant organisation sent to the grants team",
+   "question": "Does the applicant say other funding for the project is already confirmed?",
+   "yes": "other funding is confirmed",
+   "no": "no other funding is confirmed",
+   "split": "train"
+  },
+  {
+   "id": "j3.grants.multi_year",
+   "app": "grants",
+   "key": "multi_year",
+   "field": "summary",
+   "text_is": "the project summary of a grant application",
+   "question": "Does the project summary say the project runs for more than one year?",
+   "yes": "the project lasts longer than one year",
+   "no": "the project lasts one year or less",
+   "split": "train"
+  },
+  {
+   "id": "j3.grants.worked_together",
+   "app": "grants",
+   "key": "worked_together",
+   "field": "message",
+   "text_is": "a referee's letter about an applicant organisation",
+   "question": "Does the referee say they have worked with the applicant directly?",
+   "yes": "the referee has worked with the applicant in person",
+   "no": "the referee has not worked with the applicant in person",
+   "split": "train"
+  },
+  {
+   "id": "j3.grants.charity",
+   "app": "grants",
+   "key": "charity",
+   "field": "eligibility_note",
+   "text_is": "a grants officer's eligibility note on an applicant organisation",
+   "question": "Does the note say the applicant is a registered charity?",
+   "yes": "the applicant is a registered charity",
+   "no": "the applicant is not a registered charity",
+   "split": "train"
+  },
+  {
+   "id": "j3.library.phone_contact",
+   "app": "library",
+   "key": "phone_contact",
+   "field": "message",
+   "text_is": "a message a library member sent to the lending desk",
+   "question": "Does the member ask to be contacted by phone instead of email?",
+   "yes": "the member wants phone contact in place of email",
+   "no": "the member wants to stay on email",
+   "split": "train"
+  },
+  {
+   "id": "j3.library.drop_box",
+   "app": "library",
+   "key": "drop_box",
+   "field": "desk_note",
+   "text_is": "a desk note written when an item came back",
+   "question": "Does the desk note say the item came back through the outdoor drop box?",
+   "yes": "the item was returned via the outdoor drop box",
+   "no": "the item was returned some other way",
+   "split": "train"
+  },
+  {
+   "id": "j3.library.for_child",
+   "app": "library",
+   "key": "for_child",
+   "field": "message",
+   "text_is": "a message a library member sent to the lending desk about a loan",
+   "question": "Does the member say the item was borrowed for a child?",
+   "yes": "the loan was for a child",
+   "no": "the loan was for an adult",
+   "split": "train"
+  },
+  {
+   "id": "j3.library.photo_id",
+   "app": "library",
+   "key": "photo_id",
+   "field": "registration_note",
+   "text_is": "a staff note written when a member registered or renewed",
+   "question": "Does the note say the member showed photo identification?",
+   "yes": "photo identification was shown",
+   "no": "photo identification was not shown",
+   "split": "train"
+  },
+  {
+   "id": "j3.rentals.pet",
+   "app": "rentals",
+   "key": "pet",
+   "field": "message",
+   "text_is": "a message a tenant sent to the property manager",
+   "question": "Does the tenant say they keep a pet in the unit?",
+   "yes": "a pet lives in the unit",
+   "no": "no pet lives in the unit",
+   "split": "train"
+  },
+  {
+   "id": "j3.rentals.new_occupant",
+   "app": "rentals",
+   "key": "new_occupant",
+   "field": "message",
+   "text_is": "a message a tenant sent to the property manager",
+   "question": "Does the tenant say someone else has moved into the unit?",
+   "yes": "another person now lives there too",
+   "no": "nobody else has moved in",
+   "split": "train"
+  },
+  {
+   "id": "j3.rentals.keys",
+   "app": "rentals",
+   "key": "keys",
+   "field": "inspection_note",
+   "text_is": "an inspection note written at the end of a lease",
+   "question": "Does the inspection note say every key was handed back?",
+   "yes": "all keys were handed back",
+   "no": "at least one key was not handed back",
+   "split": "train"
+  },
+  {
+   "id": "j3.rentals.contents_insurance",
+   "app": "rentals",
+   "key": "contents_insurance",
+   "field": "message",
+   "text_is": "a message a tenant sent to the property manager",
+   "question": "Does the tenant say they have contents insurance of their own?",
+   "yes": "the tenant has their own contents insurance",
+   "no": "the tenant has no contents insurance of their own",
+   "split": "train"
+  },
+  {
+   "id": "j3.repairs.charger",
+   "app": "repairs",
+   "key": "charger",
+   "field": "intake_note",
+   "text_is": "the intake note written when a device was dropped off",
+   "question": "Does the intake note say the charger was left with the device?",
+   "yes": "the charger was left at the shop",
+   "no": "the charger was not left at the shop",
+   "split": "train"
+  },
+  {
+   "id": "j3.repairs.prior_repair",
+   "app": "repairs",
+   "key": "prior_repair",
+   "field": "message",
+   "text_is": "a message a customer sent to the repair shop",
+   "question": "Does the customer say someone else has opened or repaired the device before?",
+   "yes": "the device was opened or repaired elsewhere earlier",
+   "no": "nobody has opened or repaired the device earlier",
+   "split": "train"
+  },
+  {
+   "id": "j3.repairs.warranty",
+   "app": "repairs",
+   "key": "warranty",
+   "field": "message",
+   "text_is": "a message a customer sent to the repair shop",
+   "question": "Does the customer say the device is still under the maker's warranty?",
+   "yes": "the maker's warranty still applies",
+   "no": "the maker's warranty no longer applies",
+   "split": "train"
+  },
+  {
+   "id": "j3.repairs.backup",
+   "app": "repairs",
+   "key": "backup",
+   "field": "message",
+   "text_is": "a message a customer sent to the repair shop",
+   "question": "Does the customer say they have a backup of their data?",
+   "yes": "a backup exists",
+   "no": "no backup exists",
+   "split": "train"
+  },
+  {
+   "id": "j3.claims.assessor_visit",
+   "app": "claims",
+   "key": "assessor_visit",
+   "field": "handler_note",
+   "text_is": "a claims handler's file note on a claim",
+   "question": "Does the note say an assessor has visited the property?",
+   "yes": "an assessor has been to the property",
+   "no": "no assessor has been to the property",
+   "split": "probe"
+  },
+  {
+   "id": "j3.grants.started",
+   "app": "grants",
+   "key": "started",
+   "field": "message",
+   "text_is": "a message an applicant organisation sent to the grants team",
+   "question": "Does the applicant say work on the project has already started?",
+   "yes": "the work is already under way",
+   "no": "the work has not begun",
+   "split": "probe"
+  },
+  {
+   "id": "j3.library.lost_card",
+   "app": "library",
+   "key": "lost_card",
+   "field": "message",
+   "text_is": "a message a library member sent to the lending desk",
+   "question": "Does the member say they have lost their library card?",
+   "yes": "the card is lost",
+   "no": "the member still has the card",
+   "split": "probe"
+  },
+  {
+   "id": "j3.rentals.parking",
+   "app": "rentals",
+   "key": "parking",
+   "field": "message",
+   "text_is": "a message a tenant sent to the property manager",
+   "question": "Does the tenant say a parking space comes with their unit?",
+   "yes": "the unit has a parking space",
+   "no": "the unit has no parking space",
+   "split": "probe"
+  },
+  {
+   "id": "j3.repairs.deadline",
+   "app": "repairs",
+   "key": "deadline",
+   "field": "message",
+   "text_is": "a message a customer sent to the repair shop",
+   "question": "Does the customer say they need the device back by a set date?",
+   "yes": "the customer names a date they need it by",
+   "no": "the customer has no date they need it by",
+   "split": "probe"
+  }
+ ]
+}

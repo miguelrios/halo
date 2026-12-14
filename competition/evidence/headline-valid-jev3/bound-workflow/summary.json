@@ -1,0 +1,28 @@
+{
+ "executor": "workflow",
+ "eval": "heldout_wf",
+ "weights_recorded": "20261209-233504-valid-jev3-v32-72step-s42-Qwen3.8-27B@sha256:65e8615a1e1ffdbb046800c7f994f81332c118764783e53bdc2b98c9fc75048d",
+ "sampling_seeds": [
+  0,
+  1,
+  2
+ ],
+ "unseen_per_seed": [
+  [
+   286,
+   300
+  ],
+  [
+   280,
+   300
+  ],
+  [
+   278,
+   300
+  ]
+ ],
+ "score_sha256": "27a4a3da925780fc8dc201aaa9c379b2696f968baceb74e38a4c273da37175c5",
+ "wall_s": 809.1,
+ "work_commit": "54c7dceab308acee202330105e02d5eaad426d59",
+ "fold": "VALID-JEV-3, training fit seed 42 (recipe/valid_jev3.py COMPARISON['fit'])"
+}

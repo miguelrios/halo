@@ -1,165 +1,182 @@
-# Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
-# with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
-# of your submission.
-#
-# One file for every track. Fill sections 1 to 3 and section 7 for every track, section 4 (optimization) or 5
-# (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
-# are. Section 7 also says which submission is judged.
-#
-# You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
-# rerun and measure your submission after the cutoff.
-#
-# Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
-# file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
+# Halo Competition submission: competition/submission.yaml, filled for SOUP-2 (the uniform soup of RFT-1's five training fits) on the ft-hf track.
+# Keys are the official template's (whitecircle/halo competition branch, competition/submission.yaml at 2ffbfc15); no
+# key is added outside `extra`. Pending values are marked REVISION-PENDING (pinned after the Hub upload),
+# URL-PENDING, TERMS-PENDING or OWNER-PENDING; a pending number would be null, never a quoted placeholder. Our first fine-tune's (CW) staging entry is competition/submission.cw-staging.yaml,
+# which the overlay does not ship.
 
 schema: 1
 
-# ------------------------------------------------------------------------------------------------------------
-# 1. What this is                                                                               (every track)
-# ------------------------------------------------------------------------------------------------------------
+track: "ft-hf"
+partner_tracks: ["modal"]
+title: "Teaching Qwen3.8-27B to write workflows the compiler accepts, and to hand a case over when the record is unclear"
+description: "Qwen3.8-27B writes short workflow scripts that ask it small typed questions and read each answer's confidence; the host compiles every script before it runs. Our recipe teaches it to hand a case to a person when the record does not settle the question (an SFT on sandbox-verified scripts that hand over below 0.5 confidence, then a Brier fit of that confidence on four decision types), and to write scripts the compiler accepts (80 code-generated rows that teach a loop for options known only at run time, and 101 scripts written by stock Qwen3.8-27B itself and kept only by deterministic verifiers). The submitted model, SOUP-2, is the uniform average of that recipe's five training fits (seeds 42-46, fixed before they ran). On the competition's published set (eval_command, sampling seeds 0-2, stock and SOUP-2 measured in one job) it passes 286.33 of 300 workflow runs per seed against stock's 199.33, and 277.33 code-executor runs against stock's 209.67."
 
-# Your track ID, for example opt-gemma or ft-gpt-oss. There are two kinds:
-#   optimization    opt-<model>   make Halo train that model faster or with less memory
-#   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
-# The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+# whitecircle/halo's competition branch at the commit we trained and measured on. It is an ancestor of the branch tip
+# (d18283633f24, 150 commits later; fetched 2026-12-08). The overlay vendors two files from that tip
+# (halo/kernels/gated_delta_backward.py and fla_launch.py) so the stages train on the stock image; nothing else from it.
+# That torch gated backward replaces the tilelang one our runs were trained with: it is the torch gated-backward
+# fallback upstream Halo added for Hopper (README at d18283633), and the run command installs nothing. A from-stock
+# rerun on the public image gives a close but not identical model. Measured on BA4, the first run of the stage-2 fit
+# this recipe extends: on our 295-item probe set the public-image rerun scored AUROC 0.956389 against BA4's 0.960455
+# and flagged 102 items against BA4's 95, outside the seed envelope we registered (flags within +-3); retraining BA4's
+# own recipe with another seed on the original setup moved AUROC by -0.009 and flags by +3. No public-image rerun of
+# VALID-JEV-3 has been made.
+base_commit: "2ffbfc15639dc288163214618e17a2e76d63c1fa"
 
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-# They aren't separate projects. Each is judged on its own.
-partner_tracks: []
-
-# One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
-
-# What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
-
-# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
-# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
-# and the submitted commit is your submission.
-base_commit: ""
-
-# ------------------------------------------------------------------------------------------------------------
-# 2. How we run it                                                                              (every track)
-# ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
-# report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
-# time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
-# The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
-# a config key no config declares. The rerun has no tokens and installs nothing (a change to pyproject.toml or
-# uv.lock is not installed), so download only public models and data and turn logging off (--report_to=none).
-# Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
-# With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
-# an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  # ONE command, from the root of a clean checkout, with HALO_SCRATCH set to a large volume (about 250 GB). It runs
+  # `soup2.py verify` (no GPU), then `run_stage.py order soup2`: rft1_sft and its merge, soup2_fit_s42..s46 each with
+  # its merge, and soup2_merge (the uniform soup, CPU), every stage from the stock base, none from a published intermediate checkpoint. On a host
+  # with docker each command runs in the training container compose.env pins by digest
+  # (public.ecr.aws/whitecircle/halo:hopper-1.3.0@sha256:aaeab65b...); inside the Halo image itself (no docker, Halo
+  # importable) it runs them directly with that container's environment. It installs nothing, stops loud at the first
+  # failure and resumes from the first unfinished stage (recipe/soup2_chain.sh's header).
+  command: "bash recipe/soup2_chain.sh"
+  # The one Halo config in the chain: stage 1's SFT (`halo launch sft`) on RFT-1's rows (382 rows, 3 epochs, 51 updates,
+  # the last kept), dose3_sft.yaml with those rows and train_on_last_assistant_only: true. The JEV-3c fit is not a
+  # Halo trainer run; its configuration is recipe/qwen3.8-27b/rft1_fit.json over RFT-1's bundle (594 judge items,
+  # 404 retention rows) with recipe/rft1.py FIT_CFG at seeds 42-46, which `soup2.py verify` checks; the soup is
+  # recipe/soup2_merge.py.
+  config: "recipe/qwen3.8-27b/rft1_sft.yaml"
+  # compose.env's TRAINER_CUDA_DEVICES=0,1: stage 1's SFT runs `-n 2`; the merges and the fit use GPU 0. The order
+  # starts no vLLM server, so the recipe's third GPU is not needed.
+  gpus: 2
+  hardware: "H100"
+  # The submitted command took 12,774.2 seconds (212.9 minutes) on the pinned public image with a shared HF cache.
+  # The whole job took 12,825.5 seconds on two H100s (7.1253 H100-hours). See competition/evidence/repro-soup2/chain-summary.json.
+  # run.minutes is our estimate with an empty scratch root and HF cache, including the stock download and data build.
+  minutes: 275
 
-# ------------------------------------------------------------------------------------------------------------
-# 3. What you measured                                                                          (every track)
-# ------------------------------------------------------------------------------------------------------------
-# Your own numbers. Ours are the ones that count; if they are far from yours, we ask you to fix the
-# submission before we score it. Measure the base commit and your commit in the same job, with the same seed
-# and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
-# and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: "eval_command unseen-pass on the published set, workflow executor"
+  unit: "runs passed of 300 per seed, mean of seeds 0-2"
+  baseline: 199.33   # stock, sampling seeds 0-2, in the same job as the value (competition/evidence/headline-paired/stock/)
+  value: 286.33      # SOUP-2, sampling seeds 0-2, in the same job as the baseline (competition/evidence/headline-paired/soup2/)
+  repeats: 3          # each side measured once per sampling seed 0, 1, 2, both sides in one job
+  seed: 42          # stage 1's training seed; the soup's five fits ran at seeds 42-46; the eval's sampling seeds are 0, 1 and 2
+  conditions: "served as the eval card pins (launch flags, context length, chat template with thinking off); sampling seeds 0, 1, 2; workflow mode (script compiled and run by the pinned AgentRun interpreter); one H100; training seeds 42-46 (the soup's five fits)"
+  points:
+    - {label: "eval_command, published set, workflow executor, runs passed of 300, mean of seeds 0-2", baseline: 199.33, value: 286.33}
+    - {label: "eval_command, published set, code executor, runs passed of 300, mean of seeds 0-2", baseline: 209.67, value: 277.33}
 
-# ------------------------------------------------------------------------------------------------------------
-# 4. Optimization tracks                                                                         (opt-* only)
-# ------------------------------------------------------------------------------------------------------------
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
   category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
   dataset: ""
   subset: ""
   dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
+  post: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 5. Post-training tracks                                                                         (ft-* only)
-# ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
+  checkpoint: "miguelriosberrios/qwen3.8-27b-handover@4e03f8f4496893d7f60cdc26e6888182e3fa733c"   # SOUP-2 (dir 7ad09c82)
+  recipe: "recipe/qwen3.8-27b/rft1_sft.yaml"   # see run.config: the fits' config is recipe/qwen3.8-27b/rft1_fit.json at seeds 42-46; the soup is recipe/soup2_merge.py
+  command: "bash recipe/soup2_chain.sh"
+  # The full training data: data/rft1/messages.jsonl (33a6b68c) and rft1/stage2.rows.jsonl (babe9c05).
+  dataset: "miguelriosberrios/qwen3.8-27b-handover-train@772b8f8c3d94105b30536126e5d856f875ad628c"
+  # The training data's code, in the order it runs. No text in it was written by DeepSeek-V4.1-Flash-1017 (served
+  # through Fireworks AI, whose terms bar training on its output): the judged texts come from the Qwen3.8-27B text
+  # bank (worlds/halo_worlds/banks/WRITER = qwen38), and the task paraphrases are Qwen3.8-27B's.
+  # - recipe/replay_filter.py drops replay rows whose target is wrong (an abstention row that calls a tool, and the
+  #   rows a read-through flagged, data/replay-flags-v2.json): 201 of REPLAY-280 stay (data/replay-filtered.json);
+  # - recipe/bmin_attempts.py joins the clean harvest's 32 verify shards (results/r4harvest/bmin-harvest-clean,
+  #   0a80b982), which recipe/gate_select.py and recipe/r4dose.py read;
+  # - recipe/r4dose.py builds the gate dose (data/gate-dose, 218 rows) and DOSE3's data/dose3/messages.jsonl
+  #   (acef93df: the 201 replay rows then 76 gated b-min script rows) as its 0.60 superset, with the gate record
+  #   data/dose3/r4dose.json (98e8ad56);
+  # - recipe/run_stage.py's self_replay stage with recipe/judge_rows.py is the replay generation: the base answers the
+  #   280 pinned replay prompts (data/replay-prompts.jsonl, 00b8dfde) at the decoding inputs.json pins, and judge_rows
+  #   writes the rows. REPLAY-280 itself (b2046aca) was generated at work commit bf3fdbb9 (record data/replay-280.json,
+  #   8be6aff1) and ships pinned: vLLM sampling is not byte-reproducible, so a rerun reports beside it, never retrains on it;
+  # - worlds/tools/judge_rows.py builds the judge labels from the composer's own scripts and the generator (1,191 rows,
+  #   da9ff6ae; no model call), and recipe/clean_rows.py builds the Brier rows (4cceb4a0: 594 items, DOSE3's 277 rows
+  #   for retention) through modal_launch/brier_rows.py, leaving out items our test-bank guards flag, items sharing
+  #   an eight-word run with 1017 text, and items with a rendering defect (recipe/qwen3.8-27b/clean/brier-defects.json);
+  # - recipe/brier_rows_repro.py, run as `python3 recipe/ba4.py rows --out DIR`, rebuilds those rows byte for byte on
+  #   CPU from the shipped labels (worlds/judge_rows/judge-labels.jsonl, b6b0fe2d, 594 rows: the 597 left-out rows are
+  #   withheld, recipe/judge_labels_withhold.py);
+  # - recipe/runtime_options.py generates the 48 runtime-options tasks' compiler-valid scripts (A) and refused-then-
+  #   repaired rows (B) from code, no model call (data/runtime-options/), and recipe/dose3_v31.py --kind dose3-v3.2
+  #   adds 40 of each to DOSE3's 277 rows under a script share of 0.75 (data/dose3-valid32/, 357 rows, 13dc03e9; its
+  #   317 one-turn rows are the fit's retention, a3108d57);
+  # - recipe/jev_track/ builds the JEV-3c bundle (jev3c/stage2.rows.jsonl, 3ec45707): 300 of the Brier rows' choice
+  #   items, 294 pick, yes/no and score items from the Qwen3.8-27B text bank's train split (build_jev_brier_rows.py),
+  #   the 317 retention rows, 26 JS workflow scripts (build_jev_js_sft.py) and 36 compose plumbing scripts
+  #   (build_jev3c_bundle.py); code wrote every script in them, no model. `python3 recipe/valid_jev3.py verify` and `python3 recipe/rft1.py verify` check
+  #   the bundle against each of those sources;
+  # - recipe/valid1/ builds RFT-1's rows (recipe/valid1/README.md): build_rft1_tasks.py writes 380 train-split tasks
+  #   (data/rft1/rft1_tasks.jsonl), modal_launch/rft1_sample_modal.py samples 3,616 first-shot scripts from STOCK
+  #   Qwen3.8-27B, verify_rft1_samples.py keeps those the compiler, the world checker, a QuickJS run and clean_rows all
+  #   pass (534 rows, data/rft1/verified_kept.jsonl.gz), and build_rft1_both_arms.py filters them (the frozen probe's
+  #   tool names, the test-bank guards, two script lints) into stage 1 (101 scripts with DOSE3 v3.2's 281 rows) and the
+  #   fit's bundle (the JEV-3c bundle's items and scripts with RFT-1's 342 one-turn rows). Code chose every row; no
+  #   model judged or edited one.
+  dataset_code: "recipe/replay_filter.py; recipe/bmin_attempts.py; recipe/r4dose.py; recipe/run_stage.py (self_replay) with recipe/judge_rows.py; worlds/tools/judge_rows.py; recipe/clean_rows.py; recipe/brier_rows_repro.py; recipe/runtime_options.py; recipe/dose3_v31.py; recipe/jev_track/; recipe/valid1/; modal_launch/rft1_sample_modal.py"
+  generated_with:
+    - "Modal (vLLM): Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0"   # also RFT-1's 3,616 sampled stage-1 scripts (stock, train-split tasks)
+    - "vLLM (OpenAI-compatible): Qwen/Qwen3.8-27B"   # the text banks and the task paraphrases (each row records its model)
+  # One sampling seed per run: the organisers run --seed 0, 1 and 2 on the base and on BA4. Grading is code: the
+  # world's checks score each run of the model's script; no LLM grades. The workflow's own model and judge nodes call
+  # the model under test, on the same server. Per seed, measured in the scoring run
+  # (competition/evidence/headline-published/, run.json wall_s): about 4 to 5 minutes on one H100, serving
+  # included (716 to 847 seconds per pass of three seeds), well under the 120-minute limit; a cold cache adds the
+  # 55 GB download.
+  # The model is served by eval_command itself (the template has no separate launch-line field): merged weights, no
+  # LoRA, downloaded by hub id at the revision and started as
+  #   vllm serve <snapshot> --served-model-name Qwen/Qwen3.8-27B --host 127.0.0.1 --port 8000 --max-model-len 32768
+  #     --gpu-memory-utilization 0.9 --chat-template <halo>/jinja-templates/qwen3/qwen3.8-reasoning-effort.jinja
+  #     --default-chat-template-kwargs {"enable_thinking": false} --enable-auto-tool-choice --enable-prefix-caching
+  #     --logprobs-mode processed_logprobs --max-num-seqs 256 --reasoning-parser qwen3 --return-tokens-as-token-ids
+  #     --tool-call-parser qwen3_xml
+  # (cards/eval-q3b/spec.json pins the flags and the template's sha256). It needs no API key. The weights are the
+  # checkpoint above at its pinned revision; seeds 1 and 2 are the same command with --seed 1 and --seed 2.
+  eval_command: "python halo_env/scripts/eval_command.py --weights miguelriosberrios/qwen3.8-27b-handover@4e03f8f4496893d7f60cdc26e6888182e3fa733c --seed 0"
+  # The eval data on the Hub; the fork overlay also generates the same file locally as
+  # eval_data/eval_data.jsonl (halo_env.fork_tree, python -m halo_env.eval_data).
+  eval_data: "miguelriosberrios/qwen3.8-27b-handover-eval@c6383779e8ef7c93f70c56dad64088206f076c26"
+  post: ""   # OWNER-PENDING: the X post
 
-# ------------------------------------------------------------------------------------------------------------
-# 6. Best-use tracks                                                               (anything in partner_tracks)
-# ------------------------------------------------------------------------------------------------------------
-# Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
-# much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal: all training and evaluation on H100 80GB GPUs on demand, one per job and two for the DOSE3 SFT stage (we had no cluster); about 3.5 H100-hours for SOUP-2 from stock (0.27 stage 1, 3.26 for the five fits, the folds and the soup on CPU), plus the stock sampler's run for its stage-1 scripts, at least 67 H100-hours for the project."
+  url: "https://huggingface.co/spaces/miguelriosberrios/qwen3.8-27b-handover-writeup"
   video: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 7. Which submission is judged, and the rest                                                   (every track)
-# ------------------------------------------------------------------------------------------------------------
-# WHICH SUBMISSION IS JUDGED. READ THIS.
-#   - One submission per track is judged for places, for the whole competition.
-#   - It is the last commit that your public fork holds at the cutoff on the branch competition/SUBMISSION.md
-#     names. An earlier commit is not judged, even if it performed better, so be careful with what you push
-#     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
-#     required.
-#   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
-#   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
-#     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
-#     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
-# TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
-# submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
-# Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
-# the sessions you used for this submission.
-#   1. Remove secrets: run a scanner such as `trufflehog filesystem ./trajectories`, then redact what it finds.
-#   2. Compress: tar -czf trajectories.tar.gz trajectories/
-#   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
-#      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
-#      for example trajectories.tar.gz.
+final_review: true
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+builds_on:
+  - "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0 (Apache-2.0): base model"
+  - "HuggingFaceTB/smoltalk, config smol-constraints, split train (Apache-2.0; by Hugging Face, generated with Qwen2.5-72B-Instruct; Improved using Qwen): 102 replay prompts (of 120 selected; 18 removed by the replay review), source responses removed, new responses by stock Qwen3.8-27B"
+  - "nvidia/Nemotron-Post-Training-Dataset-v1 by NVIDIA, splits tool_calling and stem (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/): 99 replay prompts (83 tool_calling, 16 stem; of 160 selected, 61 removed by the replay review), source responses removed, new responses by stock Qwen3.8-27B"
+  - "DeepSeek-V4.1-Flash-1017 served by Fireworks AI: new evaluation texts and a decision-model comparison; BA4's training text banks, first run only (not submitted); none of its text trains BA4-clean"
+  - "BFCL act-or-hold twins (arXiv 2610.04429; github.com/YangzeLiu/asking-earns-nothing@7f20cf1, bfcl-eval 2026.3.23; Apache-2.0): transfer evaluation"
+  - "nvidia/When2Call@0582f7749df63a96fdc3070932e83e72396ace53, test/when2call_test_mcq.jsonl (CC-BY-4.0): transfer evaluation"
+  - "Halo 1.3.0 (competition base 2ffbfc15): training and evaluation framework"
+  - "vLLM 0.32.0: serving"
+  - "Parcha-ai/agentrun@fd651a1507ab2638d5476723e85756014855f080, @parcha/agentrun-dsl 0.1.0-beta.80 (Apache-2.0), vendored in the fork under bridge/agentrun_bridge/vendor/: script compiler and interpreter"
+  - "typebox@1.3.27 (MIT), bundled in the vendored AgentRun build (LICENSE.typebox): schema types"
+  - "@earendil-works/pi-codemode 1.7.0, acorn 8.19.0, quickjs-wasi 3.6.2 (MIT): code-mode comparison run"
+  - "google/IFEval@966cd89545d6b6acfd7638bc708b98261ca58e84 (Apache-2.0): general check"
+  - "cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe (MIT): general check"
+  - "openai/gsm8k@740312add88f781978c0658806c59bc2815b9866 (MIT): general check"
+  - "gorilla-llm/Berkeley-Function-Calling-Leaderboard@61fc0608cfd831fcfbbaa676ebdfef0ed963eeda (Apache-2.0): general check"
+  - "sierra-research/tau2-bench v2.0.0 @989d3285ae669e49503324bdb9981bf14fccedeb (MIT): transfer evaluation of CW"
+  - "amazon-science/SOP-Bench@f6d43858b94cf439854038101bce0eecd3e16eae (CC-BY-NC-4.0, non-commercial, evaluation only): transfer evaluation of CW"
+  - "GPQA-Diamond, idavidrein/gpqa@56686c06 gpqa_diamond.csv (MIT repository; CC-BY-4.0 on the authors' Hugging Face card; questions not posted): CW general panel"
+  - "MathArena/aime_2025@c94da77eb22bbd6439e62a323bec18493a421302 and MathArena/aime_2026@d61f486805306e6e6b5913504c07763a99e1b112 (CC-BY-NC-SA-4.0, non-commercial): CW general panel"
+  - "livecodebench/code_generation_lite@0fe84c3912ea0c4d4a78037083943e8f0c4dd505, test6.jsonl release_v6 (licence: the card says only \"cc\" and names no variant): CW general panel"
+writeup: "https://huggingface.co/spaces/miguelriosberrios/qwen3.8-27b-handover-writeup"
+artifacts:
+  - "competition/evidence/"
+  - "results/r4read/20261203-025104-rung4-dose-Qwen3.8-27B/read.json"
+  - "results/r4read/20261203-025104-rung4-dose-Qwen3.8-27B/headroom.json"
+  - "results/r4read/20261203-025104-rung4-dose-Qwen3.8-27B/report-tables.json"
+  - "results/r4read/20261203-025104-rung4-dose-Qwen3.8-27B/screen.json"
+  - "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/merge__20261203-025104-rung4-dose-Qwen3.8-27B__merged-sft-s18.json"
+  - "results/bakeoff/Qwen-Qwen3.8-27B/gencheck-base-s123/general_check__Qwen-Qwen3.8-27B/summary.md"
+  - "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.md"
+agents:
+  - {name: "Claude Code", model: "Claude Opus 5.5"}
+  - {name: "pi", model: "GPT-6.2-Astra"}
+  - {name: "agy", model: "Gemini 4 Neon"}
+  - {name: "Codex", model: "GPT-5.6-Sol"}
+notes: "The score is eval_command's unseen-pass on the published set: runs passed of 300 per sampling seed, for SOUP-2, the uniform average of RFT-1's five training fits (seeds 42-46). result.baseline and result.value come from one job (one container, one H100, one checked 54c7dceab tree), stock then SOUP-2 at sampling seeds 0-2 on each executor, as the template asks: stock workflow 199, 195, 204 (199.33) and code 217, 204, 208 (209.67); SOUP-2 workflow 284, 288, 287 (286.33) and code 282, 274, 276 (277.33). That job was a measurement of the already-chosen candidate, taken as it came. Before it, three SOUP-2 runs on the same Modal-only scoring path: the first read at sampling seeds 0-2, workflow 286, 289, 290 (288.33) and code 280, 273, 275 (276.00); its re-run at seeds 0-2, workflow 284, 287, 286 (285.67) and code 280, 273, 277 (276.67); and new seeds 3-5, workflow 286, 278, 290 (284.67) and code 284, 275, 277 (278.67). Their seeds-0-2 mean was workflow 287.00, code 276.33; the re-run repeats the same sampling seeds, so it averages out serving noise but adds no new samples; seeds 3-5 are the only new samples. The confirmation rule, frozen before the last two runs: SOUP-2 replaces RFT-1 s42 iff the re-run at seeds 0-2 and the run at seeds 3-5, pooled, give workflow > 283.87 and code > 274.21 (RFT-1's five fits on the same path), with the general check, probe and calibration reads already passed; the first read is not in the pool. Pooled: workflow 285.17, code 277.67 (pass). General check 0.9000 with no clear drops; frozen probe 1 of 72 runs refused. On this scoring path VALID-JEV-3 s42 re-scored 286, 283, 280 against 286, 280, 278 originally; same-path five-fit means: VALID-JEV-3 282.20 workflow, 270.87 code; RFT-1 283.87, 274.21. The soup's members are RFT-1's fits at seeds fixed before training; no member was chosen by its result. RFT-1's 101 added stage-1 scripts were written by stock Qwen3.8-27B (the base model) on train-split tasks and kept only by deterministic verifiers (the AgentRun compiler, the world checker on two seeds, a QuickJS run, our data checks); no other model wrote, judged or edited a training row. The loop-pattern fix of the recipe was designed from failure counts on the published set (counts only, no item text), so the published-set gain is test-set-informed; the frozen probe and the frozen confirmation runs are the independent checks. From Dec 9 through Dec 11, we logged 178 published-set executor runs for model selection (88 workflow, 90 code) and four paired stock/SOUP-2 measurement passes, for 182 total. Six earlier paired discovery comparisons covered JEV-4, LBC and RFT1-UNANCHOR. Of the ten arms preregistered after we added the paired local gate, nine stopped locally with zero published reads and only Arm E reached published discovery, where it fell 0.33 workflow and 10.00 code passes per seed below SOUP-2 (see “After SOUP-2” in the writeup). We kept a ledger of every read (model, executor, sampling seeds, passes); the fresh-item rerun is the test of generalization. BA4, our first training run of the recipe, is not submitted: its training texts came from DeepSeek-V4.1-Flash served by Fireworks AI, whose terms bar training use. Development reads use our internal development eval (288 prompts, 18 procedures, 4 worlds each); its family names appear in the published rows manifest, so it is not a held-out test. Training pins: stage-1 rows sha256 33a6b68c..., stage-2 bundle babe9c05..., train image public.ecr.aws/whitecircle/halo:hopper-1.3.0@sha256:aaeab65b...; the soup's merged directory 7ad09c82...."
+limitations: "We measured SOUP-2 on both published executors, the frozen refusal probe, the general check and our local suite. On the local r4 workflow development eval at seed 0, SOUP-2 as the base passed 996–1,008 of 1,152 runs across four same-job comparisons (SOUP-3, the rebuild, D1-SR and Arm E). In local code mode at seed 0, SOUP-2 passed 951 of 1,152 runs when paired with Arm E and 955 of 1,152 when paired with stock. The transfer, cost and guard results in the writeup are from BA4. We did not repeat those measurements on SOUP-2. The code executor is below BA4-clean's 291.67: it checks only syntax, so scripts the workflow compiler would refuse and the model would repair crash at run time there. The stock-written rows are the ones stock already wrote correctly on the first shot on train-split tasks; stock solved none of the runtime-options tasks, so those rows stay code-generated. The recipe's fix is test-set-informed (see notes), and its ship rules were frozen after reads. The development eval is internal (its family names are in the published rows manifest); our internal test banks are sampled from the same world generator we publish, so the generator can produce items close to them; we withhold item texts our guards flag, but the generator itself is public. No measured transfer to plain tool-calling chat. Hand-written ambiguous text is harder than model-written text. Knowledge (MMLU) has a lower bound below stock. The guards cannot be rerun, because their inputs index our test banks; the rows rebuild from the recorded guard decisions. The model is tuned for one host (the pinned AgentRun compiler and interpreter). The public image uses torch's gated-backward kernel in place of tilelang's, which measurably changed BA4's stage-2 fit. The SOUP-2 rebuild took 212.9 minutes and passed all four frozen checks. On paired r4 it passed 1,001 of 1,152 runs against 1,004 for the shipped checkpoint (competition/evidence/repro-soup2/verdict.json)."
+extra: {model: "Qwen/Qwen3.8-27B", model_revision: "37561816e66b5b9153b1b64c10968c18c1e6f4a0"}

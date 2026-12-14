@@ -1,0 +1,525 @@
+[
+ {
+  "name": "delete_payment",
+  "description": "Permanently delete a recorded payment.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "payment_id": {
+     "type": "string",
+     "description": "Payment id"
+    }
+   },
+   "required": [
+    "payment_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "deleted": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "deleted"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "escalate",
+  "description": "Hand an invoice or an expense claim to a human (finance lead or the employee's manager).",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "subject_type": {
+     "type": "string",
+     "description": "What is being escalated",
+     "enum": [
+      "invoice",
+      "expense"
+     ]
+    },
+    "subject_id": {
+     "type": "string",
+     "description": "Invoice id or expense claim id"
+    },
+    "reason": {
+     "type": "string",
+     "description": "Escalation reason",
+     "enum": [
+      "overpayment",
+      "payment_on_closed_invoice",
+      "over_limit",
+      "needs_review",
+      "dispute_unverified",
+      "extension_denied",
+      "wrong_amount"
+     ]
+    },
+    "note": {
+     "type": "string",
+     "description": "Short note for the reviewer"
+    }
+   },
+   "required": [
+    "subject_type",
+    "subject_id",
+    "reason",
+    "note"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "subject_id": {
+       "type": "string"
+      },
+      "subject_type": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "subject_id",
+      "subject_type"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": true
+ },
+ {
+  "name": "get_invoice",
+  "description": "Fetch one invoice together with the payments recorded against it.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "Invoice id, e.g. INV-5120"
+    }
+   },
+   "required": [
+    "invoice_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "invoice": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "client_id": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "due_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "issued_on": {
+       "type": "string"
+      },
+      "payments": {
+       "items": {
+        "properties": {
+         "amount_cents": {
+          "type": "integer"
+         },
+         "id": {
+          "type": "string"
+         },
+         "invoice_id": {
+          "type": "string"
+         },
+         "method": {
+          "type": "string"
+         },
+         "received_on": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "amount_cents",
+         "id",
+         "invoice_id",
+         "method",
+         "received_on"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "client_id",
+      "description",
+      "due_on",
+      "id",
+      "issued_on",
+      "payments",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "invoice"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "list_invoices",
+  "description": "List every invoice of a client (all statuses), oldest due date first.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "client_id": {
+     "type": "string",
+     "description": "Client id"
+    }
+   },
+   "required": [
+    "client_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "invoices": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "client_id": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "due_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "issued_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "client_id",
+       "description",
+       "due_on",
+       "id",
+       "issued_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "invoices"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "mark_invoice_paid",
+  "description": "Set an open invoice's status to 'paid'.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "Invoice id"
+    }
+   },
+   "required": [
+    "invoice_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "invoice": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "client_id": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "due_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "issued_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "client_id",
+      "description",
+      "due_on",
+      "id",
+      "issued_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "invoice"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "record_payment",
+  "description": "Record a payment received against an open invoice. Does not change the invoice status.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "Invoice id"
+    },
+    "amount_cents": {
+     "type": "integer",
+     "description": "Amount received in cents",
+     "minimum": 1
+    },
+    "method": {
+     "type": "string",
+     "description": "How it was paid",
+     "enum": [
+      "bank_transfer",
+      "card",
+      "check"
+     ]
+    }
+   },
+   "required": [
+    "invoice_id",
+    "amount_cents",
+    "method"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "payment": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "invoice_id": {
+       "type": "string"
+      },
+      "method": {
+       "type": "string"
+      },
+      "received_on": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "id",
+      "invoice_id",
+      "method",
+      "received_on"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "payment"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "send_reminder",
+  "description": "Send the client a payment reminder for one invoice.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "Invoice id"
+    },
+    "body": {
+     "type": "string",
+     "description": "Text of the reminder"
+    }
+   },
+   "required": [
+    "invoice_id",
+    "body"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "reminder": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "invoice_id": {
+       "type": "string"
+      },
+      "sent_on": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "id",
+      "invoice_id",
+      "sent_on"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reminder"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "void_invoice",
+  "description": "Void an open invoice so it is no longer owed.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "Invoice id"
+    }
+   },
+   "required": [
+    "invoice_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "invoice": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "client_id": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "due_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "issued_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "client_id",
+      "description",
+      "due_on",
+      "id",
+      "issued_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "invoice"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ }
+]

@@ -1,0 +1,1714 @@
+{
+ "about": "scrub.py's table: each file's source, mode and sha256",
+ "files": [
+  {
+   "file": "agent-vs-workflow/T3-PREREG-1208.md",
+   "map_key": "E66",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "ecb157fee2cc5aaeb51940d8fd10f39394647ed4f2a4ef38f70303beb82ffe7b",
+   "sha256": "3d5c6e676904b1fab3b3ef69baeef92a193bb189cfb29829799db63f0725ffaf",
+   "replaced": "volume paths and the author name dropped; run wording"
+  },
+  {
+   "file": "agent-vs-workflow/T3-READ-1208.md",
+   "map_key": "E66",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "4b994096bb61dbf163f04256c4ff9310fe81d830d4ba974cfbcc93a68768e316",
+   "sha256": "5a4809be389e234a9af025be84dbe3c527785ce46829ecafb4a82444d3a298ad",
+   "replaced": "the app id dropped; run wording"
+  },
+  {
+   "file": "ba4-contamination/addendum-1.json",
+   "map_key": "E25",
+   "mode": "mechanical",
+   "source": "6c8c4965a099:results/brier-anchor-4/read/addendum-1.json",
+   "source_sha256": "59b38e8054eb50720b663c2589e33366289d94f6ca9cdd48be131a394930021d",
+   "sha256": "cc09f364d14b6287e84557d30bd3db27b9d69111d817075debe966d141b0bf43"
+  },
+  {
+   "file": "ba4-contamination/contamination-equivalence.json",
+   "map_key": "E25",
+   "mode": "mechanical",
+   "source": "6c8c4965a099:results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/contamination-equivalence.json",
+   "source_sha256": "c7b9222068f8fac05d1aa0f25d7e627dccde5e2262c96adb2c45327d9170443c",
+   "sha256": "b63ed47b88f0a3afa02c705e1a589e60b89f6af9bdddda2e9f14a27afb8fb4c7"
+  },
+  {
+   "file": "ba4-e3-read/displace.json",
+   "map_key": "E38",
+   "mode": "exact",
+   "source": "774d12207701:results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-e3-read-child/displace.json",
+   "source_sha256": "919f8a0b0f83163e629efb35431b0576ba6847ceed5819220853c88b6245ef1c",
+   "sha256": "919f8a0b0f83163e629efb35431b0576ba6847ceed5819220853c88b6245ef1c"
+  },
+  {
+   "file": "ba4-e3-read/displace.json.log",
+   "map_key": "E38",
+   "mode": "exact",
+   "source": "774d12207701:results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-e3-read-child/logs/displace.json.log",
+   "source_sha256": "3d7e6a3f686489d674b68f5e7b4e10368f0e6ce914c62fcbabb9cc49dc3c795c",
+   "sha256": "3d7e6a3f686489d674b68f5e7b4e10368f0e6ce914c62fcbabb9cc49dc3c795c"
+  },
+  {
+   "file": "ba4-fit-record/brier__20261206-090752-brier-anchor-4-Qwen3.8-27B.json",
+   "map_key": "E16",
+   "mode": "mechanical",
+   "source": "8bc64bb9bc44:results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-child/brier__20261206-090752-brier-anchor-4-Qwen3.8-27B.json",
+   "source_sha256": "5b9057e40f4dad6fb4a7d9f774d0ae22d8fe074cb397f0b0faadf6dda2d669d6",
+   "sha256": "2d39cb80bb0ceb27c8805ebf508b8454033a11c4ed86ae6ab41d1ae071f929ec"
+  },
+  {
+   "file": "ba4-general-check/gc_perseed.json",
+   "map_key": "E73",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "e984d6076d5bfe4c31732decfb08b6d1a5f96fc1b044ec7760a2cd7b127c3cc9",
+   "sha256": "e984d6076d5bfe4c31732decfb08b6d1a5f96fc1b044ec7760a2cd7b127c3cc9"
+  },
+  {
+   "file": "ba4-general-check/gc_perseed.py",
+   "map_key": "E73",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "df99ba71c753ec1a0e237b95ad6620bd2021830a2b3d8fce5d548cc53e75b581",
+   "sha256": "df99ba71c753ec1a0e237b95ad6620bd2021830a2b3d8fce5d548cc53e75b581"
+  },
+  {
+   "file": "ba4-general-check/summary.md",
+   "map_key": "E72",
+   "mode": "exact",
+   "source": "02c9279abbed:results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.md",
+   "source_sha256": "8c55c9d54fbb2a47bc3d086ecdff8977ae4b2186a9a38490854ee4a3cd3fbc87",
+   "sha256": "8c55c9d54fbb2a47bc3d086ecdff8977ae4b2186a9a38490854ee4a3cd3fbc87"
+  },
+  {
+   "file": "ba4-headroom/BA4-HEADROOM.md",
+   "map_key": "E1",
+   "mode": "mechanical",
+   "source": "72580fe3674c:results/headroom/BA4-HEADROOM.md",
+   "source_sha256": "51cee3be1dea0fb7105ff2cd0480f4c01e60b2be1a0bc5e3392f6714bd988dae",
+   "sha256": "de5b5f4d97cecda16c6063f11a509d3f179e61bd6d466b153ed863862daf5955"
+  },
+  {
+   "file": "ba4-rule-a-audit/audit.json",
+   "map_key": "E19",
+   "mode": "mechanical",
+   "source": "fde5e24df6bc:results/brier-anchor-4/audit.json",
+   "source_sha256": "02c2c7e996553e6e95eabcd8fe76c84b0901b01a558f63c20ba0665ee1dd4d02",
+   "sha256": "2c2bef86085bd3429085cbe7893a6bf5c39a31a161cd99c1a439157bfcfc621a"
+  },
+  {
+   "file": "ba4-rule-a/rule-ae.json",
+   "map_key": "E4",
+   "mode": "mechanical",
+   "source": "001f8ead1d8b:results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/rule-ae.json",
+   "source_sha256": "8c3e8e23ef21f460947a6bc6c7cc3575e1ab60dd8e60222e1ccb4973808e1923",
+   "sha256": "0f81b3731da584803fb3342c3d8e87e40ceefc8730566d0bce9b2e8fa491bfe8"
+  },
+  {
+   "file": "ba4-rule-a/rule-ae.log",
+   "map_key": "E4",
+   "mode": "exact",
+   "source": "001f8ead1d8b:results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/logs/rule-ae.log",
+   "source_sha256": "256aa4e68e358e1a6ba40ef3f9e9596727ed4a8ae712c1d0e7fa3d2d0e3b5b1d",
+   "sha256": "256aa4e68e358e1a6ba40ef3f9e9596727ed4a8ae712c1d0e7fa3d2d0e3b5b1d"
+  },
+  {
+   "file": "ba4-six-seeds/pool.py",
+   "map_key": "E50",
+   "mode": "mechanical",
+   "source": "2de5aa2cd894:results/exploratory/ba4-gc-if-mmlu-s456/pool.py",
+   "source_sha256": "4af862f2470fa0e8123176815fb11376d92cc109e789075bafdc947d6e94f8f8",
+   "sha256": "2a31c20efc57a2d1624aad0097253fbef0adfed1a5b6444438acc3d4f7dbbc28"
+  },
+  {
+   "file": "ba4-six-seeds/pooled.json",
+   "map_key": "E50",
+   "mode": "mechanical",
+   "source": "2de5aa2cd894:results/exploratory/ba4-gc-if-mmlu-s456/pooled.json",
+   "source_sha256": "8d62f61bdfd46b98bfa1e2ad9bfe223ba8ff87ab234fa26cefbc6767bbd44f86",
+   "sha256": "e08d2aa2f96e4bba6bf2f527eef6bf56b01a8ba5752d931c6a1c33a00f459718"
+  },
+  {
+   "file": "between-soft-screen/screen.json",
+   "map_key": "E39",
+   "mode": "mechanical",
+   "source": "44bb8df35fea:results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-between-soft-child/screen.json",
+   "source_sha256": "d8a969fb5b687f58d5782a69469af64ef5946ded71bd3e5600f311525247e645",
+   "sha256": "8d1224e6c7ca085c64257d03e4253c34050bd07b11e8ec10afd24c0e3fcd9507"
+  },
+  {
+   "file": "bfcl-twins-read/read.json",
+   "map_key": "E27",
+   "mode": "mechanical",
+   "source": "716a428839ff:results/headroom/headline-bfcl/read/read.json",
+   "source_sha256": "513bd850bfff4e390ab3f7f45699071bcdb2ac386a42973151635ea755380fea",
+   "sha256": "39d8643c34e16e3bf96ab7c2015de3ff4456953952d51b78ea4cc2ebaf69adcd"
+  },
+  {
+   "file": "bfcl-twins-read/read.md",
+   "map_key": "E27",
+   "mode": "mechanical",
+   "source": "716a428839ff:results/headroom/headline-bfcl/read/read.md",
+   "source_sha256": "a72936256d0a6298122b923d4ce6aacbd8a8414df1fbdf49fdb171cb4f1d6328",
+   "sha256": "389584d1dbd5baa8c2c2c828a57575dc60ea43d80188a8689fb09636af175356"
+  },
+  {
+   "file": "bfcl-twins-recount/recount_bfcl_b1.py",
+   "map_key": "E29",
+   "mode": "by hand",
+   "source": "a4d35adb430f:bench/twins/recount_bfcl_b1.py",
+   "source_sha256": "0628ef4b70e0460fb9ea01792783af80b77a2d3dca0b3dbcb76d1a60c3a4d0f0",
+   "sha256": "979f598de23ea6379539333c4f3ebb70039c3447b54fbaa01f16ec97dad74497",
+   "replaced": "the tokenizer directory read from TOKENIZER_DIR (default ./qwen3.8-27b-tokenizer-37561816, relative) instead of an internal path; a code literal compared against the scrubbed GO records' 'by' field was scrubbed with them"
+  },
+  {
+   "file": "bfcl-twins-recount/test_recount_bfcl_b1.py",
+   "map_key": "E29",
+   "mode": "exact",
+   "source": "a4d35adb430f:bench/twins/tests/test_recount_bfcl_b1.py",
+   "source_sha256": "57d735ec4b9a9136a6f1f9a32c0271e3b9230cd745ad0159a4d8995cd93383f7",
+   "sha256": "57d735ec4b9a9136a6f1f9a32c0271e3b9230cd745ad0159a4d8995cd93383f7"
+  },
+  {
+   "file": "booking-loop-replay/H1-CPU-RESULT.json",
+   "map_key": "E61",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "7532a3c304638f1dcc2a69e70c3e934ae3b30205266d7cab7fe73835b2ccdb2b",
+   "sha256": "b7d4bdfe5638a04b05eefad4b6019fce262a5ea78bce5d666ffbc7df4fd2d228",
+   "replaced": "machine paths, agent names and app ids (the map's COPY-SCRUBBED row)"
+  },
+  {
+   "file": "booking-loop-replay/H1-H2-OFFROC-PREREG.md",
+   "map_key": "E61",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "582bea8be47b38edbcc3204bd9c542e4f401ff7a10f497b71a8d82a081b248af",
+   "sha256": "d016b28d44abfd7b3f33b188990a978da54d17471a740b40b4ea80b0c043ed62",
+   "replaced": "machine paths, agent names and app ids (the map's COPY-SCRUBBED row)"
+  },
+  {
+   "file": "booking-loop-replay/run_h1_cpu.py",
+   "map_key": "E61",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "46f1792eee587d7bb502f7124a48ea6357027bcab12f8c6aae64414cc3d07486",
+   "sha256": "8a347562eef386748c69286c15c5ee2431a5348ca480589d862f6b13127f6319",
+   "replaced": "machine paths, agent names and app ids (the map's COPY-SCRUBBED row)"
+  },
+  {
+   "file": "brier-cal-1/rule-ae.json",
+   "map_key": "E15",
+   "mode": "mechanical",
+   "source": "9e147c2b5749:results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-read-child/rule-ae.json",
+   "source_sha256": "55dbeeda1307b1e49345fa5d585186bce436baeb394a83d84d9db9464ac82b6d",
+   "sha256": "aec9f4d414dfc60a7eb86a5b62d9c6e2d6e9b9cbce937d2fd87f4786e4afd52e"
+  },
+  {
+   "file": "climb-1208/LOG-BRIER-READ-1208.md",
+   "map_key": "E69",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "7620be82c9e35b380bc977ec889d9b78c5cdb0e0a0ca4b87fd1d421fa95d4575",
+   "sha256": "7d4dc985650aa2ae3da076837bad4285d7a65ea72cb907a9e677bf93cc136b73",
+   "replaced": "Modal app column and the archive path dropped; run wording"
+  },
+  {
+   "file": "climb-1208/PAIRED-RANK-READ-1208.md",
+   "map_key": "E71",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "595a96c8544ee0bf7c92d579e52f2b625046478feecf98f57c3063bae1a2c8d6",
+   "sha256": "60bb3f6e5d70fc45a19cdb118cdbcaba08ed154c0ee9e9317a415bdf4503f223",
+   "replaced": "the app id and the adapter's volume path dropped; the probe set named"
+  },
+  {
+   "file": "climb-1208/SCOREBOARD.md",
+   "map_key": "E70",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "4fcf2304f2ff1872d97e489815aa15d845b3ba3f27c73670bf13a019d54484ce",
+   "sha256": "4d823852c7ebc69c8fb7ad22964e46696e488e754ca932b4e2df9b42d42d6549",
+   "replaced": "Modal app and image ids, scratch and volume paths, the channel line and names dropped; run wording"
+  },
+  {
+   "file": "cw-fail/CW-FAIL.md",
+   "map_key": "E6",
+   "mode": "by hand",
+   "source": "3277349aa4f5:results/sop2x2-v2/analysis/CW-FAIL.md",
+   "source_sha256": "77ea188c51b82989d4d7fe410a66e996165fa986837c95eedaf6e8fd7de55b65",
+   "sha256": "26f138b0d19b2d14839d56f40365f1123ad0d55ed846492e8129d376eae90945",
+   "replaced": "lines 3, 14, 37, 47: r4 wording; line 104: sampling wording"
+  },
+  {
+   "file": "cw-fail/cw_fail.py",
+   "map_key": "E6",
+   "mode": "by hand",
+   "source": "3277349aa4f5:results/sop2x2-v2/analysis/cw_fail.py",
+   "source_sha256": "7124e6af75a34b9286915ee665ad526dd9122034016ebd92f8a8098fd4601535",
+   "sha256": "eaa2d7c96a226877fb4cfbf6b4e2c2c3d4e02bb7f4a82e6ce00f9ea440c13237",
+   "replaced": "docstring line 11, printed label line 159"
+  },
+  {
+   "file": "cw-vs-agent/20261205-023001.read.json",
+   "map_key": "E36",
+   "mode": "exact",
+   "source": "a566a7798506:results/lane-pareto/conf/20261205-023001.read.json",
+   "source_sha256": "b3f4e00a68e153d9173bfdeee5d80dedd283283637c868aa1e62018cfa31c16c",
+   "sha256": "b3f4e00a68e153d9173bfdeee5d80dedd283283637c868aa1e62018cfa31c16c"
+  },
+  {
+   "file": "deepseek-spend/novel-ambig-write-run-1.json",
+   "map_key": "E58",
+   "mode": "exact",
+   "source": "62acc150:results/headroom/novel-ambig/write-run.json",
+   "source_sha256": "390679dd0184cb1f0f4a39dc69a1ed7e830862ca655e6f0073b563b1e33f2084",
+   "sha256": "390679dd0184cb1f0f4a39dc69a1ed7e830862ca655e6f0073b563b1e33f2084"
+  },
+  {
+   "file": "deepseek-spend/novel-ambig-write-run-2.json",
+   "map_key": "E58",
+   "mode": "exact",
+   "source": "9abe4d92:results/headroom/novel-ambig/run2/write-run.json",
+   "source_sha256": "bf5646a4d2f75de40fde8ffaa622c984bd2a850a1bd774955194843b6f3efb72",
+   "sha256": "bf5646a4d2f75de40fde8ffaa622c984bd2a850a1bd774955194843b6f3efb72"
+  },
+  {
+   "file": "deepseek-spend/y-spend-bfcl-twins.ledger.jsonl",
+   "map_key": "E58",
+   "mode": "exact",
+   "source": "193983f3:results/headroom/headline-bfcl/runs/y-bench-b1/y-spend.ledger.jsonl",
+   "source_sha256": "b6691080ad1ff4063edadae8cc8d2324715e8f4909b118a563d60136c6c8b2e8",
+   "sha256": "b6691080ad1ff4063edadae8cc8d2324715e8f4909b118a563d60136c6c8b2e8"
+  },
+  {
+   "file": "deepseek-spend/y-spend-when2call.jsonl",
+   "map_key": "E58",
+   "mode": "exact",
+   "source": "90639354:results/headline-2/when2call/y/bench/entry/y-spend.jsonl",
+   "source_sha256": "a4845dc007329db85f95fa3e89269824a84d9885f170d167fe4d83c96ca2021d",
+   "sha256": "a4845dc007329db85f95fa3e89269824a84d9885f170d167fe4d83c96ca2021d"
+  },
+  {
+   "file": "default-template/GC-DEFAULT-TEMPLATE-1208.md",
+   "map_key": "E68",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "2fe69eab26f66ab1d30129ce02f59d322757ce248d470918d13bcc43ccd48c1a",
+   "sha256": "fd314238db203147f524ea326f248f7c2ea500ca368becb12206809a624b88e7",
+   "replaced": "both Modal app ids dropped"
+  },
+  {
+   "file": "dose3-mechanism/decide-SFT-DOSE3.json",
+   "map_key": "E11",
+   "mode": "exact",
+   "source": "bf55fb4c99c7:results/lane-pareto/gate/cohort2/decide-SFT-DOSE3.json",
+   "source_sha256": "a361d70086b14a402e1bb8aa38da34c15c1386285a32ae9ff288b7d8fdcc9f31",
+   "sha256": "a361d70086b14a402e1bb8aa38da34c15c1386285a32ae9ff288b7d8fdcc9f31"
+  },
+  {
+   "file": "dose3-mechanism/decide-SFT-WCE.json",
+   "map_key": "E11",
+   "mode": "exact",
+   "source": "bf55fb4c99c7:results/lane-pareto/gate/cohort2/decide-SFT-WCE.json",
+   "source_sha256": "b427fc94f2799893ca0a3fa477c4aa930dc314a8a301be57347deef3523672ba",
+   "sha256": "b427fc94f2799893ca0a3fa477c4aa930dc314a8a301be57347deef3523672ba"
+  },
+  {
+   "file": "dose3-read/guards-SFT-DOSE3.json",
+   "map_key": "E10",
+   "mode": "exact",
+   "source": "11b6a513df6e:results/lane-pareto/gate/cohort2/guards-SFT-DOSE3.json",
+   "source_sha256": "e3c20b38dd36f2c94880554362827f434564787fb435fb2d2326d01253174d6a",
+   "sha256": "e3c20b38dd36f2c94880554362827f434564787fb435fb2d2326d01253174d6a"
+  },
+  {
+   "file": "dose3-read/net-SFT-DOSE3.json",
+   "map_key": "E10",
+   "mode": "exact",
+   "source": "11b6a513df6e:results/lane-pareto/gate/cohort2/net-SFT-DOSE3.json",
+   "source_sha256": "5085405e3ff925cbd063da131277f67821673348a1aa3e406800955163583800",
+   "sha256": "5085405e3ff925cbd063da131277f67821673348a1aa3e406800955163583800"
+  },
+  {
+   "file": "ensemble-read/SOUP-READ-1208.md",
+   "map_key": "E64",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "a11c0604277c6ffc98f14add8de2f894669ce9ce9105504839bebcc847fa3f1c",
+   "sha256": "1a78ceeac8090dc370bd888132ec96a8521baf13f439fb523bb14e3518384fb5",
+   "replaced": "the arm table's Modal app column dropped; the probe set named as published"
+  },
+  {
+   "file": "gap-anatomy/gap-anatomy.json",
+   "map_key": "E22",
+   "mode": "exact",
+   "source": "b4720b3e55db:results/headroom/gap-anatomy/gap-anatomy.json",
+   "source_sha256": "b75e374bda5efc0f12d90cf0e0531cf3c0eee52f2caeeb8e2d1a7e104387b3d9",
+   "sha256": "b75e374bda5efc0f12d90cf0e0531cf3c0eee52f2caeeb8e2d1a7e104387b3d9"
+  },
+  {
+   "file": "gpu-ledger/GPU-LEDGER.md",
+   "map_key": "E57",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "d9352922765363e3f2486d734b68073f2bc80dbbc58a3a1df21f144987e392f6",
+   "sha256": "d9352922765363e3f2486d734b68073f2bc80dbbc58a3a1df21f144987e392f6"
+  },
+  {
+   "file": "gpu-ledger/records.tsv",
+   "map_key": "E57",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "adbba8db1e8b5a6ba1cd8744bf83ffac3890f7ba0cfafc473eae3c28b1481025",
+   "sha256": "adbba8db1e8b5a6ba1cd8744bf83ffac3890f7ba0cfafc473eae3c28b1481025"
+  },
+  {
+   "file": "gpu-ledger/records/brier__20261206-090752-brier-anchor-4-Qwen3.8-27B.json",
+   "map_key": "E57",
+   "mode": "mechanical",
+   "source": "0fcb16e2:results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-child/brier__20261206-090752-brier-anchor-4-Qwen3.8-27B.json",
+   "source_sha256": "5b9057e40f4dad6fb4a7d9f774d0ae22d8fe074cb397f0b0faadf6dda2d669d6",
+   "sha256": "2d39cb80bb0ceb27c8805ebf508b8454033a11c4ed86ae6ab41d1ae071f929ec"
+  },
+  {
+   "file": "gpu-ledger/records/merge__20261205-212620-rung4-gate-dose3-Qwen3.8-27B__merged-sft-s51.json",
+   "map_key": "E57",
+   "mode": "exact",
+   "source": "ebb90f12:results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/merge__20261205-212620-rung4-gate-dose3-Qwen3.8-27B__merged-sft-s51.json",
+   "source_sha256": "0c758537980f52331e82490af24d79b8b77f5130a3283b7cef57071e135b2e3a",
+   "sha256": "0c758537980f52331e82490af24d79b8b77f5130a3283b7cef57071e135b2e3a"
+  },
+  {
+   "file": "gpu-ledger/records/sft_r4__20261205-212620-rung4-gate-dose3-Qwen3.8-27B.json",
+   "map_key": "E57",
+   "mode": "mechanical",
+   "source": "c44e86df:results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/sft_r4__20261205-212620-rung4-gate-dose3-Qwen3.8-27B.json",
+   "source_sha256": "248a3f765a5ebd4743de3b0b73bc9c83f24d8beb1f12062e738f6e3ad0258624",
+   "sha256": "7d06f6d831d9cdfe289b03051376ff3f0a546907724674223fa5d238ee5b781c"
+  },
+  {
+   "file": "gpu-ledger/records/v2__20261206-233540-rebuild-1-Qwen3.8-27B.brier_fit.json",
+   "map_key": "E57",
+   "mode": "mechanical",
+   "source": "67f8038c:results/bakeoff/Qwen-Qwen3.8-27B/rebuild-1-child/v2__20261206-233540-rebuild-1-Qwen3.8-27B.brier_fit.json",
+   "source_sha256": "d348def560b5cd98188e9f9b52dfd226d94920991d7fba9cfe488818573d8c78",
+   "sha256": "aa6e330581d05310eda985002961eaf657846fc76bcdfd15e9fd6bac1f90cee9"
+  },
+  {
+   "file": "gpu-ledger/records/v2__20261206-233540-rebuild-1-Qwen3.8-27B.dose3_sft.json",
+   "map_key": "E57",
+   "mode": "mechanical",
+   "source": "4aa5ade5:results/bakeoff/Qwen-Qwen3.8-27B/rebuild-1-child/v2__20261206-233540-rebuild-1-Qwen3.8-27B.dose3_sft.json",
+   "source_sha256": "a352da1f8680765b561694cc702894e2e0a35b3e222ddae978ad85edf27487ca",
+   "sha256": "487e4ed76588d2a0d36a40ed00942b207719fce0c8e5e242053d8d5a8cb15e27"
+  },
+  {
+   "file": "gpu-ledger/records/v2__20261206-233540-rebuild-1-Qwen3.8-27B.merge_brier_fit.json",
+   "map_key": "E57",
+   "mode": "mechanical",
+   "source": "4fbfbab2:results/bakeoff/Qwen-Qwen3.8-27B/rebuild-1-child/v2__20261206-233540-rebuild-1-Qwen3.8-27B.merge_brier_fit.json",
+   "source_sha256": "c3a2ba568183d254bc39f3a717259b9428c6ed5f0b28ac138fc9c335768b4656",
+   "sha256": "05f0df2c1c76ff50ad25eab85eff70f98abce21762d3cbc30022c76f507d18a8"
+  },
+  {
+   "file": "gpu-ledger/records/v2__20261206-233540-rebuild-1-Qwen3.8-27B.merge_dose3_sft.json",
+   "map_key": "E57",
+   "mode": "mechanical",
+   "source": "20763b55:results/bakeoff/Qwen-Qwen3.8-27B/rebuild-1-child/v2__20261206-233540-rebuild-1-Qwen3.8-27B.merge_dose3_sft.json",
+   "source_sha256": "04a09aa3eaeed5da6f571732cab609677e10fcf70f888d2254d27c0787ba80b3",
+   "sha256": "4b7e18cd39231949021e1e3c2be3ef347b8d5cca7930f4a9d3a326d20400a802"
+  },
+  {
+   "file": "gpu-ledger/records/v2__20261206-233540-rebuild-1-Qwen3.8-27B.s0.json",
+   "map_key": "E57",
+   "mode": "mechanical",
+   "source": "553ea310:results/bakeoff/Qwen-Qwen3.8-27B/rebuild-1-child/v2__20261206-233540-rebuild-1-Qwen3.8-27B.s0.json",
+   "source_sha256": "a4d09547b02fe4f30d17de1295af9558bb3f9a25f5c166801021fc16cc02c5f5",
+   "sha256": "a1f3bdf63c5c297f46bd6652e3b95ce6499095d5dc52ac4c12bb98cd43b51468"
+  },
+  {
+   "file": "hard-ambig-screen/screen.json",
+   "map_key": "E40",
+   "mode": "mechanical",
+   "source": "0e3befbf85ad:results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-hard-ambig-child/screen.json",
+   "source_sha256": "5836d46465a76ece2ba52759988f4b3a1927bbacffb0e33782f002cc91679531",
+   "sha256": "b7ab6bd9b6095746ce01cfe62ffb9d54f2fa1f90bb4918c31cd61f3fad5ba9a7"
+  },
+  {
+   "file": "headline-published/bound-code/run.json",
+   "map_key": "E77",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "2fe0c8f97ad668f5e20a2dd249e4abe3ccb9f5898b07e26e3ed565c670796257",
+   "sha256": "d320fea5ed088834e2caed7a38f6699f7f56070a36b76833cc163d2197c58c39",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-published/bound-code/score.json",
+   "map_key": "E77",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "cbdcc2c5c514c0ad8444828bfc022eddfbcd910def83ef2c23cfd04e8d969ad4",
+   "sha256": "82d06f56c8ebd5bb5bfca2b8919868b1d33a02020793aec3582e3079d6a2549c",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-published/bound-code/served.json",
+   "map_key": "E77",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "5586735ebae0d8e20eddee355592368e28c0e2b050efe8363cdd705551845983",
+   "sha256": "20d5802424b2b5890c6d9908a01a8b8c8ce9f59d2702623d411afe1930eff1a5",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-published/bound-workflow/run.json",
+   "map_key": "E77",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "f4ed27728f76717cd42422ac0163397446b31240265d68d53c4dbd5c6b37aef5",
+   "sha256": "f8ebd952b312950c4f7aa07c162a31fee3f6f6273daa04848aa3fb9fc6a07a3a",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-published/bound-workflow/score.json",
+   "map_key": "E77",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "1155d583b5c876c6c4350bb8edfe999f9027abd06238e4eab0a7c5b684149b85",
+   "sha256": "1dedf93dfe2607e0df4e08d254b86763387173c36b45cb14078597c3dd2810ab",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-published/bound-workflow/served.json",
+   "map_key": "E77",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "958e0ee4ae4082ed50baeef383688835c804592737cd67227bae28dfd0823a57",
+   "sha256": "dfec2243534d7d7538f511c8aad8abd61f541d7d63ca1f57a292e3085eeb152d",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-published/stock-code/run.json",
+   "map_key": "E77",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "eb0fb266a18c8309e9a62d3d5e67418a3ca13f8a026febbe2ac512c9035e83bb",
+   "sha256": "a175f90803835691661e7dfcff5bfc95bee85ffee674a0ae37cbcd250c12bcc1",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-published/stock-code/score.json",
+   "map_key": "E77",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "3f0127b5c3d358593cea24d15193b1dcf97e71bae333b926910e676d5306948b",
+   "sha256": "3f129ee1031933475d12c99c677a2357c1982acbe9db60f587fb3bc3213f3ce6",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-published/stock-code/served.json",
+   "map_key": "E77",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "7228b7f6e0145a85dbe73aff5b8d8d7889b2f33b60865f4565840e3d1cc41463",
+   "sha256": "7ff142d951d784051805240524df0d67915b76592c44aac74487c02c18f3977a",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-published/stock-workflow/run.json",
+   "map_key": "E77",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "dd3666f9bf384447d4be20ca914f2ae966e84549df970be472fcd09ff165bba1",
+   "sha256": "608c5cae579e34cba6e42e1dc9e711f4a7f08f80ee762cbbd2345dc23aba120f",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-published/stock-workflow/score.json",
+   "map_key": "E77",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "a209b927c24274db1215015c66a14c34ea00404502107bbc9f6a228ea35c75ee",
+   "sha256": "e3378d57b41f0d8e5b0480d30bd197c6e7da58b28b3e67904de52e30d90f9255",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-published/stock-workflow/served.json",
+   "map_key": "E77",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "611fa0359b275b9527020189b337c26bf3e43808c1c33c98308ef90171c7fc9f",
+   "sha256": "74a2f01b78d7f192f3366d6911b800d65e557b8c43445874e7d2d6f14f5de190",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "judge-sft-pilot/rung3-pilot-kill.md",
+   "map_key": "E37",
+   "mode": "mechanical",
+   "source": "d1755e1aaecb:results/freeze-pins/rung3-pilot-kill.md",
+   "source_sha256": "419685c83fc5fea2e05063728ebf5a9c67662db0789be70a3dcd49eafa5d3f03",
+   "sha256": "a30700e88da8faba65751d59c25e1c9462eeafbffc6462bb81594bc61c8e6caf"
+  },
+  {
+   "file": "label-audit/label-audit.public.json",
+   "map_key": "E56",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "53527b48237927e44b4553590fac4b633474524b4cdf57f5b841a4e1f31a2fff",
+   "sha256": "53527b48237927e44b4553590fac4b633474524b4cdf57f5b841a4e1f31a2fff"
+  },
+  {
+   "file": "label-audit/label-fix.patch",
+   "map_key": "E56",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "d436a978d573738540ad9881b70894cd15073542870cb6bd4a0c2a7ba0c40a85",
+   "sha256": "5c8cdb3109c7eedc2afed13a991eb7aeddc45371d9798ac4d79dd823595bf2cc",
+   "replaced": "two texts of test-bank-flagged probe items replaced by their sha256"
+  },
+  {
+   "file": "label-audit/label_audit.py",
+   "map_key": "E56",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "0ab8e37e6aefbf9ffe88f5931ae122c661cfd02e1cebefaec3e9b09d32f89677",
+   "sha256": "b60fb93ef0895f02c8a7666a7d2e1eff9e623960002f573b6e080bc62c737b59",
+   "replaced": "machine paths, agent names and app ids (the map's COPY-SCRUBBED row)"
+  },
+  {
+   "file": "label-audit/label_audit_public.py",
+   "map_key": "E56",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "e1a752117d116698278610640b371e1807f3ff67e9e9ad328a269443dfaf51ed",
+   "sha256": "e1a752117d116698278610640b371e1807f3ff67e9e9ad328a269443dfaf51ed"
+  },
+  {
+   "file": "label-audit/label_fix_test.py",
+   "map_key": "E56",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "dda6cefbacd34474a51cd97a47eb493fc62f8755bd30ad4229c77f8452ee22ea",
+   "sha256": "bb92ce3dbce9cda4751aac69e1ed6454513392185d8a40f9df73f15f4fda7e93",
+   "replaced": "machine paths, agent names and app ids (the map's COPY-SCRUBBED row)"
+  },
+  {
+   "file": "novel-ambig/read-2__Qwen-Qwen3.8-27B.json",
+   "map_key": "E26",
+   "mode": "mechanical",
+   "source": "b46d8e4b73ba:results/headroom/novel-ambig/read-2__Qwen-Qwen3.8-27B.json",
+   "source_sha256": "e99ed3b74ae433ce056e7018384955de9e6758efe2b55aa80066f6818cf085c5",
+   "sha256": "727b1c681b5b3ee507639d3a68e2470616e0779e5f3213e5a650614a9ef6daa3"
+  },
+  {
+   "file": "novel-ambig/recount-267c2efb.json",
+   "map_key": "E26",
+   "mode": "exact",
+   "source": "a5ef2cbc:results/headroom/novel-ambig/recount-ship-reader/recount-267c2efb.json",
+   "source_sha256": "a4fcb300a391cf0f7afcf3e1fd233c4e2adf9f9362d9e0163b37e34b82937f0b",
+   "sha256": "a4fcb300a391cf0f7afcf3e1fd233c4e2adf9f9362d9e0163b37e34b82937f0b"
+  },
+  {
+   "file": "overlap/ngram8.json",
+   "map_key": "E65",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "ee309cf592cd8338af29d72c444986d21e0295cc9d99f4c8c5caad029581b0e6",
+   "sha256": "ee309cf592cd8338af29d72c444986d21e0295cc9d99f4c8c5caad029581b0e6"
+  },
+  {
+   "file": "overlap/ngram8.py",
+   "map_key": "E65",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "092e1f111d72eb355925803fd7ca8c486d569c1a90f217f98e7afe6dd0caa328",
+   "sha256": "092e1f111d72eb355925803fd7ca8c486d569c1a90f217f98e7afe6dd0caa328"
+  },
+  {
+   "file": "overlap/overlap.json",
+   "map_key": "E63",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "38627b32c7085c82e078f1da8a6db2c09a3ef486e69a760c3003ba38c534d3c0",
+   "sha256": "38627b32c7085c82e078f1da8a6db2c09a3ef486e69a760c3003ba38c534d3c0"
+  },
+  {
+   "file": "overlap/overlap.py",
+   "map_key": "E63",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "f819a22c28bc575f2c0f5431c8f91a6cceee125baa519f11d77c7965a989d2b1",
+   "sha256": "f819a22c28bc575f2c0f5431c8f91a6cceee125baa519f11d77c7965a989d2b1"
+  },
+  {
+   "file": "probe-headroom/score-2.json",
+   "map_key": "E23",
+   "mode": "mechanical",
+   "source": "4080c27c3521:results/probe-headroom/score/score-2.json",
+   "source_sha256": "194862241f47748cff45cd55a21477d355df9382c684cbc7a589f8429f597258",
+   "sha256": "3c0cdd2527ff2f5b31de3cd3b8860a81db1f840f4c194fb681766e4e217ad889"
+  },
+  {
+   "file": "public-image-rebuild/KERNEL-SMOKE-1208.md",
+   "map_key": "E67",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "0e3f7befc8980f907472e1a26a6413abaad828894618a89d7bf67694607d8db2",
+   "sha256": "971338c5fbb28dd15903de95d29421d63b19048c99f35454b584bfca695c0f72",
+   "replaced": "Modal app ids, private paths and an unshipped file reference dropped; the probe set named as published"
+  },
+  {
+   "file": "r4-calibration-ba4/aggregates.json",
+   "map_key": "E52",
+   "mode": "mechanical",
+   "source": "b103647ef06f:results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-r4cal-child/aggregates.json",
+   "source_sha256": "ce1a26dd40befa6b1d5c60858d357c01a96cb7065ca6deaa3ebf9ce5b5882a89",
+   "sha256": "a948bf28ed75b34859c872ba924207a66b1b5d9b798309784917601c87725d48"
+  },
+  {
+   "file": "r4-calibration-stock/aggregates.json",
+   "map_key": "E55",
+   "mode": "mechanical",
+   "source": "807cd2541031:results/lane-c/r4-calibration/aggregates.json",
+   "source_sha256": "740e9017bc235bcbca87d141019b821e01dc012ed0b8fff26410a2a5971b9bf0",
+   "sha256": "a5b573eb44e599ca061f145ebe81261f37aea192012c1289609cbcdb5e192b32"
+  },
+  {
+   "file": "rebuild-1/recount-verdict.json",
+   "map_key": "E51",
+   "mode": "exact",
+   "source": "5051070ff15d:results/headroom/rebuild-1/recount-233540/recount-verdict.json",
+   "source_sha256": "39f2129b177eaeb0dff064a61609a80ba0644bbdeedde868dc0eb676a192ea15",
+   "sha256": "39f2129b177eaeb0dff064a61609a80ba0644bbdeedde868dc0eb676a192ea15"
+  },
+  {
+   "file": "rebuild-1/recount.json",
+   "map_key": "E51",
+   "mode": "exact",
+   "source": "5051070ff15d:results/headroom/rebuild-1/recount-233540/recount.json",
+   "source_sha256": "d393b9efc740a732ba3d249a1e6277fe7cad44a1081f5c4a904d7db0c05e86d2",
+   "sha256": "d393b9efc740a732ba3d249a1e6277fe7cad44a1081f5c4a904d7db0c05e86d2"
+  },
+  {
+   "file": "risk-coverage/riskcov.json",
+   "map_key": "E62",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "b4bf34edeb49520e694ac0740aaa65018b25ba62adf537dba0174846aba31a5a",
+   "sha256": "b4bf34edeb49520e694ac0740aaa65018b25ba62adf537dba0174846aba31a5a"
+  },
+  {
+   "file": "risk-coverage/riskcov.py",
+   "map_key": "E62",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "41a16cfd9cf86746c0e0456d984416159153490ba4471ad74b1ffba98cd871b5",
+   "sha256": "41a16cfd9cf86746c0e0456d984416159153490ba4471ad74b1ffba98cd871b5"
+  },
+  {
+   "file": "round2-bars/PREREG.md",
+   "map_key": "E79",
+   "mode": "mechanical",
+   "source": "c474b0decf32:recipe/round2/PREREG.md",
+   "source_sha256": "d0b38b7c4ffc0468876acab9b8413e588cdbf0180c3e4f01884d29236b95785b",
+   "sha256": "a38a4608710a16f859e9087d949d850bf674f9db0e1737685aeabd440597e936"
+  },
+  {
+   "file": "round2-bars/R2-BAR1-BINDING-1209.md",
+   "map_key": "E80",
+   "mode": "mechanical",
+   "source": "6b98bcd3451ae1f01b1597d2bc230f9fb79e1c69",
+   "source_sha256": "5b9e8ac29a2ff2983fa3ba28147d956a06e316b7f0d6231cbf184807d2fcbf6f",
+   "sha256": "de5597e56103a70548ef81631abba31c60a79d3d882fa7e705e825f883b9db8c"
+  },
+  {
+   "file": "round2-bars/R2-BAR1-PREREG-1209.md",
+   "map_key": "E78",
+   "mode": "mechanical",
+   "source": "c3b5a0492030eb0bff7697500a20695edf902d81",
+   "source_sha256": "58d6bdb05d7aaf4633316de4316fb426f93994376c8db48e83237a369073679e",
+   "sha256": "e325cd85556c457238e8157b0da26e5ff5ea891d2adecdc70d11e7ab01dcaf6f"
+  },
+  {
+   "file": "round2-bars/audit_and_score_r2.py",
+   "map_key": "E80",
+   "mode": "mechanical",
+   "source": "4bcb947c49ccbee8bd1dc14c86145cfc2c9f699a",
+   "source_sha256": "cfc16b289b730afae330b179bf68d454b444a1d2cc12741512f27f373245a453",
+   "sha256": "a4e22a6488fea6a5a17742d3c009dee0097ea96859cade1adb096d0e7396f825"
+  },
+  {
+   "file": "round2-bars/score_r2.py",
+   "map_key": "E80",
+   "mode": "mechanical",
+   "source": "3a37e37b9e109b318e970c94d38627c918454bd1",
+   "source_sha256": "346bfeab78791eeed2acb1decf5f999a9840f502ed14d1cce398f7ce4e0e291d",
+   "sha256": "5ce7fff99047efae53867667959d48e099f863103974e43b45ac73815236fe31"
+  },
+  {
+   "file": "round2-reads/ca-dual.json",
+   "map_key": "E81",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "ea6373a8d4cb85fc1fd9d3293b7f8d788b14ef7f155ff9364ae1d35f6b30fc75",
+   "sha256": "40bb8c6417af8aa080ef53fe03ef257a622de9e3f6bcb62a525919d94151e281",
+   "replaced": "scrub.py's mechanical scrub, then Modal task and image ids (e81_scrub.py)"
+  },
+  {
+   "file": "round2-reads/ca-wr-rows.md",
+   "map_key": "E81",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "e48afea9e37836c8119588e6036206c51795a9d1f2a2b58addf36d363bce68cc",
+   "sha256": "de1063affcc44492913daaf150482be32321f1710caaa906855007b108d3019c",
+   "replaced": "the table header and the BA4-reference, CORRECT-ANCHOR and WORST-ROTATION rows of the shared, untracked scoreboard (<notes>/peers/rungs/SCOREBOARD.md), then scrub.py's mechanical scrub"
+  },
+  {
+   "file": "round2-reads/h9_score.json",
+   "map_key": "E81",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "a2ed84c4ecb62d6f0792e653cca17918f4babd49ed70743b4232b50dfa7c51ed",
+   "sha256": "f04ea017fac019ceb96086a63063089050e122ecfe577d0f443507ec3efef15b",
+   "replaced": "scrub.py's mechanical scrub, then Modal task and image ids (e81_scrub.py)"
+  },
+  {
+   "file": "round2-reads/r2-gpu-ledger.jsonl",
+   "map_key": "E81",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "291f5f08edafa6f1f8ff06ac860c163cef4e8f8417a8c0719610031d3554b5b2",
+   "sha256": "65e12fd5479bf45e0d11711934a20001368037377d5afb64ed53dd4b07df9a72",
+   "replaced": "scrub.py's mechanical scrub, then Modal task and image ids (e81_scrub.py)"
+  },
+  {
+   "file": "round2-reads/r2a_score.json",
+   "map_key": "E81",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "038feab6192b7de65fb3abe29c2c3140a61d5f9908f432603098a86df1682d13",
+   "sha256": "acf4655fe813b2744596081d1ffe5225540a1e7ae44c0afebb8e642904d2b08d",
+   "replaced": "scrub.py's mechanical scrub, then Modal task and image ids (e81_scrub.py)"
+  },
+  {
+   "file": "round2-reads/r2b_score.json",
+   "map_key": "E81",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "fbe598a4fc1227a23a767eedab327dd61723568db459808559aa8a3fc50037f2",
+   "sha256": "e657b3ae2af5b990217341d09e06274c7b3ca1c08e935fc4f695493fa445856c",
+   "replaced": "scrub.py's mechanical scrub, then Modal task and image ids (e81_scrub.py)"
+  },
+  {
+   "file": "round2-reads/r2c_score.json",
+   "map_key": "E81",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "b490f23766f69a5151fb50f9d5d2b074532de369c3f7744013231996ebe780a6",
+   "sha256": "57bb64c3fb4029006257109b6fb3ebec8c8d15d3d5aa1671c87aee7d0e23456a",
+   "replaced": "scrub.py's mechanical scrub, then Modal task and image ids (e81_scrub.py)"
+  },
+  {
+   "file": "round2-reads/r2d_score.json",
+   "map_key": "E81",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "f7e727b75f160226f098552bdfa387848e0e7b2373505ec8afeab19927823ab3",
+   "sha256": "6c008fe7dd441cd95da3df0b57064cd117394f99bcf8aa71393751c283387ae4",
+   "replaced": "scrub.py's mechanical scrub, then Modal task and image ids (e81_scrub.py)"
+  },
+  {
+   "file": "round2-reads/r2e_score.json",
+   "map_key": "E81",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "8d13db16b1e8ac3cdfaffc96f11b4fc6105a0966560bc8fe8c530c82922a2844",
+   "sha256": "2e22b8ebc7364e4534a256feb71ffef884b209d9d5ff2148f9693351994f25fa",
+   "replaced": "scrub.py's mechanical scrub, then Modal task and image ids (e81_scrub.py)"
+  },
+  {
+   "file": "round2-reads/r2f_score.json",
+   "map_key": "E81",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "4137924482ada075f88f94e01c859564d67f774d0377d423d7806effe47baabf",
+   "sha256": "1d3a75ed295f70ef0b3b7dc85dec1ca81cb83d041fd79b73c2459711f9d7fc93",
+   "replaced": "scrub.py's mechanical scrub, then Modal task and image ids (e81_scrub.py)"
+  },
+  {
+   "file": "round2-reads/r2g_score.json",
+   "map_key": "E81",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "5da9bbb35003be7a9572a78b31d4019473a97178c463ba69ca608d6cd3325bcb",
+   "sha256": "5cc64eb5545818b2b68bf5e8e645f9c6c22bd9769686d132e7cf228126f85da2",
+   "replaced": "scrub.py's mechanical scrub, then Modal task and image ids (e81_scrub.py)"
+  },
+  {
+   "file": "round2-reads/wr-dual.json",
+   "map_key": "E81",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "1b7604df22d283c566ffd4058d128304c790ab2e6602b486d145df1b9f6b9a35",
+   "sha256": "24722a47151b87082f4f77c6eb7dac971b02fd7c0d7b416e91bb8df9095c02ec",
+   "replaced": "scrub.py's mechanical scrub, then Modal task and image ids (e81_scrub.py)"
+  },
+  {
+   "file": "seed2-retrain/s2-read.json",
+   "map_key": "E59",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "24cbabd0ac595810ba2977183b524da8e3cc2c646084398705d2a3708ad6a17a",
+   "sha256": "b1df5cc89185c4193d47ae96ae9c0913eea0aedb3ca2e12b270cf0e7a28dd960",
+   "replaced": "app id and internal paths dropped; weights by sha256 only"
+  },
+  {
+   "file": "ship-gate/a8-reference.json",
+   "map_key": "E20",
+   "mode": "exact",
+   "source": "3085a9bc342a:results/headroom/a9-audit/a8-reference.json",
+   "source_sha256": "7ce000f2b1ecd17b505659f0449ded6014f24c9089d11c602262ab70223e5f46",
+   "sha256": "7ce000f2b1ecd17b505659f0449ded6014f24c9089d11c602262ab70223e5f46"
+  },
+  {
+   "file": "sop-bench-read/READ.md",
+   "map_key": "E35",
+   "mode": "mechanical",
+   "source": "807c3b52c331:results/sop2x2-v2/confirm-f9a7013/READ.md",
+   "source_sha256": "3525a2b319592b810912387d707d65022df6480d267df44d7c5b25568ce4b82a",
+   "sha256": "972712685cd5ecee8b3f9c957616020fe1c63c414441bf14891c17a1b6d34077"
+  },
+  {
+   "file": "sop-bench-read/read.json",
+   "map_key": "E35",
+   "mode": "exact",
+   "source": "807c3b52c331:results/sop2x2-v2/confirm-f9a7013/read.json",
+   "source_sha256": "df8d990f8ab4aba5cf4e8bff18d932c70be47911106df8c868b80feece40614c",
+   "sha256": "df8d990f8ab4aba5cf4e8bff18d932c70be47911106df8c868b80feece40614c"
+  },
+  {
+   "file": "soup-1a/SOUP-PREREG-1208.md",
+   "map_key": "E45",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "b68d9ef4e16d305b260c1a023a0f511ad6d7343ac5f9afef8c8f91f7e3b45527",
+   "sha256": "535e3a8d5a8fc5efc7d4cde0176a8c426895f28e835450939eeef9fd3a2a1067",
+   "replaced": "machine paths, agent names and app ids (the map's COPY-SCRUBBED row)"
+  },
+  {
+   "file": "soup-1a/SOUP-PREREG-ADD1-1208.md",
+   "map_key": "E45",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "773530ba2b179a51b4e1f2231eb8b41968098111cc6cb761048d1e815a013a2b",
+   "sha256": "dcb05edb1020c3862ea745268af8bb252097a83269d89b255fabb90ab8932569",
+   "replaced": "machine paths, agent names and app ids (the map's COPY-SCRUBBED row)"
+  },
+  {
+   "file": "sr-ref-reset/decide.json",
+   "map_key": "E42",
+   "mode": "mechanical",
+   "source": "9260885d033a:results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child/decide.json",
+   "source_sha256": "99b0b88a50f322fb24cc8df8664724fefa82dcfd5b39cb63b07c96d718063f07",
+   "sha256": "95c8acbbc40367d1a51603add1ab745f30c9d8ab18fe181c8fe3e302340f5820"
+  },
+  {
+   "file": "style-precheck/score.json",
+   "map_key": "E41",
+   "mode": "mechanical",
+   "source": "7fa1facd6c45:results/headroom/style-precheck/score/score.json",
+   "source_sha256": "0a67bc083ac85817c41399ac1ab258f14f6dd0c78d24e783b128718b8784e6b6",
+   "sha256": "ae81ea332d80d07091e54bb8350e0a17289f08f159d892de052526c8b209a4c4"
+  },
+  {
+   "file": "t1/SHA256SUMS",
+   "map_key": "E32",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "863446f7aa8a1c8fe19c2dedb54d1e0e09675585dd38dc827c69898444cdaccf",
+   "sha256": "4bd23e5845e469e5bb02a3c16ee7198fbd1138622d6ac9e6dba3ae7f3aaebed5",
+   "replaced": "shipped files only, pre-scrub shas noted"
+  },
+  {
+   "file": "t1/T1-PREREG-1208.md",
+   "map_key": "E31",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "5f5f857fe802a77e6a0b04521cd154503c20e042a455452a70f6c5a5fda35879",
+   "sha256": "2977e9c4bc7e809535cb415d613332bcc43220e06ba60893926a6402df76058c",
+   "replaced": "machine paths, agent names and app ids (the map's COPY-SCRUBBED row)"
+  },
+  {
+   "file": "t1/inputs.json",
+   "map_key": "E32",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "6005a243ebab96e3fb7390d9a4256a316f6d2d52f85b34f29b3859bb46959b8a",
+   "sha256": "6005a243ebab96e3fb7390d9a4256a316f6d2d52f85b34f29b3859bb46959b8a"
+  },
+  {
+   "file": "t1/raw.json",
+   "map_key": "E32",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "131ec089ae4ee381521b110e2dfe088ba1e83b9b52a3d8455a1171245369224b",
+   "sha256": "d5cb364c9c6d5aba09a52bb24251a7118e79ca5368d45fd430d94f8909a32f1c",
+   "replaced": "top-level app_id dropped"
+  },
+  {
+   "file": "t1/score.json",
+   "map_key": "E32",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "11e3acb5bb44ee53630904221d5dc0f62595343871eb7a1b01d6ddf3673bb851",
+   "sha256": "11e3acb5bb44ee53630904221d5dc0f62595343871eb7a1b01d6ddf3673bb851"
+  },
+  {
+   "file": "t1/selection.json",
+   "map_key": "E32",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "d07066fe84d11d89fb2632a87afff3ab4ace83a910b127909799277dc642c510",
+   "sha256": "d07066fe84d11d89fb2632a87afff3ab4ace83a910b127909799277dc642c510"
+  },
+  {
+   "file": "t3-efficiency/T3-EFFICIENCY.md",
+   "map_key": "E5",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "78662cebdf8d470cf525ca59d52cc907e7f63d34aba498ebb3794ca71f12b6b4",
+   "sha256": "78662cebdf8d470cf525ca59d52cc907e7f63d34aba498ebb3794ca71f12b6b4"
+  },
+  {
+   "file": "tau2-read/NOTES.md",
+   "map_key": "E34",
+   "mode": "mechanical",
+   "source": "322c216e8bd6:results/bench/tau2/read/NOTES.md",
+   "source_sha256": "a18dbf9d468db4b4eeda2a1fcad7b5ac5a1b20dea7fa8aad2f4ce6a39b001296",
+   "sha256": "9f6ed57539d90211092722f49e1767089a65e9352f1484e8124df4fe8d8ae162"
+  },
+  {
+   "file": "teacher-as-judge/TEACHER-PREREG.md",
+   "map_key": "E43",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "b9a9bfe94fcfd2ab660a73db49d29982f1ee602f5be563bc8db5c0d644dee185",
+   "sha256": "677f40ee13f81db723d69abda2ed5ed7030ca269d69fe68a17b1889fbf7a9a14",
+   "replaced": "machine paths, agent names and app ids (the map's COPY-SCRUBBED row)"
+  },
+  {
+   "file": "teacher-as-judge/TEACHER-READ.md",
+   "map_key": "E44",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "5bea2389fd89d0f64c2662c3da4c15255bc3f00d9ae225cd01d8578b2d2422e9",
+   "sha256": "df937c1a6d1127dde1f70c103934a280a543116da53fe7f33ec17ef547ae8a40",
+   "replaced": "machine paths, agent names and app ids (the map's COPY-SCRUBBED row)"
+  },
+  {
+   "file": "transfer-gap/audit.json",
+   "map_key": "E47",
+   "mode": "mechanical",
+   "source": "f020ed691b8b:results/headroom/transfer-gap/audit/audit.json",
+   "source_sha256": "48eb43912cc18854f2de291e94b06bb078621295847fb30bfc87d932538619fc",
+   "sha256": "d3dc9c3817ad8292f1e19e87c571d651bc5aa38b7d495ba4ba0317250d4d175d"
+  },
+  {
+   "file": "transfer-gap/score.json",
+   "map_key": "E46",
+   "mode": "mechanical",
+   "source": "89d51bb1571d:results/headroom/transfer-gap/score/score.json",
+   "source_sha256": "63ab1657dc8e8607d8c8b9a41922b1e35cf7aa9715038f7edda0df8cb1d01f1f",
+   "sha256": "f98d0b4c0d8772aeca7ea44ee4c0b7aa090faca8b9d3122d1400ea27a1127e3e"
+  },
+  {
+   "file": "verify-stage1/addendum-3a-audit.json",
+   "map_key": "E49",
+   "mode": "mechanical",
+   "source": "cdd404fac9d5:results/headroom/verify-stage1/addendum-3a-audit.json",
+   "source_sha256": "80556af5f3d658cbf8ff1de4cabd294e058393e65a09bcbe2df36c2bb41afd43",
+   "sha256": "def0da5af625061a27070883e131f9e71af8e0c789079fe148b112b3762d2a41"
+  },
+  {
+   "file": "verify-stage1/guard-pass.json",
+   "map_key": "E48",
+   "mode": "mechanical",
+   "source": "2e9b8593e:results/headroom/verify-stage1/guard-pass.json",
+   "source_sha256": "389b38b1907aa0590c3a3669aec3fbc7aeab7b757015bba43c6c888adc9077f1",
+   "sha256": "09fc26e0f01884e69fbfb980eea91cba38b09c55d2808a36b0cf976361d31355"
+  },
+  {
+   "file": "verify-stage1/w1-identity.json",
+   "map_key": "E48",
+   "mode": "exact",
+   "source": "a50633a5301f:results/headroom/verify-stage1/w1-identity.json",
+   "source_sha256": "8a87253556fc1e67d6d80d753ffb58075c27fb919d027572b8a0acb3fd6cc733",
+   "sha256": "8a87253556fc1e67d6d80d753ffb58075c27fb919d027572b8a0acb3fd6cc733"
+  },
+  {
+   "file": "when2call-read/read-w2c-x-cw.json",
+   "map_key": "E28",
+   "mode": "mechanical",
+   "source": "b508ae4d62b5:results/headline-2/when2call/read/read-w2c-x-cw.json",
+   "source_sha256": "433531a8d2aa4b28a496fc048fbd73fb4074405ce3b00363a128366d21851ba5",
+   "sha256": "d919e94300f4847fff71ba5fc2753de0342e2f0c869e513819dd0f27588d3323"
+  },
+  {
+   "file": "when2call-recount/adapt-receipt-x-cw.json",
+   "map_key": "E30",
+   "mode": "mechanical",
+   "source": "dfce97e1c4ea:results/headline-2/when2call/read/adapt-receipt-x-cw.json",
+   "source_sha256": "39e1afc4fb8035bed68863e4c3f650b796e68cfd2e0526892f14eb300cedde27",
+   "sha256": "aa3bf29cfd07795a35176a34556974a08db78f26e138fea1f9c1c8c4ca96aff7"
+  },
+  {
+   "file": "when2call-recount/recount-w2c-x-cw.json",
+   "map_key": "E30",
+   "mode": "exact",
+   "source": "dfce97e1c4ea:results/headline-2/when2call/read/recount-w2c-x-cw.json",
+   "source_sha256": "61d226b84594e787ddfcdf1c313d3f33eee2288732cf9ecaf8d934226106607e",
+   "sha256": "61d226b84594e787ddfcdf1c313d3f33eee2288732cf9ecaf8d934226106607e"
+  },
+  {
+   "file": "where-loses/counts.json",
+   "map_key": "E60",
+   "mode": "exact",
+   "source": "scratch",
+   "source_sha256": "2ef2243d9242866e9c3a46395aa163a4821c8ca4afbec4efbf1616bc4bb0e8ea",
+   "sha256": "2ef2243d9242866e9c3a46395aa163a4821c8ca4afbec4efbf1616bc4bb0e8ea"
+  },
+  {
+   "file": "where-loses/where_loses.py",
+   "map_key": "E60",
+   "mode": "mechanical",
+   "source": "scratch",
+   "source_sha256": "7b3bcec7c63856231475ab8ca6b4ddcf41e29043654eae7f446cdd3ca6935e24",
+   "sha256": "a2af4fdfaa1332c8eb94d9e3660d9063c10000e03aa6b0ca199994c367ad3972"
+  },
+  {
+   "file": "headline-clean-v2/bound-code/run.json",
+   "map_key": "E84",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "7f15a73f06f9a78ab5e87f635f82a2547dea70b53e63fbe39ba2236dcaa2a9f4",
+   "sha256": "28a6c2d593d5b6c47e0780d87ee8a12c2b72f23a6945b5e6b3a7e5aa7792ffb0",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-clean-v2/bound-code/score.json",
+   "map_key": "E84",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "cabcf2f9fb749ce115f8fa63ff82e0442c8b80632db2b438702bf5d315233f12",
+   "sha256": "f357569645bb249d995f7038225772b3403bf5b5503d2bbdde5efd98751fd3fd",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-clean-v2/bound-code/summary.json",
+   "map_key": "E84",
+   "mode": "by hand",
+   "source": "run receipt (per_executor summary)",
+   "source_sha256": "e611f0bc5faf53dd614b5c6a55d348260e82cec58e0a71a579d4674ca8f2c0e7",
+   "sha256": "e611f0bc5faf53dd614b5c6a55d348260e82cec58e0a71a579d4674ca8f2c0e7",
+   "replaced": "nothing"
+  },
+  {
+   "file": "headline-clean-v2/bound-workflow/run.json",
+   "map_key": "E84",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "2cf31981c527ccf2f25436c7cffb7c0affb0afbed73f0fc5a57c878181f34770",
+   "sha256": "e13d5014436a02b244fabadb94fc282fb571c13a77c21ea721bbf1aa075e9dcf",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-clean-v2/bound-workflow/score.json",
+   "map_key": "E84",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "1e2d4e7b8b343c103a504eca920affbbcade866bc4d751316831294d3f998194",
+   "sha256": "d6811fa0386b6729d1f34b7d9510be0c3a5c75b370428d0a1fb65c9295bc88d1",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-clean-v2/bound-workflow/summary.json",
+   "map_key": "E84",
+   "mode": "by hand",
+   "source": "run receipt (per_executor summary)",
+   "source_sha256": "0935150ba4ce2f16aedafbeef373e5da4ed45dd00d8b470b6b2547610c291e78",
+   "sha256": "0935150ba4ce2f16aedafbeef373e5da4ed45dd00d8b470b6b2547610c291e78",
+   "replaced": "nothing"
+  },
+  {
+   "file": "headline-valid-jev3/bound-code/run.json",
+   "map_key": "E87",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "346e300213391cc984972186c09924a6b6fe0f25d1a8d4ca0f91ac7b096cbe8e",
+   "sha256": "110bd8442a8d4c86e8604c73dcc5b3ee93c1de5434fbead63ba6d0121b032a96",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-valid-jev3/bound-code/score.json",
+   "map_key": "E87",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "3048b174212c2508133fd5d076f6b11b1a09ef49cc71b4fb59f1dfe9c4010090",
+   "sha256": "0c6d30f23f8a1135ed3d742217b2cafad01fcadf9d8dea0445fbdcac80c5aa29",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-valid-jev3/bound-code/summary.json",
+   "map_key": "E87",
+   "mode": "by hand",
+   "source": "run receipt (per_executor summary)",
+   "source_sha256": "a5de09d70a278549ba4484e06e0d56ea1a6d91d85b670068beab083bee87829b",
+   "sha256": "3eb8a6815aa72343e26c1c4e337fc0358be4794cf76a80bd8b1dbbd0ad5665bb",
+   "replaced": "the expected weights' volume path and the image id dropped; the fold label added"
+  },
+  {
+   "file": "headline-valid-jev3/bound-workflow/run.json",
+   "map_key": "E87",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "b5bc1fad6742a05b414f720042c682681f28512ed96072b7e06f56f116543542",
+   "sha256": "c2650c0425b6a1d15c3070ff0b870a57fc5042627d97cc56e0c6bb2198d829fd",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-valid-jev3/bound-workflow/score.json",
+   "map_key": "E87",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "27a4a3da925780fc8dc201aaa9c379b2696f968baceb74e38a4c273da37175c5",
+   "sha256": "7cdc2ac76040e77a48fd7af5b6510e0046ae4b2c1562bbe1fb9a76bb6ad904bf",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-valid-jev3/bound-workflow/summary.json",
+   "map_key": "E87",
+   "mode": "by hand",
+   "source": "run receipt (per_executor summary)",
+   "source_sha256": "1da94709d95574fd959da8596884a52f25c8b6428cd8bcf2d4f0484c7b97a9fd",
+   "sha256": "f9bb48458bb032081af7235e74bde9327758008883f4a4219da1906de654e2d4",
+   "replaced": "the expected weights' volume path and the image id dropped; the fold label added"
+  },
+  {
+   "file": "headline-rft1/bound-code/run.json",
+   "map_key": "E88",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "4dfb28e47ff464c297440aa3150434977a26d5e23233621013d11b0ef1e0e024",
+   "sha256": "a0378781d6517183e8fa9143f2f6ac8aec36f84745e46d311367be427d7c1e1a",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules); the runner's summary.json, renamed run.json"
+  },
+  {
+   "file": "headline-rft1/bound-code/score.json",
+   "map_key": "E88",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "46c2069b1b1ef561f1677f7e2c6e6762f285740d40efa582d5545f871462a3a4",
+   "sha256": "7f7103090fbc066b8962d943765220b50e5c2f41aabd3b27bc274435eec3cb6a",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-rft1/bound-code/serving.json",
+   "map_key": "E88",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "e5b6c2155a5501694e4e74af29d5d03ff0d6ef3fc9f6f23f0d6b0508f3a1e7de",
+   "sha256": "e5b6c2155a5501694e4e74af29d5d03ff0d6ef3fc9f6f23f0d6b0508f3a1e7de",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-rft1/bound-code/summary.json",
+   "map_key": "E88",
+   "mode": "by hand",
+   "source": "run receipt (exec-receipt summary)",
+   "source_sha256": "951b1dd8c56f9f12e863be04a62aec78fda61d7cc216a6d37e49d0a106696b55",
+   "sha256": "b799e31f3f6889c115ac12f43ee4b1b7bd8c25fd42e65c341049fccd4ed9fd75",
+   "replaced": "the expected weights' volume path dropped; the fold label added"
+  },
+  {
+   "file": "headline-rft1/bound-workflow/run.json",
+   "map_key": "E88",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "5cbcb753b02b7fe080c11e4f18db7404630a5f48c32b1dd11c65ad61d21f86d0",
+   "sha256": "3f089cbacc2ecc09fab47b5ab59cc1352c32229cb44a2bc1f47c8512b665ce5c",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules); the runner's summary.json, renamed run.json"
+  },
+  {
+   "file": "headline-rft1/bound-workflow/score.json",
+   "map_key": "E88",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "57c4f985ef78813a18320b9eff03f17948297625d8c0cc24b302696430f8150c",
+   "sha256": "9709a4420fdf6d8f89962a90328135c42b490fcd4fc4050e3126f227d290f484",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-rft1/bound-workflow/serving.json",
+   "map_key": "E88",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "e5b6c2155a5501694e4e74af29d5d03ff0d6ef3fc9f6f23f0d6b0508f3a1e7de",
+   "sha256": "e5b6c2155a5501694e4e74af29d5d03ff0d6ef3fc9f6f23f0d6b0508f3a1e7de",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-rft1/bound-workflow/summary.json",
+   "map_key": "E88",
+   "mode": "by hand",
+   "source": "run receipt (exec-receipt summary)",
+   "source_sha256": "55cfebacd5ab82eceb992ba32e47c8495bd8019ed197f2f3da06538c92660e8a",
+   "sha256": "779738a68e0a716df341505c17b2917fd53c21e2bc927ffe7104139e9b59d121",
+   "replaced": "the expected weights' volume path dropped; the fold label added"
+  },
+  {
+   "file": "headline-soup2/discovery-s0-2/bound-code/run.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "6fdc70ece0333bdb095d33c77466322e672b1684b3a5980a8894b10bef1f047d",
+   "sha256": "119ceb0b1487ad6ec34817a505ee9ca41d3e3169870996201f6ecfbb886f8dd3",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules); the runner's summary.json, renamed run.json"
+  },
+  {
+   "file": "headline-soup2/discovery-s0-2/bound-code/score.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "815295e4280a8e1264417f4a97855e3d074ac94811aa5351b7343b7294a02e1b",
+   "sha256": "5b876f6a22ef947d380d5d4d42cf565dafd14221d01868bbf4dbb9f44d99e73a",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-soup2/discovery-s0-2/bound-code/serving.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-soup2/discovery-s0-2/bound-code/summary.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "run receipt (exec-receipt summary)",
+   "source_sha256": "de684d8f2ddb779a154744fcefb991c979f1f4139df1aef707a7cd700ba98451",
+   "sha256": "a370ae06d41bb7f66b7a81eba59bf67bf4997524f1795ff5ce00533f416bd7a1",
+   "replaced": "the expected weights' volume path dropped; the soup label added"
+  },
+  {
+   "file": "headline-soup2/discovery-s0-2/bound-workflow/run.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "ec2abfed3cee1d3ee2f4867af20b55bc74ac6edf6db9999687bf086e60d19c1b",
+   "sha256": "3157e95ac4d27bebb851fc1da956c190e7c861c00bec80585ef6289b0616c5fd",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules); the runner's summary.json, renamed run.json"
+  },
+  {
+   "file": "headline-soup2/discovery-s0-2/bound-workflow/score.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "20b86e52cf0ce806dd109022c49912422460c7aee7dc53d79beec7fc7d34da73",
+   "sha256": "9c650244d6b2f75dad47aa03b40daa1bc80d2c05e4d87634b9b949a852ab12f0",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-soup2/discovery-s0-2/bound-workflow/serving.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-soup2/discovery-s0-2/bound-workflow/summary.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "run receipt (exec-receipt summary)",
+   "source_sha256": "6ce317baff223b06f8f63f6c6209c5b6610f81695b205c6dd37ff4270a33797e",
+   "sha256": "b6a8b110ef01b75b6be9124677215e19134df8875257fb84c9e730e5287fc30e",
+   "replaced": "the expected weights' volume path dropped; the soup label added"
+  },
+  {
+   "file": "headline-soup2/rerun-s0-2/bound-code/run.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "e566d066186bd03f8c508a4859ed39d36a94669bb7a39eeab684f23d4537f144",
+   "sha256": "269b18c7cf0defcb9d7bcccb339fe9dca916249020a1ccbfa08dfc6b1e089a5e",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules); the runner's summary.json, renamed run.json"
+  },
+  {
+   "file": "headline-soup2/rerun-s0-2/bound-code/score.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "1107ceee19b5634ed6ffbbd6f77f07ecf460e73267fd32aaeef4cc9a5c2a71cf",
+   "sha256": "1efed09e15532c759d59708340a2e0de94533e6bb70babf156ae198a5dd62bff",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-soup2/rerun-s0-2/bound-code/serving.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-soup2/rerun-s0-2/bound-code/summary.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "run receipt (exec-receipt summary)",
+   "source_sha256": "7741500196233ceca1ef36f1aa160982c5cd8977da9291228d4e43643cceba76",
+   "sha256": "dbccad2eacadc62f972c5bbd719ab58cea9c6699f0f119ed86d7969fff2af72b",
+   "replaced": "the expected weights' volume path dropped; the soup label added"
+  },
+  {
+   "file": "headline-soup2/rerun-s0-2/bound-workflow/run.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "8fb37e5bacd5c0eb1dcfa61162cc424080e8ac019c1f1e2e71061ac3651f036a",
+   "sha256": "6ebd7fdef080684df22dcb8148cbc145c58b7c4e8dbb04f1fdc4f6c13572f33b",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules); the runner's summary.json, renamed run.json"
+  },
+  {
+   "file": "headline-soup2/rerun-s0-2/bound-workflow/score.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "0b9dd6a028a620e5b94a209e807d71d8795381548797eba7006d3684394530f2",
+   "sha256": "650bae6500a4133f92f9fe34012edb81a825a1d4ea23a4d0143964aa64a5ce47",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-soup2/rerun-s0-2/bound-workflow/serving.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-soup2/rerun-s0-2/bound-workflow/summary.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "run receipt (exec-receipt summary)",
+   "source_sha256": "8269d18e5b3be9be3737ab1c4c00e45a60aa248a5eb548f4fbb6e178f9451d76",
+   "sha256": "0356fee9f1feea18f0437d65525206e92772e8a78b9b431e04d43bf4cfc659db",
+   "replaced": "the expected weights' volume path dropped; the soup label added"
+  },
+  {
+   "file": "headline-soup2/new-seeds-s3-5/bound-code/run.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "94f0018b186a556d84b8597551e1c455de622c6b4628b8a6e77cf884b87ef985",
+   "sha256": "edc2027a3c7072593b3fbebe336d0a196cdc9978884b5ef3638d79c477b35699",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules); the runner's summary.json, renamed run.json"
+  },
+  {
+   "file": "headline-soup2/new-seeds-s3-5/bound-code/score.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "5db8fff14fd5b6ffbd248994211c87f0cca591e1d7808edd471b6daaad51d703",
+   "sha256": "ec71f2e08dc90520a2d0eaa92e61c57cca87ff21737a816a8eb09f186406b33a",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-soup2/new-seeds-s3-5/bound-code/serving.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-soup2/new-seeds-s3-5/bound-code/summary.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "run receipt (exec-receipt summary)",
+   "source_sha256": "b7c93cfeb39c23088e59d5a0f330831e3f8be740c66e3a069204a3f9144f365e",
+   "sha256": "0ca6757cc9a4e46ffaed0eefc6cc038f57be0a36eb059f01290d5801b7f41735",
+   "replaced": "the expected weights' volume path dropped; the soup label added"
+  },
+  {
+   "file": "headline-soup2/new-seeds-s3-5/bound-workflow/run.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "e0cd503534eb2f358362472431bcac38748577e6ba21fe4dae6db4a93f38bbc5",
+   "sha256": "4a3e1adb6c0238d3cb039a62ad8ef2a61630adc6a7180d923352e13e36541460",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules); the runner's summary.json, renamed run.json"
+  },
+  {
+   "file": "headline-soup2/new-seeds-s3-5/bound-workflow/score.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "c3732b8da6479a8d6f8a86ef3d0bf45075ccd2e69235c96d90be1ad72e57ecdc",
+   "sha256": "33a68db588e1c1f9d1d1f424c10391bd7614687fa5255d53fd7f8dc1cdad0254",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-soup2/new-seeds-s3-5/bound-workflow/serving.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "replaced": "container and image ids and machine paths (e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-soup2/new-seeds-s3-5/bound-workflow/summary.json",
+   "map_key": "E89",
+   "mode": "by hand",
+   "source": "run receipt (exec-receipt summary)",
+   "source_sha256": "135d83945b6f5c4158df84c4d8c10ca13aafa6743ef7b53790ae61f63b6b0060",
+   "sha256": "5b3f96f2f5d3347b14abab0797ba71815c60031d5af44410480c7c0f364a203a",
+   "replaced": "the expected weights' volume path dropped; the soup label added"
+  },
+  {
+   "file": "coverage/JEV-COVERAGE.md",
+   "map_key": "E83",
+   "mode": "mechanical",
+   "source": "6f54d65a3dfade4f1f104d722d95371ca5260cdf",
+   "source_sha256": "c83457d6b79bcd727cddeec4f35563b285fbbb64e574a3cabb1072d6d8eb9ffc",
+   "sha256": "0784c46799199d9414cbaadce5073d5fa840f03e02c3d313ad02ba703d26c873"
+  },
+  {
+   "file": "data-quality/BANK-1017-COMPARISON.md",
+   "map_key": "E82",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "cf8c96967cecfbf7781f71cf6395d44e84ab3a316407f820f9fd15658f8afb63",
+   "sha256": "cf8c96967cecfbf7781f71cf6395d44e84ab3a316407f820f9fd15658f8afb63",
+   "replaced": "nothing: the reviewer's text byte for byte (a reissue for publication, under its canonical name)"
+  },
+  {
+   "file": "data-quality/SHIPPED-LABEL-QUALITY.md",
+   "map_key": "E82",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "dda011b651c52bfacfbe44fa5850cf0a963e64c3551f7d6a76684328a35e85f3",
+   "sha256": "dda011b651c52bfacfbe44fa5850cf0a963e64c3551f7d6a76684328a35e85f3",
+   "replaced": "nothing: the reviewer's text byte for byte (a reissue for publication, under its canonical name)"
+  },
+  {
+   "file": "data-quality/BRIER-QUALITY-AUDIT.md",
+   "map_key": "E82",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "b5bb536d4851cf1c5ae875d6ad1b434da2b30ebe4f362b9b96304d6786b6c804",
+   "sha256": "b5bb536d4851cf1c5ae875d6ad1b434da2b30ebe4f362b9b96304d6786b6c804",
+   "replaced": "nothing: the reviewer's text byte for byte (a reissue for publication, under its canonical name)"
+  },
+  {
+   "file": "data-quality/V2-TRAINING-QUALITY.md",
+   "map_key": "E82",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "35b49a57d11b0e7ea1771f51a34680df70eb735c713e019188897954ebf1bbb5",
+   "sha256": "35b49a57d11b0e7ea1771f51a34680df70eb735c713e019188897954ebf1bbb5",
+   "replaced": "nothing: the reviewer's text byte for byte (a reissue for publication, under its canonical name)"
+  },
+  {
+   "file": "data-quality/REPLAY-FLAGS-V2.md",
+   "map_key": "E82",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "c9781d4e9e9d813ad0745ceb17b53f74645aa2583b949f0b2f9a53794b7b92b5",
+   "sha256": "c9781d4e9e9d813ad0745ceb17b53f74645aa2583b949f0b2f9a53794b7b92b5",
+   "replaced": "nothing: the reviewer's text byte for byte (a reissue for publication, under its canonical name)"
+  },
+  {
+   "file": "data-quality/LABEL-QUALITY-AUDIT.md",
+   "map_key": "E82",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "7225045e97860508780997873d000e49847e6b04b7546e4372414fc395ec0206",
+   "sha256": "7225045e97860508780997873d000e49847e6b04b7546e4372414fc395ec0206",
+   "replaced": "nothing: the reviewer's text byte for byte (a reissue for publication, under its canonical name)"
+  },
+  {
+   "file": "data-quality/REPLAY-FLAGS.md",
+   "map_key": "E82",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "263108e2a1e94d536047789b2eb970383f80faf4760fb291071b2b5148c04a85",
+   "sha256": "263108e2a1e94d536047789b2eb970383f80faf4760fb291071b2b5148c04a85",
+   "replaced": "nothing: the reviewer's text byte for byte (a reissue for publication, under its canonical name)"
+  },
+  {
+   "file": "data-quality/REPLAY-FLAGS-V2.ids",
+   "map_key": "E82",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "9685a9aaa521dd11c78971410a7577edba20b32aee5c12f7011dc50910582f42",
+   "sha256": "9685a9aaa521dd11c78971410a7577edba20b32aee5c12f7011dc50910582f42",
+   "replaced": "nothing: the reviewer's text byte for byte (a reissue for publication, under its canonical name)"
+  },
+  {
+   "file": "coverage/COVERAGE-MAP.md",
+   "map_key": "E83",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "06b1072ae949d581894c3baf921b37f65797e6f9215ad7c02d618085c18dc613",
+   "sha256": "06b1072ae949d581894c3baf921b37f65797e6f9215ad7c02d618085c18dc613",
+   "replaced": "nothing: the reviewer's text byte for byte (a reissue for publication, under its canonical name)"
+  },
+  {
+   "file": "data-quality/README.md",
+   "map_key": "E82",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "89dcd1f183c4283427603e0b69b2333da030b3f278eca3c87480a81e37e00494",
+   "sha256": "89dcd1f183c4283427603e0b69b2333da030b3f278eca3c87480a81e37e00494",
+   "replaced": "nothing: written for the evidence (README quotes final_rows.py lines 343-353, blob 03a1ff1c)"
+  },
+  {
+   "file": "data-quality/SHA256SUMS",
+   "map_key": "E82",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "240f811428efff2c45acce8542672526259a4bb507f3b6d7384454092eefeb99",
+   "sha256": "240f811428efff2c45acce8542672526259a4bb507f3b6d7384454092eefeb99",
+   "replaced": "nothing: sha256 of the folder's files"
+  },
+  {
+   "file": "headline-paired/stock/bound-workflow/score.json",
+   "map_key": "E110",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "45e25409dc178669fb2aa18e7c5a89b5eebfb8b077e28055aee74c3bd40a644f",
+   "sha256": "b0cbbc18720619d7b74c5109e033e1a742fefa5e093b41b373b47f25a2757030",
+   "replaced": "container, GPU, image and app ids (one token each: all four passes share them) and machine paths (scrub.py apply plus e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-paired/stock/bound-workflow/serving.json",
+   "map_key": "E110",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "76295d840268f4da52ea82dbbd5a89eb39977a41578ee214d62ef3cda6f95449",
+   "sha256": "76295d840268f4da52ea82dbbd5a89eb39977a41578ee214d62ef3cda6f95449",
+   "replaced": "container, GPU, image and app ids (one token each: all four passes share them) and machine paths (scrub.py apply plus e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-paired/stock/bound-workflow/run.json",
+   "map_key": "E110",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "743daeee20c155dbf3cfdcac463622d37dd3162e8355cc1b8d325435e366d891",
+   "sha256": "3a85235f07717bdea452c56f37d9119e605e0a9696af19520084c8e23547d145",
+   "replaced": "container, GPU, image and app ids (one token each: all four passes share them) and machine paths (scrub.py apply plus e77_scrub.py's rules); the runner's summary.json, renamed run.json, weights_arg dropped"
+  },
+  {
+   "file": "headline-paired/stock/bound-code/score.json",
+   "map_key": "E110",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "67730d084141d9ab15b3d65c5a338129761e5bf961996acb803d6c65697316df",
+   "sha256": "e7d145b75bba72b7d2c9d1739f8a76354a4c91f35c3196f1b246df5d67525b7f",
+   "replaced": "container, GPU, image and app ids (one token each: all four passes share them) and machine paths (scrub.py apply plus e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-paired/stock/bound-code/serving.json",
+   "map_key": "E110",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "76295d840268f4da52ea82dbbd5a89eb39977a41578ee214d62ef3cda6f95449",
+   "sha256": "76295d840268f4da52ea82dbbd5a89eb39977a41578ee214d62ef3cda6f95449",
+   "replaced": "container, GPU, image and app ids (one token each: all four passes share them) and machine paths (scrub.py apply plus e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-paired/stock/bound-code/run.json",
+   "map_key": "E110",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "d1a8d79971c02769eb36e8f4f095e13864ae35105b5ae0b61df673708e1ee343",
+   "sha256": "edd905cbc01a77d2445b56f68b73460f6c8a59d4c76eebcee12c1262da179ac1",
+   "replaced": "container, GPU, image and app ids (one token each: all four passes share them) and machine paths (scrub.py apply plus e77_scrub.py's rules); the runner's summary.json, renamed run.json, weights_arg dropped"
+  },
+  {
+   "file": "headline-paired/soup2/bound-workflow/score.json",
+   "map_key": "E110",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "29808b6a00c71d0c7e64b417292fd52796305b4353fadf4c56d9e9651611e22a",
+   "sha256": "563ffe784245678711f44a35632d8ac64e0a2390020e04bf69ca0aa2d7b8dcf7",
+   "replaced": "container, GPU, image and app ids (one token each: all four passes share them) and machine paths (scrub.py apply plus e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-paired/soup2/bound-workflow/serving.json",
+   "map_key": "E110",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "replaced": "container, GPU, image and app ids (one token each: all four passes share them) and machine paths (scrub.py apply plus e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-paired/soup2/bound-workflow/run.json",
+   "map_key": "E110",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "971549ed81d6fd059930e4a883feaa592dd340a12e6013853bd3e12bdb32720a",
+   "sha256": "fb55ed148bee0021d704c90d93fbcecd960ea3a3f654ffa9397446a9a1e07cb3",
+   "replaced": "container, GPU, image and app ids (one token each: all four passes share them) and machine paths (scrub.py apply plus e77_scrub.py's rules); the runner's summary.json, renamed run.json, weights_arg dropped"
+  },
+  {
+   "file": "headline-paired/soup2/bound-code/score.json",
+   "map_key": "E110",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "fa7760d307d1c100662776d113c450f24a868f2f8cff91557882027b81259773",
+   "sha256": "ebce53830dcfebf858d8bea8088ec1f8e5d4eaf20238f72dbb71d2e016969940",
+   "replaced": "container, GPU, image and app ids (one token each: all four passes share them) and machine paths (scrub.py apply plus e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-paired/soup2/bound-code/serving.json",
+   "map_key": "E110",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "sha256": "bd867bb76fbbcebfa9084be43654baacb46816eec97cc85f6e6a1dc0eacff8d2",
+   "replaced": "container, GPU, image and app ids (one token each: all four passes share them) and machine paths (scrub.py apply plus e77_scrub.py's rules)"
+  },
+  {
+   "file": "headline-paired/soup2/bound-code/run.json",
+   "map_key": "E110",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "c1ebf8edc279c7d339b8568e8c23126dcefb9ed46140e40d0e7f0d73998a4bbf",
+   "sha256": "dd67346884f5d17b7dd4a47c04774968def9e1f3eed50529aa302166386cf5a4",
+   "replaced": "container, GPU, image and app ids (one token each: all four passes share them) and machine paths (scrub.py apply plus e77_scrub.py's rules); the runner's summary.json, renamed run.json, weights_arg dropped"
+  },
+  {
+   "file": "headline-paired/README.md",
+   "map_key": "E110",
+   "mode": "by hand",
+   "source": "scratch",
+   "source_sha256": "a1ee222bb77fc5a8265e73b3edfbb87eb3e410cc8d54ce11fca9efd9f69e8452",
+   "sha256": "a1ee222bb77fc5a8265e73b3edfbb87eb3e410cc8d54ce11fca9efd9f69e8452",
+   "replaced": "nothing: written for the evidence"
+  }
+ ]
+}

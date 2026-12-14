@@ -1,0 +1,24 @@
+{
+ "what": "halo_env.contamination --sft <rows 0823e283> --fresh_seed 700, summary",
+ "rows": 1440,
+ "eval_items": 721,
+ "scored": {
+  "exact": 1,
+  "seed": 0,
+  "near>=0.5 other dev family": 0,
+  "near>=0.5 other held-out family": 18,
+  "run>=25 words other dev family": 36,
+  "run>=25 words other held-out family": 18
+ },
+ "exact": [
+  {
+   "row": "compile/teacher/support.close_stale/d96c15050747c69c/8006",
+   "set": "sft",
+   "eval": [
+    "fresh700:support.close_stale/1700000"
+   ]
+  }
+ ],
+ "seed": [],
+ "note": "the one exact match is a fresh-block item (seed block 700) of a train family, support.close_stale, whose prompt repeats across seeds; no row equals a spec eval item's prompt or shares its (family, seed)"
+}

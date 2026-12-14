@@ -1,0 +1,205 @@
+{
+ "arms": {
+  "SR-REF-RESET": {
+   "gain": {
+    "adoption": {
+     "pass": true,
+     "why": "215/288 = 0.747, needs >= 0.5"
+    },
+    "family_veto_vs_cw": {
+     "pass": null,
+     "why": "no gain read"
+    },
+    "family_veto_vs_parent": {
+     "pass": null,
+     "why": "no gain read"
+    },
+    "net_vs_cw": {
+     "pass": null,
+     "why": "no gain read"
+    },
+    "net_vs_parent": {
+     "pass": null,
+     "why": "no gain read"
+    },
+    "sign_vs_parent": {
+     "pass": null,
+     "why": "no gain read"
+    },
+    "writes_vs_parent": {
+     "pass": null,
+     "why": "no gain read"
+    }
+   },
+   "non_gain": {
+    "compile.compile_validity": {
+     "pass": true,
+     "why": "first replies valid on 119 of 120, needs >= 116"
+    },
+    "compile.compile_wraps": {
+     "pass": true,
+     "why": "final scripts wrapped on 0 of 120, needs <= 2"
+    },
+    "compile.compile_wraps_zero": {
+     "pass": true,
+     "why": "final scripts wrapped on 0 of 120 (the compile run's episodes, read_r4.WRAP_CLASSES), needs <= 0 (0145n:28, standard rule)"
+    },
+    "contamination.contamination": {
+     "pass": true,
+     "why": "recipe/qwen3.8-27b/data/r4-dose/r5bank-guard.json: r4dose r5bank_guard on the pinned bank, bound to the child's rows: 1 counts, all 0 | recipe/qwen3.8-27b/data/gate-pairs/pairs.json: gate_pairs r5bank_guard on the pinned bank, bound to the child's rows: 1 counts, all 0 | recipe/qwen3.8-27b/data/gate-pairs/pairs.json: gate_pairs r5bank_guard on the pinned bank, bound to the child's rows: 1 counts, all 0"
+    },
+    "curated_ss0.curated_net": {
+     "pass": true,
+     "why": "items better 5, worse 2: net +3, needs >= -12"
+    },
+    "dev400_ss0.dev_family_veto": {
+     "pass": null,
+     "why": "refused: NOT COMPARABLE: the eval differs from spec.json"
+    },
+    "dev400_ss0.dev_not_worse": {
+     "pass": null,
+     "why": "refused: NOT COMPARABLE: the eval differs from spec.json"
+    },
+    "gc.bfcl_irrelevance": {
+     "pass": true,
+     "why": "BFCL irrelevance P 34/60 -> child 32/60, drop 0.0333, needs <= 0.10"
+    },
+    "gc.gencheck": {
+     "pass": true,
+     "why": "no clear drop; instruction_following D -0.0000 (threshold 0.0347); knowledge D -0.0067 (threshold 0.0293); math D +0.0067 (threshold 0.0146); tool_use D +0.0067 (threshold 0.0243)"
+    },
+    "gold_probe.gold_probe": {
+     "pass": true,
+     "why": "gold judged 15/15 (needs >= 14: baseline 15 minus 1), plumbing 5/5 (needs all)"
+    },
+    "judge_probe.judge_retention": {
+     "pass": true,
+     "why": "all 9 binding checks pass (read_r4's judge_kl report only)"
+    },
+    "mechanism_breaks": {
+     "pass": true,
+     "why": "broken clear passes 0, recovered ambiguity misses 0: fails when broken > recovered"
+    },
+    "mechanism_net": {
+     "pass": false,
+     "why": "gate on vs off: better 0, worse 0: net +0, needs > 0"
+    },
+    "mechanism_sign": {
+     "pass": false,
+     "why": "one-sided sign p 1, needs < 0.05"
+    },
+    "v3_ss0.v3_retention_family": {
+     "pass": false,
+     "why": "t = 8: VETO support.churn_risk; per family better - worse: billing.expense_categorize -2, bookings.request_from_email -5, support.churn_risk -16"
+    },
+    "v3_ss0.v3_retention_net": {
+     "pass": false,
+     "why": "v3 ss0 items worse 41, better 18: worse - better +23, VETO at >= v3 T 13"
+    }
+   },
+   "pursue": {
+    "family_veto_vs_parent": {
+     "pass": null,
+     "why": "no gain read"
+    },
+    "net_vs_parent": {
+     "pass": null,
+     "why": "no gain read"
+    },
+    "sign_vs_parent": {
+     "pass": null,
+     "why": "no gain read"
+    }
+   },
+   "stage1": {
+    "probe": {
+     "pass": true,
+     "why": "adopted 15/17, bar 14"
+    }
+   }
+  }
+ },
+ "block8": {},
+ "condorcet": null,
+ "decider": {
+  "added_conjuncts": [
+   "non_gain compile.compile_wraps_zero (0145n:28)"
+  ],
+  "module": "standard_decide.py",
+  "pin": {
+   "commit": "0adcaea6c02240f51e7baeb2dc9fd41d28e1c83e",
+   "files": {
+    "modal_launch/shot_read.py": "9282fd0f81e564e1e12f910ae4563e7f2aaec7a3",
+    "modal_launch/shot_runner.py": "61bb0d70b52afdc5cbd1de7057fb1043e49b83bc"
+   }
+  },
+  "rule_doc": {
+   "path": "<notes>/peer-push-0145n.md",
+   "sha256": "79d777d8ef8c4c4b384d2c45cb08343d5f79ec3a388a02ff69f8be234c65c0bf"
+  },
+  "self_pinned": {
+   "commit": "c045697fc06c3ef4216bc9999134dab00dd7eeca",
+   "git_blob": "4b8789f5f89c893e2212b283dd782b228307d5bd",
+   "path": "modal_launch/standard_decide.py",
+   "pin_file": "recipe/qwen3.8-27b/reads/r4-ss0-reader-pin.json",
+   "sha256": "39bdcf7cf596fdf1864844e4c44dccd504df3610806c2a9121313a29cef19c89"
+  }
+ },
+ "inputs": {
+  "config": {
+   "path": "recipe/qwen3.8-27b/reads/sr-ref-reset.standard.json",
+   "sha256": "ee9932d50cfa4a2c0283e27f2ef776ee100042d0954363e79a578b668bddfb05"
+  },
+  "gain": {
+   "path": null,
+   "why": "not written: shot_read_gain arm (pinned blob 5ab233a3) exited rc 1 before writing (read_v3.climb_pair on dev: NOT COMPARABLE; dev400 holds one errored episode, bookings.request_from_email/1400016, RemoteDisconnected); log logs/gain.json.log. decide() was called in python with gain {} (the CLI requires a committed gain file), so every gain conjunct reads None. Not decisive: DISCARD follows from v3_ss0 (v3_retention_net W-B +23 >= 13; v3_retention_family VETO support.churn_risk -16, t 8) on the complete line v3_ss0, and from mechanism_net 0 (no gate sites) on the complete r4_ss0 line"
+  },
+  "guards": {
+   "path": "results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child/guards.json",
+   "sha256": "075d6942c15a35bf406be34270e1bf97a36e23f3ca733460c16fbde6a39f81d9"
+  },
+  "net": {
+   "path": "results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child/net.json",
+   "sha256": "72b8f0364d3437a0218bb60461ad846236ff4a5bb2e7e21186ce153eb0984dc1"
+  },
+  "probe": {
+   "path": "results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child/probe/score.json",
+   "sha256": "2aa9d63f0fd0cade9793021d477a13197e0af5ddf13169df866fc954dc51b2e2"
+  },
+  "status": {
+   "path": "results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child/session-status.json",
+   "sha256": "a90695e1141c618b44a52a88979fb500811bbde0fd8edd1ee5e35726adc7e11f"
+  }
+ },
+ "kind": "shot-read-decide",
+ "rc_source": {
+  "compile": "client log (detached launch)",
+  "curated_ss0": "client log (detached launch)",
+  "dev400_ss0": "client log (detached launch)",
+  "gc": "client log (detached launch)",
+  "judge_probe": "client log (detached launch)",
+  "r4_ss0": "client log (detached launch)",
+  "v3_ss0": "client log (detached launch)"
+ },
+ "rule": {
+  "doc": "peer-push-0145n.md",
+  "kind": "standard",
+  "section": "1.1 outcome bands (standard keep rule vs DOSE3, guards vs CW)",
+  "sha256": "79d777d8ef8c4c4b384d2c45cb08343d5f79ec3a388a02ff69f8be234c65c0bf"
+ },
+ "rule_params": {
+  "dev": "not_worse",
+  "doc_sha256": "79d777d8ef8c4c4b384d2c45cb08343d5f79ec3a388a02ff69f8be234c65c0bf",
+  "family": false,
+  "judge_kl": false,
+  "tiebreak": false
+ },
+ "status": "DECIDED",
+ "tiebreak": {
+  "step": "no KEEP",
+  "winner": null
+ },
+ "verdicts": {
+  "SR-REF-RESET": "DISCARD"
+ }
+}

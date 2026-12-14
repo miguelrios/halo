@@ -1,0 +1,460 @@
+{
+ "v": 2,
+ "name": "billing.expense_approval",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "expense_id": {
+     "type": "string",
+     "description": "Expense claim id"
+    },
+    "today": {
+     "type": "string",
+     "description": "Today's date, YYYY-MM-DD"
+    }
+   },
+   "required": [
+    "expense_id",
+    "today"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "decision": {
+     "type": "string",
+     "description": "Outcome",
+     "enum": [
+      "approved",
+      "rejected",
+      "escalated",
+      "already_decided"
+     ]
+    }
+   },
+   "required": [
+    "decision"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_expense": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  },
+  "R_get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "duplicate_window_days": {
+       "type": "integer"
+      },
+      "expense_limits_cents": {
+       "properties": {
+        "meals": {
+         "type": "integer"
+        },
+        "office": {
+         "type": "integer"
+        },
+        "other": {
+         "type": "integer"
+        },
+        "software": {
+         "type": "integer"
+        },
+        "travel": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "meals",
+        "office",
+        "other",
+        "software",
+        "travel"
+       ],
+       "type": "object"
+      },
+      "extension_days": {
+       "type": "integer"
+      },
+      "grace_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "late_fee_cap_cents": {
+       "type": "integer"
+      },
+      "late_fee_pct": {
+       "type": "integer"
+      },
+      "max_claim_age_days": {
+       "type": "integer"
+      },
+      "receipt_required_over_cents": {
+       "type": "integer"
+      },
+      "reminder_gap_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "duplicate_window_days",
+      "expense_limits_cents",
+      "extension_days",
+      "grace_days",
+      "id",
+      "late_fee_cap_cents",
+      "late_fee_pct",
+      "max_claim_age_days",
+      "receipt_required_over_cents",
+      "reminder_gap_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "R_decide_expense": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  },
+  "R_escalate": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "subject_id": {
+       "type": "string"
+      },
+      "subject_type": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "subject_id",
+      "subject_type"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #3",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1_0\": ({ expense_id: input.expense_id }) };\n}"
+   },
+   {
+    "node": "parallel",
+    "label": "L1 Promise.all #4",
+    "branches": [
+     {
+      "node": "call",
+      "label": "L2 tools.get_expense #1",
+      "via": "tool",
+      "tool": "get_expense",
+      "args": {
+       "expense_id": "{a1_0.expense_id}"
+      },
+      "out": "R_get_expense",
+      "as": "t1_0",
+      "deadline_s": 30
+     },
+     {
+      "node": "call",
+      "label": "L3 tools.get_policy #2",
+      "via": "tool",
+      "tool": "get_policy",
+      "args": {},
+      "out": "R_get_policy",
+      "as": "t1_1",
+      "deadline_s": 30
+     }
+    ]
+   },
+   {
+    "node": "code",
+    "label": "L5 if #5",
+    "code": "(__s) => {\nconst [{ expense }, { policy }] = [__s[\"t1_0\"], __s[\"t1_1\"]];\nreturn { \"v_expense\": expense, \"v_policy\": policy, \"c137\": ((expense.status !== \"submitted\") ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L5 if #6",
+    "valuePath": "c137",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "code",
+       "label": "L5 return #7",
+       "code": "(__s) => {\nreturn { \"result\": ({ decision: \"already_decided\" }) };\n}"
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L9 if #8",
+         "code": "(__s) => {\nconst dates = (() => {\n  \"use strict\";\n  const DATE = /^(\\d{4})-(\\d{2})-(\\d{2})$/;\n  const leap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;\n  const monthDays = (y, m) => [31, leap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];\n  const parse = (value) => {\n    const match = typeof value === \"string\" ? DATE.exec(value) : null;\n    if (!match) return null;\n    const y = Number(match[1]), m = Number(match[2]), d = Number(match[3]);\n    return m >= 1 && m <= 12 && d >= 1 && d <= monthDays(y, m) ? [y, m, d] : null;\n  };\n  const show = (value) => (value === undefined ? \"undefined\" : JSON.stringify(value));\n  // Days since 1970-01-01 in the proleptic Gregorian calendar (H. Hinnant's days_from_civil), integers only.\n  const dayNumber = (fn, value) => {\n    const parts = parse(value);\n    if (!parts) throw new TypeError(\"dates.\" + fn + \": \" + show(value) + \" is not a YYYY-MM-DD calendar date\");\n    const [y, m, d] = parts;\n    const yy = m <= 2 ? y - 1 : y;\n    const era = Math.floor(yy / 400);\n    const yoe = yy - era * 400;\n    const doy = Math.floor((153 * (m > 2 ? m - 3 : m + 9) + 2) / 5) + d - 1;\n    return era * 146097 + yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy - 719468;\n  };\n  const fromDayNumber = (fn, n) => {\n    const z = n + 719468;\n    const era = Math.floor(z / 146097);\n    const doe = z - era * 146097;\n    const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);\n    const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));\n    const mp = Math.floor((5 * doy + 2) / 153);\n    const d = doy - Math.floor((153 * mp + 2) / 5) + 1;\n    const m = mp < 10 ? mp + 3 : mp - 9;\n    const y = yoe + era * 400 + (m <= 2 ? 1 : 0);\n    if (y < 0 || y > 9999) throw new RangeError(\"dates.\" + fn + \": the result is outside the years 0000 to 9999\");\n    return String(y).padStart(4, \"0\") + \"-\" + String(m).padStart(2, \"0\") + \"-\" + String(d).padStart(2, \"0\");\n  };\n  return Object.freeze({\n    /** Whether the value is a real calendar date written YYYY-MM-DD. */\n    isDate: (value) => parse(value) !== null,\n    /** Whole days from a to b: positive when b is later. */\n    daysBetween: (a, b) => dayNumber(\"daysBetween\", b) - dayNumber(\"daysBetween\", a),\n    /** The date n whole days after (or, negative, before) the given one. */\n    addDays: (date, n) => {\n      const start = dayNumber(\"addDays\", date);\n      if (!Number.isInteger(n)) throw new TypeError(\"dates.addDays: \" + show(n) + \" is not a whole number of days\");\n      return fromDayNumber(\"addDays\", start + n);\n    },\n    /** -1, 0 or 1 as a is before, the same as or after b. */\n    compare: (a, b) => Math.sign(dayNumber(\"compare\", a) - dayNumber(\"compare\", b)),\n    /** The ISO weekday: 1 for Monday to 7 for Sunday. */\n    weekday: (date) => ((((dayNumber(\"weekday\", date) % 7) + 7) % 7 + 3) % 7) + 1,\n  });\n})();\nconst input = __s.g_input;\nlet expense = __s[\"v_expense\"];\nlet policy = __s[\"v_policy\"];\nconst tooOld = dates.daysBetween(expense.incurred_on, input.today) > policy.max_claim_age_days;\nconst missingReceipt = expense.amount_cents > policy.receipt_required_over_cents && !expense.has_receipt;\nreturn { \"v_expense\": expense, \"v_policy\": policy, \"v_tooOld\": tooOld, \"v_missingReceipt\": missingReceipt, \"c416\": ((tooOld || missingReceipt) ? \"then\" : \"else\") };\n}"
+        },
+        {
+         "node": "route",
+         "label": "L9 if #9",
+         "valuePath": "c416",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L10 prepare #11",
+              "code": "(__s) => {\nlet expense = __s[\"v_expense\"];\nreturn { \"v_expense\": expense, \"a2\": ({ expense_id: expense.id, decision: \"rejected\" }) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L10 tools.decide_expense #10",
+              "via": "tool",
+              "tool": "decide_expense",
+              "args": {
+               "expense_id": "{a2.expense_id}",
+               "decision": "{a2.decision}"
+              },
+              "out": "R_decide_expense",
+              "as": "t2",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L11 return #12",
+              "code": "(__s) => {\nreturn { \"result\": ({ decision: \"rejected\" }) };\n}"
+             }
+            ]
+           }
+          },
+          "else": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L13 if #13",
+              "code": "(__s) => {\nlet expense = __s[\"v_expense\"];\nlet policy = __s[\"v_policy\"];\nreturn { \"v_expense\": expense, \"v_policy\": policy, \"c565\": ((expense.amount_cents > policy.expense_limits_cents[expense.category]) ? \"then\" : \"else\") };\n}"
+             },
+             {
+              "node": "route",
+              "label": "L13 if #14",
+              "valuePath": "c565",
+              "branches": {
+               "then": {
+                "body": {
+                 "node": "chain",
+                 "steps": [
+                  {
+                   "node": "code",
+                   "label": "L14 prepare #16",
+                   "code": "(__s) => {\nlet expense = __s[\"v_expense\"];\nreturn { \"v_expense\": expense, \"a3\": ({\n    subject_type: \"expense\", subject_id: expense.id, reason: \"over_limit\",\n    note: \"Claim exceeds the category limit; manager approval needed.\",\n  }) };\n}"
+                  },
+                  {
+                   "node": "call",
+                   "label": "L14 tools.escalate #15",
+                   "via": "tool",
+                   "tool": "escalate",
+                   "args": {
+                    "subject_type": "{a3.subject_type}",
+                    "subject_id": "{a3.subject_id}",
+                    "reason": "{a3.reason}",
+                    "note": "{a3.note}"
+                   },
+                   "out": "R_escalate",
+                   "as": "t3",
+                   "deadline_s": 30
+                  },
+                  {
+                   "node": "code",
+                   "label": "L18 return #17",
+                   "code": "(__s) => {\nreturn { \"result\": ({ decision: \"escalated\" }) };\n}"
+                  }
+                 ]
+                }
+               },
+               "else": {
+                "body": {
+                 "node": "chain",
+                 "steps": [
+                  {
+                   "node": "code",
+                   "label": "L20 prepare #19",
+                   "code": "(__s) => {\nlet expense = __s[\"v_expense\"];\nreturn { \"v_expense\": expense, \"a4\": ({ expense_id: expense.id, decision: \"approved\" }) };\n}"
+                  },
+                  {
+                   "node": "call",
+                   "label": "L20 tools.decide_expense #18",
+                   "via": "tool",
+                   "tool": "decide_expense",
+                   "args": {
+                    "expense_id": "{a4.expense_id}",
+                    "decision": "{a4.decision}"
+                   },
+                   "out": "R_decide_expense",
+                   "as": "t4",
+                   "deadline_s": 30
+                  },
+                  {
+                   "node": "code",
+                   "label": "L21 return #20",
+                   "code": "(__s) => {\nreturn { \"result\": ({ decision: \"approved\" }) };\n}"
+                  }
+                 ]
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,522 @@
+{
+ "v": 2,
+ "name": "bookings.request_from_email",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "member_id": {
+     "type": "string",
+     "description": "Member who wrote the message"
+    },
+    "date": {
+     "type": "string",
+     "description": "Date of the meeting, YYYY-MM-DD"
+    },
+    "message": {
+     "type": "string",
+     "description": "The member's message, verbatim"
+    }
+   },
+   "required": [
+    "member_id",
+    "date",
+    "message"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "decision": {
+     "type": "string",
+     "description": "Outcome",
+     "enum": [
+      "booked",
+      "none_available",
+      "needs_review"
+     ]
+    },
+    "room_id": {
+     "type": "string",
+     "description": "Room booked, empty string if none"
+    },
+    "start_hour": {
+     "type": "integer",
+     "description": "Start hour understood, 24h clock"
+    },
+    "end_hour": {
+     "type": "integer",
+     "description": "End hour understood, 24h clock"
+    },
+    "attendees": {
+     "type": "integer",
+     "description": "Attendees understood"
+    }
+   },
+   "required": [
+    "decision",
+    "room_id",
+    "start_hour",
+    "end_hour",
+    "attendees"
+   ],
+   "additionalProperties": false
+  },
+  "X_t1": {
+   "type": "object",
+   "properties": {
+    "attendees": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "start_hour": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "hours": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "attendees",
+    "start_hour",
+    "hours"
+   ],
+   "additionalProperties": false
+  },
+  "Q_t2": {
+   "type": "object",
+   "properties": {
+    "video": {
+     "type": "boolean",
+     "description": "Does this request need video-conferencing equipment in the room (some participants join remotely or by video call)?",
+     "criteria": {
+      "true": "Someone joins remotely or by video call.",
+      "false": "Everyone attends in person; other wishes in the message are not requirements."
+     }
+    }
+   },
+   "required": [
+    "video"
+   ],
+   "additionalProperties": false
+  },
+  "R_escalate": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "member_id",
+      "note",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "R_list_rooms": {
+   "properties": {
+    "rooms": {
+     "items": {
+      "properties": {
+       "building": {
+        "type": "string"
+       },
+       "capacity": {
+        "type": "integer"
+       },
+       "features": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       "hourly_rate_cents": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "building",
+       "capacity",
+       "features",
+       "hourly_rate_cents",
+       "id",
+       "name"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "rooms"
+   ],
+   "type": "object"
+  },
+  "R_list_maintenance": {
+   "properties": {
+    "maintenance": {
+     "items": {
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "date",
+       "id",
+       "note",
+       "room_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "maintenance"
+   ],
+   "type": "object"
+  },
+  "R_list_reservations": {
+   "properties": {
+    "reservations": {
+     "items": {
+      "properties": {
+       "attendees": {
+        "type": "integer"
+       },
+       "date": {
+        "type": "string"
+       },
+       "end_hour": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "member_id": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       },
+       "start_hour": {
+        "type": "integer"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "attendees",
+       "date",
+       "end_hour",
+       "id",
+       "member_id",
+       "room_id",
+       "start_hour",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "reservations"
+   ],
+   "type": "object"
+  },
+  "R_create_reservation": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #2",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1\": ({ text: input.message }) };\n}"
+   },
+   {
+    "node": "extract",
+    "label": "L1 tools.extract_fields #1",
+    "state": {
+     "text": "{a1.text}"
+    },
+    "instructions": "Transcribe these fields from the text: attendees (integer), start_hour (integer), hours (integer). Use null for a field the text does not state.",
+    "out": "X_t1",
+    "as": "t1",
+    "tools": []
+   },
+   {
+    "node": "code",
+    "label": "L7 prepare #4",
+    "code": "(__s) => {\nconst input = __s.g_input;\nconst { attendees, start_hour, hours } = __s[\"t1\"];\nconst end_hour = start_hour + hours;\nreturn { \"v_attendees\": attendees, \"v_start_hour\": start_hour, \"v_hours\": hours, \"v_end_hour\": end_hour, \"a2\": ({ message: input.message }) };\n}"
+   },
+   {
+    "node": "judge",
+    "label": "L7 models.classify #3",
+    "state": {
+     "message": "{a2.message}"
+    },
+    "out": "Q_t2",
+    "as": "t2",
+    "metadata": {
+     "classify_model": "JUDGE"
+    }
+   },
+   {
+    "node": "code",
+    "label": "L21 if #5",
+    "code": "(__s) => {\nconst __wm_answers = (raw) => ({ answers: Object.fromEntries(Object.entries((raw && raw.answers) || {}).map(([id, a]) => [id, a.type === \"noul\" ? { type: \"bool\", probability: a.noul } : a.type === \"score\" ? { type: \"score\", score: a.score, confidence: a.confidence } : { type: \"choice\", choice: a.choice, probabilities: a.probabilities, confidence: a.confidence }])), stopReason: \"stop\" });\nconst read = __wm_answers(__s[\"t2$answers\"]);\nconst p = read.answers.video.probability;\nreturn { \"v_read\": read, \"v_p\": p, \"c719\": ((p > 0.25 && p < 0.75) ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L21 if #6",
+    "valuePath": "c719",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L22 prepare #8",
+         "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a3\": ({\n    member_id: input.member_id, reason: \"needs_review\",\n    note: \"The request does not say clearly whether video equipment is needed.\",\n  }) };\n}"
+        },
+        {
+         "node": "call",
+         "label": "L22 tools.escalate #7",
+         "via": "tool",
+         "tool": "escalate",
+         "args": {
+          "member_id": "{a3.member_id}",
+          "reason": "{a3.reason}",
+          "note": "{a3.note}"
+         },
+         "out": "R_escalate",
+         "as": "t3",
+         "deadline_s": 30
+        },
+        {
+         "node": "code",
+         "label": "L26 return #9",
+         "code": "(__s) => {\nlet attendees = __s[\"v_attendees\"];\nlet start_hour = __s[\"v_start_hour\"];\nlet end_hour = __s[\"v_end_hour\"];\nreturn { \"result\": ({ decision: \"needs_review\", room_id: \"\", start_hour, end_hour, attendees }) };\n}"
+        }
+       ]
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L30 prepare #13",
+         "code": "(__s) => {\nconst input = __s.g_input;\nlet p = __s[\"v_p\"];\nconst features = p >= 0.5 ? [\"video\"] : [];\nreturn { \"v_p\": p, \"v_features\": features, \"a4_1\": ({ date: input.date }), \"a4_2\": ({ date: input.date }) };\n}"
+        },
+        {
+         "node": "parallel",
+         "label": "L30 Promise.all #14",
+         "branches": [
+          {
+           "node": "call",
+           "label": "L31 tools.list_rooms #10",
+           "via": "tool",
+           "tool": "list_rooms",
+           "args": {},
+           "out": "R_list_rooms",
+           "as": "t4_0",
+           "deadline_s": 30
+          },
+          {
+           "node": "call",
+           "label": "L32 tools.list_maintenance #11",
+           "via": "tool",
+           "tool": "list_maintenance",
+           "args": {
+            "date": "{a4_1.date}"
+           },
+           "out": "R_list_maintenance",
+           "as": "t4_1",
+           "deadline_s": 30
+          },
+          {
+           "node": "call",
+           "label": "L33 tools.list_reservations #12",
+           "via": "tool",
+           "tool": "list_reservations",
+           "args": {
+            "date": "{a4_2.date}"
+           },
+           "out": "R_list_reservations",
+           "as": "t4_2",
+           "deadline_s": 30
+          }
+         ]
+        },
+        {
+         "node": "code",
+         "label": "L44 if #15",
+         "code": "(__s) => {\nlet attendees = __s[\"v_attendees\"];\nlet start_hour = __s[\"v_start_hour\"];\nlet end_hour = __s[\"v_end_hour\"];\nlet features = __s[\"v_features\"];\nconst [{ rooms }, { maintenance }, { reservations }] = [__s[\"t4_0\"], __s[\"t4_1\"], __s[\"t4_2\"]];\nconst isFree = (room) =>\n  !maintenance.some((m) => m.room_id === room.id) &&\n  !reservations.some((r) => r.room_id === room.id && r.status === \"booked\" && r.start_hour < end_hour && start_hour < r.end_hour);\nconst byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);\nconst candidates = rooms\n  .filter((room) => room.capacity >= attendees)\n  .filter((room) => features.every((f) => room.features.includes(f)))\n  .filter(isFree)\n  .sort((a, b) => a.capacity - b.capacity || a.hourly_rate_cents - b.hourly_rate_cents || byId(a, b));\nreturn { \"v_attendees\": attendees, \"v_start_hour\": start_hour, \"v_end_hour\": end_hour, \"v_features\": features, \"v_rooms\": rooms, \"v_maintenance\": maintenance, \"v_reservations\": reservations, \"v_candidates\": candidates, \"c1785\": ((candidates.length === 0) ? \"then\" : \"else\") };\n}"
+        },
+        {
+         "node": "route",
+         "label": "L44 if #16",
+         "valuePath": "c1785",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "code",
+            "label": "L44 return #17",
+            "code": "(__s) => {\nlet attendees = __s[\"v_attendees\"];\nlet start_hour = __s[\"v_start_hour\"];\nlet end_hour = __s[\"v_end_hour\"];\nreturn { \"result\": ({ decision: \"none_available\", room_id: \"\", start_hour, end_hour, attendees }) };\n}"
+           }
+          },
+          "else": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L47 prepare #19",
+              "code": "(__s) => {\nconst input = __s.g_input;\nlet attendees = __s[\"v_attendees\"];\nlet start_hour = __s[\"v_start_hour\"];\nlet end_hour = __s[\"v_end_hour\"];\nlet candidates = __s[\"v_candidates\"];\nconst room = candidates[0];\nreturn { \"v_attendees\": attendees, \"v_start_hour\": start_hour, \"v_end_hour\": end_hour, \"v_candidates\": candidates, \"v_room\": room, \"a5\": ({\n  room_id: room.id, member_id: input.member_id, date: input.date, start_hour, end_hour, attendees,\n}) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L47 tools.create_reservation #18",
+              "via": "tool",
+              "tool": "create_reservation",
+              "args": {
+               "room_id": "{a5.room_id}",
+               "member_id": "{a5.member_id}",
+               "date": "{a5.date}",
+               "start_hour": "{a5.start_hour}",
+               "end_hour": "{a5.end_hour}",
+               "attendees": "{a5.attendees}"
+              },
+              "out": "R_create_reservation",
+              "as": "t5",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L50 return #20",
+              "code": "(__s) => {\nlet attendees = __s[\"v_attendees\"];\nlet start_hour = __s[\"v_start_hour\"];\nlet end_hour = __s[\"v_end_hour\"];\nlet room = __s[\"v_room\"];\nreturn { \"result\": ({ decision: \"booked\", room_id: room.id, start_hour, end_hour, attendees }) };\n}"
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

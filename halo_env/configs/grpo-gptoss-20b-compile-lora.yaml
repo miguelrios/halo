@@ -1,0 +1,135 @@
+# Environmental GRPO — gpt-oss-20b LoRA on agentrun_compile (the shipped entry's model).
+# Single 8-GPU node: 4 train GPUs (pure DP, ZeRO-2) + 2 vLLM servers (TP=2) on the other 4.
+#
+# Data:    python -m halo_env.dataset --grpo --n 64 --n_test 8 --k_unseen 4 --out data/compile-grpo
+# Servers: the patched vllm-server image, per server: --port 8000|8001 --tensor-parallel-size 2
+#            --return-tokens-as-token-ids --logprobs-mode processed_logprobs --enable-return-routed-experts
+#            --moe-backend triton --weight-transfer-config '{"backend":"nccl"}' --reasoning-parser openai_gptoss
+#            --reasoning-parser-plugin /opt/gpt_oss_reasoning_parser.py
+#          with VLLM_CHAT_TEMPLATE=jinja-templates/gpt-oss/gpt-oss-harmony.jinja (the file pinned below). No tool parser:
+#          the policy answers in the final channel with plain JSON.
+# Launch:  PYTHONPATH=<halo_env>:<worlds>:<bridge> CUDA_VISIBLE_DEVICES=0,1,2,3 DIST_NCCL_TIMEOUT_MINUTES=60 \
+#            torchrun --nproc_per_node=4 halo_env/scripts/train_compile_grpo.py <this config> \
+#            [--attn_implementation=eager on Hopper]
+# Multi-node or containers: NCCL_IB_DISABLE=1 NCCL_NET=Socket NCCL_SOCKET_IFNAME=^docker,veth for the weight-sync group.
+# Node:    the bridge needs Node >= 24.22.3 (see the Qwen config).
+
+# --- Model ---
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+# Live, frozen sinks, as the server serves them. FA4 carries them on Blackwell; the Hopper image has no FA4, and FA3
+# drops the sink column (about -3 nats on every log-prob against the served policy), so Hopper runs eager.
+attn_implementation: flash_attention_4
+reset_sinks: false
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true   # forced on the trainer alone, the engine keeps the built-in template: serve this file too
+
+# --- Parallelism ---
+expert_parallel_size: 1
+fsdp_reshard_after_forward: false
+
+# --- LoRA (attention + experts; router frozen) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_up_proj, down_proj]
+lora_modules_to_save: [embed_tokens, lm_head]
+merge_expert_lora_on_save: true
+
+# --- Environment ---
+environment_type: agentrun_compile
+max_turns: 2
+environment_kwargs:
+  worlds: halo_worlds
+  runner: agentrun_bridge:Runner
+  runner_kwargs: {timeout: 120}
+  node_adapters: openai
+  node_base_url: http://localhost:8000/v1
+  node_model: unsloth/gpt-oss-20b-BF16
+  node_adapter_kwargs:
+    extra_body: {reasoning_effort: low}
+  k_unseen: 4
+  ladder: {cost_weight: 0, repair_discount: 1}  # the accuracy climb; see grpo-qwen3-8b-compile-lora.yaml
+  reasoning_effort: low      # stated by the harmony template; the compile step needs a plan, not a long search
+  max_length_cutoff_recoveries: 1
+
+# --- Rewards ---
+rewards:
+  - source: environment
+  # - source: whitecircle    # see grpo-qwen3-8b-compile-lora.yaml for the term and what it reads
+  #   name: workflow_policy
+  #   weight: 0.15
+  #   environment_id: <your White Circle environment id>
+  #   policies: [<ids>]
+  #   view: full
+  #   on_error: invalid
+
+# --- Ray Workers ---
+rollout_actor_budget: 64
+max_concurrent_rollouts: 64
+
+# --- vLLM Servers ---
+rollout_server_configs:
+- url: "http://localhost:8000"
+  group_port: 51216
+- url: "http://localhost:8001"
+  group_port: 51217
+rollout_connection_timeout: 180.0
+request_timeout: 600.0
+max_retries: 1
+episode_timeout: 1500
+
+# --- Rollout Generation ---
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_stop_tokens: ["<|call|>"]   # harmony's tool-call terminator; the compile task makes no calls, so a turn that
+                                    # tries one ends there and is graded as what it wrote
+rollout_max_tokens: 12288           # reasoning plus a ~1.5k-token workflow
+rollout_max_answer_tokens: 4096     # the room past the reasoning cap
+rollout_reasoning_end_token: "<|end|><|start|>assistant<|channel|>final<|message|>"
+enable_prefetch: true
+
+# --- Dataset ---
+dataset:
+- ./data/compile-grpo
+context_fields: [family_id, app, split, prompt_seed, unseen_seeds]
+max_prompt_length: null
+
+# --- GRPO objective ---
+num_generations: 8
+use_chunked_grpo_logprobs: true     # required for gpt-oss (~201k vocab)
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+routing_replay: rollout             # needs --enable-return-routed-experts on the servers
+scale_rewards: batch
+scale_rewards_std_floor: 0.2
+drop_degenerate_groups: true
+balance_token_mass: true
+mask_truncated_completions: false
+num_generations_eval: 1
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+eval_rollout_batch_size: 32
+gradient_accumulation_steps: 16     # dp 4 x 16 = 64 episodes per step
+max_steps: 200
+learning_rate: 2.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 5
+moe_balancing: none                 # bias_update would split trainer and vLLM routing
+gradient_checkpointing_kwargs:
+  use_reentrant: true               # a MoE runs reentrant GC
+fp32_grad_reduce: true
+
+# --- Output ---
+output_dir: checkpoints/env-grpo-gptoss-20b-compile-lora
+save_steps: 20
+save_total_limit: 4
+eval_strategy: steps
+eval_steps: 20
+eval_on_start: true
+logging_steps: 1
+logging_first_step: true
+report_to: none

@@ -1,0 +1,125 @@
+{
+ "record": "results/calib-sft-v1/lead-v3/fast",
+ "record_files_sha256": {
+  "verdict.json": "9c056706177c9664dda9c59738a1722b247b0ea6e75812c301c6f3aaa9213e98",
+  "score.answers.json": "4bccdc2e7106796863cfceec8d3ea38cdb2338c57259b18f442c9b826c058d25"
+ },
+ "record_manifest_sha256": "19ea0455abc57aa0c6c991265747cf88d937e6649c13382454d3b4bbe583879e",
+ "manifest_sha256_here": "19ea0455abc57aa0c6c991265747cf88d937e6649c13382454d3b4bbe583879e",
+ "unreplayable": 0,
+ "cw_pairs": {
+  "all": 31,
+  "margin": 46,
+  "joint": 31
+ },
+ "oracle": {
+  "all": 40,
+  "margin": 57
+ },
+ "cw_counts": {
+  "opens_r0_complete": 61,
+  "opens_r0_replay": 61,
+  "k4_opens_r0_complete": 31,
+  "k4_opens_r0_replay": 31,
+  "k4_joint_pairs": 20,
+  "controls_complete": 32,
+  "controls_replay": 32,
+  "exact_blocks_solved": 13,
+  "exact_blocks": 31,
+  "strict_pairs": 64,
+  "strict_joint": 31
+ },
+ "bars": {
+  "C1 joint gain": {
+   "ceiling": 33,
+   "bar": 8,
+   "feasible": true
+  },
+  "C2 skeletons with room": {
+   "ceiling": 8,
+   "bar": 4,
+   "feasible": true
+  },
+  "C2 classes with room": {
+   "ceiling": 4,
+   "bar": 2,
+   "feasible": true
+  },
+  "C5 margin gain": {
+   "ceiling": 18,
+   "bar": 8,
+   "feasible": true
+  },
+  "C6 all-rotation pairs (vs oracle+8)": {
+   "ceiling": 64,
+   "bar": 48,
+   "feasible": true
+  },
+  "C7 margin pairs (vs oracle+8)": {
+   "ceiling": 64,
+   "bar": 65,
+   "feasible": false
+  },
+  "C8 strict joint gain": {
+   "ceiling": 33,
+   "bar": 6,
+   "feasible": true
+  },
+  "C10 open gain complete-mass": {
+   "ceiling": 3,
+   "bar": 7,
+   "feasible": false
+  },
+  "C10 open gain replay": {
+   "ceiling": 3,
+   "bar": 7,
+   "feasible": false
+  },
+  "C10 classes with open room": {
+   "ceiling": 2,
+   "bar": 2,
+   "feasible": true
+  },
+  "C11 exact-block gain": {
+   "ceiling": 18,
+   "bar": 4,
+   "feasible": true
+  },
+  "C11 block classes with room": {
+   "ceiling": 4,
+   "bar": 2,
+   "feasible": true
+  },
+  "C12/A1 K4 joint gain": {
+   "ceiling": 12,
+   "bar": 4,
+   "feasible": true
+  },
+  "C12/A2 K4 skeletons with room": {
+   "ceiling": 3,
+   "bar": 2,
+   "feasible": true
+  },
+  "C12/A3 K4 open gain complete-mass": {
+   "ceiling": 1,
+   "bar": 4,
+   "feasible": false
+  },
+  "C12/A3 K4 open gain replay": {
+   "ceiling": 1,
+   "bar": 4,
+   "feasible": false
+  },
+  "B1 pooled open gain replay": {
+   "ceiling": 3,
+   "bar": 7,
+   "feasible": false
+  },
+  "C13/U O (min of the two open gains, L=0)": {
+   "ceiling": 3,
+   "bar": 7,
+   "feasible": false
+  }
+ },
+ "feasibility_notes": "C3/C4/C9/B2/B3/NLL are loss budgets or CW-relative caps a student equal to CW meets (CW controls 32/32 complete, 32/32 replay)"
+}

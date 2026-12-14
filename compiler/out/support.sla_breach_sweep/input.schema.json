@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"team": {"type": "string", "description": "Team whose queue is swept", "enum": ["billing", "technical", "account_access", "sales"]}, "today": {"type": "string", "description": "Today's date, ISO format"}}, "required": ["team", "today"], "additionalProperties": false}

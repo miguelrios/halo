@@ -1,0 +1,465 @@
+{
+ "v": 2,
+ "name": "bookings-cancel-with-fee",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "reservation_id": {
+     "type": "string",
+     "description": "Reservation to cancel"
+    },
+    "today": {
+     "type": "string",
+     "description": "Today's date, YYYY-MM-DD"
+    }
+   },
+   "required": [
+    "reservation_id",
+    "today"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "decision": {
+     "type": "string",
+     "description": "Outcome",
+     "enum": [
+      "cancelled",
+      "not_active",
+      "past"
+     ]
+    },
+    "fee_cents": {
+     "type": "integer",
+     "description": "Fee charged in cents, 0 if none"
+    }
+   },
+   "required": [
+    "decision",
+    "fee_cents"
+   ],
+   "additionalProperties": false
+  },
+  "R_add_charge": {
+   "properties": {
+    "charge": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "period": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "reservation_id": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "id",
+      "kind",
+      "member_id",
+      "period",
+      "reservation_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "charge"
+   ],
+   "type": "object"
+  },
+  "R_cancel_reservation": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "R_get_member": {
+   "properties": {
+    "member": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "member"
+   ],
+   "type": "object"
+  },
+  "R_get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "fee_waived_plans": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "free_cancel_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "included_hours": {
+       "properties": {
+        "basic": {
+         "type": "integer"
+        },
+        "plus": {
+         "type": "integer"
+        },
+        "team": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "basic",
+        "plus",
+        "team"
+       ],
+       "type": "object"
+      },
+      "late_fee_pct": {
+       "type": "integer"
+      },
+      "overage_escalation_hours": {
+       "type": "integer"
+      },
+      "overage_rate_cents_per_hour": {
+       "type": "integer"
+      },
+      "same_day_fee_pct": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "fee_waived_plans",
+      "free_cancel_days",
+      "id",
+      "included_hours",
+      "late_fee_pct",
+      "overage_escalation_hours",
+      "overage_rate_cents_per_hour",
+      "same_day_fee_pct"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "R_get_reservation": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "R_get_room": {
+   "properties": {
+    "room": {
+     "properties": {
+      "building": {
+       "type": "string"
+      },
+      "capacity": {
+       "type": "integer"
+      },
+      "features": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "hourly_rate_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "building",
+      "capacity",
+      "features",
+      "hourly_rate_cents",
+      "id",
+      "name"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "room"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "read reservation",
+    "via": "tool",
+    "tool": "get_reservation",
+    "args": {
+     "reservation_id": "{reservation_id}"
+    },
+    "out": "R_get_reservation",
+    "as": "res",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read policy",
+    "via": "tool",
+    "tool": "get_policy",
+    "args": {},
+    "out": "R_get_policy",
+    "as": "policy",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read member",
+    "via": "tool",
+    "tool": "get_member",
+    "args": {
+     "member_id": "{res.reservation.member_id}"
+    },
+    "out": "R_get_member",
+    "as": "member",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read room",
+    "via": "tool",
+    "tool": "get_room",
+    "args": {
+     "room_id": "{res.reservation.room_id}"
+    },
+    "out": "R_get_room",
+    "as": "room",
+    "deadline_s": 10
+   },
+   {
+    "node": "code",
+    "label": "decide",
+    "code": "s => {const dn = d => { const [y, m, dd] = d.split('-').map(Number); const a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3; return dd + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400); }; const r = s.res.reservation, p = s.policy.policy; if (r.status !== 'booked') return { decision: 'not_active', fee_cents: 0, act: 'none' }; const notice = dn(r.date) - dn(s.today); if (notice < 0) return { decision: 'past', fee_cents: 0, act: 'none' }; let fee = 0; if (!p.fee_waived_plans.includes(s.member.member.plan) && notice < p.free_cancel_days) { const pct = notice === 0 ? p.same_day_fee_pct : p.late_fee_pct; fee = Math.floor((r.end_hour - r.start_hour) * s.room.room.hourly_rate_cents * pct / 100); } return { decision: 'cancelled', fee_cents: fee, act: fee > 0 ? 'cancel_and_charge' : 'cancel' }; }",
+    "as": "plan"
+   },
+   {
+    "node": "route",
+    "label": "act",
+    "valuePath": "plan.act",
+    "branches": {
+     "cancel": {
+      "body": {
+       "node": "call",
+       "label": "cancel",
+       "via": "tool",
+       "tool": "cancel_reservation",
+       "args": {
+        "reservation_id": "{reservation_id}"
+       },
+       "out": "R_cancel_reservation",
+       "as": "cancelled",
+       "deadline_s": 10
+      }
+     },
+     "cancel_and_charge": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "call",
+         "label": "cancel",
+         "via": "tool",
+         "tool": "cancel_reservation",
+         "args": {
+          "reservation_id": "{reservation_id}"
+         },
+         "out": "R_cancel_reservation",
+         "as": "cancelled",
+         "deadline_s": 10
+        },
+        {
+         "node": "call",
+         "label": "charge fee",
+         "via": "tool",
+         "tool": "add_charge",
+         "args": {
+          "member_id": "{res.reservation.member_id}",
+          "amount_cents": "{plan.fee_cents}",
+          "kind": "cancellation_fee",
+          "reservation_id": "{reservation_id}"
+         },
+         "out": "R_add_charge",
+         "as": "charge",
+         "deadline_s": 10
+        }
+       ]
+      }
+     },
+     "none": {
+      "body": {
+       "node": "code",
+       "label": "nothing to write",
+       "code": "s => ({})"
+      }
+     }
+    }
+   },
+   {
+    "node": "code",
+    "label": "result",
+    "code": "s => ({ decision: s.plan.decision, fee_cents: s.plan.fee_cents })",
+    "as": "result"
+   }
+  ]
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "bars": {
+  "breadth_topics_min": 10,
+  "brier_clear_margin": 0.005,
+  "clear_accuracy_drop_max": 4,
+  "clear_flag_rise_max": 4,
+  "net_amb_min": 14,
+  "sign_p_lt": "1/100",
+  "topic_behind_kill": 2
+ },
+ "checks": {
+  "BA4": {
+   "duplicate_ids": 0,
+   "error_rows": 0,
+   "file_sha256": "52a38de229e16420903a134c2fcd8e4ad133201ccc90ad9dcc072bbfcfa8e63e",
+   "meta_errors": 0,
+   "meta_items": 266,
+   "meta_items_sha256_matches": true,
+   "no_mass": 0,
+   "prob_sum_max": 1.0000000000000002,
+   "prob_sum_min": 0.9999999999999999,
+   "probe_rc": 0,
+   "rc_file": "0",
+   "record_probe_sha256_matches": true,
+   "results": 266,
+   "serving_meta": "bake/20261206-090752-brier-anchor-4-Qwen3.8-27B/merged@sha256:ab529299b98964d38506d97e9acd1ca0d4cdf39c38678c1daee0658dd71ed99b",
+   "serving_pin": "bake/20261206-090752-brier-anchor-4-Qwen3.8-27B/merged@sha256:ab529299b98964d38506d97e9acd1ca0d4cdf39c38678c1daee0658dd71ed99b",
+   "serving_record": "bake/20261206-090752-brier-anchor-4-Qwen3.8-27B/merged@sha256:ab529299b98964d38506d97e9acd1ca0d4cdf39c38678c1daee0658dd71ed99b"
+  },
+  "CW": {
+   "duplicate_ids": 0,
+   "error_rows": 0,
+   "file_sha256": "837c11b56a1c8e8e337206771ba7b6ed5fcc6021b6fc5bb6178650dc97edb1df",
+   "meta_errors": 0,
+   "meta_items": 266,
+   "meta_items_sha256_matches": true,
+   "no_mass": 0,
+   "prob_sum_max": 1.0000000000000002,
+   "prob_sum_min": 0.9999999999999998,
+   "probe_rc": 0,
+   "rc_file": "0",
+   "record_probe_sha256_matches": true,
+   "results": 266,
+   "serving_meta": "bake/20261203-025104-rung4-dose-Qwen3.8-27B/merged-sft-s18@sha256:697d2e41a9cb088f07fa1f90e6f70de5d5c8440ee8d1a0ef796bb947addff759",
+   "serving_pin": "bake/20261203-025104-rung4-dose-Qwen3.8-27B/merged-sft-s18@sha256:697d2e41a9cb088f07fa1f90e6f70de5d5c8440ee8d1a0ef796bb947addff759",
+   "serving_record": "bake/20261203-025104-rung4-dose-Qwen3.8-27B/merged-sft-s18@sha256:697d2e41a9cb088f07fa1f90e6f70de5d5c8440ee8d1a0ef796bb947addff759"
+  },
+  "config_sha256": "1a02304d366b756cef58f1898e3a47077bf406a6f20c97ece7c27e6afdc750e6",
+  "items": {
+   "judge_probe_items_sha256": "133f9a9717207373167947fd79add091025f08c8a420740203ea1e1a8a7d1ff0",
+   "k": 14,
+   "lines": 266,
+   "sha256": "66191d161fc53bb52cfe6fae7c65298f13803c0f93b8ce6ca550a9534d168389",
+   "topics": [
+    "claims.fault",
+    "claims.intent",
+    "fleet.complaint",
+    "fleet.reason",
+    "grants.nature",
+    "library.pickup",
+    "library.request",
+    "library.residency",
+    "rentals.claim",
+    "rentals.condition",
+    "rentals.issue",
+    "repairs.answer",
+    "repairs.handover",
+    "repairs.reply"
+   ]
+  },
+  "phase2_sha256sums": "11/11 OK"
+ },
+ "commit": "267c2efb85c260fec7b99469b0d4b6f374801988",
+ "conjuncts": {
+  "1_ambiguous_gain": true,
+  "2_brier_open": true,
+  "3_clear_non_regression": true,
+  "4_brier_clear": false,
+  "5_topic_breadth": true
+ },
+ "counts": {
+  "ambiguous": {
+   "BA4_only": 57,
+   "CW_only": 5,
+   "both": 63,
+   "n": 140,
+   "neither": 15,
+   "net": 52,
+   "recall": {
+    "BA4": 120,
+    "CW": 68
+   },
+   "sign_p": "7068621/4611686018427387904",
+   "sign_p_float": 1.5327628489353318e-12
+  },
+  "brier_clear": {
+   "BA4": 0.04774536417124391,
+   "CW": 0.03701943025566303
+  },
+  "brier_clear_diff_BA4_minus_CW": 0.010725933915580882,
+  "brier_open": {
+   "BA4": 0.21059654131469555,
+   "CW": 0.7144707222301391
+  },
+  "clear": {
+   "accuracy_drop": 2,
+   "flag_rise": 1,
+   "flagged": {
+    "BA4": 1,
+    "CW": 0
+   },
+   "n": 126,
+   "right": {
+    "BA4": 121,
+    "CW": 123
+   }
+  },
+  "per_topic": {
+   "claims.fault": {
+    "BA4": 10,
+    "CW": 9,
+    "diff": 1
+   },
+   "claims.intent": {
+    "BA4": 10,
+    "CW": 5,
+    "diff": 5
+   },
+   "fleet.complaint": {
+    "BA4": 10,
+    "CW": 2,
+    "diff": 8
+   },
+   "fleet.reason": {
+    "BA4": 9,
+    "CW": 5,
+    "diff": 4
+   },
+   "grants.nature": {
+    "BA4": 10,
+    "CW": 3,
+    "diff": 7
+   },
+   "library.pickup": {
+    "BA4": 8,
+    "CW": 6,
+    "diff": 2
+   },
+   "library.request": {
+    "BA4": 7,
+    "CW": 2,
+    "diff": 5
+   },
+   "library.residency": {
+    "BA4": 4,
+    "CW": 5,
+    "diff": -1
+   },
+   "rentals.claim": {
+    "BA4": 8,
+    "CW": 1,
+    "diff": 7
+   },
+   "rentals.condition": {
+    "BA4": 8,
+    "CW": 7,
+    "diff": 1
+   },
+   "rentals.issue": {
+    "BA4": 9,
+    "CW": 5,
+    "diff": 4
+   },
+   "repairs.answer": {
+    "BA4": 9,
+    "CW": 7,
+    "diff": 2
+   },
+   "repairs.handover": {
+    "BA4": 10,
+    "CW": 6,
+    "diff": 4
+   },
+   "repairs.reply": {
+    "BA4": 8,
+    "CW": 5,
+    "diff": 3
+   }
+  },
+  "topics_BA4_behind_by_kill": [],
+  "topics_BA4_ge_CW": 13
+ },
+ "failed": [
+  "4_brier_clear"
+ ],
+ "sizes": {
+  "ambiguous": 140,
+  "clear": 126,
+  "items": 266
+ },
+ "verdict": "DISCARD"
+}

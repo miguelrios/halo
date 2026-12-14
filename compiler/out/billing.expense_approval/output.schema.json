@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"decision": {"type": "string", "description": "Outcome", "enum": ["approved", "rejected", "escalated", "already_decided"]}}, "required": ["decision"], "additionalProperties": false}

@@ -1,0 +1,100 @@
+# Qwen3.8-27B rung 2: env GRPO (agentrun_compile). Written by recipe/make_configs.py from modal_launch/bake_train.py;
+# don't edit by hand. model_name_or_path is the base (the sibling run); the chained run overrides it with the rung-1
+# merge, recipe/README.md.
+model_name_or_path: Qwen/Qwen3.8-27B
+model_name: Qwen/Qwen3.8-27B
+chat_template: jinja-templates/qwen3/qwen3.8-reasoning-effort.jinja
+force_chat_template: true
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+environment_type: agentrun_compile
+max_turns: 2
+environment_kwargs:
+  worlds: halo_worlds
+  runner: agentrun_bridge:Runner
+  runner_kwargs:
+    timeout: 120
+  node_adapters: openai
+  node_base_url: http://localhost:8000/v1
+  node_model: Qwen/Qwen3.8-27B
+  node_adapter_kwargs:
+    extra_body:
+      return_tokens_as_token_ids: false
+      chat_template_kwargs:
+        enable_thinking: false
+  format: js
+  k_unseen: 4
+  max_length_cutoff_recoveries: 1
+  ladder:
+    cost_weight: 0
+    repair_discount: 1
+rewards:
+- source: environment
+rollout_actor_budget: 32
+max_concurrent_rollouts: 32
+rollout_server_configs:
+- url: http://localhost:8000
+  group_port: 51216
+rollout_connection_timeout: 180.0
+request_timeout: 300.0
+max_retries: 1
+episode_timeout: 900
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_thinking: false
+rollout_max_tokens: 1280
+enable_prefetch: false
+dataset:
+- halo_env/data/grpo-env-q3b/real-run-n64/compile-grpo
+context_fields:
+- family_id
+- app
+- split
+- prompt_seed
+- unseen_seeds
+max_prompt_length: null
+num_generations: 8
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+use_chunked_grpo_logprobs: true
+scale_rewards: batch
+scale_rewards_std_floor: 0.2
+drop_degenerate_groups: true
+balance_token_mass: true
+mask_truncated_completions: false
+eval_strategy: 'no'
+num_generations_eval: 1
+per_device_eval_batch_size: 1
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+max_steps: 2
+learning_rate: 2.0e-06
+lr_scheduler_type: constant
+warmup_steps: 0
+gradient_checkpointing: true
+output_dir: checkpoints/qwen3.8-27b/env-grpo
+save_strategy: steps
+save_steps: 20
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none
+vllm_importance_sampling_correction: true
+vllm_importance_sampling_mode: token_truncate
+vllm_importance_sampling_clip_max: 3.0
+attn_implementation: flash_attention_2
+fsdp_reshard_after_forward: true
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+model_revision: 37561816e66b5b9153b1b64c10968c18c1e6f4a0

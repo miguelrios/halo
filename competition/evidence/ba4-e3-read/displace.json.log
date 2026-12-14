@@ -1,0 +1,5 @@
+r2.net: False | better 22, worse 36: net -14, needs >= 12
+r2.sign: False | one-sided exact sign p 0.9760298379641665, needs < 0.05
+r2.writes: False | writes better 19, worse 34 of 288: net -15, needs >= 1
+r2.family_veto: False | max_f (W_f - B_f) = +12 (gen.grants.referee_letter__concern_low_score-concern-no_reference), needs < 5
+DISPLACE_DECISION BRIER-ANCHOR-4-E3 DISCARD | R1 (Rule A as written) reads DISCARD, not KEEP

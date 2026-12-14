@@ -1,0 +1,27 @@
+{
+ "check": "judged_text",
+ "ok": true,
+ "cases": 0,
+ "worlds_fingerprint": "9858c47c01182e9e",
+ "judged_fragments": 7345,
+ "sources": [
+  {
+   "source": "worlds/judge_rows/judge-labels.jsonl",
+   "kind": "rows",
+   "units": 1200,
+   "findings": [],
+   "recorded_worlds_fingerprint": [
+    "9858c47c01182e9e"
+   ],
+   "stale": false,
+   "cases": 0
+  },
+  {
+   "source": "worlds/judge_rows/judge-labels.jsonl",
+   "kind": "row_worlds",
+   "units": 1200,
+   "findings": [],
+   "cases": 0
+  }
+ ]
+}

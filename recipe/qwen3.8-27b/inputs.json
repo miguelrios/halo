@@ -1,0 +1,198 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "model_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+ "halo": {
+  "commit": "2ffbfc15639dc288163214618e17a2e76d63c1fa",
+  "train_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "train_image_digest": "sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "vllm_image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+  "vllm_image_digest": "sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
+ },
+ "runtime_patch": {
+  "script": "recipe/runtime_patch.py",
+  "lock": "recipe/runtime_lock.json",
+  "lock_sha256": "b4781525998fda4726baf1751395cbf0ada9091337fb82ce4f28c446a503fcee"
+ },
+ "agentrun": {
+  "dialect_pin": "fd651a1507",
+  "host": "bridge/agentrun_bridge/vendor/bin/agentrun-host.mjs",
+  "host_sha256": "a7af9f3e75a5f0f88b9f2a5830477c62b9a2e3fed2902176c1d2a630a058d281"
+ },
+ "templates": {
+  "modal_launch/templates/qwen3.8-sft-thinking-off.jinja": "42e807a71276e3cb1c4eef343a2d6ca70fc4f138b0111bd4e0b48d3ab9ee8608",
+  "jinja-templates/qwen3/qwen3.8-reasoning-effort.jinja": "ccd62a46e6118c63528730cd3e21a738c142ae390ac10566529f08d321ce7d86"
+ },
+ "status": {
+  "env_grpo.yaml": "draft: max_steps and learning_rate wait on the climb's round-1 LR arms (HILLCLIMB.md)",
+  "judge_sft.yaml": "draft: its rows aren't built and the rung-3 treatment freeze is a DRAFT",
+  "r4_sft.yaml": "draft: its rows are built and pinned (r4_dose_data); the rung is final only on its KEEP"
+ },
+ "sft_rows": {
+  "path": "halo_env/data/sft-q3b-js-train6h/messages.jsonl",
+  "sha256": "0823e283eacf270b88dcb7f043b5caca5da9a9e79b15be4cacc95cfe632e031b",
+  "packed": "halo_env/data/sft-q3b-js-train6h/messages.jsonl.gz",
+  "rows": 1440,
+  "card": "halo_env/cards/sft-q3b-js/manifest.json",
+  "note": ""
+ },
+ "grpo_data": {
+  "path": "halo_env/data/grpo-env-q3b/real-run-n64/compile-grpo",
+  "card": "halo_env/cards/grpo-env-q3b/manifest.json",
+  "card_entry": "real_run",
+  "rows": {
+   "train": 1280,
+   "test": 4
+  },
+  "build": {
+   "cwd": "halo_env",
+   "argv": "python -m halo_env.dataset --grpo --format js --n 64 --n_test 1 --k_unseen 4 --seed 0 --out data/grpo-env-q3b/real-run-n64/compile-grpo"
+  },
+  "files_sha256": {
+   "dataset_dict.json": "65fae6c706b1546da1530d427b62b39df6dd156cce4b92a208091410c52a4362",
+   "test/data-00000-of-00001.arrow": "d5352a292f5e3a7e0a6dd2652a347cc043203e9679d5d602322e3261a0d6934d",
+   "test/dataset_info.json": "6d7808f44bfec072fbee6948ecab46d011509f9192cbec0f6d1c9dd22102e44e",
+   "test/state.json": "304667481d2c302f078a442b6a84b464c444edc1638860695d24e080be03854c",
+   "train/data-00000-of-00001.arrow": "2a2ef3328891644c3052a67010e7526e80eac5d9459f7225ee717a25e22ee90c",
+   "train/dataset_info.json": "6d7808f44bfec072fbee6948ecab46d011509f9192cbec0f6d1c9dd22102e44e",
+   "train/state.json": "c8945541e3d675b9b3ce93fc09e0e1145aaf4a916e8d30ea10404cf56da119c4"
+  }
+ },
+ "judge_rows": {
+  "path": "recipe/qwen3.8-27b/data/judge-rows.jsonl",
+  "sha256": "2cc69b599b1884a2b1d0a64c583a0a04ebd62eeb2c492a727966978d68023e08",
+  "rows": 1834,
+  "note": "the judge rows (oracle-label choice rows, brief-label yes/no/unclear rows); J3-LABELS 0d38d0a"
+ },
+ "replay_prompts": {
+  "path": "recipe/qwen3.8-27b/data/replay-prompts.jsonl",
+  "sha256": "00b8dfde2cca78c523e85f1be9c77725e3049cfec6f52994d237fdd5b82dfeec",
+  "rows": 280,
+  "note": "the general replay prompts the parent answers (self_replay); REPLAY-PROMPTS 0cd38f3 (math removed)",
+  "decoding": {
+   "temperature": 0.6,
+   "top_p": 0.95,
+   "max_tokens": 4096
+  },
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "seed": {
+   "run_seed": 1,
+   "rule": "int.from_bytes(sha256(f'{item_id}#{seed}').digest()[:8], 'big') % 2**31"
+  },
+  "concurrency": 32,
+  "on_truncated": "drop",
+  "drop_limits": {
+   "total": 14,
+   "stratum_fraction": 0.1
+  },
+  "strata": [
+   "instruction_following",
+   "tool_use/call",
+   "tool_use/abstention",
+   "knowledge"
+  ],
+  "serve": [
+   "--enable-auto-tool-choice",
+   "--tool-call-parser",
+   "qwen3_xml",
+   "--reasoning-parser",
+   "qwen3",
+   "--default-chat-template-kwargs",
+   "{\"enable_thinking\": false}",
+   "--max-model-len",
+   "32768",
+   "--max-num-seqs",
+   "256"
+  ],
+  "gpu_memory_utilization": 0.9
+ },
+ "replay_rows": {
+  "path": "recipe/qwen3.8-27b/data/replay-280.messages.jsonl",
+  "sha256": "b2046acab55e6e97d23594973a2cab3eaba03314a4322513ce4bc0fe6afe84f7",
+  "rows": 280,
+  "parent": "base",
+  "record": "recipe/qwen3.8-27b/data/replay-280.json",
+  "record_sha256": "8be6aff19b669c8d5e2c31dbee20f30255d135058bbe56bbc0b0af0fe31bcd23",
+  "note": "the base's replay rows, shipped (REPLAY-280 fb54a1b); not regenerated on the box"
+ },
+ "judge_sft_data": {
+  "path": "checkpoints/qwen3.8-27b/judge-sft-data/messages.jsonl",
+  "sha256": "55021b0cffd438a51fb2f99322b4125e068c8cd2c10761077a950e41ff8fbb1b",
+  "rows": 2114,
+  "order": "replay rows, then judge rows",
+  "note": "REPLAY-280 fb54a1b (b2046aca) + J3-LABELS 0d38d0a (2cc69b59), combined"
+ },
+ "r4_dose_data": {
+  "path": "recipe/qwen3.8-27b/data/r4-dose/messages.jsonl",
+  "sha256": "5d4a6701cca81e1b18d46a1ebc3b699008e8d05485ed52c4186f789b298553b0",
+  "rows": 311,
+  "order": "replay rows, then script rows",
+  "record": "recipe/qwen3.8-27b/data/r4-dose/r4dose.json",
+  "record_sha256": "673313c005ab44c37f035c9293598bacb947c47078569cc2f7c5f35c7709d0ac",
+  "scripts": "recipe/qwen3.8-27b/data/r4-dose/scripts.jsonl",
+  "scripts_sha256": "747061ad247f5ebd974e9bfda593f58512f761101dadbd6369e6845a587f617d",
+  "note": "REPLAY-280 (b2046aca) + 31 b-min script rows from 9b51bf0's selection, max share 0.25, seed 0"
+ },
+ "dose3_data": {
+  "path": "recipe/qwen3.8-27b/data/dose3/messages.jsonl",
+  "sha256": "acef93dfdb79106b63522f54235bc737df90ab01212b0c6bf65bf82380eb93a0",
+  "rows": 277,
+  "order": "replay rows, then script rows",
+  "record": "recipe/qwen3.8-27b/data/dose3/r4dose.json",
+  "record_sha256": "98e8ad56fcc961666106b276350d35d895c28760a8afbe37320b10060ddac47e",
+  "note": "REPLAY-280 (b2046aca) filtered to 201 (recipe/replay_filter.py) + 76 gated b-min script rows from the clean harvest, max share 0.60"
+ },
+ "brier_rows": {
+  "path": "recipe/qwen3.8-27b/brier/v1.rows.jsonl",
+  "sha256": "4cceb4a07082ef81aa0b0822cc60c3961cf5d2a49a9ff7be2af749a162c19622",
+  "manifest": "recipe/qwen3.8-27b/brier/v1.rows-manifest.json",
+  "note": "594 judge items at every rotation (398 clear, 196 unclear) and DOSE3's 277 retention rows"
+ },
+ "rungs": {
+  "rung1_sft": {
+   "epochs": 3,
+   "seed": 42,
+   "warmup": 6
+  },
+  "rung2_env_grpo": {
+   "steps": 2,
+   "prompts_per_step": 4,
+   "rollouts": 8,
+   "lr": 2e-06,
+   "n_prompts": 64,
+   "save_steps": 20
+  },
+  "rung3_judge_sft": {
+   "epochs": 2,
+   "num_train_epochs": 2,
+   "learning_rate": 3e-05,
+   "gradient_accumulation_steps": 2,
+   "lora_r": 64,
+   "lora_alpha": 128
+  },
+  "rung4_r4_sft": {
+   "epochs": 2,
+   "num_train_epochs": 2,
+   "learning_rate": 2e-05,
+   "gradient_accumulation_steps": 2,
+   "lora_r": 64,
+   "lora_alpha": 128,
+   "warmup_steps": 2,
+   "save_strategy": "steps",
+   "save_steps": 10
+  },
+  "dose3_sft": {
+   "epochs": 3,
+   "num_train_epochs": 3,
+   "learning_rate": 3e-05,
+   "gradient_accumulation_steps": 2,
+   "lora_r": 64,
+   "lora_alpha": 128,
+   "warmup_steps": 2,
+   "save_strategy": "steps",
+   "save_steps": 10,
+   "lora_dropout": 0.05
+  }
+ }
+}

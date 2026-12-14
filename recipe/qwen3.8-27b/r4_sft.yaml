@@ -1,0 +1,50 @@
+# Qwen3.8-27B rung 4: the b-min dose LoRA SFT. Written by recipe/make_configs.py: judge_sft.yaml with R4_SFT laid over
+# it; don't edit by hand. model_name_or_path is the base; the run overrides it with the parent that served the b-min
+# targets (recipe/r4dose.py checks they are its). Rows: recipe/r4dose.py build.
+model_name_or_path: Qwen/Qwen3.8-27B
+chat_template: modal_launch/templates/qwen3.8-sft-thinking-off.jinja
+force_chat_template: true
+dataset:
+- recipe/qwen3.8-27b/data/r4-dose/messages.jsonl
+conversation_field: messages
+tools_field: tools
+assistant_message_template: '<|im_start|>assistant
+
+  '
+test_size: 0.01
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 2
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 2
+seed: 42
+data_seed: 42
+max_length: 8192
+packing: true
+gradient_checkpointing: true
+output_dir: checkpoints/qwen3.8-27b/r4-sft
+save_strategy: steps
+save_only_model: true
+eval_strategy: epoch
+logging_steps: 1
+logging_first_step: true
+report_to: none
+attn_implementation: flash_attention_2
+fsdp_reshard_after_forward: true
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+num_train_epochs: 2
+save_steps: 10
+model_revision: 37561816e66b5b9153b1b64c10968c18c1e6f4a0

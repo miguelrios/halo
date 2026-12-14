@@ -1,0 +1,43 @@
+{
+ "ok": true,
+ "diagnostics": [],
+ "facts": {
+  "tools": [
+   {
+    "name": "find_client",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     1
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "list_invoices",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     3
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "list_payments",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     4
+    ],
+    "inLoop": false
+   }
+  ],
+  "writes": [],
+  "handovers": [],
+  "modelCalls": [],
+  "loops": [],
+  "effectSites": 3
+ }
+}

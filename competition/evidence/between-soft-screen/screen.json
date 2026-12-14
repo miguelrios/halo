@@ -1,0 +1,78 @@
+{
+  "arm": "BRIER-ANCHOR-4-BETWEEN-SOFT",
+  "reader": "ba4-screener (SCREEN)",
+  "config": {
+    "commit": "9589992c",
+    "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-between-soft-child/screen-config.json"
+  },
+  "claim": {
+    "commit": "74a88934",
+    "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-between-soft-child/launch-20261206-123358-brier-anchor-4-between-soft-Qwen3.8-27B.claim",
+    "sha256": "6ca38bb7f653b13630d91bdd95e440c23d1f53d3558914d7b89244f344f1756e",
+    "blob": "c8dfc96ced210d0a17f409221097cb3e57178d42",
+    "tag": "20261206-123358-brier-anchor-4-between-soft-Qwen3.8-27B",
+    "claim_screen_matches_bars": "the claim's screen (85/86, 31/46, falsifier 41/46, field fit.letter_drift.holdout.read_after) equals bars here",
+    "app": "<modal app> (id at 75d1ceb2)"
+  },
+  "claim_roles": {
+    "audit": "ba4-auditor (later)",
+    "build": "ba4-launcher: launches and commits the record as written; reads its outputs no further than rc and paths",
+    "probe_score": "adapter-reader (scorer f2515568, as for E3)",
+    "rule_a_read": "dose-reader: R1 rule_ae_read vs DOSE3 with ruling (a), R2 shot_read_gain vs BA4, combiner f777d27e",
+    "screen": "ba4-screener, from the committed fit record"
+  },
+  "build_record": {
+    "commit": "6f31675b",
+    "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-between-soft-child/brier__20261206-123358-brier-anchor-4-between-soft-Qwen3.8-27B.json",
+    "sha256": "a7db4a6d39c7d7704f11f048d343416a35b32773e0fefa6a20b300f6855b289a",
+    "tag": "20261206-123358-brier-anchor-4-between-soft-Qwen3.8-27B",
+    "arm": "BRIER-ANCHOR-4-BETWEEN-SOFT",
+    "status": "COMPLETE",
+    "fit_status": "COMPLETE",
+    "child_digest": "d46f745929c84c32065887a9f29579f826cc38e007340a42fffde8c5f613d20f",
+    "child_serving": "bake/20261206-123358-brier-anchor-4-between-soft-Qwen3.8-27B/merged@sha256:d46f745929c84c32065887a9f29579f826cc38e007340a42fffde8c5f613d20f"
+  },
+  "pinned": {
+    "text": "eval-split clears >= 85/86 AND unclears >= 31/46 (BA4's SCREEN, f75788d2, verbatim) AND unclears >= 41/46 (design 4bcd029f section 3.2 falsifier); PASS needs all three",
+    "field": "fit.letter_drift.holdout.read_after",
+    "bars": {
+      "clear_rows_at_gold_min": 85,
+      "clear_rows": 86,
+      "unclear_rows_at_gold_min": 31,
+      "unclear_rows": 46,
+      "falsifier_unclear_rows_at_gold_min": 41
+    },
+    "verdict_rule": {
+      "PASS": "all three bars hold",
+      "DISCARD": "the 85 or the 31 bar fails (BA4's text); no probe, no read",
+      "FALSIFIED": "the 85 and 31 bars hold and the 41 bar alone fails; no probe, no ss0",
+      "INCOMPLETE": "build or fit status not COMPLETE, or no read_after; nothing screened",
+      "refused": "denominators not 86/46, record sha256 not the handed-over one, or claim bytes not pinned"
+    },
+    "disclosed": [
+      "The design's falsifier names 'argmax or gate'. The record holds argmax counts only (no gate count, no eval-split probabilities), so bar 3 reads the argmax route alone; the gate route is unread and nothing is computed from probabilities. Coordinator ruling 12-06: bar 3 = unclear_rows_at_gold >= 41 of 46, argmax only. Direction: the argmax count is <= the argmax-or-gate count, so this pin can only falsify more often than the design's text, never less.",
+      "The falsifier's 'recovered ambiguity misses <= 19' half is an ss0 quantity, not a screen field; out of the screen's scope (coordinator routes it to the Rule A reader as report-only).",
+      "brier_mean of read_after is recorded report-only and enters no bar.",
+      "Order: bars committed 656dcbc5 (12:30:49Z) and ruling 9f6bc8a4 (12:31:18Z) before the claim 74a88934 (12:34:12Z); the build launched 12:34:26Z, before this claim pin (2026-12-06T12:35:25Z), because the coordinator's 'wait for the pin' message crossed the launch. Coordinator accepted it: the bars predate the claim and the pin lands before any build record."
+    ]
+  },
+  "interpreter": "python3.11 (Python 3.11.9)",
+  "values_read": {
+    "field": "fit.letter_drift.holdout.read_after",
+    "clear_rows_at_gold": 86,
+    "clear_rows": 86,
+    "unclear_rows_at_gold": 28,
+    "unclear_rows": 46,
+    "brier_mean_report_only": 0.078514,
+    "not_read": "every other field of the record beyond the identity fields above"
+  },
+  "verdict": "DISCARD",
+  "pass": false,
+  "checks": {
+    "clears_ge_85": true,
+    "unclears_ge_31": false,
+    "unclears_ge_41": false
+  },
+  "falsifier_tripped": true,
+  "next": "DISCARD: no probe, no ss0"
+}

@@ -1,0 +1,10 @@
+{
+ "report_only": true,
+ "read_sha256": "54285ae047727605951f0a8deac13140bc5b262bebe02c8910a2f7b8a6335c25",
+ "read_verdict": "KEEP",
+ "child_weights": "bake/20261203-025104-rung4-dose-Qwen3.8-27B/merged-sft-s18@sha256:697d2e41a9cb088f07fa1f90e6f70de5d5c8440ee8d1a0ef796bb947addff759",
+ "tables": {
+  "class_table": "none 252: items better 18, worse 17, tied 217: net +1; named_uncalled 19: items better 19, worse 0, tied 0: net +19; anonymous_unparsable 7: items better 7, worse 0, tied 0: net +7; async_closure_rejected 10: items better 10, worse 0, tied 0: net +10; wrapped 36: items better 36, worse 0, tied 0: net +36",
+  "without_preidentified": "266 of 288 prompts: items better 46, worse 15, tied 205: net +31, one-sided p 4.419e-05"
+ }
+}

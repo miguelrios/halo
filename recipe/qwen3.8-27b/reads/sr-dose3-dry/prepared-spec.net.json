@@ -1,0 +1,16 @@
+{
+ "compile": "results/bakeoff/Qwen-Qwen3.8-27B/sr-dose3-ks-compile-child/ks-compile.json",
+ "gates": [
+  {
+   "record": "recipe/qwen3.8-27b/data/dose3/r4dose.json",
+   "rows_sha256": "9be39ca774ef531601586c6dbc7612f2b1c0e9b1cb82d1cc8a92c15bd093948b",
+   "stage": "parent DOSE3 (7fd3dc2c) adapter checkpoint-51: SFT stock P -> SFT-DOSE3, folded onto stock P (SR seed 0)"
+  }
+ ],
+ "label": "SR-DOSE3 (srfold-20261206-043529-dose3-sr-s0)",
+ "out": "results/bakeoff/Qwen-Qwen3.8-27B/sr-dose3-read-child",
+ "probe": "results/bakeoff/Qwen-Qwen3.8-27B/sr-dose3-read-child/judge-probe/probe__Qwen-Qwen3.8-27B.json",
+ "replay_out": "results/bakeoff/Qwen-Qwen3.8-27B/sr-dose3-read-child/replay-onoff",
+ "serving": "bake/srfold-20261206-043529/dose3/sr-s0@sha256:069fd337c44f8eed7afc06eb6f7bac959bc225beb2e2f92e68c484db9d3c94af",
+ "source": "read SR-DOSE3, launch tree 967f4de5 (standard_decide)"
+}

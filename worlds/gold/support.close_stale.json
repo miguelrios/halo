@@ -1,0 +1,406 @@
+{
+ "v": 2,
+ "name": "support-close-stale",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "team": {
+     "type": "string",
+     "description": "Team whose queue is cleaned",
+     "enum": [
+      "billing",
+      "technical",
+      "account_access",
+      "sales"
+     ]
+    },
+    "today": {
+     "type": "string",
+     "description": "Today's date, ISO format"
+    }
+   },
+   "required": [
+    "team",
+    "today"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "closed_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Ids of the tickets closed, any order"
+    },
+    "skipped_count": {
+     "type": "integer",
+     "description": "Stale tickets left open because they are exempt"
+    }
+   },
+   "required": [
+    "closed_ids",
+    "skipped_count"
+   ],
+   "additionalProperties": false
+  },
+  "R_add_note": {
+   "properties": {
+    "note": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "ticket_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "created_on",
+      "id",
+      "ticket_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "note"
+   ],
+   "type": "object"
+  },
+  "R_close_ticket": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "R_get_account": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "R_get_sla_policy": {
+   "properties": {
+    "sla_days": {
+     "properties": {
+      "high": {
+       "type": "integer"
+      },
+      "low": {
+       "type": "integer"
+      },
+      "normal": {
+       "type": "integer"
+      },
+      "urgent": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "high",
+      "low",
+      "normal",
+      "urgent"
+     ],
+     "type": "object"
+    },
+    "stale_days": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "sla_days",
+    "stale_days"
+   ],
+   "type": "object"
+  },
+  "R_list_tickets": {
+   "properties": {
+    "tickets": {
+     "items": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       },
+       "contact_id": {
+        "type": "string"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "last_customer_reply_on": {
+        "type": "string"
+       },
+       "priority": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "status": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "tags": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       "team": {
+        "type": [
+         "null",
+         "string"
+        ]
+       }
+      },
+      "required": [
+       "account_id",
+       "body",
+       "contact_id",
+       "created_on",
+       "id",
+       "last_customer_reply_on",
+       "priority",
+       "status",
+       "subject",
+       "tags",
+       "team"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "tickets"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "read service levels",
+    "via": "tool",
+    "tool": "get_sla_policy",
+    "args": {},
+    "out": "R_get_sla_policy",
+    "as": "sla",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read waiting tickets",
+    "via": "tool",
+    "tool": "list_tickets",
+    "args": {
+     "status": "pending_customer",
+     "team": "{team}"
+    },
+    "out": "R_list_tickets",
+    "as": "queue",
+    "deadline_s": 10
+   },
+   {
+    "node": "code",
+    "label": "stale tickets",
+    "code": "s => {const dn = d => { const [y, m, dd] = d.split('-').map(Number); const a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3; return dd + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400); }; return s.queue.tickets.filter(t => dn(s.today) - dn(t.last_customer_reply_on) > s.sla.stale_days) .map(t => ({ id: t.id, account_id: t.account_id, hold: t.tags.includes('hold') })); }",
+    "as": "stale"
+   },
+   {
+    "node": "map",
+    "label": "read each account",
+    "itemsPath": "stale",
+    "body": {
+     "node": "call",
+     "label": "read account",
+     "via": "tool",
+     "tool": "get_account",
+     "args": {
+      "account_id": "{item.account_id}"
+     },
+     "out": "R_get_account",
+     "as": "account",
+     "deadline_s": 10
+    },
+    "as": "plans",
+    "maxConcurrency": 1,
+    "resultPath": "account.account.plan"
+   },
+   {
+    "node": "code",
+    "label": "split",
+    "code": "s => { const exempt = s.stale.map((t, i) => t.hold || s.plans[i] === 'enterprise'); return { close: s.stale.filter((t, i) => !exempt[i]).map(t => ({ id: t.id, note: 'Closed automatically: no customer reply for more than ' + s.sla.stale_days + ' days.' })), skipped: exempt.filter(Boolean).length }; }",
+    "as": "plan"
+   },
+   {
+    "node": "map",
+    "label": "close each",
+    "itemsPath": "plan.close",
+    "body": {
+     "node": "chain",
+     "steps": [
+      {
+       "node": "call",
+       "label": "close",
+       "via": "tool",
+       "tool": "close_ticket",
+       "args": {
+        "ticket_id": "{item.id}"
+       },
+       "out": "R_close_ticket",
+       "as": "closed",
+       "deadline_s": 10
+      },
+      {
+       "node": "call",
+       "label": "note",
+       "via": "tool",
+       "tool": "add_note",
+       "args": {
+        "ticket_id": "{item.id}",
+        "body": "{item.note}"
+       },
+       "out": "R_add_note",
+       "as": "note",
+       "deadline_s": 10
+      }
+     ]
+    },
+    "as": "closed_all",
+    "maxConcurrency": 1,
+    "resultPath": "item.id"
+   },
+   {
+    "node": "code",
+    "label": "result",
+    "code": "s => ({ closed_ids: s.plan.close.map(t => t.id), skipped_count: s.plan.skipped })",
+    "as": "result"
+   }
+  ]
+ }
+}

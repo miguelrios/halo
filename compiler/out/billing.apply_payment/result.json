@@ -1,0 +1,60 @@
+{
+ "ok": true,
+ "diagnostics": [],
+ "facts": {
+  "tools": [
+   {
+    "name": "get_invoice",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     1
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "escalate",
+    "effect": "write",
+    "handover": true,
+    "calls": 2,
+    "lines": [
+     5,
+     12
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "record_payment",
+    "effect": "write",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     19
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "mark_invoice_paid",
+    "effect": "write",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     21
+    ],
+    "inLoop": false
+   }
+  ],
+  "writes": [
+   "escalate",
+   "record_payment",
+   "mark_invoice_paid"
+  ],
+  "handovers": [
+   "escalate"
+  ],
+  "modelCalls": [],
+  "loops": [],
+  "effectSites": 5
+ }
+}

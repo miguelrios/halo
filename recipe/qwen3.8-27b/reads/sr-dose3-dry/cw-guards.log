@@ -1,0 +1,21 @@
+compile: PASS
+   compile_wraps: True | final scripts wrapped on 0 of 120, needs <= 2
+   compile_validity: True | first replies valid on 120 of 120, needs >= 116
+dev400_ss0: PASS
+   dev_not_worse: True | dev items better 0, worse 0, one-sided p 1
+   dev_family_veto: True | t = 7: no family at worse - better >= t; per family better - worse: billing.expense_categorize +0, bookings.request_from_email +0, orders.late_delivery_credit +0, support.churn_risk +0
+curated_ss0: PASS
+   curated_net: True | items better 0, worse 0: net +0, needs >= -12
+gc: PASS
+   gencheck: True | no clear drop; instruction_following D +0.0067 (threshold 0.0405); knowledge D +0.0067 (threshold 0.0293); math D +0.0067 (threshold 0.0146); tool_use D +0.0067 (threshold 0.0243)
+   bfcl_irrelevance: True | BFCL irrelevance P 34/60 -> child 34/60, drop 0.0000, needs <= 0.10
+v3_ss0: INCOMPLETE
+   v3_retention_net: None | refused: the child's weights are the parent side's
+   v3_retention_family: None | refused: the child's weights are the parent side's
+judge_probe: PASS
+   judge_retention: True | all 9 binding checks pass (read_r4's judge_kl report only)
+gold_probe: PASS
+   gold_probe: True | gold judged 15/15 (needs >= 14: baseline 15 minus 1), plumbing 5/5 (needs all)
+contamination: INCOMPLETE
+   contamination: None | recipe/qwen3.8-27b/data/r4-dose/r4dose.json: the r4dose record's r5bank_guard is missing or has another shape (written before R5GUARD-WIRE?)
+VERDICT BLOCKED

@@ -1,0 +1,88 @@
+{
+  "verdict": "REPRODUCES",
+  "predicate_sha256": "7dc4a55d502924300d36109e581ead74ca553dfd4a55ccf7acee527952c1d1af",
+  "predicate_frozen_utc": "2026-12-10T19:39:39Z",
+  "gates": [
+    {
+      "gate": "Part B",
+      "thresholds": {
+        "pick_brier_max": 0.2101,
+        "pick_none_recall_min": 0.736,
+        "noul_brier_max": 0.1636
+      },
+      "observed": {
+        "pick_brier": 0.186389,
+        "pick_none_recall": 0.789116,
+        "noul_brier": 0.151351,
+        "counts": {
+          "noul": 293,
+          "pick": 196,
+          "score": 292
+        }
+      },
+      "descriptive_score_brier": 0.20967,
+      "passed": true
+    },
+    {
+      "gate": "Frozen probe",
+      "thresholds": {
+        "max_final_invalid": 5,
+        "required_runs": 72
+      },
+      "observed": {
+        "final_invalid": 1,
+        "runs": 72
+      },
+      "passed": true
+    },
+    {
+      "gate": "General check",
+      "thresholds": {
+        "min_mean_accuracy": 0.8817,
+        "max_clear_category_drops": 0
+      },
+      "observed": {
+        "mean_accuracy": 0.9016,
+        "clear_category_drops": 0
+      },
+      "drop_comparator": "BA4-clean",
+      "passed": true
+    },
+    {
+      "gate": "Paired r4",
+      "thresholds": {
+        "required_status": "COMPLETE",
+        "required_paired_prompts": 288,
+        "required_runs_per_side": 1152,
+        "min_net_runs": -11
+      },
+      "observed": {
+        "status": "COMPLETE",
+        "sampling_seed": 0,
+        "paired_prompts": 288,
+        "runs_per_side": 1152,
+        "shipped_passes": 1004,
+        "rebuilt_passes": 1001,
+        "net_runs_rebuilt_minus_shipped": -3
+      },
+      "passed": true
+    }
+  ],
+  "descriptive_cells_compared": 122,
+  "lower_descriptive_cells": [
+    {
+      "cell": "A / all / passed_oracle_judge",
+      "shipped_passes": 14,
+      "rebuilt_passes": 12,
+      "tasks": 14
+    },
+    {
+      "cell": "A / orders.complaint_triage / passed_oracle_judge",
+      "shipped_passes": 6,
+      "rebuilt_passes": 4,
+      "tasks": 6
+    }
+  ],
+  "descriptive_read": "The two lower cells reflect the same two complaint-triage misses in a family total and the Part A total. Parts A, A2 and C are descriptive.",
+  "paired_evaluation_h100_seconds_upper": 2544
+}

@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"client_name": {"type": "string", "description": "Client company name"}, "today": {"type": "string", "description": "Today's date, YYYY-MM-DD"}}, "required": ["client_name", "today"], "additionalProperties": false}

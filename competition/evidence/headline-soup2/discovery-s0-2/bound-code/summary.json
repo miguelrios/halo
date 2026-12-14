@@ -1,0 +1,29 @@
+{
+ "executor": "code",
+ "eval": "heldout",
+ "weights_recorded": "20261210-soup2-rft1-5fit-uniform-Qwen3.8-27B@sha256:eb147a9e00a1d4565f35ea64531920a8e0343d7ed3cc60634195f6077bea70fd",
+ "sampling_seeds": [
+  0,
+  1,
+  2
+ ],
+ "unseen_per_seed": [
+  [
+   280,
+   300
+  ],
+  [
+   273,
+   300
+  ],
+  [
+   275,
+   300
+  ]
+ ],
+ "score_sha256": "815295e4280a8e1264417f4a97855e3d074ac94811aa5351b7343b7294a02e1b",
+ "wall_s": 858.7,
+ "eval_s": 846.6,
+ "work_commit": "54c7dceab308acee202330105e02d5eaad426d59",
+ "fold": "SOUP-2, the uniform soup of RFT-1's fits at seeds 42-46 (recipe/soup2.py COMPARISON['soup'])"
+}

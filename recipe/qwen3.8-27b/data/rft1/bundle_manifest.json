@@ -1,0 +1,32 @@
+{
+  "arm": "rft1",
+  "stage1_rows": 382,
+  "stage1_sha256": "33a6b68c78a5a6de64f7a9c1713676d236170376a8a82121e14f7347d90b520c",
+  "stage1_by_source": {
+    "self-replay": 201,
+    "rft1-stock-compose_plumbing": 60,
+    "rft1-stock-compose_judged": 33,
+    "rft1-stock-core_plumbing": 3,
+    "rft1-stock-filter_write": 5,
+    "runtime-options-valid": 40,
+    "runtime-options-repair": 40
+  },
+  "retention_rows": 342,
+  "retention_sha256": "5ff2f07e6d653114dc9419a5312487ce6803752f7fafb39b532e5d4cee289837",
+  "stage2_rows": 998,
+  "stage2_sha256": "babe9c059285ccf29ed3b8949d58727a22f24ad22ddf7decc069047ff6d2c8f0",
+  "qwen38_last_only_tok": {
+    "replay_tok": 31703,
+    "script_tok": 60572,
+    "whole_share": 0.6564
+  },
+  "halotext_share": {
+    "note": "ModuleNotFoundError(\"No module named 'halo.models'\")"
+  },
+  "clean_rows_s1": "{\"sft\": {\"rows\": 382, \"refused\": 0, \"by_reason\": {}}}",
+  "clean_rows_ret": "{\"sft\": {\"rows\": 342, \"refused\": 0, \"by_reason\": {}}}",
+  "r4dose_guard": "PASS",
+  "hits_1017": 0,
+  "hits_ds": 0,
+  "probe_tool_overlap": 0
+}

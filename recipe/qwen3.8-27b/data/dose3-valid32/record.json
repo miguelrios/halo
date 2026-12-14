@@ -1,0 +1,91 @@
+{
+ "kind": "dose3-v3.2",
+ "rule": "script share of trained tokens <= 0.75, train_on_last_assistant_only: true (DOSE3 yaml + that key), on both the packed train split and the whole file; fill order runtime-options pairs, generic B, generic A",
+ "v2": {
+  "rows": 277,
+  "replay": 201,
+  "gated": 76,
+  "sha256": "acef93dfdb79106b63522f54235bc737df90ab01212b0c6bf65bf82380eb93a0"
+ },
+ "inputs": {
+  "runtime_options_a": {
+   "rows": 48,
+   "sha256": "543d1e5c893f22f741edd3de6bb26a36fbdc2e1d0ac002de22d08cbe15308de2"
+  },
+  "runtime_options_b": {
+   "rows": 48,
+   "sha256": "751fec2351012b96dd1b1983678aac9eb089f875ead252abb345088f61c9f599"
+  }
+ },
+ "added": {
+  "rows": 80,
+  "by_kind": {
+   "runtime-options-repair": 40,
+   "runtime-options-valid": 40
+  },
+  "runtime_options_pairs": 40,
+  "apps": {
+   "clinic": 7,
+   "events": 7,
+   "hr": 6,
+   "school": 6,
+   "travel": 7,
+   "warehouse": 7
+  }
+ },
+ "refused": {},
+ "skipped_over_budget": 0,
+ "cut_after_measure": 0,
+ "per_row_estimate": {
+  "replay_trained": 35917,
+  "gated_trained": 53712,
+  "added_trained": 24246,
+  "share": 0.6846
+ },
+ "measured": {
+  "last_assistant_only": {
+   "share": {
+    "train_packed": 0.6780782611814498,
+    "whole_file": 0.6845927552140505
+   },
+   "packs": 62,
+   "trained": {
+    "train_packed": {
+     "replay": 35902,
+     "script": 75622
+    },
+    "whole_file": {
+     "replay": 35917,
+     "script": 77958
+    }
+   }
+  },
+  "both_turns": {
+   "share": {
+    "train_packed": 0.6953972765452,
+    "whole_file": 0.7012294536500965
+   },
+   "packs": 62,
+   "trained": {
+    "train_packed": {
+     "replay": 35902,
+     "script": 81963
+    },
+    "whole_file": {
+     "replay": 35917,
+     "script": 84299
+    }
+   }
+  }
+ },
+ "built": {
+  "rows": 357,
+  "sha256": "13dc03e9f0f0b39385e23f11fea7766410d37def58266871c9bffbd0783f8e47",
+  "note": "stage 1 only; trained with train_on_last_assistant_only: true (lead VALID-1 ruling)"
+ },
+ "retention": {
+  "rows": 317,
+  "sha256": "a3108d57d20fddffc563954c6c30238c0d017572018ce6a6035543e04202fde3",
+  "note": "Brier retention: 1-turn rows only (v2 + the chosen A rows)"
+ }
+}

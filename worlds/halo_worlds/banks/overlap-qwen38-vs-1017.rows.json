@@ -1,0 +1,1461 @@
+{
+ "list": [
+  {
+   "intended": "cannot",
+   "question": "claims.answer",
+   "share": 0.25,
+   "shared_runs": [
+    "i am unable to supply the requested documents"
+   ],
+   "text_sha256": "325c383da9057ca7cdfe2210a002cc1c830e2ea4d9019d2ae3c33a790db7de83"
+  },
+  {
+   "intended": "cannot",
+   "question": "claims.answer",
+   "share": 0.045,
+   "shared_runs": [
+    "i am writing to confirm that the requested"
+   ],
+   "text_sha256": "b0a852cc837cb2888a0334a6941e45c03c11e2f642a2fac9772e8b43a86f216c"
+  },
+  {
+   "intended": "sent",
+   "question": "claims.answer",
+   "share": 0.048,
+   "shared_runs": [
+    "please let me know if anything else is",
+    "let me know if anything else is needed"
+   ],
+   "text_sha256": "fc646585d5311b501b67fcf155982ddedd7b3a717efbf1516268f71c8eebd73d"
+  },
+  {
+   "intended": "own_fault",
+   "question": "claims.fault",
+   "share": 0.026,
+   "shared_runs": [
+    "forgot to turn off the tap in the"
+   ],
+   "text_sha256": "ea8a132cc0949493d90795901b2bf7fe242bc564f83099effa7dc5d8153debd4"
+  },
+  {
+   "intended": "inconvenience",
+   "question": "claims.hardship",
+   "share": 0.105,
+   "shared_runs": [
+    "i m sorry to bother you but i",
+    "m sorry to bother you but i m"
+   ],
+   "text_sha256": "9ff86175a844370fbfb5dc9aad60f68fa93b9380fa997a2ec22e93c27885ce94"
+  },
+  {
+   "intended": "unclear",
+   "question": "claims.hardship",
+   "share": 0.028,
+   "shared_runs": [
+    "for the delay in getting this to you"
+   ],
+   "text_sha256": "0046e0f74d13f7eedfa7ba0979204eec4ebf6c4e4145cbaca209454d2609b678"
+  },
+  {
+   "intended": "unclear",
+   "question": "claims.hardship",
+   "share": 0.08,
+   "shared_runs": [
+    "sorry for the delay in getting this to",
+    "for the delay in getting this to you"
+   ],
+   "text_sha256": "f089dbabccedebcea6e1f44e9c522bdc8e26e8bfcb29697310956d6841c54a7f"
+  },
+  {
+   "intended": "uninhabitable",
+   "question": "claims.hardship",
+   "share": 0.023,
+   "shared_runs": [
+    "i am writing to let you know that"
+   ],
+   "text_sha256": "07002dcd3c8653bd0fb09df58c8b88895ecb05244a10be1d74d9f57f64304d24"
+  },
+  {
+   "intended": "chase",
+   "question": "claims.intent",
+   "share": 0.083,
+   "shared_runs": [
+    "could you let me know the current status",
+    "you let me know the current status of"
+   ],
+   "text_sha256": "a89b1c85fd187dcf99539cf923741a4b3c84eb60ffe4d202dde2d6160c6ada08"
+  },
+  {
+   "intended": "chase",
+   "question": "claims.intent",
+   "share": 0.056,
+   "shared_runs": [
+    "i know you are busy but could you"
+   ],
+   "text_sha256": "80af29c0e8e0b6b1b105b16edc4b8fc5b3819dfe159dff2fc90b5745cf0ada54"
+  },
+  {
+   "intended": "dispute",
+   "question": "claims.intent",
+   "share": 0.067,
+   "shared_runs": [
+    "sorry for the delay in getting back to",
+    "for the delay in getting back to you"
+   ],
+   "text_sha256": "60f0c1d911bce181c07723e10467751afe38aed3f6d9bf5d16b82e782a7daec8"
+  },
+  {
+   "intended": "unclear",
+   "question": "claims.intent",
+   "share": 0.032,
+   "shared_runs": [
+    "it s been three weeks since i sent"
+   ],
+   "text_sha256": "44410d123911e407013c9594706762b0cb8f8c05477d18bfbc8130d00e5e0eee"
+  },
+  {
+   "intended": "none",
+   "question": "claims.proof",
+   "share": 0.05,
+   "shared_runs": [
+    "i am writing to let you know that",
+    "am writing to let you know that i"
+   ],
+   "text_sha256": "477f0c0ca2aa8262d6aaac50da07cdd40e41bd0dbaa3910975240ed702e87781"
+  },
+  {
+   "intended": "partial",
+   "question": "claims.proof",
+   "share": 0.053,
+   "shared_runs": [
+    "i m so sorry but i can t"
+   ],
+   "text_sha256": "50acb8e3140541e7d23b192968213ad24b040f5571e492012afb6a0ec8c21ba9"
+  },
+  {
+   "intended": "damaged_goods",
+   "question": "fleet.complaint",
+   "share": 0.176,
+   "shared_runs": [
+    "i m sorry to bring this up again",
+    "m sorry to bring this up again but",
+    "sorry to bring this up again but the"
+   ],
+   "text_sha256": "4775ac435d6e3bb8ad41e625a8b72c25b05c81b7163ca99b2ff791f1127796db"
+  },
+  {
+   "intended": "damaged_goods",
+   "question": "fleet.complaint",
+   "share": 0.095,
+   "shared_runs": [
+    "i hope this doesn t cause too much",
+    "hope this doesn t cause too much trouble"
+   ],
+   "text_sha256": "d13778d4b7570dada92596f3728dbfc00b5c459699663a3bf59243467edd01c4"
+  },
+  {
+   "intended": "driver_conduct",
+   "question": "fleet.complaint",
+   "share": 0.125,
+   "shared_runs": [
+    "sorry to bring this up again after last",
+    "to bring this up again after last week",
+    "bring this up again after last week but"
+   ],
+   "text_sha256": "ece42cd73087808a385cb2a02218e89284933761d15baa396852abe53017b869"
+  },
+  {
+   "intended": "driver_conduct",
+   "question": "fleet.complaint",
+   "share": 0.067,
+   "shared_runs": [
+    "this is the second time this has happened"
+   ],
+   "text_sha256": "8d07fd6b56ba234179a76ac2f1841fabbae3e02d4cca2284e81858ffcf945f54"
+  },
+  {
+   "intended": "driver_conduct",
+   "question": "fleet.complaint",
+   "share": 0.034,
+   "shared_runs": [
+    "sorry to trouble you with this but i"
+   ],
+   "text_sha256": "e5964b19ea713a5b5b602c585424b96521367e27dbdd4b8efcf96e6a5f1d2274"
+  },
+  {
+   "intended": "driver_conduct",
+   "question": "fleet.complaint",
+   "share": 0.019,
+   "shared_runs": [
+    "now and usually everything is fine but this"
+   ],
+   "text_sha256": "3b88eca97de190ca8ed1666048e8a5aac07d795ef659e3df70ce7c34ad1a8c38"
+  },
+  {
+   "intended": "change",
+   "question": "fleet.intent",
+   "share": 0.129,
+   "shared_runs": [
+    "that s the third time this month i",
+    "s the third time this month i ve",
+    "the third time this month i ve had",
+    "third time this month i ve had to"
+   ],
+   "text_sha256": "48ce879c535b61c4715042b34c106ab4374d193378825171ab6911c05491c356"
+  },
+  {
+   "intended": "ready",
+   "question": "fleet.intent",
+   "share": 0.077,
+   "shared_runs": [
+    "by the way the coffee machine in the"
+   ],
+   "text_sha256": "ad5df6894fbb2320d67abd56c6551ea13fbe3e5e5bd3d249c2595b62f1426d8b"
+  },
+  {
+   "intended": "unclear",
+   "question": "fleet.intent",
+   "share": 0.143,
+   "shared_runs": [
+    "sorry i didn t get back to you",
+    "i didn t get back to you sooner",
+    "didn t get back to you sooner i",
+    "t get back to you sooner i was"
+   ],
+   "text_sha256": "4cfb86a2b7c5480f226e0592aa0a7ae86326aef9e44f6c4e4c2fe2d7d4c5cbb4"
+  },
+  {
+   "intended": "unclear",
+   "question": "fleet.intent",
+   "share": 0.375,
+   "shared_runs": [
+    "by the way the coffee machine in the",
+    "the way the coffee machine in the depot",
+    "way the coffee machine in the depot is"
+   ],
+   "text_sha256": "ee110d44bd8f1ff5bc29f61f24d948c64346199f3b5571dc1b7a4f4720c60006"
+  },
+  {
+   "intended": "unclear",
+   "question": "fleet.intent",
+   "share": 0.048,
+   "shared_runs": [
+    "don t know if it s safe to"
+   ],
+   "text_sha256": "30e9b97eec978dbc769f6142e81dca07c4c14d64414f937f0f4447cf412d5ce4"
+  },
+  {
+   "intended": "vehicle_fault",
+   "question": "fleet.purpose",
+   "share": 0.029,
+   "shared_runs": [
+    "the alternator replaced after it died on the"
+   ],
+   "text_sha256": "236d8ad717855d014e33a4f70ca4614a19d34362cdf2f314bcd4d79cefe62f9c"
+  },
+  {
+   "intended": "vehicle_fault",
+   "question": "fleet.purpose",
+   "share": 0.125,
+   "shared_runs": [
+    "and i m worried it s going to"
+   ],
+   "text_sha256": "0b585af236fd8edff9d1cbd9d203f77877774f3d74bd82a62cf1aae017be4c75"
+  },
+  {
+   "intended": "work",
+   "question": "fleet.purpose",
+   "share": 0.083,
+   "shared_runs": [
+    "by the way the coffee machine in the",
+    "the way the coffee machine in the depot"
+   ],
+   "text_sha256": "af06c637cc0a7947ca501870603308f56904024a53d89a6f8dad6a397bf415eb"
+  },
+  {
+   "intended": "preference",
+   "question": "fleet.reason",
+   "share": 0.091,
+   "shared_runs": [
+    "the allocated vehicle is in working order and",
+    "allocated vehicle is in working order and has"
+   ],
+   "text_sha256": "588912e0b5373fabc0b134502aca4ea6a3bf2fa2ac2b9ae4622a88b6e2fd4176"
+  },
+  {
+   "intended": "removal",
+   "question": "grants.change",
+   "share": 0.019,
+   "shared_runs": [
+    "please remove that budget line from the application"
+   ],
+   "text_sha256": "1c30d221aedb23f39b0c95c502480aca9682e6b0cab3a3ff3a7b64aec1a6c9ec"
+  },
+  {
+   "intended": "removal",
+   "question": "grants.change",
+   "share": 0.105,
+   "shared_runs": [
+    "so please take that line out of the",
+    "please take that line out of the budget"
+   ],
+   "text_sha256": "9cbf1824d718ca190113110c52f41719203be61d1848812188c56bd3f77793bf"
+  },
+  {
+   "intended": "status",
+   "question": "grants.intent",
+   "share": 0.143,
+   "shared_runs": [
+    "could you please confirm the current status of"
+   ],
+   "text_sha256": "2328f92d6856f7cda9b2f0956fad8cfa5bc67508f2de4e7439a38883fed43c20"
+  },
+  {
+   "intended": "status",
+   "question": "grants.intent",
+   "share": 0.143,
+   "shared_runs": [
+    "could you let us know the current status"
+   ],
+   "text_sha256": "b9416cbd7303da1bf4d95fddfe76caf3b9b8fcdae05dd9eed7d19864b7d2b7f4"
+  },
+  {
+   "intended": "unclear",
+   "question": "grants.intent",
+   "share": 0.037,
+   "shared_runs": [
+    "for the delay in getting back to you"
+   ],
+   "text_sha256": "e9e788efaaf8038613ff309850b5503fd1935708477c9d7926936ac69e053fd0"
+  },
+  {
+   "intended": "withdraw",
+   "question": "grants.intent",
+   "share": 0.069,
+   "shared_runs": [
+    "sorry for the delay in getting this to",
+    "for the delay in getting this to you"
+   ],
+   "text_sha256": "ef2e416aff13e0f458c2e628519a94e12fc7fe739eb55b71cbde6afe5ae14371"
+  },
+  {
+   "intended": "minor",
+   "question": "grants.interest",
+   "share": 0.025,
+   "shared_runs": [
+    "to be a regular at the applicant s"
+   ],
+   "text_sha256": "21e48f414df93acd1ca9f7cb8d0b161e61d731156a177e2aebefdcc5af06b395"
+  },
+  {
+   "intended": "minor",
+   "question": "grants.interest",
+   "share": 0.022,
+   "shared_runs": [
+    "sorry to bring this up now but i"
+   ],
+   "text_sha256": "cd51ca8ea0ac9f9f4ef7d2867e682661d45209f5003e76c618a2b61838db557b"
+  },
+  {
+   "intended": "none",
+   "question": "grants.interest",
+   "share": 0.03,
+   "shared_runs": [
+    "that i have no connection to this applicant"
+   ],
+   "text_sha256": "4d77561146c00f9e8bb38311824a240a0df1c88ba3cd6a5d1149872a60d6ba2f"
+  },
+  {
+   "intended": "none",
+   "question": "grants.interest",
+   "share": 0.069,
+   "shared_runs": [
+    "by the way the new coffee machine in",
+    "the way the new coffee machine in the"
+   ],
+   "text_sha256": "a004286a5f5a646ec44d87677af365c471af86b94128810e19927030791fc575"
+  },
+  {
+   "intended": "unclear",
+   "question": "grants.interest",
+   "share": 0.045,
+   "shared_runs": [
+    "i haven t been able to confirm whether"
+   ],
+   "text_sha256": "a7655e6c02bf84a49a59f79473b31febb1df48c1a9f51e7a84dd6e5df9ca0f34"
+  },
+  {
+   "intended": "capital",
+   "question": "grants.nature",
+   "share": 0.02,
+   "shared_runs": [
+    "sorry to bring this up again but the"
+   ],
+   "text_sha256": "0f8579cf57853bc2554fbe1d9e46289d313f9a3937a0fad1a404cfe0f9e2dafc"
+  },
+  {
+   "intended": "no_opinion",
+   "question": "grants.reference",
+   "share": 0.091,
+   "shared_runs": [
+    "i don t know them well enough to"
+   ],
+   "text_sha256": "3bf64b70e7133052ffa6d00b75ff9829bc382978ffa03e9a81e92f6b88689414"
+  },
+  {
+   "intended": "reservations",
+   "question": "grants.reference",
+   "share": 0.043,
+   "shared_runs": [
+    "i m sorry to have to tell you"
+   ],
+   "text_sha256": "07a44fb139408a597b952df159421cd38aad9fd3da2f87646accb0b8fcf3cb36"
+  },
+  {
+   "intended": "supportive",
+   "question": "grants.reference",
+   "share": 0.095,
+   "shared_runs": [
+    "sorry for the delay in getting this to",
+    "for the delay in getting this to you"
+   ],
+   "text_sha256": "bcb07ea15c12aced8bdf2ae6d8f21913a63ebe489c9ff495b9326a68b8efdec7"
+  },
+  {
+   "intended": "unclear",
+   "question": "grants.reference",
+   "share": 0.071,
+   "shared_runs": [
+    "but i haven t had a chance to"
+   ],
+   "text_sha256": "4f667bfd6af50a2c961b8b6a19d9cac5ba8e9adb75772796b4dc3a47cc9feae4"
+  },
+  {
+   "intended": "partial",
+   "question": "grants.report",
+   "share": 0.143,
+   "shared_runs": [
+    "only the pilot phase was completed and the"
+   ],
+   "text_sha256": "b707e44b6c4a651ee7aac36532e74494baaac4dae43351894e0974402ecbc2ca"
+  },
+  {
+   "intended": "damaged",
+   "question": "library.condition",
+   "share": 0.08,
+   "shared_runs": [
+    "needs a quick repair before it goes back",
+    "a quick repair before it goes back out"
+   ],
+   "text_sha256": "9de5c41e87633f42e1207c04fdef45a3e4e92aadb7f0e34bb960ce791279cec2"
+  },
+  {
+   "intended": "unclear",
+   "question": "library.condition",
+   "share": 0.03,
+   "shared_runs": [
+    "i don t know if it needs a"
+   ],
+   "text_sha256": "4d13417c45b49c27c7683a42e4679cd6ca9b44c7d49380ba5840a6d67a2ac927"
+  },
+  {
+   "intended": "paid",
+   "question": "library.objection",
+   "share": 0.125,
+   "shared_runs": [
+    "the receipt is on my phone if you",
+    "receipt is on my phone if you need",
+    "is on my phone if you need to"
+   ],
+   "text_sha256": "9e5674f6269329d82db4d5d4f21b8484d4ca90c3bf60a553f82125bad8631146"
+  },
+  {
+   "intended": "time",
+   "question": "library.objection",
+   "share": 0.077,
+   "shared_runs": [
+    "give me until the end of the month"
+   ],
+   "text_sha256": "48443dcad98a6c0045158c978c0ff53daa808602b3b6836add1f074aeba3f27b"
+  },
+  {
+   "intended": "time",
+   "question": "library.objection",
+   "share": 0.02,
+   "shared_runs": [
+    "my daughter is visiting this weekend and i"
+   ],
+   "text_sha256": "58681f845ce556ac97a39aa2e5b61edcbd2e52ae9889f774ff01b2dea3930f80"
+  },
+  {
+   "intended": "unclear",
+   "question": "library.objection",
+   "share": 0.03,
+   "shared_runs": [
+    "an extension until the end of the month"
+   ],
+   "text_sha256": "2f37bdbc2b208fdf3d20f0f4a662f0c9df4d67b5c9998b320dc0133f60cfbd03"
+  },
+  {
+   "intended": "unclear",
+   "question": "library.objection",
+   "share": 0.067,
+   "shared_runs": [
+    "handed over the cash at the desk last",
+    "over the cash at the desk last week"
+   ],
+   "text_sha256": "94a9a65299e024bc048a36b352f6d83f8a43787024f2a4178c247ead6e31e5fa"
+  },
+  {
+   "intended": "cancel",
+   "question": "library.pickup",
+   "share": 0.071,
+   "shared_runs": [
+    "i don t think i m going to"
+   ],
+   "text_sha256": "1b90a79e3cefed231ceb632bb2db9b09b34efd769a324fcd7a5fc6bb6192deba"
+  },
+  {
+   "intended": "collect",
+   "question": "library.pickup",
+   "share": 0.033,
+   "shared_runs": [
+    "i am writing to confirm that i will"
+   ],
+   "text_sha256": "4ed0072cc51cade22957a4635b3d3d5488783d7fcb39c81342086e7f8c5efe15"
+  },
+  {
+   "intended": "delay",
+   "question": "library.pickup",
+   "share": 0.056,
+   "shared_runs": [
+    "i won t be able to come in"
+   ],
+   "text_sha256": "abfaee4c8182896d29b1ae36ef523fbadaa83cdde1ca79fbf37c17f9a2a8e041"
+  },
+  {
+   "intended": "delay",
+   "question": "library.pickup",
+   "share": 0.107,
+   "shared_runs": [
+    "could you please hold it for me a",
+    "you please hold it for me a bit",
+    "please hold it for me a bit longer"
+   ],
+   "text_sha256": "e8a0826928928b213de39085ec8cc78f3661f697798313058d8dd810e6248989"
+  },
+  {
+   "intended": "delay",
+   "question": "library.pickup",
+   "share": 0.079,
+   "shared_runs": [
+    "but i would be grateful if you could",
+    "i would be grateful if you could extend",
+    "would be grateful if you could extend the"
+   ],
+   "text_sha256": "183ae91bad3dd482f224079f345cc4b163ce625205b6d7cc9522f4754630c718"
+  },
+  {
+   "intended": "lost_report",
+   "question": "library.request",
+   "share": 0.12,
+   "shared_runs": [
+    "i am writing to let you know that",
+    "that the item is no longer in my",
+    "the item is no longer in my possession"
+   ],
+   "text_sha256": "61b800710d5e7a61aace3431ac07b91365ef6e8777378a6f54b8e81cb13f6858"
+  },
+  {
+   "intended": "lost_report",
+   "question": "library.request",
+   "share": 0.125,
+   "shared_runs": [
+    "the item is no longer in my possession"
+   ],
+   "text_sha256": "289ff817f8ddaef3084da078030b88a2497c3c55642079171e260b2cef13a586"
+  },
+  {
+   "intended": "renew",
+   "question": "library.request",
+   "share": 0.069,
+   "shared_runs": [
+    "and would like to keep it for another",
+    "would like to keep it for another week"
+   ],
+   "text_sha256": "d45a238d1209107d7107b917cf2e0b8e16436fddef38f9b97243302cca0549d7"
+  },
+  {
+   "intended": "unclear",
+   "question": "library.request",
+   "share": 0.044,
+   "shared_runs": [
+    "like to keep it until the end of",
+    "to keep it until the end of the",
+    "keep it until the end of the month"
+   ],
+   "text_sha256": "cd0788594a9f023ca53621c6d04080e7110ed3d21cc14decb87bd007a7500885"
+  },
+  {
+   "intended": "unclear",
+   "question": "library.request",
+   "share": 0.024,
+   "shared_runs": [
+    "i ve been meaning to sort out my"
+   ],
+   "text_sha256": "b3b0e07474017e62c3a366b69774b22b210469637d6d5468af45dbfe98c01aa0"
+  },
+  {
+   "intended": "temporary",
+   "question": "library.residency",
+   "share": 0.1,
+   "shared_runs": [
+    "this is the third time i ve had",
+    "is the third time i ve had to"
+   ],
+   "text_sha256": "958c44cb43c8fac40bf653cb394474dd1edd6555ae61ee26a0353d1bd21a9bf9"
+  },
+  {
+   "intended": "temporary",
+   "question": "library.residency",
+   "share": 0.062,
+   "shared_runs": [
+    "is still out of order by the way"
+   ],
+   "text_sha256": "3ee7a38e465417ecb58319648c5e1e291fa4d305f7639d8ed1b6edda84adfd03"
+  },
+  {
+   "intended": "temporary",
+   "question": "library.residency",
+   "share": 0.061,
+   "shared_runs": [
+    "is only in the area for a three",
+    "only in the area for a three month"
+   ],
+   "text_sha256": "97f205465167106f22c3b0101ae0c31e95974c97471f99a01f9c8b323e43dcf3"
+  },
+  {
+   "intended": "unclear",
+   "question": "library.residency",
+   "share": 0.024,
+   "shared_runs": [
+    "and i didn t get a chance to"
+   ],
+   "text_sha256": "4647fb0737f953f986acfc76c24251a09c29068495130af08e6797bb6587e87f"
+  },
+  {
+   "intended": "found",
+   "question": "library.search_result",
+   "share": 0.15,
+   "shared_runs": [
+    "the coffee machine in the staff room is",
+    "coffee machine in the staff room is broken",
+    "machine in the staff room is broken again"
+   ],
+   "text_sha256": "6605f32ba76705a80bdf31db7ecf9a139aa5ea809c5988aac482c04e64da9753"
+  },
+  {
+   "intended": "incomplete",
+   "question": "library.search_result",
+   "share": 0.25,
+   "shared_runs": [
+    "but i haven t had a chance to",
+    "i haven t had a chance to look",
+    "haven t had a chance to look yet"
+   ],
+   "text_sha256": "5f6c90cebce589543ef134862fee2e4ab2cdd5cfafb30a7a3d99bd7fe21ab790"
+  },
+  {
+   "intended": "incomplete",
+   "question": "library.search_result",
+   "share": 0.083,
+   "shared_runs": [
+    "i m sorry but i haven t had"
+   ],
+   "text_sha256": "1dfc1d8018b205fa648cf591936dc532d89f26d0d7380a8b553fda4da3f837c7"
+  },
+  {
+   "intended": "not_found",
+   "question": "library.search_result",
+   "share": 0.045,
+   "shared_runs": [
+    "for the delay in getting this to you"
+   ],
+   "text_sha256": "b6b3b5aa718b5dadd0dda9ae97d0f15da524eba14e1c68561f45f13d43208af8"
+  },
+  {
+   "intended": "damaged",
+   "question": "orders.complaint",
+   "share": 0.25,
+   "shared_runs": [
+    "i am writing to report that the delivered",
+    "am writing to report that the delivered on"
+   ],
+   "text_sha256": "83755a4aa97019d64b349f4657ea4b5bc29f2ee878b6b3fa33233375e6f7fe15"
+  },
+  {
+   "intended": "late_delivery",
+   "question": "orders.complaint",
+   "share": 0.077,
+   "shared_runs": [
+    "i was told the would be here by"
+   ],
+   "text_sha256": "56fed5747678912072e5ecae785730aed871d3bf0a5cc48afcfdb9e1bf2982c5"
+  },
+  {
+   "intended": "other",
+   "question": "orders.complaint",
+   "share": 0.059,
+   "shared_runs": [
+    "i don t know if it s safe",
+    "don t know if it s safe to"
+   ],
+   "text_sha256": "ab6310d1e348474a2eb99480768c025023e03133f905ca7c7687208c01c1c4f5"
+  },
+  {
+   "intended": "unclear",
+   "question": "orders.complaint",
+   "share": 0.065,
+   "shared_runs": [
+    "sorry for the delay in getting back to",
+    "for the delay in getting back to you"
+   ],
+   "text_sha256": "53f635500371011be5576bdb5522c770e2dad1941c4e96e4283b3211dca5d463"
+  },
+  {
+   "intended": "unclear",
+   "question": "orders.complaint",
+   "share": 0.028,
+   "shared_runs": [
+    "last week could you let me know if"
+   ],
+   "text_sha256": "42e035b34efbbadca5d4b02abd7acd1c75e237765047ee60db03cec050a37334"
+  },
+  {
+   "intended": "unclear",
+   "question": "orders.complaint",
+   "share": 0.027,
+   "shared_runs": [
+    "i m really worried about this one the"
+   ],
+   "text_sha256": "dbcf8f89499cb9e65ffe6b08a5dcd2c585cbbddc523f7e70bd52d686a89947bd"
+  },
+  {
+   "intended": "wrong_item",
+   "question": "orders.complaint",
+   "share": 0.034,
+   "shared_runs": [
+    "and i don t know what to do"
+   ],
+   "text_sha256": "100727396fb695ac0a131522021bd2443ed736b8ed30727ea274102afd06b91f"
+  },
+  {
+   "intended": "wrong_item",
+   "question": "orders.complaint",
+   "share": 0.032,
+   "shared_runs": [
+    "and it s not the i ordered i"
+   ],
+   "text_sha256": "03b75427548a6b1758bde71446fd5e4a91a451ebdb14e55458f72061ac1296f3"
+  },
+  {
+   "intended": "no",
+   "question": "orders.policy_defect",
+   "share": 0.5,
+   "shared_runs": [
+    "we do not refund defective items that come",
+    "do not refund defective items that come from"
+   ],
+   "text_sha256": "aeecd7ae9f96ff799496d4d6c3b000215b77d55971ac95ca6d23c253fa24af3d"
+  },
+  {
+   "intended": "no",
+   "question": "orders.policy_defect",
+   "share": 0.25,
+   "shared_runs": [
+    "item comes from a department that is excluded",
+    "comes from a department that is excluded from",
+    "from a department that is excluded from returns"
+   ],
+   "text_sha256": "a2abdcfc17e0ae23134abeb26f1e7af680926167ee84ebf636bb6d8ae7e5b758"
+  },
+  {
+   "intended": "yes",
+   "question": "orders.policy_defect",
+   "share": 0.136,
+   "shared_runs": [
+    "refund for any item that is found to",
+    "for any item that is found to be",
+    "any item that is found to be defective"
+   ],
+   "text_sha256": "cc63f02a5ca8fa442d3eeb08090b497ee71617331a2fcc09287c455fbe17dc22"
+  },
+  {
+   "intended": "yes",
+   "question": "orders.policy_defect",
+   "share": 0.053,
+   "shared_runs": [
+    "from a department that is otherwise excluded from"
+   ],
+   "text_sha256": "ef0c80588ae9fa79a6d8e793c96786920eacc8a0a4f3833feeef0975c29075f7"
+  },
+  {
+   "intended": "yes",
+   "question": "orders.policy_defect",
+   "share": 0.087,
+   "shared_runs": [
+    "from a department that is otherwise excluded from",
+    "a department that is otherwise excluded from our"
+   ],
+   "text_sha256": "e2d654410b81a72a23de9f1803f257e870e140b5ce550e8e42acfee7f727eabd"
+  },
+  {
+   "intended": "yes",
+   "question": "orders.policy_defect",
+   "share": 0.333,
+   "shared_runs": [
+    "you will receive a refund for a defective",
+    "will receive a refund for a defective item"
+   ],
+   "text_sha256": "5a133265737ae4179209b4d838bc113f5870cf270d94c7a289d42678b53a001f"
+  },
+  {
+   "intended": "yes",
+   "question": "orders.policy_defect",
+   "share": 0.037,
+   "shared_runs": [
+    "even if it came from a department that"
+   ],
+   "text_sha256": "7f79cae7b9d1f6b8a506634d7018407cbf52532ae096e40e2facd52a1e0e6b4f"
+  },
+  {
+   "intended": "other",
+   "question": "orders.policy_line",
+   "share": 0.5,
+   "shared_runs": [
+    "refunds are issued to the original payment method"
+   ],
+   "text_sha256": "56b0e8190741757a75f5d851fec134e93d0e7e8d888734131a0aa1f385e09b1f"
+  },
+  {
+   "intended": "complete",
+   "question": "orders.policy_rule",
+   "share": 0.375,
+   "shared_runs": [
+    "within days of receipt except for items from",
+    "days of receipt except for items from which",
+    "of receipt except for items from which are"
+   ],
+   "text_sha256": "1dbc587e17126ad5cae6410befd5bf42e40b1450c846d2e22253026dba229cea"
+  },
+  {
+   "intended": "needs_time",
+   "question": "rentals.claim",
+   "share": 0.034,
+   "shared_runs": [
+    "just wanted to let you know i m"
+   ],
+   "text_sha256": "b9093281256fc7eabdf745e2d814b913468f8b3dc6a5be23b7dd8a24aeb965de"
+  },
+  {
+   "intended": "needs_time",
+   "question": "rentals.claim",
+   "share": 0.057,
+   "shared_runs": [
+    "the hallway light on the second floor has",
+    "hallway light on the second floor has been"
+   ],
+   "text_sha256": "0171f9a0f92b00b30d33de82954e0a70b6057dc3d6b6689699a5d7cbf241bd1b"
+  },
+  {
+   "intended": "needs_time",
+   "question": "rentals.claim",
+   "share": 0.04,
+   "shared_runs": [
+    "sorry for the delay in getting back to",
+    "for the delay in getting back to you"
+   ],
+   "text_sha256": "a3912dee3f92807a1a66d2ea53a332a80e93a6e919382c26c33ce097f8d2861b"
+  },
+  {
+   "intended": "not_owed",
+   "question": "rentals.claim",
+   "share": 0.057,
+   "shared_runs": [
+    "sorry for the delay in getting back to",
+    "for the delay in getting back to you"
+   ],
+   "text_sha256": "9c857cc369c5c31206521dbf6a752d335917ba8e21ec748a100654ef9f0de4c6"
+  },
+  {
+   "intended": "not_owed",
+   "question": "rentals.claim",
+   "share": 0.03,
+   "shared_runs": [
+    "as it is not applicable to my lease"
+   ],
+   "text_sha256": "31a9b00cba979300720a8a5417b3f3372c8292d59d085c3c1f7189c2bafd95db"
+  },
+  {
+   "intended": "unclear",
+   "question": "rentals.claim",
+   "share": 0.023,
+   "shared_runs": [
+    "and i m really worried about it i"
+   ],
+   "text_sha256": "b0b5a2daecd1eabdcecd88b703576971db5c4a9f92e13f59b9b62e47c4042890"
+  },
+  {
+   "intended": "unclear",
+   "question": "rentals.claim",
+   "share": 0.042,
+   "shared_runs": [
+    "i am not sure why i am being"
+   ],
+   "text_sha256": "93d6e579bb1868ea0a999834cb163f7403d614952941ca1599117ea778ae33d5"
+  },
+  {
+   "intended": "unclear",
+   "question": "rentals.claim",
+   "share": 0.037,
+   "shared_runs": [
+    "i am not sure why i am being"
+   ],
+   "text_sha256": "1f0b42f7e92290a0268d995428cb1b17611bb932109737fa83e78cd19bbb81ac"
+  },
+  {
+   "intended": "needs_cleaning",
+   "question": "rentals.condition",
+   "share": 0.125,
+   "shared_runs": [
+    "sorry for the delay in getting this note",
+    "for the delay in getting this note to",
+    "the delay in getting this note to you"
+   ],
+   "text_sha256": "afd5d8df8fd27e02ea529969fdd1597b821847e99aeabd5aa54aa4c3d16e8a9a"
+  },
+  {
+   "intended": "unclear",
+   "question": "rentals.condition",
+   "share": 0.018,
+   "shared_runs": [
+    "and there is a small mark on the"
+   ],
+   "text_sha256": "784da9be16314e73c575427760ad2adebec5f018381b84426f25881821ab401d"
+  },
+  {
+   "intended": "hardship",
+   "question": "rentals.grounds",
+   "share": 0.023,
+   "shared_runs": [
+    "i am trying to get back on track"
+   ],
+   "text_sha256": "3f974dcc31182a89449424368f65145f141517e2a5c756494eae22ac1fcccdce"
+  },
+  {
+   "intended": "hardship",
+   "question": "rentals.grounds",
+   "share": 0.161,
+   "shared_runs": [
+    "by the way the hallway light on the",
+    "the way the hallway light on the second",
+    "way the hallway light on the second floor",
+    "the hallway light on the second floor has",
+    "hallway light on the second floor has been"
+   ],
+   "text_sha256": "965acf14b163aab5604f542cc8f1c7e0e5e926bbf449aef0d9663ebb84a1cd89"
+  },
+  {
+   "intended": "no_grounds",
+   "question": "rentals.grounds",
+   "share": 0.05,
+   "shared_runs": [
+    "i don t see why i should have",
+    "don t see why i should have to"
+   ],
+   "text_sha256": "e6a1de17a2fc73764961271e00ccc46c163fa88b72e0e372fda4355ff696b62f"
+  },
+  {
+   "intended": "unclear",
+   "question": "rentals.grounds",
+   "share": 0.016,
+   "shared_runs": [
+    "and i m worried it s going to"
+   ],
+   "text_sha256": "91b6397e3651dcb046a03b138cc766030a51e41758b61d26fb90b9650ae36834"
+  },
+  {
+   "intended": "leave",
+   "question": "rentals.intent",
+   "share": 0.017,
+   "shared_runs": [
+    "just wanted to let you know i m"
+   ],
+   "text_sha256": "9c8e5d3caba84f09f304b3c93ed11ce1ecaa08c97685b8a1cd60d01dede1babb"
+  },
+  {
+   "intended": "leave",
+   "question": "rentals.intent",
+   "share": 0.034,
+   "shared_runs": [
+    "i am writing to confirm that i will"
+   ],
+   "text_sha256": "9570214e9ab4c30d4d6f56d44ebf84f341de8e2a9ea3dbf7db6d0bc7deccea44"
+  },
+  {
+   "intended": "leave",
+   "question": "rentals.intent",
+   "share": 0.08,
+   "shared_runs": [
+    "i m moving out at the end of",
+    "m moving out at the end of the"
+   ],
+   "text_sha256": "90f5f38771b6c4e85807969474505539de3600f7398a2f69f86aa9cda675339f"
+  },
+  {
+   "intended": "leave",
+   "question": "rentals.intent",
+   "share": 0.043,
+   "shared_runs": [
+    "to move out at the end of the"
+   ],
+   "text_sha256": "bec21a8232ecdbe8e315bb1c0984f2ed3922c4239959679dc3917ec4af7f9252"
+  },
+  {
+   "intended": "query",
+   "question": "rentals.intent",
+   "share": 0.049,
+   "shared_runs": [
+    "the hallway light on the second floor has",
+    "hallway light on the second floor has been"
+   ],
+   "text_sha256": "bcc82aa7028d01fae99535f16fd7c72a36537498b1f63492abd54b75535db916"
+  },
+  {
+   "intended": "renew",
+   "question": "rentals.intent",
+   "share": 0.027,
+   "shared_runs": [
+    "for the delay in getting back to you"
+   ],
+   "text_sha256": "5f552c41c5c17bc854713f19085248f69160920f33594ea684fba8e0f504b490"
+  },
+  {
+   "intended": "routine",
+   "question": "rentals.issue",
+   "share": 0.062,
+   "shared_runs": [
+    "for the delay in reporting this but the"
+   ],
+   "text_sha256": "195da94aa1d0de80c51cb07ea206ff6cec6eaaf903f489728e53f17edf4fc008"
+  },
+  {
+   "intended": "routine",
+   "question": "rentals.issue",
+   "share": 0.053,
+   "shared_runs": [
+    "sorry to bother you but the kitchen tap"
+   ],
+   "text_sha256": "02af447bc0c0d44c550e32cd0abbb7ee51066cddfb71b8b573695331f85f1d32"
+  },
+  {
+   "intended": "autopay_off",
+   "question": "rentals.wish",
+   "share": 0.033,
+   "shared_runs": [
+    "by the way the coffee machine in the"
+   ],
+   "text_sha256": "e2940308fe401d6340e47c333c51827c1fd6f71ddbb377b77cb2f5166e17c687"
+  },
+  {
+   "intended": "autopay_off",
+   "question": "rentals.wish",
+   "share": 0.048,
+   "shared_runs": [
+    "i need to stop the automatic rent collection"
+   ],
+   "text_sha256": "e8cf7b8591a15731d66877a507265dfdf259a775bf9e746d281579727affe334"
+  },
+  {
+   "intended": "autopay_on",
+   "question": "rentals.wish",
+   "share": 0.048,
+   "shared_runs": [
+    "so i don t have to think about",
+    "i don t have to think about it"
+   ],
+   "text_sha256": "fd4827b44b9472917e10f031f1d79ba7dc6713b52a784d6224e345db7900e6db"
+  },
+  {
+   "intended": "plan_request",
+   "question": "rentals.wish",
+   "share": 0.333,
+   "shared_runs": [
+    "i would like to arrange a payment plan",
+    "would like to arrange a payment plan for",
+    "like to arrange a payment plan for the",
+    "to arrange a payment plan for the outstanding",
+    "arrange a payment plan for the outstanding balance"
+   ],
+   "text_sha256": "366d187695fe14e2a2b2b81c941980b919e7947eb02c4c41b281677be8aedfaf"
+  },
+  {
+   "intended": "plan_request",
+   "question": "rentals.wish",
+   "share": 0.065,
+   "shared_runs": [
+    "over a few weeks rather than all at",
+    "a few weeks rather than all at once"
+   ],
+   "text_sha256": "192d99e1b18ab87e48822008927fab9868735d1d84c19dc53e8c0ca6477edf8e"
+  },
+  {
+   "intended": "plan_request",
+   "question": "rentals.wish",
+   "share": 0.071,
+   "shared_runs": [
+    "i need to set up a payment plan"
+   ],
+   "text_sha256": "f469c4f80f8377e0be513b231b7a70b0ac80e3b3bd3c790930232e800b34536a"
+  },
+  {
+   "intended": "plan_request",
+   "question": "rentals.wish",
+   "share": 0.091,
+   "shared_runs": [
+    "i need to set up a payment plan",
+    "need to set up a payment plan to"
+   ],
+   "text_sha256": "bd896722a7668add9dcc7d32fec47bb684a4c8b8e29e2d2099892801391ae551"
+  },
+  {
+   "intended": "plan_request",
+   "question": "rentals.wish",
+   "share": 0.045,
+   "shared_runs": [
+    "would it be possible to arrange a payment",
+    "it be possible to arrange a payment plan"
+   ],
+   "text_sha256": "9b6bf420cb38b8256bc8723b31ac5e7755faa0c6f81b2ee028ad3985cdef0965"
+  },
+  {
+   "intended": "plan_request",
+   "question": "rentals.wish",
+   "share": 0.125,
+   "shared_runs": [
+    "to arrange a payment plan for the outstanding",
+    "arrange a payment plan for the outstanding balance"
+   ],
+   "text_sha256": "7695ec1c7f0b1cb9ba12f387f28c29fd173a3da023804edddbea7ae92aba796a"
+  },
+  {
+   "intended": "plan_request",
+   "question": "rentals.wish",
+   "share": 0.043,
+   "shared_runs": [
+    "all at once could we set up a"
+   ],
+   "text_sha256": "217dcc971fd05ef3ecb6106db78a7025f58a7c498a90cada7d9944d19e8d677b"
+  },
+  {
+   "intended": "plan_request",
+   "question": "rentals.wish",
+   "share": 0.034,
+   "shared_runs": [
+    "set up a payment plan so i can"
+   ],
+   "text_sha256": "0ba9758bbc8c34689eb9849eb05753d9156fc8eae288b6e2492eade6b2f40aff"
+  },
+  {
+   "intended": "unavailable",
+   "question": "repairs.answer",
+   "share": 0.062,
+   "shared_runs": [
+    "we won t be able to supply it"
+   ],
+   "text_sha256": "7416e58034b76e0f6a32091141bd07680df44c35eccfb0ebe8a340cf2a6d09f2"
+  },
+  {
+   "intended": "accident",
+   "question": "repairs.cause",
+   "share": 0.059,
+   "shared_runs": [
+    "sorry to bother you again about this the"
+   ],
+   "text_sha256": "1e4e111601487159737cc1ee290bf83ab69da5913d597cbcb64c460753219309"
+  },
+  {
+   "intended": "defect",
+   "question": "repairs.cause",
+   "share": 0.023,
+   "shared_runs": [
+    "have not dropped it or exposed it to"
+   ],
+   "text_sha256": "a43cf01d762f434ccb067a47858ee00a816881b1eb6b4eb4d2ec2cac80db07bd"
+  },
+  {
+   "intended": "unclear",
+   "question": "repairs.cause",
+   "share": 0.04,
+   "shared_runs": [
+    "and i can t tell if it s"
+   ],
+   "text_sha256": "640104914bb40dd92b5076e8f1efb95d87e153ebcbbadb5b765df8aaca6e9f0d"
+  },
+  {
+   "intended": "wear",
+   "question": "repairs.cause",
+   "share": 0.028,
+   "shared_runs": [
+    "i am writing to let you know that"
+   ],
+   "text_sha256": "e404918d86f5804ed788e159b96c59494e30eb6e243ab9ecef4fa68ab212181b"
+  },
+  {
+   "intended": "wear",
+   "question": "repairs.cause",
+   "share": 0.056,
+   "shared_runs": [
+    "and i don t know what to do"
+   ],
+   "text_sha256": "a6087d2069da28cf4f32f09a7ab6602e9182fe638d49c16580c4e823211381a4"
+  },
+  {
+   "intended": "delay",
+   "question": "repairs.complaint",
+   "share": 0.067,
+   "shared_runs": [
+    "and i still don t have it back"
+   ],
+   "text_sha256": "0f344c8d152a04cbf8e8c27e8e24af547a34847455b89f3fea6c04741602b728"
+  },
+  {
+   "intended": "delay",
+   "question": "repairs.complaint",
+   "share": 0.069,
+   "shared_runs": [
+    "weeks and i still don t have it",
+    "and i still don t have it back"
+   ],
+   "text_sha256": "d760d18e28f9f10501fec549030b35d8e2dcaf77936575d195a8164ae7af88fe"
+  },
+  {
+   "intended": "price",
+   "question": "repairs.complaint",
+   "share": 0.143,
+   "shared_runs": [
+    "i m sorry to trouble you but the"
+   ],
+   "text_sha256": "26ee457df5f2657ef7f909be0966ef085309520befef96a52b3e5ce912e64e6b"
+  },
+  {
+   "intended": "unclear",
+   "question": "repairs.complaint",
+   "share": 0.042,
+   "shared_runs": [
+    "i m sorry to bother you but the"
+   ],
+   "text_sha256": "104706ae3d9dd437b83adb0b66f9ca58434d0efbe79f3e6249a2115aeecf9852"
+  },
+  {
+   "intended": "workmanship",
+   "question": "repairs.complaint",
+   "share": 0.182,
+   "shared_runs": [
+    "i m sorry to bother you again but",
+    "m sorry to bother you again but the"
+   ],
+   "text_sha256": "bce3c6bc683bcb248b0f21b48066b457323e42afdb7976bcc3081a7ec264c02a"
+  },
+  {
+   "intended": "workmanship",
+   "question": "repairs.complaint",
+   "share": 0.048,
+   "shared_runs": [
+    "i m sorry to bother you again but"
+   ],
+   "text_sha256": "31f6ee497670ac38c983d780c8e55df3cb076d12788df7846832f930c12ac421"
+  },
+  {
+   "intended": "workmanship",
+   "question": "repairs.complaint",
+   "share": 0.029,
+   "shared_runs": [
+    "this is the second time this month i"
+   ],
+   "text_sha256": "3157fc28f02d9f59c7b68c14149807e82ea13259a1d4c3b4f9b28dd750b1331e"
+  },
+  {
+   "intended": "proxy",
+   "question": "repairs.handover",
+   "share": 0.04,
+   "shared_runs": [
+    "i m so sorry but i can t"
+   ],
+   "text_sha256": "c7c6ea1ca1977c971b01b58104edb9bfafaedd53cbc7302ebb31c26a24f2dac4"
+  },
+  {
+   "intended": "self",
+   "question": "repairs.handover",
+   "share": 0.067,
+   "shared_runs": [
+    "to collect the device myself please have it",
+    "collect the device myself please have it ready"
+   ],
+   "text_sha256": "85029e31886df88444c15f8ac21f0785b40df4c9d6428dda7c778d500c38843c"
+  },
+  {
+   "intended": "ship",
+   "question": "repairs.handover",
+   "share": 0.031,
+   "shared_runs": [
+    "won t be able to pick it up"
+   ],
+   "text_sha256": "cec9bea3257d524da192d60038c1d64a093f09472dfdd5f8ae10c09f55091f7e"
+  },
+  {
+   "intended": "unclear",
+   "question": "repairs.handover",
+   "share": 0.037,
+   "shared_runs": [
+    "it ready for me to collect on friday"
+   ],
+   "text_sha256": "f8340ffea4959cde8d78200c924f961c2f7e32bd688c191cf02871139d8bd3a6"
+  },
+  {
+   "intended": "accept",
+   "question": "repairs.reply",
+   "share": 0.056,
+   "shared_runs": [
+    "the repair and have it ready for collection"
+   ],
+   "text_sha256": "bf4b206f7397df532d13424815a7f67bbd43721adcdc65d5660262f39d7bdaaa"
+  },
+  {
+   "intended": "accept",
+   "question": "repairs.reply",
+   "share": 0.062,
+   "shared_runs": [
+    "please go ahead with the repair i will"
+   ],
+   "text_sha256": "631fe9583b7f77ebde7e8e2fb292a6daca7de0b6d208c95b7cae5a428369277c"
+  },
+  {
+   "intended": "decline",
+   "question": "repairs.reply",
+   "share": 0.026,
+   "shared_runs": [
+    "let me know when it s ready for"
+   ],
+   "text_sha256": "56b56810d84482391bbab136a9ff32a53e70de920fb9eda5f72d41594c2434e6"
+  },
+  {
+   "intended": "decline",
+   "question": "repairs.reply",
+   "share": 0.056,
+   "shared_runs": [
+    "the repair and return the device to me"
+   ],
+   "text_sha256": "710b33b430a7b2bc32c84538f83b74979011375148191e4d64668cdd6197ee3e"
+  },
+  {
+   "intended": "decline",
+   "question": "repairs.reply",
+   "share": 0.083,
+   "shared_runs": [
+    "and have decided not to proceed with the",
+    "have decided not to proceed with the repair"
+   ],
+   "text_sha256": "49a7f457cbca181e9163548f416aec79618d9b0ba4879f028af5a65064cdec07"
+  },
+  {
+   "intended": "decline",
+   "question": "repairs.reply",
+   "share": 0.022,
+   "shared_runs": [
+    "about how much this is going to cost"
+   ],
+   "text_sha256": "ceab35bf4b4fa2260a100acd063e3fa461f5f43a110f71e7f9c6bef960d0b54a"
+  },
+  {
+   "intended": "question",
+   "question": "repairs.reply",
+   "share": 0.15,
+   "shared_runs": [
+    "sorry for the delay in getting back to",
+    "for the delay in getting back to you",
+    "the delay in getting back to you i"
+   ],
+   "text_sha256": "160bd6129034a388d765406d34ad1cd76c6aa634aad88c79a136435f5987568b"
+  },
+  {
+   "intended": "indifferent",
+   "question": "repairs.wish",
+   "share": 0.087,
+   "shared_runs": [
+    "they don t care what happens to the",
+    "don t care what happens to the data"
+   ],
+   "text_sha256": "55c8f7cafa5c6eb56b9db48d9d60dda5a4212f25ab763fc3590aee2e5a90c4ad"
+  },
+  {
+   "intended": "preserve",
+   "question": "repairs.wish",
+   "share": 0.018,
+   "shared_runs": [
+    "and i don t know what to do"
+   ],
+   "text_sha256": "7aa9fc62b3faf0fb07dd53715df1304e0c20c0f46abd984d4bbe1678f9c5403a"
+  },
+  {
+   "intended": "account_access",
+   "question": "support.topic",
+   "share": 0.2,
+   "shared_runs": [
+    "last week and she still can t log",
+    "week and she still can t log in"
+   ],
+   "text_sha256": "f0975a3729c8aa520b85e30b13d2a6df00a116ed7cdfcb7941137a6985f1bb9f"
+  },
+  {
+   "intended": "sales",
+   "question": "support.topic",
+   "share": 0.05,
+   "shared_runs": [
+    "before the end of the quarter and i"
+   ],
+   "text_sha256": "d6bca308ff6fb8f520eccbadb7a19a74ae558be3cd6203358996011013aa7abf"
+  },
+  {
+   "intended": "sales",
+   "question": "support.topic",
+   "share": 0.026,
+   "shared_runs": [
+    "by the way the coffee machine in the"
+   ],
+   "text_sha256": "afb91cf14cc60e4fd9460b2c1e4ded8c59288b4c28b729b278c8652e5618a858"
+  },
+  {
+   "intended": "technical",
+   "question": "support.topic",
+   "share": 0.037,
+   "shared_runs": [
+    "every time we try to pull the quarterly"
+   ],
+   "text_sha256": "c5acbea15ea265dff0b3b7b0502c92a526cd9fb2f6ec7b85c744c83ae3b6a919"
+  },
+  {
+   "intended": "unclear",
+   "question": "support.topic",
+   "share": 0.065,
+   "shared_runs": [
+    "and by the way the coffee machine in",
+    "by the way the coffee machine in the"
+   ],
+   "text_sha256": "cb99c25968fdf1ae77872d977f04491120c2570022b001b5826b7a97dbfa12f8"
+  }
+ ],
+ "rows": 152,
+ "rule": "kept rows only (the dropped are in the report)",
+ "writer": "qwen38"
+}

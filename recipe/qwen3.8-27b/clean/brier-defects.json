@@ -1,0 +1,7 @@
+{
+ "note": "Brier items left out for a defect no rule in clean_rows.defects can see (step-3 amendment 7): id -> cause. Found by a read-through of the clean Brier decisions; no refill.",
+ "items": {
+  "judge/generator/orders.complaint_triage/857c4580f57e6591/400002/category": "the bank text's damage word does not fit the product it is filled with (\"so the {item} is cracked?\" on a throw blanket); no damage-to-product mapping exists to scan for it",
+  "judge/composed/gen.library.claimed_return__found-search_again-value_cents/83b801bf7fec3248/400047/search_result": "the bank text contradicts itself: the speaker saw the item yet cannot say whether it was there"
+ }
+}

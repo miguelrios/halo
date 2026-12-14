@@ -1,0 +1,48 @@
+# Qwen3.8-27B rung 1: LoRA SFT. Written by recipe/make_configs.py from modal_launch/bake_train.py; don't edit by hand.
+# Rows: recipe/qwen3.8-27b/inputs.json (sha256). Run from the checkout root: recipe/README.md.
+model_name_or_path: Qwen/Qwen3.8-27B
+chat_template: modal_launch/templates/qwen3.8-sft-thinking-off.jinja
+force_chat_template: true
+dataset:
+- halo_env/data/sft-q3b-js-train6h/messages.jsonl
+conversation_field: messages
+tools_field: tools
+assistant_message_template: '<|im_start|>assistant
+
+  '
+test_size: 0.01
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+warmup_steps: 6
+seed: 42
+data_seed: 42
+max_length: 8192
+packing: true
+gradient_checkpointing: true
+output_dir: checkpoints/qwen3.8-27b/sft
+save_strategy: epoch
+save_only_model: true
+eval_strategy: epoch
+logging_steps: 1
+logging_first_step: true
+report_to: none
+attn_implementation: flash_attention_2
+fsdp_reshard_after_forward: true
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+num_train_epochs: 3
+model_revision: 37561816e66b5b9153b1b64c10968c18c1e6f4a0

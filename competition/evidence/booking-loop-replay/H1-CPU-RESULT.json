@@ -1,0 +1,225 @@
+{
+  "falsifier": "H1-CPU",
+  "prereg_path": "H1-H2-OFFROC-PREREG.md",
+  "prereg_sha256": "582bea8be47b38edbcc3204bd9c542e4f401ff7a10f497b71a8d82a081b248af",
+  "verdict": "GO",
+  "bars": {
+    "repro_100pct": true,
+    "counterfactual_gains": true,
+    "legal_train_coverage": true
+  },
+  "replays": {
+    "ba4_v3": {
+      "suite": "BA4 v3 bookings.request_from_email",
+      "commit": "001f8ead",
+      "prompts": 80,
+      "patched_scripts": 42,
+      "unmatched_bug_scripts": 0,
+      "total_unseen": 320,
+      "unpatched_repro_mismatches": 0,
+      "orig_unseen_pass": 288,
+      "patched_unseen_pass": 315,
+      "net_runs": 27,
+      "runs_gained": 27,
+      "runs_lost": 0,
+      "prompts_better": 24,
+      "prompts_worse": 0,
+      "prompts_tied": 56
+    },
+    "ba4_dev400": {
+      "suite": "BA4 dev400 bookings.request_from_email",
+      "commit": "001f8ead",
+      "prompts": 20,
+      "patched_scripts": 6,
+      "unmatched_bug_scripts": 3,
+      "total_unseen": 80,
+      "unpatched_repro_mismatches": 0,
+      "orig_unseen_pass": 71,
+      "patched_unseen_pass": 76,
+      "net_runs": 5,
+      "runs_gained": 5,
+      "runs_lost": 0,
+      "prompts_better": 4,
+      "prompts_worse": 0,
+      "prompts_tied": 16
+    },
+    "e3_v3": {
+      "suite": "E3 v3 bookings.request_from_email",
+      "commit": "a0ed4a057ad9",
+      "prompts": 80,
+      "patched_scripts": 57,
+      "unmatched_bug_scripts": 4,
+      "total_unseen": 320,
+      "unpatched_repro_mismatches": 0,
+      "orig_unseen_pass": 268,
+      "patched_unseen_pass": 303,
+      "net_runs": 35,
+      "runs_gained": 35,
+      "runs_lost": 0,
+      "prompts_better": 29,
+      "prompts_worse": 0,
+      "prompts_tied": 51
+    }
+  },
+  "train_family_audit": {
+    "n_train_handcrafted": 20,
+    "n_wrapped_envelope_fams": 20,
+    "n_multi_filter_fams": 12,
+    "multi_filter_fams": [
+      "billing.apply_payment",
+      "billing.client_statement",
+      "billing.late_fees",
+      "billing.overdue_reminders",
+      "bookings.book_room",
+      "bookings.find_and_book",
+      "bookings.maintenance_closure",
+      "bookings.reschedule",
+      "orders.cancel_unshipped",
+      "orders.refund_all_returns",
+      "support.close_stale",
+      "support.sla_breach_sweep"
+    ],
+    "details": [
+      {
+        "id": "billing.apply_payment",
+        "envelope_tools": 8,
+        "list_tools": 1,
+        "has_multi_filter": true,
+        "judged": false
+      },
+      {
+        "id": "billing.client_statement",
+        "envelope_tools": 7,
+        "list_tools": 3,
+        "has_multi_filter": true,
+        "judged": false
+      },
+      {
+        "id": "billing.expense_approval",
+        "envelope_tools": 8,
+        "list_tools": 1,
+        "has_multi_filter": false,
+        "judged": false
+      },
+      {
+        "id": "billing.late_fees",
+        "envelope_tools": 10,
+        "list_tools": 3,
+        "has_multi_filter": true,
+        "judged": false
+      },
+      {
+        "id": "billing.overdue_reminders",
+        "envelope_tools": 9,
+        "list_tools": 3,
+        "has_multi_filter": true,
+        "judged": false
+      },
+      {
+        "id": "bookings.book_room",
+        "envelope_tools": 8,
+        "list_tools": 2,
+        "has_multi_filter": true,
+        "judged": false
+      },
+      {
+        "id": "bookings.cancel_with_fee",
+        "envelope_tools": 10,
+        "list_tools": 1,
+        "has_multi_filter": false,
+        "judged": false
+      },
+      {
+        "id": "bookings.find_and_book",
+        "envelope_tools": 8,
+        "list_tools": 3,
+        "has_multi_filter": true,
+        "judged": false
+      },
+      {
+        "id": "bookings.maintenance_closure",
+        "envelope_tools": 9,
+        "list_tools": 3,
+        "has_multi_filter": true,
+        "judged": false
+      },
+      {
+        "id": "bookings.reschedule",
+        "envelope_tools": 8,
+        "list_tools": 2,
+        "has_multi_filter": true,
+        "judged": false
+      },
+      {
+        "id": "orders.cancel_unshipped",
+        "envelope_tools": 7,
+        "list_tools": 1,
+        "has_multi_filter": true,
+        "judged": false
+      },
+      {
+        "id": "orders.complaint_triage",
+        "envelope_tools": 9,
+        "list_tools": 1,
+        "has_multi_filter": false,
+        "judged": true
+      },
+      {
+        "id": "orders.order_status_lookup",
+        "envelope_tools": 7,
+        "list_tools": 2,
+        "has_multi_filter": false,
+        "judged": false
+      },
+      {
+        "id": "orders.refund_all_returns",
+        "envelope_tools": 8,
+        "list_tools": 2,
+        "has_multi_filter": true,
+        "judged": false
+      },
+      {
+        "id": "orders.return_refund",
+        "envelope_tools": 10,
+        "list_tools": 2,
+        "has_multi_filter": false,
+        "judged": false
+      },
+      {
+        "id": "support.close_stale",
+        "envelope_tools": 8,
+        "list_tools": 1,
+        "has_multi_filter": true,
+        "judged": false
+      },
+      {
+        "id": "support.refund_request",
+        "envelope_tools": 12,
+        "list_tools": 2,
+        "has_multi_filter": false,
+        "judged": false
+      },
+      {
+        "id": "support.route_ticket",
+        "envelope_tools": 9,
+        "list_tools": 0,
+        "has_multi_filter": false,
+        "judged": true
+      },
+      {
+        "id": "support.sla_breach_sweep",
+        "envelope_tools": 7,
+        "list_tools": 1,
+        "has_multi_filter": true,
+        "judged": false
+      },
+      {
+        "id": "support.update_contact",
+        "envelope_tools": 7,
+        "list_tools": 0,
+        "has_multi_filter": false,
+        "judged": false
+      }
+    ]
+  }
+}

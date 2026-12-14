@@ -1,0 +1,52 @@
+# Qwen3.8-27B VALID-JEV-3 stage 1 (recipe/valid_jev3.py): recipe/qwen3.8-27b/dose3_sft.yaml with DOSE3 v3.2's rows
+# (357 rows, sha256 13dc03e9) and train_on_last_assistant_only: true, the stage-1 run's effective config less its
+# container paths. It trains from the base for 3 epochs, 48 updates; the kept adapter is update 48.
+model_name_or_path: Qwen/Qwen3.8-27B
+chat_template: modal_launch/templates/qwen3.8-sft-thinking-off.jinja
+force_chat_template: true
+dataset:
+- recipe/qwen3.8-27b/data/dose3-valid32/messages.jsonl
+conversation_field: messages
+tools_field: tools
+assistant_message_template: '<|im_start|>assistant
+
+  '
+test_size: 0.01
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 2
+learning_rate: 3.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 2
+seed: 42
+data_seed: 42
+max_length: 8192
+packing: true
+gradient_checkpointing: true
+output_dir: checkpoints/qwen3.8-27b/vj3-sft
+save_strategy: steps
+save_only_model: true
+eval_strategy: epoch
+logging_steps: 1
+logging_first_step: true
+report_to: none
+attn_implementation: flash_attention_2
+fsdp_reshard_after_forward: true
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+num_train_epochs: 3
+save_steps: 10
+lora_dropout: 0.05
+model_revision: 37561816e66b5b9153b1b64c10968c18c1e6f4a0
+train_on_last_assistant_only: true

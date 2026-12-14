@@ -1,0 +1,597 @@
+{
+ "v": 2,
+ "name": "orders.complaint_triage",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Order id"
+    },
+    "order_item_id": {
+     "type": "string",
+     "description": "Line item the message is about"
+    },
+    "message": {
+     "type": "string",
+     "description": "The customer's message, verbatim"
+    }
+   },
+   "required": [
+    "order_id",
+    "order_item_id",
+    "message"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "category": {
+     "type": "string",
+     "description": "What the message is about, 'unclear' if it is ambiguous",
+     "enum": [
+      "damaged",
+      "wrong_item",
+      "late_delivery",
+      "other",
+      "unclear"
+     ]
+    },
+    "action": {
+     "type": "string",
+     "description": "Action taken",
+     "enum": [
+      "refund",
+      "replacement",
+      "credit",
+      "escalate"
+     ]
+    }
+   },
+   "required": [
+    "category",
+    "action"
+   ],
+   "additionalProperties": false
+  },
+  "Q_t1": {
+   "type": "object",
+   "properties": {
+    "category": {
+     "type": "string",
+     "enum": [
+      "damaged",
+      "wrong_item",
+      "late_delivery",
+      "other"
+     ],
+     "description": "What is this customer message mainly about?",
+     "criteria": {
+      "damaged": "The item arrived broken, defective or damaged.",
+      "wrong_item": "They received something other than what they ordered.",
+      "late_delivery": "The order arrived later than promised.",
+      "other": "Anything else."
+     }
+    }
+   },
+   "required": [
+    "category"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_order": {
+   "properties": {
+    "order": {
+     "properties": {
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "id": {
+       "type": "string"
+      },
+      "items": {
+       "items": {
+        "properties": {
+         "category": {
+          "type": "string"
+         },
+         "final_sale": {
+          "type": "boolean"
+         },
+         "id": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "order_id": {
+          "type": "string"
+         },
+         "qty": {
+          "type": "integer"
+         },
+         "sku": {
+          "type": "string"
+         },
+         "unit_price_cents": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "category",
+         "final_sale",
+         "id",
+         "name",
+         "order_id",
+         "qty",
+         "sku",
+         "unit_price_cents"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "customer_id",
+      "delivered_on",
+      "id",
+      "items",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  },
+  "R_escalate": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "order_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "R_issue_refund": {
+   "properties": {
+    "refund": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "order_item_id": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "id",
+      "order_id",
+      "order_item_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "refund"
+   ],
+   "type": "object"
+  },
+  "R_create_replacement": {
+   "properties": {
+    "replacement": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "order_item_id": {
+       "type": "string"
+      },
+      "qty": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "order_item_id",
+      "qty"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "replacement"
+   ],
+   "type": "object"
+  },
+  "R_issue_credit": {
+   "properties": {
+    "credit": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "customer_id": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "customer_id",
+      "id",
+      "order_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "credit"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #2",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1\": ({ message: input.message }) };\n}"
+   },
+   {
+    "node": "judge",
+    "label": "L1 models.classify #1",
+    "state": {
+     "message": "{a1.message}"
+    },
+    "out": "Q_t1",
+    "as": "t1",
+    "metadata": {
+     "classify_model": "JUDGE"
+    }
+   },
+   {
+    "node": "code",
+    "label": "L16 prepare #4",
+    "code": "(__s) => {\nconst __wm_answers = (raw) => ({ answers: Object.fromEntries(Object.entries((raw && raw.answers) || {}).map(([id, a]) => [id, a.type === \"noul\" ? { type: \"bool\", probability: a.noul } : a.type === \"score\" ? { type: \"score\", score: a.score, confidence: a.confidence } : { type: \"choice\", choice: a.choice, probabilities: a.probabilities, confidence: a.confidence }])), stopReason: \"stop\" });\nconst input = __s.g_input;\nconst read = __wm_answers(__s[\"t1$answers\"]);\nreturn { \"v_read\": read, \"a2\": ({ order_id: input.order_id }) };\n}"
+   },
+   {
+    "node": "call",
+    "label": "L16 tools.get_order #3",
+    "via": "tool",
+    "tool": "get_order",
+    "args": {
+     "order_id": "{a2.order_id}"
+    },
+    "out": "R_get_order",
+    "as": "t2",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "L18 if #5",
+    "code": "(__s) => {\nlet read = __s[\"v_read\"];\nconst { order } = __s[\"t2\"];\nconst { choice, confidence } = read.answers.category;\nreturn { \"v_read\": read, \"v_order\": order, \"v_choice\": choice, \"v_confidence\": confidence, \"c611\": ((confidence < 0.6) ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L18 if #6",
+    "valuePath": "c611",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L19 prepare #8",
+         "code": "(__s) => {\nlet order = __s[\"v_order\"];\nreturn { \"v_order\": order, \"a3\": ({ order_id: order.id, reason: \"needs_review\", note: \"The message does not say clearly which complaint it is.\" }) };\n}"
+        },
+        {
+         "node": "call",
+         "label": "L19 tools.escalate #7",
+         "via": "tool",
+         "tool": "escalate",
+         "args": {
+          "order_id": "{a3.order_id}",
+          "reason": "{a3.reason}",
+          "note": "{a3.note}"
+         },
+         "out": "R_escalate",
+         "as": "t3",
+         "deadline_s": 30
+        },
+        {
+         "node": "code",
+         "label": "L20 return #9",
+         "code": "(__s) => {\nreturn { \"result\": ({ category: \"unclear\", action: \"escalate\" }) };\n}"
+        }
+       ]
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L24 if #10",
+         "code": "(__s) => {\nconst input = __s.g_input;\nlet order = __s[\"v_order\"];\nlet choice = __s[\"v_choice\"];\nconst line = order.items.find((i) => i.id === input.order_item_id);\nreturn { \"v_order\": order, \"v_choice\": choice, \"v_line\": line, \"c897\": ((choice === \"damaged\") ? \"then\" : \"else\") };\n}"
+        },
+        {
+         "node": "route",
+         "label": "L24 if #11",
+         "valuePath": "c897",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L25 prepare #13",
+              "code": "(__s) => {\nlet order = __s[\"v_order\"];\nlet line = __s[\"v_line\"];\nreturn { \"v_order\": order, \"v_line\": line, \"a4\": ({ order_id: order.id, order_item_id: line.id, amount_cents: line.qty * line.unit_price_cents, reason: \"damaged\" }) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L25 tools.issue_refund #12",
+              "via": "tool",
+              "tool": "issue_refund",
+              "args": {
+               "order_id": "{a4.order_id}",
+               "order_item_id": "{a4.order_item_id}",
+               "amount_cents": "{a4.amount_cents}",
+               "reason": "{a4.reason}"
+              },
+              "out": "R_issue_refund",
+              "as": "t4",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L26 return #14",
+              "code": "(__s) => {\nreturn { \"result\": ({ category: \"damaged\", action: \"refund\" }) };\n}"
+             }
+            ]
+           }
+          },
+          "else": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L28 if #15",
+              "code": "(__s) => {\nlet choice = __s[\"v_choice\"];\nreturn { \"v_choice\": choice, \"c1122\": ((choice === \"wrong_item\") ? \"then\" : \"else\") };\n}"
+             },
+             {
+              "node": "route",
+              "label": "L28 if #16",
+              "valuePath": "c1122",
+              "branches": {
+               "then": {
+                "body": {
+                 "node": "chain",
+                 "steps": [
+                  {
+                   "node": "code",
+                   "label": "L29 prepare #18",
+                   "code": "(__s) => {\nlet line = __s[\"v_line\"];\nreturn { \"v_line\": line, \"a5\": ({ order_item_id: line.id, qty: line.qty }) };\n}"
+                  },
+                  {
+                   "node": "call",
+                   "label": "L29 tools.create_replacement #17",
+                   "via": "tool",
+                   "tool": "create_replacement",
+                   "args": {
+                    "order_item_id": "{a5.order_item_id}",
+                    "qty": "{a5.qty}"
+                   },
+                   "out": "R_create_replacement",
+                   "as": "t5",
+                   "deadline_s": 30
+                  },
+                  {
+                   "node": "code",
+                   "label": "L30 return #19",
+                   "code": "(__s) => {\nreturn { \"result\": ({ category: \"wrong_item\", action: \"replacement\" }) };\n}"
+                  }
+                 ]
+                }
+               },
+               "else": {
+                "body": {
+                 "node": "chain",
+                 "steps": [
+                  {
+                   "node": "code",
+                   "label": "L32 if #20",
+                   "code": "(__s) => {\nlet choice = __s[\"v_choice\"];\nreturn { \"v_choice\": choice, \"c1292\": ((choice === \"late_delivery\") ? \"then\" : \"else\") };\n}"
+                  },
+                  {
+                   "node": "route",
+                   "label": "L32 if #21",
+                   "valuePath": "c1292",
+                   "branches": {
+                    "then": {
+                     "body": {
+                      "node": "chain",
+                      "steps": [
+                       {
+                        "node": "code",
+                        "label": "L33 prepare #23",
+                        "code": "(__s) => {\nlet order = __s[\"v_order\"];\nreturn { \"v_order\": order, \"a6\": ({\n    customer_id: order.customer_id, order_id: order.id,\n    amount_cents: order.shipping_cents > 0 ? order.shipping_cents : 500, reason: \"late_delivery\",\n  }) };\n}"
+                       },
+                       {
+                        "node": "call",
+                        "label": "L33 tools.issue_credit #22",
+                        "via": "tool",
+                        "tool": "issue_credit",
+                        "args": {
+                         "customer_id": "{a6.customer_id}",
+                         "order_id": "{a6.order_id}",
+                         "amount_cents": "{a6.amount_cents}",
+                         "reason": "{a6.reason}"
+                        },
+                        "out": "R_issue_credit",
+                        "as": "t6",
+                        "deadline_s": 30
+                       },
+                       {
+                        "node": "code",
+                        "label": "L37 return #24",
+                        "code": "(__s) => {\nreturn { \"result\": ({ category: \"late_delivery\", action: \"credit\" }) };\n}"
+                       }
+                      ]
+                     }
+                    },
+                    "else": {
+                     "body": {
+                      "node": "chain",
+                      "steps": [
+                       {
+                        "node": "code",
+                        "label": "L39 prepare #26",
+                        "code": "(__s) => {\nlet order = __s[\"v_order\"];\nreturn { \"v_order\": order, \"a7\": ({ order_id: order.id, reason: \"needs_review\", note: \"Message is not a damage, wrong-item or late-delivery complaint.\" }) };\n}"
+                       },
+                       {
+                        "node": "call",
+                        "label": "L39 tools.escalate #25",
+                        "via": "tool",
+                        "tool": "escalate",
+                        "args": {
+                         "order_id": "{a7.order_id}",
+                         "reason": "{a7.reason}",
+                         "note": "{a7.note}"
+                        },
+                        "out": "R_escalate",
+                        "as": "t7",
+                        "deadline_s": 30
+                       },
+                       {
+                        "node": "code",
+                        "label": "L40 return #27",
+                        "code": "(__s) => {\nreturn { \"result\": ({ category: \"other\", action: \"escalate\" }) };\n}"
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

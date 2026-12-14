@@ -1,0 +1,72 @@
+{
+ "check": {
+  "file_sha256": "09d107815653c555cc58d23c7d7d948feb8d346f3652e6a7e5a2bc5cd3266d66",
+  "items": 1294,
+  "pinned": "09d107815653c555cc58d23c7d7d948feb8d346f3652e6a7e5a2bc5cd3266d66",
+  "verdict": "PASS"
+ },
+ "guards": {
+  "r4bank_manifest_sha256": "5f4b7fbc475464f8c555ff11d86f8938bf312c983a2df5ecc08270f580e9cc05",
+  "r5bank": {
+   "bank_items": 288,
+   "bank_manifest": "<test bank manifest>",
+   "canon_sha256": "7dac23a609879d4949078fd44614a94d20d47db6dc8db478615021b77a5b1fef",
+   "checks": "halo_env.r5bank_worlds.training_conflicts and text_conflicts (frozen matcher, gate's eight-word rule, bank texts as served): what refuse_training and refuse_shared_text raise on",
+   "manifest_sha256": "f81b984e71e201f315dcc2964fb1873445bd145c88ec3e6d6534f9588edff065"
+  },
+  "train_fence_blocks": [
+   8
+  ]
+ },
+ "items_file_sha256": "09d107815653c555cc58d23c7d7d948feb8d346f3652e6a7e5a2bc5cd3266d66",
+ "items_path": "recipe/qwen3.8-27b/transfer-gap/items.jsonl",
+ "screen_half": {
+  "salt": "screen-2-v1|",
+  "tgs_git_blob": "d6daa3711b2b0e684e797e129e729ee5b49f0d42"
+ },
+ "slices": {
+  "W0": {
+   "by_guard": {
+    "r4bank_guard": 0,
+    "r5bank_guard": 0,
+    "train_fence": 0
+   },
+   "items": 450,
+   "items_with_conflict": 0,
+   "slice": "transfer"
+  },
+  "W1": {
+   "by_cell": {
+    "fit_ambiguous": {
+     "items": 89,
+     "with_conflict": 47
+    },
+    "fit_clear": {
+     "items": 158,
+     "with_conflict": 83
+    },
+    "screen_ambiguous": {
+     "items": 89,
+     "with_conflict": 47
+    },
+    "screen_clear": {
+     "items": 157,
+     "with_conflict": 81
+    }
+   },
+   "by_check": {
+    "r4bank.procedure_hits": 247,
+    "r5bank.text_conflicts": 226
+   },
+   "by_guard": {
+    "r4bank_guard": 247,
+    "r5bank_guard": 226,
+    "train_fence": 0
+   },
+   "items": 493,
+   "items_with_conflict": 258,
+   "slice": "train_composed"
+  }
+ },
+ "verdict": "STOP"
+}

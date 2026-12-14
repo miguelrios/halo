@@ -1,0 +1,4091 @@
+{
+ "what": "REPLAY-280: each replay prompt's source dataset, config, split and row, and the source row's own fields; no prompt text",
+ "prompts": {
+  "path": "recipe/qwen3.8-27b/data/replay-prompts.jsonl",
+  "sha256": "00b8dfde2cca78c523e85f1be9c77725e3049cfec6f52994d237fdd5b82dfeec",
+  "rows": 280
+ },
+ "selection": {
+  "commit": "0cd38f357",
+  "manifest": "results/replay320/manifest.json",
+  "pages": "results/replay320/pages.json",
+  "builder": "results/replay320/build_replay320.py",
+  "manifest_sha256": "ab3a9cd7fb86f3aa31e8067e58e4bb78218cfa37b7e5e5a3e32428da684e80ea",
+  "pages_sha256": "1ff108a386666fbd55c89e9fe4013b4321671e37204e6cb619da30ec689c7eed",
+  "prompts_sha256": "00b8dfde2cca78c523e85f1be9c77725e3049cfec6f52994d237fdd5b82dfeec",
+  "rows": 280,
+  "not_in_replay280": {
+   "rows": 0,
+   "strata": {}
+  }
+ },
+ "revisions": {
+  "HuggingFaceTB/smoltalk": null,
+  "nvidia/Nemotron-Post-Training-Dataset-v1": null,
+  "why": "read through the datasets-server viewer API (halo_env.general_pool.fetch_rows), which serves the default branch and returns no revision; the pages' sha256s are in pages.json, and every cached page still matches"
+ },
+ "notes": "source_row holds the source row's own fields as the dataset publishes them. Nemotron's generator names the model that wrote that row's assistant reply; REPLAY-280 keeps only the row's first user message, and its replies are stock Qwen3.8-27B's (recipe/qwen3.8-27b/data/replay-280.json). A SmolTalk row has no such fields.",
+ "strata": {
+  "instruction_following": "HuggingFaceTB/smoltalk smol-constraints/train",
+  "tool_use": "nvidia/Nemotron-Post-Training-Dataset-v1 default/tool_calling",
+  "knowledge": "nvidia/Nemotron-Post-Training-Dataset-v1 default/stem"
+ },
+ "counts": {
+  "by_split": {
+   "HuggingFaceTB/smoltalk smol-constraints/train": 120,
+   "nvidia/Nemotron-Post-Training-Dataset-v1 default/stem": 40,
+   "nvidia/Nemotron-Post-Training-Dataset-v1 default/tool_calling": 120
+  },
+  "by_generator": {
+   "HuggingFaceTB/smoltalk train: None": 120,
+   "nvidia/Nemotron-Post-Training-Dataset-v1 stem: DeepSeek-R1-0528": 40,
+   "nvidia/Nemotron-Post-Training-Dataset-v1 tool_calling: Qwen3-235B-A22B": 120
+  },
+  "by_source_license": {
+   "HuggingFaceTB/smoltalk: None": 120,
+   "nvidia/Nemotron-Post-Training-Dataset-v1: CC BY 4.0": 160
+  }
+ },
+ "rows": [
+  {
+   "id": "replay320/instruction_following/000",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 3359,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "ee5f8a4b00dbc5a7eee2b83edd9010e7d9676a8f2b0723821829c80cf2bd07e2",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/001",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 6641,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "136a9b4d5828f516e5e9610ba177b75f848ce8477ded4a3e266a518132975627",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/002",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 2672,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "4011ebe485a32a0dd13f8d4b26cf41b9a7d67600712d9322f889c98e9831d1a0",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/003",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 27821,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "455f30537c5179e73be29e51d845f53afc09f6538f6b505bfdc406eae8d44751",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/004",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 16858,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "250293fda529cdc1d988ae27a5c1e2b9c2cf834c59d999761b14b99db2495a55",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/005",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 22268,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "0c647084f0a61666a43a6ae3b4d12ad8b2e46f0f5f1133b3e6c0bd89d35ef274",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/006",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 14901,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "58d82c17746b27ba0454f7f255feb4f40cdc17b35474b305c9354ea88a17dae8",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/007",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 10711,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "a3ddbdd8b3d960b32db59d8efafd227f4258b6de42f98d36dd149bc2beeb2b62",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/008",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 8178,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "56d2604d6282cbaecd45e7b2313985a5c4bf19a032856c56ee2056c91a61c187",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/009",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 32955,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "81956551d97e8ad73d8e2681ea3f19a45153ccac7bf69764240591df0b2b4439",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/010",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 7648,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "ccedd6241b2720fb193a55e005efc9f286b76a059492a483d1d3cacea6c75915",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/011",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 9700,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "f94c07c1cccfb34a172fb5764aadeefe4643c3762dc6594f6f024ee02d4dc574",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/012",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 26363,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "692699c89e780ef3a62689ecc9d9b26bb80034792a75f5c0670ef841d6945399",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/013",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 25319,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "833e5de146bdf917de4480fc9c0989f47ea77bedb8424014d993be00bb05aa96",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/014",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 7638,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "9de8be07244001aade5b6a98da8da871c312d605c2eab9cb92cd1c0c867c3faf",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/015",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 3896,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "cdf45cc3d45693edcb0cc6e330015187cf4803937346437d04f42191fcafa4d2",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/016",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 12411,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "5895d93df35be2a84a39e0176ff6e4e87bbc227692d8034bb3b699800af246d3",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/017",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 3944,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "6de0f69ed40735662c82f12a0bff9ca21fb44152bc6003559a6aa6ae3d8210e6",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/018",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 2629,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "f835d568ae05ae2ac0f9eeeda3bd04615edbaa312e01afd08decdc03ba7d30c7",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/019",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 22267,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "54ce8f85357c7680d81f468bad87ae99bb8ecf6115ee7d52b486588e17db28d3",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/020",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 28162,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "68670a1a5e649c35ef29d7777fe34eb7c39c38096b813b833181140fb725a3fc",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/021",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 27850,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "5e017186e07dc663e66994bedc6eb1538d8b77db38f97cdeaa4c489c8fe35244",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/022",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 15550,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "883811a28a1806da6a9d1138d78f62d5a8feb0e65cf61f5a62219313d66e6584",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/023",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 20753,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "eb84fa030f91389a61c1b4d76ddc08f5db60604aaa0e1cfa7b271678756a30f8",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/024",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 14029,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "e31e628296a7ca271befcf4c5fe26af9dcf43f75406b3bb16592749b7d430a85",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/025",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 10770,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "538358024c45432bdd2c7f830492a8d730dadb0cd8a0336676782115f0815e19",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/026",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 31130,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "f0b9974d395bda6779087e3b62d9b8264c2f09856fefa57d134d4b457fc5da04",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/027",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 14565,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "594a297eff4ff5a3d76514f7595c565d3adc82283ae6349bb30a0aeb9d35314a",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/028",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 19378,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "652f01193b7141fa5514106aa9347afbc89565e39fe72c5ce47d6e4150d47ed9",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/029",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 19327,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "da98a9a1d004aa9cd29b1e732bdab40dfa693354ed7dce367ccb0bb5df88d1e4",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/030",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 32507,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "8dd324f05ac8982c7605f37d44fd6721504b49cae8830a00e7e13a626b84a579",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/031",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 656,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "942b2fba35944d8c96a0acb4f7ab52e7d36ed2dbdc0a18bdf55c112bbaa31574",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/032",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 19674,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "bbfed87a5ed0d8985e6acd5ea4eace18f19bb58dad2826bb216743cf1644427e",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/033",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 18236,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "7f0f97ab68942ecb1c4f169f335949d26758bee7141b650a7db14d8976ff4091",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/034",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 6256,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "227de74f011d4da3c010981c5149db1ea92b75ae7a97a2cca7254ca548f0e3f2",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/035",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 3267,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "779aff319544094e3b80f5d79cc87a19575c13a6007e87c84ce17f00b2087e2a",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/036",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 28190,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "a1ddefbc3a890ed0da3501d62c31536a1e213e7ef6d65f5f4256597faa214281",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/037",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 31149,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "d9858e98b6049a25ce089992f5e83bc9bf1dbef8a722f96fc131dc0225ad4f9f",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/038",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 22483,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "4b82b9a32c26e1f71881afd6eb2243715099f801133aef1c05a671069b24376f",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/039",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 15610,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "af9f546ba38e1851a34e21b38c7224af0c930f0774703335eeca227fa3449550",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/040",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 26017,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "37f09ac58f5169b5eaddd2424ebfcaa92e617ea4ec75f19991565abab672500f",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/041",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 14850,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "70d9ce1198709edd4ab863f8360fb98ece524ab3a90be8304db53be995468ade",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/042",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 27840,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "099d8cbd3bef5a51405c39b661040318a0517b5e825d0ab28fa203e5548136cf",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/043",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 18206,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "63e5d5941c95c7cbd5d083ee0e5678b878aff09b1c0430fb748ac4b791682d4e",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/044",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 20758,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "d36de67088d4ccb03648d2dd5a591faffccd202dcec164a22ac10e60e9f3dd66",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/045",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 26371,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "5296f6df557797efab19c6bca0500d996e38d23a94be83655f5d83d604adcf93",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/046",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 15465,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "7a7fa9ad5817538ffa28eb7a74bcb3316ef6fae54f02fc5d1363594476663e36",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/047",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 15334,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "d7c9f780dcab60ab3f4476a553f2ace79d082a7ba00b6dceac7278abd394f391",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/048",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 31142,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "701394546b8e39489c2cabbd08145070278afb89a05698201950c6bb7fc4349a",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/049",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 15379,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "7267943952e4815a8fd8312460b16c89f856787bacba645b407189b06f36bb31",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/050",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 19336,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "ea8d158d453cbdce0546c8a00d683c8b24a0371bfadca5c835b85293e88b291e",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/051",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 15478,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "19bf2a66df280e3c6543eaa8d5779123fde94b38028d696eafec1f6793c7a027",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/052",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 14590,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "6a23b06550b3f5a85d5609ea22efbc7cb553b854433df2771267ce8f7f54e221",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/053",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 8180,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "692b5edea272501615dac912a4427e1788a0c53145e08e29c9632323f3c1aa31",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/054",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 7616,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "2264effbd5e00116adf13f88807f21a63a7b2c70a001e5fea3501dc514b10c28",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/055",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 7276,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "c57e9c0a03c34fadbdc94662cac51d0112efc572790fd7ad57d3eb3a265fd2da",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/056",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 14495,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "62a66abc1c0944a4bea345d4dd0528148ebfbad53aa4620fba7b05cfc66e14a8",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/057",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 705,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "0df85cd508260db1ae0e870a008de974285e4034857fcd60c75308090a06e0a5",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/058",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 19653,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "73f8fd8ae8262130eeb262a2e7719c9eb68fe0b74a6dfdb4b661205845523b6b",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/059",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 25356,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "59c23622fd71e2aa69a901d37d30acd1f06601fb24dbe26c8c180c37a16070f8",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/060",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 28120,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "5489981b53af11973261f5bb2533cb4b1bbdc154db8d32b4f4d9f5cd2616a4b9",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/061",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 27816,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "e6b36cce1be664d85df3a8f9e270932b04092b7dc39fc52a3b848def3dff2f34",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/062",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 29721,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "f8b5b41c5f43c135f758176bb98feef54a9f80b2ba65726546da4d922b9dfa6e",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/063",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 25970,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "1dd0c0c3976ffaef81fe560fb3313c24c29ca4ab2d7b5d2941e33217631589a7",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/064",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 14042,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "635627b4d18d674d0b90354c6158b1c8f1b10219a40806eab8b5540ea901f5f5",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/065",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 29747,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "80f192979a2187114c7af670ee40a5af439faf0a705a7f8fd06de6b040c46b75",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/066",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 22530,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "48d6aca7eb2bc451c19af392c7a1ce8ccda8f7c1b2bb90f297f7bb96c1ecb639",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/067",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 18289,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "4b8ee95937c2a411e5dbfb990848a5d1674f6ae1a6c225f526d1dc929c11b17c",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/068",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 25942,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "dd7314a4c7d44e10ce3aa2ad48fd20fefc73609d82680d8cf0b8c15d7c8aa545",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/069",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 14581,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "002df0b92fe52e1fbb607e053c747597bddaeeb498e0d40bcb4c033a8373523b",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/070",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 12440,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "33264b82944ad8a0691c645c2be45f35ae8e6b6fd85a2cdc62cadb2adc53179e",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/071",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 19361,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "0e0e00354f300464898d2cc0b23899125b5584396381866581a9bafeb17d8c44",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/072",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 29753,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "9e496c12d860c083cca032f8a0121ef50f68a8ebfa7fb3c1144b8620c44d0999",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/073",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 4119,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "6852190b30bffd1db4f273c4c2ae549c683a8ea7f239194605b168d7520784eb",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/074",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 4158,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "fab7ead6fa0e0dba38119e554b8bb4149a4647a88757e6019f66861e0b7b3c9b",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/075",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 7673,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "8738a29f049ef81b5074296558c210fa4005093adeee55eb32bbf31ec2bc7b38",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/076",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 8136,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "b634353f5ae380f9ba163b97bfd39b18808beca72b904b280fcf347921f3ad16",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/077",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 12431,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "944f536e4a56394919da8e48daf9d5a1227e1d4dd0bee2a7d90d4921bd9d30fb",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/078",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 12410,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "2986266465090b61700b77a5fba011e3b240554e92c5ff10ee8559c2242d2538",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/079",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 24485,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "50b75a67f9a34fe77ef33e91057a840efb564ad47d8605071fbfda53fb53f0ce",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/080",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 16196,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "030cd2a97d46da31baf91a69038e53710a4946c7b41bdfe3ae8c2153e376dcdd",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/081",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 14094,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "3b0e03a5aebae58eadf1c497e5d170d6f1a7ebdbc8c1dcfa4b6d39ca34194c14",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/082",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 25300,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "b7d7688f1a1985ecf169dc31dd6bf638f2b54a5b3d1a63996d65cc96ba69cf59",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/083",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 26322,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "dec77a4c2fce8fab8ed386ac381156cb10ef3145520e2dae119bbbbb7f17962f",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/084",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 4122,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "723704a056bcfe43830671049c19e47309387c4611e133958a2e5e5556cdb24b",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/085",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 32964,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "8624af084c97a268e5e9a54be146971875c160be37f6d49e05b098d8a6397100",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/086",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 3882,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "b6b497329cdbe99591731e22e3664c84422ff19e670092ac94606eb5fd4a7845",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/087",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 25997,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "cc0c43c4ff652ad14aa7c0e785cb4c14416c3539201dddd1c0e777049d9e5edd",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/088",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 19345,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "c59851d6417aa0fa77075ac0bdeb8ea590219afcb38bd5305b55b8ee359d18d5",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/089",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 29790,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "773b624715dd48c1dd42d4336d21a0c7d06e5687771c0e07a523423535de48ba",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/090",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 28123,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "65780cdaf6f7f759758d566672d6f461367706fa46d12ed1d6e047d7417b8fca",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/091",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 29797,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "786bc05096386c73df537e9e2759c0ef653b520119ed218b10e773ccb4f3bf69",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/092",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 12473,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "947d4984fdf65f7a6c5388cd28aa7ece201cf549c10d1be798b34a122542c050",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/093",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 25338,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "818a2e3f90dd808e696843fd0688d567f9682d667877de248a4dc002f969dc89",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/094",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 14003,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "2d489adbdc5a64ed6296ca4578564c38576af4f2135b930e57fb2ca36128b486",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/095",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 20807,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "75d122baeba4b852dc8a88af768d324e0d530e6ec8dafc368e4ad0a5e71d9e50",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/096",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 15390,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "2934df7fe1eedf2e37ae7a17d8f3cd52126cfc5cf3fb65cfd043e96216646181",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/097",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 26309,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "37260dd4e82759643968016d728a1fec0894e72c4c4c5cda5955fc356f2b4482",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/098",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 13836,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "d34a70dda7627fc381d004efbd5a12280cdfd037725cc417dd0433a321eb9ea1",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/099",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 4884,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "fe8c3c5e572329223bce423ba9d0e9eae18e70124cd0c4c6675e69ff09f902f9",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/100",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 22278,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "114ef2e249b53725cc50a568a7f37829c74ee224a4a4ab91808bae1b9ce493de",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/101",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 28135,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "98540a388d2b3d39214785be59530140fb2191d1179eec7e9715bb7b7a81ad68",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/102",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 3279,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "abf783e3f9d48ac86d05510366916069a7efe0db55dfe1d48ef5cc1745aa594d",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/103",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 2643,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "d71a1897a5fb180e517899195e0eb44eb761b025f8e7b0b327f4bc17a91d6499",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/104",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 18474,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "b1f2737ebca5c5a0d5a14fb151719f6032004fa4c9b376f6a67a81c08aafb366",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/105",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 12443,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "7ebd1ec005c8e902200587674c2649417c95c84b1a6d942d4d3dea34f9249429",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/106",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 7336,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "a15aece6177e0fa06e493e9d23d1b90691cde9c4aa7df3ed6f78218b7d000abb",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/107",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 28183,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "0a04e79a180ae43c9d5f7761b859d2804296b86ccf4186b769deed49e2d2ad1f",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/108",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 15523,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "7648869533d541f5b3dcf9ec45b5d8fd6a0610ebc1a4b5990440eceb6370e38d",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/109",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 25993,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "289ffb1e88e7f10ba44bd1c97d03951383c9577487a5abaa60f1ddf5770dd696",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/110",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 29726,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "b640f08733a3348a3c2d04e5e237836471eee091728a170805cf45ce6c5cc3d5",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/111",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 14839,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "607a6d0489741fd9cdaddc1589b80662b493e28307a6206b07c2d6d52a91bd7b",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/112",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 13863,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "288a5abc18979ab2472129baf2617f1ebe307e3d87278f603981c53d53437c36",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/113",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 9681,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "368e348281dca75ba7ce45d2ebec851f41feaf602e5eb0bdfe887331bad20325",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/114",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 9737,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "7f0aa893225db017af43549b9d9881c4ea774e77626ae1d981e0e0a3ef5bbcfb",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/115",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 16829,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "6ad0ec3f48627d2b6f8b1f30e4c1f80b1289a4444f5a50874f46ebd3fcb028e8",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/116",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 15414,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "c2eb1bffa4060d5433abfe05729d4e3cf3cf240515a6b2dc37ec60d195d58f58",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/117",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 6342,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "02be4ba506008c9fa65290deb0c86d8f9c79ce22e5e043f5aaf1e0721285b7bf",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/118",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 10726,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "b9007b8aa21709886c488eea7054eb89e5d0a8e86574e20cca0daa3250b0e0fb",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/instruction_following/119",
+   "stratum": "instruction_following",
+   "dataset": "HuggingFaceTB/smoltalk",
+   "config": "smol-constraints",
+   "split": "train",
+   "row_idx": 15496,
+   "our_license": "Apache-2.0",
+   "prompt_sha256": "43fc3fd35a86bf83ea2ff69b9af6671804df9996b68fee2a5f6463869706575e",
+   "source_row": {}
+  },
+  {
+   "id": "replay320/tool_use/call/000",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 68972,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "c94a402a499e779e28ce43ee38842df38fc6dc46f829d0cbe8a7f8e8ba5b8362",
+   "source_row": {
+    "uuid": "2eccbcdd-d916-430f-8db1-9eec4cc47905",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/001",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 99548,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "46be8739096adf7e585df6a559fcea96ae1855aac694d7a5dfaa5baf6d35ab6e",
+   "source_row": {
+    "uuid": "3e3afd10-81fd-4b42-90d0-63d2972e4ee3",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/002",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 156586,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "69d4e21daa0675013ab68e922063b87dcdf1c578645b54d99fb0ae8a7c9c7688",
+   "source_row": {
+    "uuid": "ff2bed03-1455-4ad4-bf53-865b9db71abf",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/003",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 218151,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "3f381ca6a301fa49e034c6b3e305cba3cf8af35655a41c9634c27d41e7e63326",
+   "source_row": {
+    "uuid": "69a10c87-4d05-4982-beb9-8467c68ff14d",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/004",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 20683,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "3a3af057736a1fee8a9b139bcb55be2afb52d3af242ae9587192a5503adf6979",
+   "source_row": {
+    "uuid": "850aaa15-7c30-4172-986c-66392712058d",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/005",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 35816,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "17fa7c1b60a317a1620a952183b4886b96aa35605cb2a9163ab9db07aad138d4",
+   "source_row": {
+    "uuid": "2dd1fab7-4589-4e25-b2f1-9214e9481561",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/006",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 22728,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "d2880e4600f7b9fd0e88e832976ca3eac30097c100d16e0d9cbb78e5a360cbfe",
+   "source_row": {
+    "uuid": "97cd49f9-070d-4f89-a8da-fc4474390167",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/007",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 271954,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "6eccf77ceacfcfb711a9399dc6e85d247118d56eed50d9c882d4a08bf0334f6d",
+   "source_row": {
+    "uuid": "69af39b5-22ed-4905-b24d-07d34a745308",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/008",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 69008,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "c1e707005b09afea7993f447afd52594b016dba8e53925f61a08ab9e481c0e1b",
+   "source_row": {
+    "uuid": "18e01db0-b72f-4613-a61f-ffe9bac8b412",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/009",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 218202,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "06da844b5e4b078dc05cfe7d432262b83267196284d2d5eebfd29f912fcf2b85",
+   "source_row": {
+    "uuid": "c1e2ec8c-cd98-4bed-b314-ce865554d8c7",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/010",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 193257,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "bf5c92b45310ca3ea632f2d9f4a7a8333a48c60a5b33f7f46fe70038310def34",
+   "source_row": {
+    "uuid": "64f23114-1e3a-4d98-a17d-7c2311e5cb3c",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/011",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 219087,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "81c8575a44636003dd483dba47294dcfdbe0dfce8da96a66a34c91ea6a617c96",
+   "source_row": {
+    "uuid": "5ae1f379-26c7-42b5-9e87-90732d917a5f",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/012",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 294250,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "6f9eb491da2463711b87c0d9cd68cb9a9241ff83d86d0512e9dcc2cc54352a90",
+   "source_row": {
+    "uuid": "05b3db6c-7b47-407d-97a7-fe56dedf2e86",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/013",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 35789,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "3d1ae40c68a6c9baa31a91658b7973ed0c7aa75515ce69b9b2dd2ea82c20c100",
+   "source_row": {
+    "uuid": "21ef8f06-1cf2-44dd-bf83-ecfd4739f1cc",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/014",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 93346,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "c63482b906be4d6ba0313de9eede992680307e67e9904aa2df74368e5af83f5c",
+   "source_row": {
+    "uuid": "472e056d-f4b7-4b4f-a728-a3e57156a9ec",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/015",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 70459,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "772bc0f97fd80dd8a6ee394f3e6cbe22f29ad8da7e4c515feff5250df44e67e0",
+   "source_row": {
+    "uuid": "1977a684-8d53-48e5-9b11-0220a87a3dbe",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/016",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 273038,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "7f0313e3a6ca69372d67ab3e133a95b057d38f512f3d2705502c1809dbea3670",
+   "source_row": {
+    "uuid": "4cceb111-a0ac-4dbb-88f7-48c90d3ba913",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/017",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 175049,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "2c6b204dbd8cd4d26aa7a1bdff081b7846b4eda4da3f672db04b9c2cb8fb8d68",
+   "source_row": {
+    "uuid": "a487ae99-31e9-44d9-9783-f9a6a55b58eb",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/018",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 3251,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "5de4783b7daaab9acee4d6a88cbce3f624d01f04a2bf95a1709d080f7dad1634",
+   "source_row": {
+    "uuid": "d3142b36-02da-452e-b547-d5482e715064",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/019",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 285922,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "4b79a700f4cc99fdbc789f548ccb2ce30e6d0dc12b9e4555ea39c5396151517c",
+   "source_row": {
+    "uuid": "5913eb44-03a9-4f82-be14-df9648d85053",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/020",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 99529,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "e281775969c947d8253047b3f300d1590a0d37bbbc3d13fdc78a5e5d8193f2a8",
+   "source_row": {
+    "uuid": "c7c07839-d9f7-4b6e-8522-be0563af96e8",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/021",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 83950,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "1e82ca510597e729ac4935bfcd37890c9d1b17bd24b3c297111a4dff36ffa469",
+   "source_row": {
+    "uuid": "58d7ecb8-7663-4b1f-95e4-f90ec1ec0ede",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/022",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 20660,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "a31e382bc422f94b6bbf61f84162a90658c53e1217181ebebc2f35c54ded36c4",
+   "source_row": {
+    "uuid": "72024bdb-bc58-4de9-bccc-261f0d61330a",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/023",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 134729,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "83a803ceb7e8c8114b66714d7f4698fdfe52c2868ff07146dec39a7a4766cda7",
+   "source_row": {
+    "uuid": "5ef6c295-7b78-4cf0-940f-a99b117c31b7",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/024",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 158966,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "f6b71a680f9fa787954fd303cc665212e35281e6d90fd581171f725c78372995",
+   "source_row": {
+    "uuid": "2cf98d78-e4ec-40cd-beb2-4eddeaf5eb1f",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/025",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 294229,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "a2b5a5d287c3ab5ff73ba8791c2509dd1efa576ed998da3710ed068ab6fb3dda",
+   "source_row": {
+    "uuid": "83231bf5-5a29-408d-b0f6-c1c43a40a610",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/026",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 198817,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "c4c3f7582f90b4a4b6a69d4c0a1cf06049e6cba8f2ab5dee040454a3cdd6512b",
+   "source_row": {
+    "uuid": "47eb3bc8-13c8-4b78-8bc6-6c1fb9eb0c6e",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/027",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 216834,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "0533d0282d1a7f310f1ee38503e3343799fc265f0144a440fcc3cf790278f0a7",
+   "source_row": {
+    "uuid": "04125f31-6eb2-4175-aae6-5731e3ab4f53",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/028",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 40835,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "78f57f1639fecda07380f178c7de28b4c0ac8a37078ee6fa20a179c17f3abca9",
+   "source_row": {
+    "uuid": "1fcc17c4-d1a8-4f96-b019-c602b6b5d123",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/029",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 219099,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "5afffd65ab4ad7ff7c162bc363f4708da81dd4ef99d9e317d4dfb78f6d21e49a",
+   "source_row": {
+    "uuid": "a8d0c494-0b59-4310-9614-714d9838b22b",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/030",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 124206,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "4ff7648990d0d2028fc3186b0de0c2c18f92ac01124c3b4e67a85ccbd148b668",
+   "source_row": {
+    "uuid": "d029b129-146a-456d-a0ac-db05eba0f65f",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/031",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 298567,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "dcc91df59cdec2a073811129d106ec98f4f14f3608f3c01a8b9b2b44de8731a7",
+   "source_row": {
+    "uuid": "d7e1a498-e70a-42d7-b3b8-463e7fb9239b",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/032",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 156539,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "0cbfaebde2b747e4de6ec56c66e497aff8a7fd07a5bab5f1d9dfe87e9ee9dbc9",
+   "source_row": {
+    "uuid": "0ca868bc-1d31-41f5-9af4-e5d20ae48a84",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/033",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 285899,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "30d6e922362b9a10c09290171fb054400a3ded6e3726caa824c61b5c2678e3e6",
+   "source_row": {
+    "uuid": "876fd681-9af1-4097-92a4-8e9ebcda0ea5",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/034",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 134790,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "196dff63bdcd868654f618b4d5d94744828f6292c9a3c276bef265f20e7a8f50",
+   "source_row": {
+    "uuid": "845c2ce8-bdfb-49ee-b290-f0e3057f1e30",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/035",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 199335,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "62cac8c4d4226ba85e959b4a11281ff439093ef4de528ba5f51c41af36b11d45",
+   "source_row": {
+    "uuid": "639b8768-aa95-470d-abf3-82b5dc73c559",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/036",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 175037,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "0ff17ba31babd185d09a1a1ddcf478c31a72f397c9e94c249a820cca86e63be9",
+   "source_row": {
+    "uuid": "db27865b-acd4-40ca-b29e-9d330fda22d1",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/037",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 171528,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "b05051ac0fad1d7d435c6051d1b436de519e6df651626eb57bdfd60c243eefca",
+   "source_row": {
+    "uuid": "da9aaea5-2e6a-4799-a78e-80c76f5e963a",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/038",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 27230,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "3321f897071ce44449ac2c1fb8994af7ba22cde92a437d1ad8494ecbdfadeaf8",
+   "source_row": {
+    "uuid": "4d02ba09-5be5-4f58-9725-c6b8a341bb03",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/039",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 27282,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "9265dcc01d5075fd07f43ff1b4e0ab3c2fb50c8b74121c40914288b097a23728",
+   "source_row": {
+    "uuid": "011c5e40-efb2-4b77-8b90-c674811b5119",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/040",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 216893,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "2e8d2f12e43948819dadda1bdb7911e8dd579f60453c7b01d41859d2294fd717",
+   "source_row": {
+    "uuid": "5aacf060-4383-4bf4-bc9a-9472438bfc0d",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/041",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 167461,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "1901e313c94f85808abc6c48b2fd78d8eef83e3e54643d69617003ce05dc0621",
+   "source_row": {
+    "uuid": "bf49fa05-dcf5-422b-83ea-41cf9e9cd324",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/042",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 124172,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "1ec90e759f4e76832c0df19976c8d5c21cdc67993b518cf577ae4d37c5f39a61",
+   "source_row": {
+    "uuid": "18db4618-cbba-4c76-9715-a61a6f262096",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/043",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 271964,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "4f3dd129c08113e2bd90738e827378497132c0f7f195f6978d6e6687cde1cd59",
+   "source_row": {
+    "uuid": "46fa52ba-efd0-4b0e-a438-de18a6859083",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/044",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 199273,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "5a3910b8cf48ff1c3c4a1c82fb5c19639813e2ec85773cc1382e2f4b3bab1d4d",
+   "source_row": {
+    "uuid": "13b1414b-06f4-4e5a-8c8d-4a9a37fe0a13",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/045",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 38655,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "bccb55dba21654e11ab6c16816504a67b6ae606916782cc63ad681bb3bb9ea33",
+   "source_row": {
+    "uuid": "4b80a643-179c-493e-8e26-d33b689fcc86",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/046",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 303371,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "9d042be58dbdba45f1100a8d5a3a02c6bae963c1f6a782c414f7800986330e8e",
+   "source_row": {
+    "uuid": "9f10b229-0088-48dc-a1ef-0251b79ccb89",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/047",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 97165,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "96bedd4a0094d0d58f17bbf7616c7cd362cef7deb865639c2770b34248fc19a8",
+   "source_row": {
+    "uuid": "633373ee-5648-404e-953c-68ecf050dacb",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/048",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 135259,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "3d381b564a36e2464d42e01b02be6871dc6365a520ec8b1445996d0b8e619676",
+   "source_row": {
+    "uuid": "83299213-80cb-42ca-bf34-8c12be9e4afe",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/049",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 207140,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "5db14b07ad6c690c5d2e91c6f9ab6d1e2a2455738f84994001b6919c0a00d63a",
+   "source_row": {
+    "uuid": "f5c382f2-f6c5-408b-8e74-b5c95044b6b6",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/050",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 83978,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "bba8596c626d9cd470c6157dd5966c052bb4d77970f73115476ea089cc31aed2",
+   "source_row": {
+    "uuid": "c7c2cf28-0e70-4715-bc32-9e7771da90a5",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/051",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 193189,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "4faca0f25c196ecac2b959a01d681968a9302cd8ed2174308c51eaca89c43a2e",
+   "source_row": {
+    "uuid": "bfc6a1ec-2e9a-4b97-9879-6d5f018c22e6",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/052",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 289798,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "4910e3b9db5c48441b18c5f1c4c35153ebdff15e3ba708e7e1391664a0549335",
+   "source_row": {
+    "uuid": "782be610-2525-4b5b-baae-67dac8505563",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/053",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 219170,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "f44497e6d0f02ddebfad5bbb61492db7ec1ce62ffd0d688c0c97d04e415f9469",
+   "source_row": {
+    "uuid": "6a189aab-8019-4822-8edf-971bdfc791d6",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/054",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 93396,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "d85d67dde9e23de5699a2211be505ab406e44c5f1c91be3f8450056403ce08ec",
+   "source_row": {
+    "uuid": "9817a0b5-da4e-44de-bd92-356049d14e0f",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/055",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 216830,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "5803f2988bcae0f30a17012d6091996f5a936403e7a22ff76498a56af1c0e6c3",
+   "source_row": {
+    "uuid": "bf03387f-25b1-47cf-9fcf-097120c2ebf8",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/056",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 126934,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "c49d7ce46afd121252c90f04dde6edbbfbc2cfbbf24a71bd3f6b05b607e7ff3b",
+   "source_row": {
+    "uuid": "56a572b5-b6a2-43d1-8316-6266618f5a1b",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/057",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 135198,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "3f950133e1b29864553f8820822eaf60d548f65a36bd51337e75bd22aca3684f",
+   "source_row": {
+    "uuid": "ca9312cb-3a44-43c3-94cc-0086332772b6",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/058",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 135267,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "84f162c4df7656d5712a4394338cc7d180d83cfa6fa4fcaa49c1f1b9fb62e5a4",
+   "source_row": {
+    "uuid": "cc121ce2-a93d-4484-95b8-5bbb5d453384",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/059",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 38647,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "7de1ee7fd295f93e7dc01ad1513e3ea23a1a969c5d9035f3c583d5760e84801e",
+   "source_row": {
+    "uuid": "e5ecea12-f8ec-4ae2-8f31-663835ae3781",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/060",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 296674,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "c5b32bb88d726e9db77eec79031995f373013a21e5567377a9e9f58e785ca305",
+   "source_row": {
+    "uuid": "f34b45ac-d1fb-42a9-a3c5-ca9d77415768",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/061",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 27283,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "912409fada4701aee6d743329257f1cd2b561e1f811619d76d006c2a8670becb",
+   "source_row": {
+    "uuid": "604c82c2-84c8-46ca-b0da-96bd9214e113",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/062",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 271892,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "0bfe36175d984e9545d87e63f61011ec4f68be470f32405caf4682c7c9aee9f4",
+   "source_row": {
+    "uuid": "cc468402-c07f-4e88-bbe4-8a2450e8b834",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/063",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 27252,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "09c90a0ca47cc03d67137bd2010116b7c16bc2ce09a77e70cb2cd82674bacef2",
+   "source_row": {
+    "uuid": "093ea4c8-aa87-4e08-b00c-748af165a610",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/064",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 175065,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "cbe91639027c62c8cb167bd66c603cb69aff9b3941de750b0865238300b2cd83",
+   "source_row": {
+    "uuid": "c651b2f8-78f1-461a-818a-eb042f36f8ce",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/065",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 236209,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "d508d3168d1b6d371925703a2b12645a1e1892142a58945fc3ef620d2584c015",
+   "source_row": {
+    "uuid": "a188e879-4f5e-4278-95e0-fe9e4c2e77a0",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/066",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 285956,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "38dbee58403d3c334ecb9ea42dbfbda6900ef7ded57283813c6e5af6ff30d2cf",
+   "source_row": {
+    "uuid": "ff954e2a-b096-4462-9286-4cc2669519cb",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/067",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 193284,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "1eda28bba291896bbae9c9d83f37face96b1f5ec889de4b217563f069d12081b",
+   "source_row": {
+    "uuid": "2ac05cd7-cc30-4481-86be-e1ba8bd58eea",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/068",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 103211,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "77dcb26cb236e045d4c26bf41b422f3001e7b7fabec1d7c0b6fbfcc601c4c8c8",
+   "source_row": {
+    "uuid": "4c76155b-cf98-4e5e-9965-39e37c622ab1",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/069",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 35756,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "3369975cf8f6a8f1369f43518bf767415dba10eaa1c802bb7532a9da115aba4c",
+   "source_row": {
+    "uuid": "abab623b-bfb5-49bf-897c-69d44da23082",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/070",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 27260,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "dec72d71f1dcf21754f0340fd91c2a43b64acf54a4e73b25c4bd74523956ef36",
+   "source_row": {
+    "uuid": "5958edb5-caeb-4a20-9a35-4dd1cde27081",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/071",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 68204,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "a5b055d9a2aa1fb01bd07c77c707c0ab84181dcc07630fccad4e2dc561cedc45",
+   "source_row": {
+    "uuid": "23665bda-5bca-4fee-9f35-1938a73eeac7",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/072",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 198848,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "f1318a0a48ec339c9bd1c73254b56440f333142adad17865b4fdde74f8f12125",
+   "source_row": {
+    "uuid": "18de143b-55b5-4bcd-9d2f-ee6bbeabee5f",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/073",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 157853,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "ed784011a440bcdbb4b982d6f72ecbf5c99159fe3cd9850038be2aaf0a78960e",
+   "source_row": {
+    "uuid": "c6daed50-6994-43d2-b9fd-89c5a962121e",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/074",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 35774,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "e83180f17abf3389a73056839009d1df8dd007297647bf5a39005782befdcaac",
+   "source_row": {
+    "uuid": "75fb9944-a8c6-4d94-b0af-02fbb8c36efe",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/075",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 93380,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "9130fb1a93ee95ffdb73e8806c0dfcc0d5c33ec35332d80b5e8cc8b3c754fb6d",
+   "source_row": {
+    "uuid": "9993b48b-94f5-4e88-937e-891aefc1b03c",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/076",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 296653,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "1a48319f3e68e1394400ab8449e015222761758c4a633df71f47fc39c0091987",
+   "source_row": {
+    "uuid": "b2e3022b-36a4-434e-a096-751be2f15b74",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/077",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 198758,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "6b5de03b98be76d1e565809751eaef748c5f9cd97254507fbf204ec54776c29b",
+   "source_row": {
+    "uuid": "67fcb651-e09e-4ab9-a289-3d7700fcdc37",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/078",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 193259,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "3365ae3a1e37846fcdf602650951475b6777138a1c79187fe46eb46e20e6e8fa",
+   "source_row": {
+    "uuid": "f9da8f4a-71f3-4bb7-a4fc-b19936496ec2",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/call/079",
+   "stratum": "tool_use/call",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 171596,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "bcb254eba6f2151010ae61ef8e77ca231ab4fa9dbd517577ea8e376e55b5f982",
+   "source_row": {
+    "uuid": "011ecea6-bdc7-4707-bca3-fce9fa3e7104",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/000",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 20604,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "97b4c99d5ddfc8d935459364699ddf29d8878aed99e1f2dbcee44b970a643f43",
+   "source_row": {
+    "uuid": "b42b02e0-643b-421b-8831-23c68a4f7e84",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/001",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 303388,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "dae89f7087931947f12be7514f223aba93096ba14a7e58f31176b1a5328b2f87",
+   "source_row": {
+    "uuid": "168ecce3-04c9-4b2c-8b10-0cc0e33fe978",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/002",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 216901,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "7fdd80fa510810ec05d0c46eb502c63c43b6593c19611ff76627800611dfd8fb",
+   "source_row": {
+    "uuid": "d46ecc6d-055a-4da0-ba93-43a348de6acd",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/003",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 28538,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "fb9dc7d0198ab9e918390350de32a95c69389369d23d381990195ccf9c48a6e6",
+   "source_row": {
+    "uuid": "dc56059f-4052-4b89-a50e-0bbce80f380f",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/004",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 83888,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "602cadff2fcc567e7bfdcdc4033ebb379cc2e0b5347950f67096e704f5ee1883",
+   "source_row": {
+    "uuid": "f663096b-522e-48fc-8646-31506d007573",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/005",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 28474,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "7abf8b44338b8edc46e1e0789ed9eab46119b1cf5cf29f2179c8adc6f1bf7360",
+   "source_row": {
+    "uuid": "dc061bce-3cc3-42ed-8940-2d28b8ee7a93",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/006",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 289790,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "03744d7cee1cd98be014a33531108ae1c727d148800ec40044ace26abd648494",
+   "source_row": {
+    "uuid": "4a3632ab-0ab6-4eb0-86bd-3887e19ca76c",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/007",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 126957,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "c4f4c8f24978506bf8cae8e8749d1de27efb3fef5e743a06dc7926919d7fa2f8",
+   "source_row": {
+    "uuid": "461a9bc1-d809-44e7-acd2-7822c99e4f4b",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/008",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 158892,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "bee6a13540623daa186e4500a9f55d553662fe11b7dcc32c1afee9269f16dc01",
+   "source_row": {
+    "uuid": "381f6c37-6502-4964-b1bb-f0791937b205",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/009",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 135257,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "37817336e61d01f5aba896dc601c8c435b9e73610ab8d7296ee71b9b31ce54eb",
+   "source_row": {
+    "uuid": "bfaaea56-a039-4764-9ce7-843206f85399",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/010",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 298574,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "c2a4f932f0236c3ac9565c1a6578b5af39cf4ea0ca2436a371e2c79b2413f14f",
+   "source_row": {
+    "uuid": "a4d2942e-6666-4c2a-957a-665e0b836cf2",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/011",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 27236,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "b913da16024f5d53f39d3f013da55bfbd15d2c668d6e5b14befa440b528cf886",
+   "source_row": {
+    "uuid": "3414ad53-7100-4264-889e-5b1cc3adec7b",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/012",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 216829,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "edf8ad7c66842db53e663bc492517309ee170fd8bb3bd5879f2f67a8213e1943",
+   "source_row": {
+    "uuid": "958879d6-4065-4a66-a1c7-27059f17b6fb",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/013",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 139402,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "f357b60f7b0b95d358e63e2e742e0f322f218b7d4c77fca586c48c5dac357cd3",
+   "source_row": {
+    "uuid": "281eaae9-7c4a-47a2-866d-ed4e42a4fb07",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/014",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 171573,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "af6ff3187d987c4c021d00ad56bba5986ddbce283e0ef0d2f19b924b97a3f5fb",
+   "source_row": {
+    "uuid": "4e2a7984-b906-41d4-8f0a-b93e68cf459c",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/015",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 27321,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "e069fcacf116304a31a25bd1bf6fb95bea57d2fe972abd1a5f2e6f90868119f4",
+   "source_row": {
+    "uuid": "90acecaf-961e-401f-a7cd-511019e956e8",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/016",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 294317,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "722bbc104cac72542d86880e2c2b55c53b740a0a25fa5332d3b5069b84c1f579",
+   "source_row": {
+    "uuid": "6c6f5375-6d1b-4a44-982e-508b252a7e0b",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/017",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 139381,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "6ac4b86dae613d8bba0d957e04d3d0f14952af4c9fdeff94f50579303fa22dab",
+   "source_row": {
+    "uuid": "f105ea41-7868-43e5-b88d-ff10c1f161f0",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/018",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 218170,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "767a57871a0f5094724f57863c180c1abf1ebad45c6503c00b8757740a9220f7",
+   "source_row": {
+    "uuid": "3d84d271-79c9-4269-87e0-fa3cb1b65c44",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/019",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 70450,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "8ca6b4ec67bb950a2fb6d863a0e5d9e0e9fe06a588d975db8e265a321b8f1e23",
+   "source_row": {
+    "uuid": "3c4e4088-bb2c-43ba-be4b-fbc450159a88",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/020",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 20656,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "d6c762c16d193270ccda369a2f5c9d1e4c3337c60d2c1f7d62f7bd7813a2c043",
+   "source_row": {
+    "uuid": "db357cd2-cfcf-4a9c-b712-0af803c67997",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/021",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 157781,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "26e5cef588165c018347a2aec6887c8cf3e7f31abef2baae252aaaf883bc987e",
+   "source_row": {
+    "uuid": "16f4e707-180d-4f9c-9e65-7fe59aa4bf9a",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/022",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 158890,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "86444538293d7d04279024ad5357e9a21994f66a532b118426fe12ecf4b2a005",
+   "source_row": {
+    "uuid": "a7edd3b4-ce26-46c4-b684-f7f7663d8092",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/023",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 157864,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "73dcf5fe2e01492842f8672bd43e6e5c8eff16edc820e5e50d6309f2ad0ed04a",
+   "source_row": {
+    "uuid": "a8372d51-b361-435e-a365-6dddd9bf1acf",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/024",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 139407,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "5d5da8f0329a8e3b3c094ed82b874ebd2d3713e1e37679837238ab34f72c81a0",
+   "source_row": {
+    "uuid": "c82b8aa5-379d-4f1b-b86f-2aab949b4004",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/025",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 68950,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "6662493d5397329e348752a9a7ed0b5bb2d540db279ea7bc237390d5f5976aba",
+   "source_row": {
+    "uuid": "bd912fac-ab84-4f48-939a-b77f9d2e29a9",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/026",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 244632,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "96742f23aa8d7fd12ef207db43ed44125f8f0444535c04f31d675175116ca238",
+   "source_row": {
+    "uuid": "a85ad1ff-ec4e-4f7d-a1ab-27022d21e7be",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/027",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 135252,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "c89b9c14df836d3ad49b98844531d89c27b0de23d535eb3e2923437c57aa914f",
+   "source_row": {
+    "uuid": "b9f6ae6f-31b3-4771-b916-95cf6ec6802c",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/028",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 45524,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "53d80b82cee686cfb7ccb212a6c02daa9d182ba0d88d4dfdea5a167e6d895e8f",
+   "source_row": {
+    "uuid": "8bf40483-0f6c-469e-8ec3-6ca526203e06",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/029",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 236293,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "9cfdca0dc32117ddd2eeb406fbf435164ca7f510b2493058098508513d9f3558",
+   "source_row": {
+    "uuid": "6ad8d049-5c5d-4bda-a4ff-40cc23def23f",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/030",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 126913,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "885c1b79e82bd75c8c725ff39cb497cb93ba33bdaa22aadfd855c0ad15ef0be3",
+   "source_row": {
+    "uuid": "5b2f9ea7-5b43-473c-b9e9-0dc9fb1572eb",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/031",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 273014,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "3cc3171b44806b6559026033a3ef0451c5b35fbadb195fe4c7d5fb1ea025f2eb",
+   "source_row": {
+    "uuid": "8d373661-610d-4635-95cb-3600292a0080",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/032",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 216912,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "eaaf9f347b2dbc764a284dde9e017d2b5cdf08ff0ba448735dcd893ec756e7fc",
+   "source_row": {
+    "uuid": "eafcbad1-81f8-4287-9a97-9b965a50cf76",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/033",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 218142,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "1102fb9bf9f8b79f44ad3457f320800f33184faef9ba64a8ee358515ff05cd41",
+   "source_row": {
+    "uuid": "be121930-358b-4bf6-87dd-3488bd514511",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/034",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 135285,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "f2d13012776b7412c9a2f5abebdd61b20b385ef6904a15ecebc7da7ecb2b30d1",
+   "source_row": {
+    "uuid": "f083d2e3-35a9-43d6-891f-533708e8171b",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/035",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 218199,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "e84eeae02505a61073553747a4be873a7c2cc5b29c49bb9b41f2fd522b20fd42",
+   "source_row": {
+    "uuid": "beff4d98-dbd2-4060-9cac-e0badba7af85",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/036",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 38625,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "450a0131dfe93d2e82ed6fcd8c618946538afe09545142858ee248b64db2349a",
+   "source_row": {
+    "uuid": "2347f7f5-9440-44a9-b30f-72320a1b9d01",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/037",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 216888,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "6313bba1304f19b24a6439e2a6f13ca78b04607215480d8ca0597d2e14d68b96",
+   "source_row": {
+    "uuid": "2dcf9803-b795-4e9f-b626-80e7fca928f3",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/038",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 154271,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "1c3d48fb97cb76b0d22bc2b543688c4f799dd2f070f22df5b790cf59fe560ff9",
+   "source_row": {
+    "uuid": "e3a8c08b-0449-487c-8128-96898e45ea77",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/tool_use/abstention/039",
+   "stratum": "tool_use/abstention",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "tool_calling",
+   "row_idx": 3180,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "316c4daffd0d5e7726e8e77a8e4f74f1db81b779e23d3e1bb4da0966666cb324",
+   "source_row": {
+    "uuid": "cbd905ee-0800-4ca1-9ed5-41c68df71317",
+    "license": "CC BY 4.0",
+    "generator": "Qwen3-235B-A22B",
+    "version": "v1",
+    "category": "tool_calling"
+   }
+  },
+  {
+   "id": "replay320/knowledge/000",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 9436830,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "222882c5a5fe1afbb0eddcbeb155184a82025bc090fd35ab4ebb6ba767ac92da",
+   "source_row": {
+    "uuid": "82112a94-3fc4-4330-8cb2-3b0904f10f28",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/001",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 5692257,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "85b188c436a3ac086ff43fc8b86ef2d38d46923183ffec258121facc119fcb94",
+   "source_row": {
+    "uuid": "a92480d4-d53d-4350-b8f2-a1a91978a59c",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/002",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 9436755,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "9f439e9c7e407b41c4db4f4f4924e6b157efdcd00f5f79268b3188ef45b38d39",
+   "source_row": {
+    "uuid": "ce3fb300-6a83-4ee6-9025-4ef0f3950051",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/003",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 9436780,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "fa90db41754bbbcedba7ab20d8d4f98f2607385d7a4f0b0419274172478fe97b",
+   "source_row": {
+    "uuid": "acd95755-848e-4be7-a28d-b51a39c63194",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/004",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 6787031,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "67796743c05e9afb4b2e205f732d701786a45724b7c46747ffee5fd33fefc295",
+   "source_row": {
+    "uuid": "8fbeb80c-fb62-4465-9b45-1e58c6945dba",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/005",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 9436748,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "356c5982dcf77cef33a28317a80b6707f9bdae50cf296bb8e5d8f71bd68f2cdd",
+   "source_row": {
+    "uuid": "f34b55f7-6834-4fd1-a649-28be0c8161cd",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/006",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 6787103,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "852844df2e0455cd062d06dd1058564c96d671cdf28ed40c751a3fc3a2f411df",
+   "source_row": {
+    "uuid": "80f0c150-152a-48a1-8895-bbeec90d669b",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/007",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 14062188,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "431ed9197bf2b7318089387e9e93f09e39613feaf95e9999aaaf66aaa2ca3513",
+   "source_row": {
+    "uuid": "152e09be-8a84-4707-9795-539e036efb3b",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/008",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 5692204,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "7bb82ebce0c7f66420d09d49718381ebf0dc8ae23e45d93e8cc38899f59181f6",
+   "source_row": {
+    "uuid": "84bd04fb-cfc8-4be3-ab52-2b120b85f949",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/009",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 14062103,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "514c867f37bf607f492b20185752231c5d20ad1e07cadada113cc6c996cf5e39",
+   "source_row": {
+    "uuid": "0a7af2dd-d687-4e7d-beef-9f11870fabb7",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/010",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 9436801,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "6cdd1164074d9a6a49c37455ace1b66327eb01b06d0aecf6a5974a2410cf398f",
+   "source_row": {
+    "uuid": "138e0e02-2d44-4c0a-a8b2-b3008e23d87a",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/011",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 14594046,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "2d14642fec46d3466950851d754d7d6c6321cbe8d9c605f658639b79e27509c9",
+   "source_row": {
+    "uuid": "b81393fc-9da4-4070-be66-395e45623fd3",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/012",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 5692167,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "63f34b38330021ef765e1130563422d8e066c5c3ddab65b3a7d9729bab812f90",
+   "source_row": {
+    "uuid": "7eb56ba8-6bd5-491b-9fcd-a45d5ec7433d",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/013",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 18633511,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "2194d5099a08ba0da8ba4bbb3c3f1144c1e4e3a748769bbeaca246867199fcf7",
+   "source_row": {
+    "uuid": "382127ca-c4a7-4bf4-b55e-ea132440908a",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/014",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 9436787,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "36e954a18454ed4d066ab1a28f5dbc8890690af9bffdd3ed24613cb5fe4211f8",
+   "source_row": {
+    "uuid": "8207c2bf-a412-49ef-bf1e-0520fb0ddb3e",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/015",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 13421223,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "903e58dad7cd03d519ded268a48a98cf9ef95919352ee706df405bff2856be5b",
+   "source_row": {
+    "uuid": "39f4c8a7-c0c6-4df7-9cac-18100f8fa690",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/016",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 20126969,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "2061f8a252a94d85f43718cda761a65bba54439bc4da85b66bcbb34323a273d0",
+   "source_row": {
+    "uuid": "b928c68f-476c-4aa6-ae18-399433ff6664",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/017",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 5692214,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "5acd4d857d355295fd83cd01a9d8f00bb826ad7e3a292edc1a85cade6324f452",
+   "source_row": {
+    "uuid": "e4c1f4d8-bbd2-4e9a-8c49-29b5aaf2f036",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/018",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 14594090,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "64a495158acb14a86e1bb0e1f6daf2f65a50c1e4ec67ebc0d8b055ea71abd5e1",
+   "source_row": {
+    "uuid": "aaa6b6dc-6078-4165-9bcf-b6e77e269446",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/019",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 5692233,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "0c9cf68b310d64b86f5d08d22938a4025d065befbe77ceb79d2547b9fb221745",
+   "source_row": {
+    "uuid": "fcfc3ca3-e66b-4591-9db9-6fc9525b3d9e",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/020",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 6787079,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "c5e9920d5431f88b100dcdbb7cd4f3351215310e512cea4fe35fe7276df36475",
+   "source_row": {
+    "uuid": "3d620dc4-d2d2-4aa7-8cba-e683877cadca",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/021",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 9436765,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "6fbc2983d3895507e990cc174c187cf897fe2f16beb71588c7db9515ced0672f",
+   "source_row": {
+    "uuid": "92fa7893-52ed-4cee-9380-ade4858e0def",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/022",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 9436822,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "9fe302387a034d4d2051d1af3237f0791e6e0948f73afc9de667fb37478b47c4",
+   "source_row": {
+    "uuid": "eb5ff2c4-2a7e-4ff7-98ac-e76863f8f0b9",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/023",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 14062126,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "3275d59ad15aa2953e80a61d82c0d0780816e0db0718c44e314a4b0fa1cbaedb",
+   "source_row": {
+    "uuid": "abcd0d08-dc87-4e49-9ced-33d740c71606",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/024",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 9436739,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "ce4ae54a159abf7e5cd1ad7b8f9700f34d9829176fe2b27dc96e3974d51ecdf3",
+   "source_row": {
+    "uuid": "a3721f91-b26a-4db9-a765-b60ea751b7fe",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/025",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 18633538,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "711fc22acb8e58fe1fa6370b2d704891ca4988b535ca95241f30e9e851f884fd",
+   "source_row": {
+    "uuid": "ec2ddf1f-870a-4571-b9b0-f92b8e630c4c",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/026",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 14062178,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "d0a1b66ffb0ffbf2504e4350c1ce60df95978e664ebfa5db6d1745a7c76a3e14",
+   "source_row": {
+    "uuid": "b1f27b6a-c685-49dc-84da-b4431cfeb450",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/027",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 9436805,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "7b9b8a1748b25a8fce09db67d1c667815ff4755cda83e785c17a8e5dfbc5411a",
+   "source_row": {
+    "uuid": "3f7530cf-989e-4e68-a789-2c35fad0d07c",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/028",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 13421199,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "d0fa240ece6282a7c5ed615bbd9c2d0aea63bd3d0dc03bb5386581c87eaa7641",
+   "source_row": {
+    "uuid": "abe5a600-d9ab-4572-8785-3aec59d8c037",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/029",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 14594085,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "f41935a3a046ac5c571a4ae3a72a4bcdc6644df507ff4d6fe72f5407c2e2824d",
+   "source_row": {
+    "uuid": "f2cb742a-9dd5-4735-b8c8-bcfbecdb90af",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/030",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 6787049,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "9fa73e6309615f35353b31fc712bcc1d22dc8e78a3084faa4fb51831d98994e2",
+   "source_row": {
+    "uuid": "dbc10621-1f70-46dc-b5da-5a15a2dec361",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/031",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 20126941,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "c63d9c5e7aad34ed20812ebb36156c975502e6a80e81167d93dd460322ea8738",
+   "source_row": {
+    "uuid": "7592bd72-4fb0-4a68-8d3c-e78161e117ee",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/032",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 20126956,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "bf080c609d0cabd67243389df4b72e946d9eb4021876b448c4e9fbc0d11a613e",
+   "source_row": {
+    "uuid": "ab9bbbf6-5bde-4658-9cdd-b74ba365e1ac",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/033",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 18633524,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "21b7c6db568de88710694c966c56f6759a2b9c152032cbe74f120191eebb3081",
+   "source_row": {
+    "uuid": "06cb879d-a5e5-4b1f-80d0-140bd1c3c376",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/034",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 13421235,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "2f3ca118515584152cd1cfeb3869f23955f7aa6d70ab8b88ee891933fe857a5c",
+   "source_row": {
+    "uuid": "ff9dd11b-02b7-46f4-a18e-88be2d44a6e8",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/035",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 14594019,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "5cdb9c1cd4af42f57249fa51a0459624c1872bf384315c9b1dc82af7006c2097",
+   "source_row": {
+    "uuid": "3d08dda1-1cff-49bf-93cb-bd07b3bb3792",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/036",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 5692176,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "bf988f598eaaae3d33187aed1eea3ece55ea57cddd39f9352489e78bac0df7ba",
+   "source_row": {
+    "uuid": "4987d95d-14c3-4dc4-8fb9-41af22b5e503",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/037",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 6787087,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "59ef6367198a16028d7394bde78348e15ac363273edfc969a50d7f358da2e085",
+   "source_row": {
+    "uuid": "eb58c4e3-436d-4da9-9eb2-0dab82cb4d0c",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/038",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 20126949,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "ea50af1cb3d135ace358d0b3e154494bcd94d5d99f2e2adf049cf7c753d6f52b",
+   "source_row": {
+    "uuid": "d27ba1ae-c88a-4ed6-be8a-df666b79ee27",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  },
+  {
+   "id": "replay320/knowledge/039",
+   "stratum": "knowledge",
+   "dataset": "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "config": "default",
+   "split": "stem",
+   "row_idx": 14594077,
+   "our_license": "CC-BY-4.0",
+   "prompt_sha256": "07f3a804d74b982268022af24b8e566210660fc00ca4d9cadd79f1fe5fa63510",
+   "source_row": {
+    "uuid": "300865c2-2da3-4787-9782-7fb696d498f1",
+    "license": "CC BY 4.0",
+    "generator": "DeepSeek-R1-0528",
+    "version": "v1",
+    "category": "stem"
+   }
+  }
+ ]
+}

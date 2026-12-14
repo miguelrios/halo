@@ -1,0 +1,120 @@
+{
+ "report_only": true,
+ "what": "rung-4 headroom, counts only: P r4base vs child rung4-child r4_wf, 288 items x 4 unseen runs",
+ "stage_rule": "Where an item's failing unseen runs failed: unparseable -> no valid script; invalid -> compile; ran with any failing unseen run not 'complete' -> run error; else judged fail (completed, tests failed).",
+ "head": "4a1ede3730f5e64d2712e3f92f0e6837c2f6c820",
+ "per_seed": {
+  "ss0": {
+   "P": {
+    "items_all_4_pass": 128,
+    "items_any_pass": 249,
+    "items_none_pass": 39,
+    "unseen_runs_passed": 869,
+    "unseen_runs": 1152
+   },
+   "child": {
+    "items_all_4_pass": 141,
+    "items_any_pass": 288,
+    "items_none_pass": 0,
+    "unseen_runs_passed": 994,
+    "unseen_runs": 1152
+   }
+  },
+  "ss1": {
+   "P": {
+    "items_all_4_pass": 116,
+    "items_any_pass": 244,
+    "items_none_pass": 44,
+    "unseen_runs_passed": 830,
+    "unseen_runs": 1152
+   },
+   "child": {
+    "items_all_4_pass": 139,
+    "items_any_pass": 288,
+    "items_none_pass": 0,
+    "unseen_runs_passed": 993,
+    "unseen_runs": 1152
+   }
+  },
+  "ss2": {
+   "P": {
+    "items_all_4_pass": 119,
+    "items_any_pass": 245,
+    "items_none_pass": 43,
+    "unseen_runs_passed": 842,
+    "unseen_runs": 1152
+   },
+   "child": {
+    "items_all_4_pass": 142,
+    "items_any_pass": 288,
+    "items_none_pass": 0,
+    "unseen_runs_passed": 998,
+    "unseen_runs": 1152
+   }
+  }
+ },
+ "ss0_failed_unseen_runs": {
+  "P": {
+   "judged_fail": 207,
+   "run_error": 4,
+   "compile (no runs, 4 per item)": 72
+  },
+  "child": {
+   "judged_fail": 158
+  }
+ },
+ "ss0_both_partial_ties": {
+  "n": 104,
+  "failed_runs_P": 107,
+  "failed_runs_child": 107,
+  "child_item_stage": {
+   "judged_fail": 104
+  }
+ },
+ "ss0": {
+  "paired_all": {
+   "items": 288,
+   "items_better": 54,
+   "items_worse": 17,
+   "items_tied": 217
+  },
+  "ties": {
+   "n": 217,
+   "both_partial_same": 104,
+   "both_pass_4of4": 113
+  },
+  "both_fail_ties_by_stage": {
+   "n": 0,
+   "P": {
+    "no_valid_script": 0,
+    "compile": 0,
+    "run_error": 0,
+    "judged_fail": 0
+   },
+   "child": {
+    "no_valid_script": 0,
+    "compile": 0,
+    "run_error": 0,
+    "judged_fail": 0
+   },
+   "cross": {}
+  },
+  "child_worse_items": {
+   "n": 17,
+   "child_stage": {
+    "no_valid_script": 0,
+    "compile": 0,
+    "run_error": 0,
+    "judged_fail": 17
+   },
+   "child_unseen_passes": {
+    "child 2/4": 2,
+    "child 3/4": 15
+   },
+   "P_unseen_passes": {
+    "P 3/4": 2,
+    "P 4/4": 15
+   }
+  }
+ }
+}

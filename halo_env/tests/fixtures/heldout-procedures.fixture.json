@@ -1,0 +1,8 @@
+{
+ "note": "test fixture standing in for R4BANK's held-out procedure list until it lands; not the rung-4 list",
+ "procedures": [
+  {"app": "claims", "procedure": "holder_message"},
+  {"app": "grants", "procedure": "applicant_message"},
+  {"app": "fleet", "procedure": "trip_reimbursement"}
+ ]
+}

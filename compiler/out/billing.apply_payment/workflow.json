@@ -1,0 +1,451 @@
+{
+ "v": 2,
+ "name": "billing.apply_payment",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "Invoice the payment references"
+    },
+    "amount_cents": {
+     "type": "integer",
+     "description": "Amount received, in cents"
+    },
+    "method": {
+     "type": "string",
+     "description": "Payment method",
+     "enum": [
+      "bank_transfer",
+      "card",
+      "check"
+     ]
+    }
+   },
+   "required": [
+    "invoice_id",
+    "amount_cents",
+    "method"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "decision": {
+     "type": "string",
+     "description": "What happened",
+     "enum": [
+      "paid_in_full",
+      "partial",
+      "escalated"
+     ]
+    },
+    "remaining_cents": {
+     "type": "integer",
+     "description": "Invoice amount minus all recorded payments, in cents"
+    }
+   },
+   "required": [
+    "decision",
+    "remaining_cents"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_invoice": {
+   "properties": {
+    "invoice": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "client_id": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "due_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "issued_on": {
+       "type": "string"
+      },
+      "payments": {
+       "items": {
+        "properties": {
+         "amount_cents": {
+          "type": "integer"
+         },
+         "id": {
+          "type": "string"
+         },
+         "invoice_id": {
+          "type": "string"
+         },
+         "method": {
+          "type": "string"
+         },
+         "received_on": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "amount_cents",
+         "id",
+         "invoice_id",
+         "method",
+         "received_on"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "client_id",
+      "description",
+      "due_on",
+      "id",
+      "issued_on",
+      "payments",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "invoice"
+   ],
+   "type": "object"
+  },
+  "R_escalate": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "subject_id": {
+       "type": "string"
+      },
+      "subject_type": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "subject_id",
+      "subject_type"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "R_record_payment": {
+   "properties": {
+    "payment": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "invoice_id": {
+       "type": "string"
+      },
+      "method": {
+       "type": "string"
+      },
+      "received_on": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "id",
+      "invoice_id",
+      "method",
+      "received_on"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "payment"
+   ],
+   "type": "object"
+  },
+  "R_mark_invoice_paid": {
+   "properties": {
+    "invoice": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "client_id": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "due_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "issued_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "client_id",
+      "description",
+      "due_on",
+      "id",
+      "issued_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "invoice"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #2",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1\": ({ invoice_id: input.invoice_id }) };\n}"
+   },
+   {
+    "node": "call",
+    "label": "L1 tools.get_invoice #1",
+    "via": "tool",
+    "tool": "get_invoice",
+    "args": {
+     "invoice_id": "{a1.invoice_id}"
+    },
+    "out": "R_get_invoice",
+    "as": "t1",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "L4 if #3",
+    "code": "(__s) => {\nconst { invoice } = __s[\"t1\"];\nconst balance = invoice.amount_cents - invoice.payments.reduce((n, p) => n + p.amount_cents, 0);\nreturn { \"v_invoice\": invoice, \"v_balance\": balance, \"c177\": ((invoice.status !== \"open\") ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L4 if #4",
+    "valuePath": "c177",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L5 prepare #6",
+         "code": "(__s) => {\nconst input = __s.g_input;\nlet invoice = __s[\"v_invoice\"];\nreturn { \"v_invoice\": invoice, \"a2\": ({\n    subject_type: \"invoice\", subject_id: invoice.id, reason: \"payment_on_closed_invoice\",\n    note: `Payment of ${input.amount_cents} cents received on a ${invoice.status} invoice.`,\n  }) };\n}"
+        },
+        {
+         "node": "call",
+         "label": "L5 tools.escalate #5",
+         "via": "tool",
+         "tool": "escalate",
+         "args": {
+          "subject_type": "{a2.subject_type}",
+          "subject_id": "{a2.subject_id}",
+          "reason": "{a2.reason}",
+          "note": "{a2.note}"
+         },
+         "out": "R_escalate",
+         "as": "t2",
+         "deadline_s": 30
+        },
+        {
+         "node": "code",
+         "label": "L9 return #7",
+         "code": "(__s) => {\nlet balance = __s[\"v_balance\"];\nreturn { \"result\": ({ decision: \"escalated\", remaining_cents: balance }) };\n}"
+        }
+       ]
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L11 if #8",
+         "code": "(__s) => {\nconst input = __s.g_input;\nlet balance = __s[\"v_balance\"];\nreturn { \"v_balance\": balance, \"c488\": ((input.amount_cents > balance) ? \"then\" : \"else\") };\n}"
+        },
+        {
+         "node": "route",
+         "label": "L11 if #9",
+         "valuePath": "c488",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L12 prepare #11",
+              "code": "(__s) => {\nconst input = __s.g_input;\nlet invoice = __s[\"v_invoice\"];\nlet balance = __s[\"v_balance\"];\nreturn { \"v_invoice\": invoice, \"v_balance\": balance, \"a3\": ({\n    subject_type: \"invoice\", subject_id: invoice.id, reason: \"overpayment\",\n    note: `Payment of ${input.amount_cents} cents exceeds the balance of ${balance} cents.`,\n  }) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L12 tools.escalate #10",
+              "via": "tool",
+              "tool": "escalate",
+              "args": {
+               "subject_type": "{a3.subject_type}",
+               "subject_id": "{a3.subject_id}",
+               "reason": "{a3.reason}",
+               "note": "{a3.note}"
+              },
+              "out": "R_escalate",
+              "as": "t3",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L16 return #12",
+              "code": "(__s) => {\nlet balance = __s[\"v_balance\"];\nreturn { \"result\": ({ decision: \"escalated\", remaining_cents: balance }) };\n}"
+             }
+            ]
+           }
+          },
+          "else": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L19 prepare #14",
+              "code": "(__s) => {\nconst input = __s.g_input;\nlet invoice = __s[\"v_invoice\"];\nreturn { \"v_invoice\": invoice, \"a4\": ({ invoice_id: invoice.id, amount_cents: input.amount_cents, method: input.method }) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L19 tools.record_payment #13",
+              "via": "tool",
+              "tool": "record_payment",
+              "args": {
+               "invoice_id": "{a4.invoice_id}",
+               "amount_cents": "{a4.amount_cents}",
+               "method": "{a4.method}"
+              },
+              "out": "R_record_payment",
+              "as": "t4",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L20 if #15",
+              "code": "(__s) => {\nconst input = __s.g_input;\nlet balance = __s[\"v_balance\"];\nreturn { \"v_balance\": balance, \"c901\": ((input.amount_cents === balance) ? \"then\" : \"else\") };\n}"
+             },
+             {
+              "node": "route",
+              "label": "L20 if #16",
+              "valuePath": "c901",
+              "branches": {
+               "then": {
+                "body": {
+                 "node": "chain",
+                 "steps": [
+                  {
+                   "node": "code",
+                   "label": "L21 prepare #18",
+                   "code": "(__s) => {\nlet invoice = __s[\"v_invoice\"];\nreturn { \"v_invoice\": invoice, \"a5\": ({ invoice_id: invoice.id }) };\n}"
+                  },
+                  {
+                   "node": "call",
+                   "label": "L21 tools.mark_invoice_paid #17",
+                   "via": "tool",
+                   "tool": "mark_invoice_paid",
+                   "args": {
+                    "invoice_id": "{a5.invoice_id}"
+                   },
+                   "out": "R_mark_invoice_paid",
+                   "as": "t5",
+                   "deadline_s": 30
+                  },
+                  {
+                   "node": "code",
+                   "label": "L22 return #19",
+                   "code": "(__s) => {\nreturn { \"result\": ({ decision: \"paid_in_full\", remaining_cents: 0 }) };\n}"
+                  }
+                 ]
+                }
+               },
+               "else": {
+                "body": {
+                 "node": "code",
+                 "label": "L24 return #20",
+                 "code": "(__s) => {\nconst input = __s.g_input;\nlet balance = __s[\"v_balance\"];\nreturn { \"result\": ({ decision: \"partial\", remaining_cents: balance - input.amount_cents }) };\n}"
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

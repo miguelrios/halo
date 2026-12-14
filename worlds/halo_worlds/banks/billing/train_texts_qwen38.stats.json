@@ -1,0 +1,48 @@
+{
+ "billing.expense|meals": {
+  "blind": {
+   "meals": 60
+  },
+  "kept": 60,
+  "rounds": 6,
+  "written": 60
+ },
+ "billing.expense|office": {
+  "blind": {
+   "office": 66
+  },
+  "kept": 60,
+  "rounds": 6,
+  "written": 66
+ },
+ "billing.expense|other": {
+  "blind": {
+   "meals": 12,
+   "office": 20,
+   "other": 63,
+   "software": 1,
+   "travel": 5,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 6,
+  "written": 102
+ },
+ "billing.expense|software": {
+  "blind": {
+   "other": 1,
+   "software": 65
+  },
+  "kept": 60,
+  "rounds": 6,
+  "written": 66
+ },
+ "billing.expense|travel": {
+  "blind": {
+   "travel": 60
+  },
+  "kept": 60,
+  "rounds": 6,
+  "written": 60
+ }
+}

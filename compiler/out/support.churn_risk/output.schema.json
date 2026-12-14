@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"threatens_cancel": {"type": "boolean", "description": "Whether the customer threatens to leave"}, "action": {"type": "string", "description": "What was done", "enum": ["escalated", "tagged", "none", "needs_review"]}}, "required": ["threatens_cancel", "action"], "additionalProperties": false}

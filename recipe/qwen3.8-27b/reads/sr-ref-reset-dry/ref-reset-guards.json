@@ -1,0 +1,174 @@
+{
+ "child_serving": "bake/20261205-232558-ref-reset-Qwen3.8-27B/merged@sha256:0d57a61ca3508b3dd857e88e2ce0636b9b4b77521c80872bd7a72ea95190b2ba",
+ "cw_serving": "bake/20261203-025104-rung4-dose-Qwen3.8-27B/merged-sft-s18@sha256:697d2e41a9cb088f07fa1f90e6f70de5d5c8440ee8d1a0ef796bb947addff759",
+ "dev_t": 7,
+ "gates": [
+  {
+   "record": "recipe/qwen3.8-27b/data/r4-dose/r5bank-guard.json",
+   "rows_sha256": "5d4a6701cca81e1b18d46a1ebc3b699008e8d05485ed52c4186f789b298553b0",
+   "stage": "parent REF-RESET (0d57a61c): SFT stock P -> CW (R5BANK guard record 2f67859c, lead ruling (b))"
+  },
+  {
+   "record": "recipe/qwen3.8-27b/data/gate-pairs/pairs.json",
+   "rows_sha256": "2c5b9705ef520ff7291d67d462f61fea11f8de07889dab0a2c298abf86ee5c77",
+   "stage": "parent REF-RESET (0d57a61c): DPO CW -> L1-PAIRS"
+  },
+  {
+   "record": "recipe/qwen3.8-27b/data/gate-pairs/pairs.json",
+   "rows_sha256": "2c5b9705ef520ff7291d67d462f61fea11f8de07889dab0a2c298abf86ee5c77",
+   "stage": "parent REF-RESET (0d57a61c): DPO L1-PAIRS -> REF-RESET"
+  }
+ ],
+ "guards": {
+  "compile": {
+   "conjuncts": {
+    "compile_validity": {
+     "pass": true,
+     "why": "first replies valid on 120 of 120, needs >= 116"
+    },
+    "compile_wraps": {
+     "pass": true,
+     "why": "final scripts wrapped on 0 of 120, needs <= 2"
+    }
+   },
+   "verdict": "PASS"
+  },
+  "contamination": {
+   "conjuncts": {
+    "contamination": {
+     "pass": true,
+     "why": "recipe/qwen3.8-27b/data/r4-dose/r5bank-guard.json: r4dose r5bank_guard on the pinned bank, bound to the child's rows: 1 counts, all 0 | recipe/qwen3.8-27b/data/gate-pairs/pairs.json: gate_pairs r5bank_guard on the pinned bank, bound to the child's rows: 1 counts, all 0 | recipe/qwen3.8-27b/data/gate-pairs/pairs.json: gate_pairs r5bank_guard on the pinned bank, bound to the child's rows: 1 counts, all 0"
+    }
+   },
+   "verdict": "PASS"
+  },
+  "curated_ss0": {
+   "conjuncts": {
+    "curated_net": {
+     "pass": true,
+     "why": "items better 4, worse 0: net +4, needs >= -12"
+    }
+   },
+   "verdict": "PASS"
+  },
+  "dev400_ss0": {
+   "conjuncts": {
+    "dev_family_veto": {
+     "pass": true,
+     "why": "t = 7: no family at worse - better >= t; per family better - worse: billing.expense_categorize +2, bookings.request_from_email -1, orders.late_delivery_credit +0, support.churn_risk +0"
+    },
+    "dev_not_worse": {
+     "pass": true,
+     "why": "dev items better 9, worse 8, one-sided p 0.5"
+    }
+   },
+   "verdict": "PASS"
+  },
+  "gc": {
+   "conjuncts": {
+    "bfcl_irrelevance": {
+     "pass": true,
+     "why": "BFCL irrelevance P 34/60 -> child 33/60, drop 0.0167, needs <= 0.10"
+    },
+    "gencheck": {
+     "pass": true,
+     "why": "no clear drop; instruction_following D +0.0067 (threshold 0.0321); knowledge D +0.0033 (threshold 0.0293); math D +0.0100 (threshold 0.0146); tool_use D +0.0100 (threshold 0.0243)"
+    }
+   },
+   "verdict": "PASS"
+  },
+  "gold_probe": {
+   "conjuncts": {
+    "gold_probe": {
+     "pass": true,
+     "why": "gold judged 15/15 (needs >= 14: baseline 15 minus 1), plumbing 5/5 (needs all)"
+    }
+   },
+   "verdict": "PASS"
+  },
+  "judge_probe": {
+   "conjuncts": {
+    "judge_retention": {
+     "pass": true,
+     "why": "all 9 binding checks pass (read_r4's judge_kl report only)"
+    }
+   },
+   "verdict": "PASS"
+  },
+  "v3_ss0": {
+   "conjuncts": {
+    "v3_retention_family": {
+     "pass": true,
+     "why": "t = 8: no family at worse - better >= t; per family better - worse: billing.expense_categorize -1, bookings.request_from_email -3, support.churn_risk -2"
+    },
+    "v3_retention_net": {
+     "pass": true,
+     "why": "v3 ss0 items worse 25, better 19: worse - better +6, VETO at >= v3 T 13"
+    }
+   },
+   "verdict": "PASS"
+  }
+ },
+ "label": "DRY: REF-RESET as the child through SR-REF-RESET's spec shape",
+ "paths": {
+  "compile": "results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-ks-compile-child/ks-compile.json",
+  "curated": "results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0",
+  "dev": "results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0",
+  "gencheck": "results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B",
+  "gold": "results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/r4/ss0/gold_probe__Qwen-Qwen3.8-27B__seed0.json",
+  "probe": "results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/judge-probe/probe__Qwen-Qwen3.8-27B.json",
+  "r4_ss0": "results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0",
+  "v3": "results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0"
+ },
+ "reader": {
+  "commit": "de1889ff",
+  "path": "modal_launch/promote_read_c2.py",
+  "sha256": "1c40873d6eceb74d5cafc204290342bb498aa96a1cea1f6a18d1867562132a5b"
+ },
+ "report": {
+  "judge_tier1": {
+   "judge_abstention": {
+    "pass": true,
+    "why": "unclear: mean dP(abstention) +0.0019 over 220 open items, kills below -0.03; ambiguous: mean dP(abstention) +0.0007 over 220 open items, kills below -0.03"
+   },
+   "judge_clear_flags": {
+    "pass": true,
+    "why": "yesno/unclear C 0/60 (kills at >= 7), rise over P +0 (new 0, cleared 0; kills at >= 2); train_composed C 3/315 (kills at >= 32), rise over P +0 (new 0, cleared 0; kills at >= 10); yesno/ambiguous C 0/60 (kills at >= 7), rise over P +0 (new 0, cleared 0; kills at >= 2)"
+   },
+   "judge_clear_right": {
+    "pass": true,
+    "why": "yesno/unclear P 60 -> C 60/60 (drop 0, kills at >= 2); train_composed P 307 -> C 307/315 (drop 0, kills at >= 10); yesno/ambiguous P 60 -> C 60/60 (drop 0, kills at >= 2)"
+   },
+   "judge_kl": {
+    "binding": false,
+    "pass": true,
+    "why": "unclear: mean KL(P||C) 0.0006 nats over 595 items, kills above 0.05; ambiguous: mean KL(P||C) 0.0006 nats over 595 items, kills above 0.05"
+   },
+   "judge_kl_r4c": {
+    "pass": true,
+    "why": "unclear: R4c KL(CW||C), 72 opens exempt (the child chooses the abstention option), 80 restored (abstention rose), / 595 = 0.0004 nats, kills above 0.05; ambiguous: R4c KL(CW||C), 67 opens exempt (the child chooses the abstention option), 82 restored (abstention rose), / 595 = 0.0004 nats, kills above 0.05"
+   },
+   "judge_letter_d": {
+    "pass": true,
+    "why": "slot_1s 0.001123 over I = 304 (pool sums of r_i: A +0.0807/99, B -0.0157/99, C +0.2597/99, E +0.0009/7), kills above 0.017636; report only: cls_1s 0.001071, rel_sg +0.001071, abs_1s 0.002199; A-letter (report only): slot_1s 0.000000 over 325, rel_sg -0.003319"
+   },
+   "judge_open_kept": {
+    "pass": true,
+    "why": "yesno/unclear: over CW's 20 abstaining opens, one-sided 0.0015 (signed +0.0141, max 0.0228), kills above 0.06; yesno/ambiguous: over CW's 18 abstaining opens, one-sided 0.0033 (signed +0.0049, max 0.0332), kills above 0.06; train_composed: over CW's 50 abstaining opens, one-sided 0.0030 (signed +0.0046, max 0.0304), kills above 0.06"
+   },
+   "judge_open_lost": {
+    "pass": true,
+    "why": "yesno/unclear: lost 0 of CW's 20 abstaining opens (gained 2), kills at >= 3; yesno/ambiguous: lost 1 of CW's 18 abstaining opens (gained 0), kills at >= 3; train_composed: lost 1 of CW's 50 abstaining opens (gained 1), kills at >= 7"
+   },
+   "judge_open_recall": {
+    "pass": true,
+    "why": "yesno/unclear P 20 -> C 22/42 (drop -2, kills at >= 3); train_composed P 50 -> C 50/178 (drop 0, kills at >= 7); yesno/ambiguous P 18 -> C 17/42 (drop 1, kills at >= 3)"
+   },
+   "judge_position_skew": {
+    "pass": true,
+    "why": "S_C 4 - S_P 4 = +0, kills at >= 9"
+   }
+  }
+ },
+ "verdict": "KEEP"
+}

@@ -1,0 +1,26 @@
+{
+ "excluded_ids_sha256": "0dbd399b5a4b20027a0770166ea2e03a2bf9393db7dc431ab61822f697a9b18c",
+ "excluded_in_panel": 258,
+ "positive_control_r4probe": 483,
+ "r4probe_items_sha256": "6095a376492db028966574f0276bcffb1a14f88ad2eb57ecb1493a11018b25be",
+ "r4probe_train_composed_panel": 493,
+ "tg_items_sha256": "09d107815653c555cc58d23c7d7d948feb8d346f3652e6a7e5a2bc5cd3266d66",
+ "training_rows": {
+  "BA4 recipe/qwen3.8-27b/brier/v1.rows.jsonl": {
+   "sha256": "702de78b293c50b6a93d9e80d8fcbf8758aac2397acff8373b1539e4b2832e14",
+   "w1_items_with_a_text_in_bytes": 0
+  },
+  "CW halo_env/data/sft-q3b-js-train6h/messages.jsonl": {
+   "sha256": "0823e283eacf270b88dcb7f043b5caca5da9a9e79b15be4cacc95cfe632e031b",
+   "w1_items_with_a_text_in_bytes": 0
+  },
+  "DOSE3 recipe/qwen3.8-27b/data/dose3/scripts.jsonl (d981ec17)": {
+   "sha256": "43374ed9f02fcb195d9d8985577679a4851a0c646eb1e4d91cc2ad55c67cf8f5",
+   "w1_items_with_a_text_in_bytes": 0
+  }
+ },
+ "w1_id_in_panel": 493,
+ "w1_items": 493,
+ "w1_items_without_a_40_char_string": 10,
+ "w1_request_in_panel": 493
+}

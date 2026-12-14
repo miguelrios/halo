@@ -1,0 +1,239 @@
+{
+ "repairs.answer|delayed": {
+  "blind": {
+   "delayed": 65,
+   "shipped": 1,
+   "unclear": 6
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 72
+ },
+ "repairs.answer|shipped": {
+  "blind": {
+   "delayed": 1,
+   "shipped": 63,
+   "unavailable": 1,
+   "unclear": 7
+  },
+  "kept": 60,
+  "rounds": 16,
+  "shared_with_judged": 3,
+  "written": 72
+ },
+ "repairs.answer|unavailable": {
+  "blind": {
+   "delayed": 1,
+   "unavailable": 64,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 66
+ },
+ "repairs.answer|unclear": {
+  "blind": {
+   "delayed": 22,
+   "shipped": 12,
+   "unavailable": 1,
+   "unclear": 61
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 96
+ },
+ "repairs.cause|accident": {
+  "blind": {
+   "accident": 61,
+   "defect": 3,
+   "unclear": 2
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 66
+ },
+ "repairs.cause|defect": {
+  "blind": {
+   "accident": 2,
+   "defect": 64,
+   "unclear": 6
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 72
+ },
+ "repairs.cause|unclear": {
+  "blind": {
+   "accident": 15,
+   "defect": 26,
+   "unclear": 62,
+   "wear": 5
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 108
+ },
+ "repairs.cause|wear": {
+  "blind": {
+   "accident": 3,
+   "defect": 48,
+   "unclear": 9,
+   "wear": 60
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 120
+ },
+ "repairs.complaint|delay": {
+  "blind": {
+   "delay": 63,
+   "unclear": 3
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 67
+ },
+ "repairs.complaint|price": {
+  "blind": {
+   "price": 60
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 60
+ },
+ "repairs.complaint|unclear": {
+  "blind": {
+   "delay": 30,
+   "price": 33,
+   "unclear": 60,
+   "workmanship": 63
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 187
+ },
+ "repairs.complaint|workmanship": {
+  "blind": {
+   "delay": 1,
+   "unclear": 2,
+   "workmanship": 63
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 66
+ },
+ "repairs.handover|proxy": {
+  "blind": {
+   "proxy": 65,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 16,
+  "shared_with_judged": 1,
+  "written": 66
+ },
+ "repairs.handover|self": {
+  "blind": {
+   "self": 65,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 66
+ },
+ "repairs.handover|ship": {
+  "blind": {
+   "proxy": 1,
+   "ship": 65
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 66
+ },
+ "repairs.handover|unclear": {
+  "blind": {
+   "proxy": 9,
+   "self": 3,
+   "ship": 10,
+   "unclear": 62
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 84
+ },
+ "repairs.reply|accept": {
+  "blind": {
+   "accept": 64,
+   "question": 1,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 66
+ },
+ "repairs.reply|decline": {
+  "blind": {
+   "decline": 61
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 61
+ },
+ "repairs.reply|question": {
+  "blind": {
+   "question": 65,
+   "unclear": 1
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 66
+ },
+ "repairs.reply|unclear": {
+  "blind": {
+   "accept": 21,
+   "decline": 28,
+   "question": 311,
+   "unclear": 12
+  },
+  "kept": 12,
+  "rounds": 16,
+  "written": 374
+ },
+ "repairs.wish|erase": {
+  "blind": {
+   "erase": 60
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 60
+ },
+ "repairs.wish|indifferent": {
+  "blind": {
+   "erase": 14,
+   "indifferent": 64
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 78
+ },
+ "repairs.wish|preserve": {
+  "blind": {
+   "preserve": 60
+  },
+  "kept": 60,
+  "rounds": 16,
+  "written": 60
+ },
+ "repairs.wish|unclear": {
+  "blind": {
+   "erase": 14,
+   "indifferent": 90,
+   "preserve": 20,
+   "unclear": 62
+  },
+  "kept": 60,
+  "rounds": 16,
+  "shared_with_judged": 1,
+  "written": 186
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "verdict": "KEEP",
+ "missing": [],
+ "failed": [],
+ "conjuncts": {
+  "r4_net": {
+   "pass": true,
+   "why": "items better 54, worse 17, tied 217: net +37, needs >= T 20"
+  },
+  "r4_sign": {
+   "pass": true,
+   "why": "one-sided exact sign p 6.263e-06 (better 54, worse 17), needs < 0.05"
+  },
+  "r4_write": {
+   "pass": true,
+   "why": "write-expecting subset: better 50, worse 17 of 288: net +33, needs > 0"
+  },
+  "r4_family_veto": {
+   "pass": true,
+   "why": "t = 8: no family at worse - better >= t; per family better - worse: gen.claims.emergency_help__no_help-watch_listed-priority_only +7, gen.claims.holder_message__withdrawn-disputed +1, gen.claims.recovery_check__no_recovery-own_fault-too_small-peril +6, gen.fleet.delivery_complaint__damaged_goods-repeat_conduct-conduct -2, gen.fleet.incident_report__late_report-damage-delay_paid +0, gen.fleet.vehicle_swap__spare_for_breakdown-bigger_vehicle-grade +3, gen.grants.purchase_screening__regrant-large_purchase-equipment-equipment_lines +1, gen.grants.referee_letter__concern_low_score-concern-no_reference +9, gen.grants.report_review__not_delivered-partial-requested_cents -2, gen.library.card_renewal__not_due-moved_away-short_card-card +1, gen.library.member_message__lost-disputed_return-limit_reached-value_cents -1, gen.library.pickup_reply__released-blocked_member-kept_longer-out-loans_out +1, gen.rentals.charge_query__payment_claimed-over_limit-removed +5, gen.rentals.maintenance_triage__emergency-tenant_job-unit +1, gen.rentals.move_out_inspection__damage-cleaning_deducted-unit +2, gen.repairs.collection_plan__sent_out-proxy +2, gen.repairs.quote_reply__declined-over_limit-approved-device +1, gen.repairs.supplier_update__dispatched-rush_delay-delayed +2"
+  },
+  "compile_wraps": {
+   "pass": true,
+   "why": "removed 23 of P's 23 wrapped episodes, needs >= 50%; by P's class: named_uncalled 8 -> removed 8, anonymous_unparsable 7 -> removed 7, async_closure_rejected 8 -> removed 8; still wrapped 0, no script 0; new wraps 0 (report only)"
+  },
+  "compile_validity": {
+   "pass": true,
+   "why": "first-reply valid P 96/120 -> child 120/120: drop -20.00 pp, needs <= 10 pp"
+  },
+  "dev_not_worse": {
+   "pass": true,
+   "why": "dev items better 18, worse 7, one-sided p 0.02164"
+  },
+  "dev_family_veto": {
+   "pass": true,
+   "why": "t = 7: no family at worse - better >= t; per family better - worse: billing.expense_categorize +2, bookings.request_from_email +0, orders.late_delivery_credit +10, support.churn_risk -1"
+  },
+  "curated_net": {
+   "pass": true,
+   "why": "items better 31, worse 4: net +27, needs >= -12"
+  },
+  "v3_retention_net": {
+   "pass": true,
+   "why": "v3 ss0 items worse 17, better 19: worse - better -2, VETO at >= v3 T 13"
+  },
+  "v3_retention_family": {
+   "pass": true,
+   "why": "t = 8: no family at worse - better >= t; per family better - worse: billing.expense_categorize +0, bookings.request_from_email +3, support.churn_risk -1"
+  },
+  "gold_probe": {
+   "pass": true,
+   "why": "gold judged 15/15 (needs >= 14: baseline 15 minus 1), plumbing 5/5 (needs all)"
+  },
+  "gencheck": {
+   "pass": true,
+   "why": "no clear drop; instruction_following D +0.0067 (threshold 0.0405); knowledge D +0.0067 (threshold 0.0293); math D +0.0067 (threshold 0.0146); tool_use D +0.0067 (threshold 0.0243)"
+  },
+  "contamination": {
+   "pass": true,
+   "why": "training file bound; all 6 conflict counts 0 under refuse"
+  },
+  "bfcl_irrelevance": {
+   "pass": true,
+   "why": "BFCL irrelevance P 33/60 -> child 34/60, drop -0.0167, needs <= 0.10"
+  },
+  "judge_open_recall": {
+   "pass": true,
+   "why": "yesno/unclear P 20 -> C 20/42 (drop 0, kills at >= 3); train_composed P 49 -> C 50/178 (drop -1, kills at >= 7); yesno/ambiguous P 17 -> C 18/42 (drop -1, kills at >= 3)"
+  },
+  "judge_clear_flags": {
+   "pass": true,
+   "why": "yesno/unclear C 0/60 (kills at >= 7), rise over P +0 (new 0, cleared 0; kills at >= 2); train_composed C 3/315 (kills at >= 32), rise over P +0 (new 0, cleared 0; kills at >= 10); yesno/ambiguous C 0/60 (kills at >= 7), rise over P +0 (new 0, cleared 0; kills at >= 2)"
+  },
+  "judge_clear_right": {
+   "pass": true,
+   "why": "yesno/unclear P 60 -> C 60/60 (drop 0, kills at >= 2); train_composed P 307 -> C 307/315 (drop 0, kills at >= 10); yesno/ambiguous P 60 -> C 60/60 (drop 0, kills at >= 2)"
+  },
+  "judge_position_skew": {
+   "pass": true,
+   "why": "S_C 4 - S_P 5 = -1, kills at >= 9"
+  },
+  "judge_kl": {
+   "pass": true,
+   "why": "unclear: mean KL(P||C) 0.0056 nats over 595 items, kills above 0.05; ambiguous: mean KL(P||C) 0.0058 nats over 595 items, kills above 0.05"
+  },
+  "judge_abstention": {
+   "pass": true,
+   "why": "unclear: mean dP(abstention) -0.0005 over 220 open items, kills below -0.03; ambiguous: mean dP(abstention) +0.0006 over 220 open items, kills below -0.03"
+  }
+ },
+ "report": {
+  "r4_ss1": "items better 61, worse 16: net +45, one-sided p 1.209e-07",
+  "r4_ss2": "items better 56, worse 9: net +47, one-sided p 1.025e-09",
+  "wrap_flag": "not flagged: C 0, P 23 (5C 0 < 3P 69); 40% trigger wraps not met (10C 0 < 3P 69)"
+ },
+ "bound": {
+  "calibration": {
+   "commit": "807cd25",
+   "path": "results/lane-c/r4-calibration/aggregates.json"
+  },
+  "v3_calibration": {
+   "commit": "fa9c5d7",
+   "path": "results/lane-c/v3-calibration/aggregates.json"
+  },
+  "T": 20,
+  "t": 8,
+  "dev_t": 7,
+  "v3_T": 13,
+  "v3_t": 8,
+  "parent_weights": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "child_weights": "bake/20261203-025104-rung4-dose-Qwen3.8-27B/merged-sft-s18@sha256:697d2e41a9cb088f07fa1f90e6f70de5d5c8440ee8d1a0ef796bb947addff759",
+  "bank": {
+   "manifest": {
+    "path": "results/r4bank/manifest.json",
+    "commit": "e9bf327",
+    "ids_sha256": "8a170d4bbface048ea3c3162ff696346aba82c6ba55494f27e6269f0841c346e",
+    "spec_items_sha256": "b1c9aedfe0ab63166440d83c0583202686c91e2202dc11b2a93e392cacb131f5"
+   },
+   "gold_sha256": "73142c9c43791aa83cabc2b8c20acf2f33a1009493883c74ea1932e0cf0ba083"
+  },
+  "p_sessions": {
+   "ss0": {
+    "stem": "results/bakeoff/Qwen-Qwen3.8-27B/r4base/ss0/r4__Qwen-Qwen3.8-27B__seed0",
+    "summary_sha256": "2177fb4d4e51588f4472aeece373def561e029c18b9d4befaa15081f68aa5832",
+    "trajectories_sha256": "9d8e566429c8982a533ad8f5442bda6a7ffd4ad0a98751c56a53659245f5e3d2"
+   },
+   "ss1": {
+    "stem": "results/bakeoff/Qwen-Qwen3.8-27B/r4base/ss1/r4__Qwen-Qwen3.8-27B__seed0",
+    "summary_sha256": "6399327e810e4f4e0fa50b3d486ed880db806f8ffa9ba637907ad7119995fd43",
+    "trajectories_sha256": "7a64896570463757652ab56ea8af6f800a22d29a79c2a2b38bf4b3ffd4ae24f4"
+   },
+   "ss2": {
+    "stem": "results/bakeoff/Qwen-Qwen3.8-27B/r4base/ss2/r4__Qwen-Qwen3.8-27B__seed0",
+    "summary_sha256": "20e5aca515c0880d68fae22fbec9780c6f574eba823e0d2ecd1748057deade84",
+    "trajectories_sha256": "dd004475f7a72f7df93966d91ad8f620757bb0334cda124331f2f4231c8effd2"
+   }
+  }
+ }
+}

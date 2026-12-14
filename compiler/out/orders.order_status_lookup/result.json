@@ -1,0 +1,43 @@
+{
+ "ok": true,
+ "diagnostics": [],
+ "facts": {
+  "tools": [
+   {
+    "name": "find_customer",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     1
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "list_orders",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     2
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "get_order",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     4
+    ],
+    "inLoop": false
+   }
+  ],
+  "writes": [],
+  "handovers": [],
+  "modelCalls": [],
+  "loops": [],
+  "effectSites": 3
+ }
+}

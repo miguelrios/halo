@@ -1,0 +1,33 @@
+{
+ "kind": "rule-ae-arm",
+ "version": 1,
+ "arm": "BRIER-ANCHOR-4",
+ "rule": {
+  "kind": "neon-0145n-rule-a",
+  "path": "research/peers/neon-push-0145n.md",
+  "section": "1.2 Rule A (lines 26-31), outcome bands 1.1",
+  "sha256": "79d777d8ef8c4c4b384d2c45cb08343d5f79ec3a388a02ff69f8be234c65c0bf"
+ },
+ "ruling": "lead ruling (a), 2026-12-06, before any BRIER or JUDGE-DISTILL record: the Brier bars replace judge_kl and judge_kl_r4c (both report only); ambiguous_solved_on >= 110 replaces mechanism_net and mechanism_sign; the five directional Tier-1 bars, mechanism_breaks and every other c2.2 guard bind",
+ "parent": {
+  "label": "SFT-DOSE3",
+  "serving": "bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/merged-sft-s51@sha256:7fd3dc2cd80245e7a68e5868b5eaba9bd9cecb0b18c565686a497ee921802b15",
+  "r4_ss0": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0"
+ },
+ "bars": {
+  "stage1_adopted_min": 14,
+  "stage1_n": 17,
+  "keep_net": 12,
+  "keep_sign_lt": 0.05,
+  "keep_writes": 1,
+  "family_t": 5,
+  "keep_net_vs_cw": 20,
+  "family_vs_cw_t": 8,
+  "adoption": 0.5,
+  "pursue_net": 4,
+  "pursue_sign_lt": 0.1,
+  "brier_clear_margin": 0.005,
+  "ambiguous_solved_on_min": 110,
+  "compile_wraps_max": 0
+ }
+}

@@ -1,0 +1,433 @@
+[
+ {
+  "name": "add_note",
+  "description": "Add an internal note to a ticket (not visible to the customer).",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "description": "Ticket id"
+    },
+    "body": {
+     "type": "string",
+     "description": "Note text"
+    }
+   },
+   "required": [
+    "ticket_id",
+    "body"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "note": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "ticket_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "created_on",
+      "id",
+      "ticket_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "note"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "find_account",
+  "description": "Look up a customer account by its exact company name.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Company name"
+    }
+   },
+   "required": [
+    "name"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "get_account",
+  "description": "Fetch one customer account by id.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "account_id": {
+     "type": "string",
+     "description": "Account id, e.g. ACC-3301"
+    }
+   },
+   "required": [
+    "account_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "get_contact",
+  "description": "Fetch one contact by id.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "string",
+     "description": "Contact id, e.g. CON-5120"
+    }
+   },
+   "required": [
+    "contact_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "contact": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "phone": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_id",
+      "email",
+      "id",
+      "name",
+      "phone",
+      "title"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "contact"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "search_contacts",
+  "description": "Find contacts by exact full name, across all accounts.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Full name of the person"
+    }
+   },
+   "required": [
+    "name"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "contacts": {
+     "items": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "email": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "phone": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "account_id",
+       "email",
+       "id",
+       "name",
+       "phone",
+       "title"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "contacts"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "set_account_plan",
+  "description": "Change the subscription plan of an account.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "account_id": {
+     "type": "string",
+     "description": "Account id"
+    },
+    "plan": {
+     "type": "string",
+     "description": "New plan",
+     "enum": [
+      "starter",
+      "growth",
+      "enterprise"
+     ]
+    }
+   },
+   "required": [
+    "account_id",
+    "plan"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "update_contact",
+  "description": "Change one field of a contact.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "string",
+     "description": "Contact id"
+    },
+    "field": {
+     "type": "string",
+     "description": "Field to change",
+     "enum": [
+      "email",
+      "phone",
+      "title"
+     ]
+    },
+    "value": {
+     "type": "string",
+     "description": "New value"
+    }
+   },
+   "required": [
+    "contact_id",
+    "field",
+    "value"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "contact": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "phone": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_id",
+      "email",
+      "id",
+      "name",
+      "phone",
+      "title"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "contact"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ }
+]

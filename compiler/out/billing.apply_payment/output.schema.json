@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"decision": {"type": "string", "description": "What happened", "enum": ["paid_in_full", "partial", "escalated"]}, "remaining_cents": {"type": "integer", "description": "Invoice amount minus all recorded payments, in cents"}}, "required": ["decision", "remaining_cents"], "additionalProperties": false}

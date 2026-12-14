@@ -1,0 +1,28 @@
+{
+ "executor": "code",
+ "eval": "heldout",
+ "weights_recorded": "merged@sha256:aed4080292864a6e48a6defba279090f8151be04ac62c631f2890b30e47f7a1a",
+ "sampling_seeds": [
+  0,
+  1,
+  2
+ ],
+ "unseen_per_seed": [
+  [
+   291,
+   300
+  ],
+  [
+   295,
+   300
+  ],
+  [
+   289,
+   300
+  ]
+ ],
+ "score_sha256": "cabcf2f9fb749ce115f8fa63ff82e0442c8b80632db2b438702bf5d315233f12",
+ "wall_s": 849.0,
+ "work_commit": "54c7dceab308acee202330105e02d5eaad426d59",
+ "fold": "BA4-clean v2, seed 42 (recipe/ba4.py COMPARISON['ba4'])"
+}

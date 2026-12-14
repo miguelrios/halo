@@ -1,0 +1,25 @@
+{
+ "compile": "results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-ks-compile-child/ks-compile.json",
+ "gates": [
+  {
+   "record": "recipe/qwen3.8-27b/data/r4-dose/r5bank-guard.json",
+   "rows_sha256": "5d4a6701cca81e1b18d46a1ebc3b699008e8d05485ed52c4186f789b298553b0",
+   "stage": "parent REF-RESET (0d57a61c): SFT stock P -> CW (R5BANK guard record 2f67859c, lead ruling (b))"
+  },
+  {
+   "record": "recipe/qwen3.8-27b/data/gate-pairs/pairs.json",
+   "rows_sha256": "2c5b9705ef520ff7291d67d462f61fea11f8de07889dab0a2c298abf86ee5c77",
+   "stage": "parent REF-RESET (0d57a61c): DPO CW -> L1-PAIRS"
+  },
+  {
+   "record": "recipe/qwen3.8-27b/data/gate-pairs/pairs.json",
+   "rows_sha256": "2c5b9705ef520ff7291d67d462f61fea11f8de07889dab0a2c298abf86ee5c77",
+   "stage": "parent REF-RESET (0d57a61c): DPO L1-PAIRS -> REF-RESET"
+  }
+ ],
+ "label": "SR-REF-RESET (srfold-20261206-043529-ref-reset-sr-s0)",
+ "out": "results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child",
+ "probe": "results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child/judge-probe/probe__Qwen-Qwen3.8-27B.json",
+ "serving": "bake/srfold-20261206-043529/ref-reset/sr-s0@sha256:867e723aa3b7e78eb8d50c34cb3a9a9551acadc9d180f97e3ad1f454757844e6",
+ "source": "read SR-REF-RESET, launch tree 967f4de5 (standard_decide)"
+}

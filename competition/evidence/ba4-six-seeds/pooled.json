@@ -1,0 +1,177 @@
+{
+ "method": "per seed: accuracy(BA4) - accuracy(stock) on that seed, points; per set and pooled: general_check.paired D (mean over items of BA4 - stock pass rate), SE, threshold t = max(band, 1.96 SE); lower limit D - 2.2414 x t / 1.96 (peer-push-1755a: four-area one-sided simultaneous normal approximation)",
+ "rows": {
+  "instruction_following": {
+   "seed1": -1.0,
+   "seed2": 6.0,
+   "seed3": 1.0,
+   "seed4": 0.0,
+   "seed5": 6.0,
+   "seed6": 2.0,
+   "stock_s456_fresh_minus_12_02": {
+    "D_pts": 0.0,
+    "SE_pts": 1.34,
+    "same_items": 90,
+    "n": 100
+   },
+   "s123_band_old_stock_s456 (peer)": {
+    "n": 100,
+    "stock": 0.86,
+    "ba4": 0.88,
+    "D_pts": 2.0,
+    "SE_pts": 2.0,
+    "t_pts": 3.92,
+    "lower_pts": -2.48,
+    "clears_minus_2": false,
+    "worse": 4,
+    "better": 9,
+    "same": 87,
+    "infra_records": {
+     "base": 0,
+     "cand": 0
+    },
+    "band_pts": 2.71
+   },
+   "s456_band_stock_s123": {
+    "n": 100,
+    "stock": 0.8633,
+    "ba4": 0.89,
+    "D_pts": 2.67,
+    "SE_pts": 2.21,
+    "t_pts": 4.32,
+    "lower_pts": -2.28,
+    "clears_minus_2": false,
+    "worse": 7,
+    "better": 9,
+    "same": 84,
+    "infra_records": {
+     "base": 0,
+     "cand": 0
+    },
+    "band_pts": 3.88
+   },
+   "pooled_s1_6 (t = 1.96 SE)": {
+    "n": 100,
+    "stock": 0.8617,
+    "ba4": 0.885,
+    "D_pts": 2.33,
+    "SE_pts": 1.62,
+    "t_pts": 3.18,
+    "lower_pts": -1.31,
+    "clears_minus_2": true,
+    "worse": 7,
+    "better": 11,
+    "same": 82,
+    "infra_records": {
+     "base": 0,
+     "cand": 0
+    },
+    "band_pts": null
+   },
+   "pooled_s1_6_conservative (t = max(1.96 SE, both bands))": {
+    "n": 100,
+    "stock": 0.8617,
+    "ba4": 0.885,
+    "D_pts": 2.33,
+    "SE_pts": 1.62,
+    "t_pts": 3.88,
+    "lower_pts": -2.11,
+    "clears_minus_2": false,
+    "worse": 7,
+    "better": 11,
+    "same": 82,
+    "infra_records": {
+     "base": 0,
+     "cand": 0
+    },
+    "band_pts": null
+   }
+  },
+  "knowledge": {
+   "seed1": 1.0,
+   "seed2": -2.0,
+   "seed3": 1.0,
+   "seed4": -3.0,
+   "seed5": 0.0,
+   "seed6": 1.0,
+   "stock_s456_fresh_minus_12_02": {
+    "D_pts": 1.0,
+    "SE_pts": 1.0,
+    "same_items": 94,
+    "n": 100
+   },
+   "s123_band_old_stock_s456 (peer)": {
+    "n": 100,
+    "stock": 0.8867,
+    "ba4": 0.8867,
+    "D_pts": 0.0,
+    "SE_pts": 1.25,
+    "t_pts": 2.93,
+    "lower_pts": -3.35,
+    "clears_minus_2": false,
+    "worse": 7,
+    "better": 7,
+    "same": 86,
+    "infra_records": {
+     "base": 0,
+     "cand": 0
+    },
+    "band_pts": 2.93
+   },
+   "s456_band_stock_s123": {
+    "n": 100,
+    "stock": 0.9033,
+    "ba4": 0.8967,
+    "D_pts": -0.67,
+    "SE_pts": 1.16,
+    "t_pts": 2.84,
+    "lower_pts": -3.92,
+    "clears_minus_2": false,
+    "worse": 6,
+    "better": 3,
+    "same": 91,
+    "infra_records": {
+     "base": 0,
+     "cand": 0
+    },
+    "band_pts": 2.84
+   },
+   "pooled_s1_6 (t = 1.96 SE)": {
+    "n": 100,
+    "stock": 0.895,
+    "ba4": 0.8917,
+    "D_pts": -0.33,
+    "SE_pts": 0.98,
+    "t_pts": 1.91,
+    "lower_pts": -2.52,
+    "clears_minus_2": false,
+    "worse": 10,
+    "better": 7,
+    "same": 83,
+    "infra_records": {
+     "base": 0,
+     "cand": 0
+    },
+    "band_pts": null
+   },
+   "pooled_s1_6_conservative (t = max(1.96 SE, both bands))": {
+    "n": 100,
+    "stock": 0.895,
+    "ba4": 0.8917,
+    "D_pts": -0.33,
+    "SE_pts": 0.98,
+    "t_pts": 2.93,
+    "lower_pts": -3.69,
+    "clears_minus_2": false,
+    "worse": 10,
+    "better": 7,
+    "same": 83,
+    "infra_records": {
+     "base": 0,
+     "cand": 0
+    },
+    "band_pts": null
+   }
+  }
+ }
+}

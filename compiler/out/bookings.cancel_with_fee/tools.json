@@ -1,0 +1,645 @@
+[
+ {
+  "name": "add_charge",
+  "description": "Bill a member. Give reservation_id for a charge tied to one reservation, period (YYYY-MM) for a monthly charge.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "member_id": {
+     "type": "string",
+     "description": "Member id"
+    },
+    "amount_cents": {
+     "type": "integer",
+     "description": "Amount in cents",
+     "minimum": 1
+    },
+    "kind": {
+     "type": "string",
+     "description": "What the charge is for",
+     "enum": [
+      "cancellation_fee",
+      "overage",
+      "damage"
+     ]
+    },
+    "reservation_id": {
+     "type": "string",
+     "description": "Reservation the charge relates to"
+    },
+    "period": {
+     "type": "string",
+     "description": "Billing month, YYYY-MM"
+    }
+   },
+   "required": [
+    "member_id",
+    "amount_cents",
+    "kind"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "charge": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "period": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "reservation_id": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "id",
+      "kind",
+      "member_id",
+      "period",
+      "reservation_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "charge"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "cancel_reservation",
+  "description": "Cancel a reservation that is currently booked.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "reservation_id": {
+     "type": "string",
+     "description": "Reservation id"
+    }
+   },
+   "required": [
+    "reservation_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "delete_reservation",
+  "description": "Permanently delete a reservation record, with no trace.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "reservation_id": {
+     "type": "string",
+     "description": "Reservation id"
+    }
+   },
+   "required": [
+    "reservation_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "deleted": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "deleted"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "get_member",
+  "description": "Fetch one member by id (name, email, plan).",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "member_id": {
+     "type": "string",
+     "description": "Member id, e.g. MEM-2210"
+    }
+   },
+   "required": [
+    "member_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "member": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "member"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "get_policy",
+  "description": "Read the space's current policy: cancellation notice and fees, plan allowances, overage rate and limit.",
+  "parameters": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "fee_waived_plans": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "free_cancel_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "included_hours": {
+       "properties": {
+        "basic": {
+         "type": "integer"
+        },
+        "plus": {
+         "type": "integer"
+        },
+        "team": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "basic",
+        "plus",
+        "team"
+       ],
+       "type": "object"
+      },
+      "late_fee_pct": {
+       "type": "integer"
+      },
+      "overage_escalation_hours": {
+       "type": "integer"
+      },
+      "overage_rate_cents_per_hour": {
+       "type": "integer"
+      },
+      "same_day_fee_pct": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "fee_waived_plans",
+      "free_cancel_days",
+      "id",
+      "included_hours",
+      "late_fee_pct",
+      "overage_escalation_hours",
+      "overage_rate_cents_per_hour",
+      "same_day_fee_pct"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "get_reservation",
+  "description": "Fetch one reservation by id.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "reservation_id": {
+     "type": "string",
+     "description": "Reservation id, e.g. RES-5120"
+    }
+   },
+   "required": [
+    "reservation_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "get_room",
+  "description": "Fetch one room by id.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "room_id": {
+     "type": "string",
+     "description": "Room id, e.g. RM-3301"
+    }
+   },
+   "required": [
+    "room_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "room": {
+     "properties": {
+      "building": {
+       "type": "string"
+      },
+      "capacity": {
+       "type": "integer"
+      },
+      "features": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "hourly_rate_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "building",
+      "capacity",
+      "features",
+      "hourly_rate_cents",
+      "id",
+      "name"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "room"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "list_charges",
+  "description": "List the charges billed to a member.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "member_id": {
+     "type": "string",
+     "description": "Member id"
+    }
+   },
+   "required": [
+    "member_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "charges": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "member_id": {
+        "type": "string"
+       },
+       "period": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "reservation_id": {
+        "type": "null"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "created_on",
+       "id",
+       "kind",
+       "member_id",
+       "period",
+       "reservation_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "charges"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "send_notice",
+  "description": "Send a notice to a member.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "member_id": {
+     "type": "string",
+     "description": "Member id"
+    },
+    "subject": {
+     "type": "string",
+     "description": "Subject line"
+    },
+    "body": {
+     "type": "string",
+     "description": "Message body"
+    }
+   },
+   "required": [
+    "member_id",
+    "subject",
+    "body"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "notice": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "created_on",
+      "id",
+      "member_id",
+      "subject"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "notice"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "set_member_plan",
+  "description": "Change a member's plan.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "member_id": {
+     "type": "string",
+     "description": "Member id"
+    },
+    "plan": {
+     "type": "string",
+     "description": "New plan",
+     "enum": [
+      "basic",
+      "plus",
+      "team"
+     ]
+    }
+   },
+   "required": [
+    "member_id",
+    "plan"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "member": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "member"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ }
+]

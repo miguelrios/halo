@@ -1,0 +1,261 @@
+{
+ "v": 2,
+ "name": "support-update-contact",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Full name of the contact"
+    },
+    "company": {
+     "type": "string",
+     "description": "Company (account) name"
+    },
+    "field": {
+     "type": "string",
+     "description": "Field to change",
+     "enum": [
+      "email",
+      "phone",
+      "title"
+     ]
+    },
+    "value": {
+     "type": "string",
+     "description": "New value"
+    }
+   },
+   "required": [
+    "name",
+    "company",
+    "field",
+    "value"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "result": {
+     "type": "string",
+     "description": "Outcome",
+     "enum": [
+      "updated",
+      "not_found",
+      "ambiguous"
+     ]
+    },
+    "contact_id": {
+     "type": "string",
+     "description": "Id of the updated contact, empty string if none"
+    }
+   },
+   "required": [
+    "result",
+    "contact_id"
+   ],
+   "additionalProperties": false
+  },
+  "R_find_account": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "R_search_contacts": {
+   "properties": {
+    "contacts": {
+     "items": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "email": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "phone": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "account_id",
+       "email",
+       "id",
+       "name",
+       "phone",
+       "title"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "contacts"
+   ],
+   "type": "object"
+  },
+  "R_update_contact": {
+   "properties": {
+    "contact": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "phone": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_id",
+      "email",
+      "id",
+      "name",
+      "phone",
+      "title"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "contact"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "find account",
+    "via": "tool",
+    "tool": "find_account",
+    "args": {
+     "name": "{company}"
+    },
+    "out": "R_find_account",
+    "as": "account",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "search contacts",
+    "via": "tool",
+    "tool": "search_contacts",
+    "args": {
+     "name": "{name}"
+    },
+    "out": "R_search_contacts",
+    "as": "found",
+    "deadline_s": 10
+   },
+   {
+    "node": "code",
+    "label": "match",
+    "code": "s => { const m = s.found.contacts.filter(c => c.name === s.name && c.account_id === s.account.account.id); return { result: m.length === 1 ? 'updated' : m.length ? 'ambiguous' : 'not_found', contact_id: m.length === 1 ? m[0].id : '' }; }",
+    "as": "result"
+   },
+   {
+    "node": "route",
+    "label": "act",
+    "valuePath": "result.result",
+    "branches": {
+     "updated": {
+      "body": {
+       "node": "call",
+       "label": "update",
+       "via": "tool",
+       "tool": "update_contact",
+       "args": {
+        "contact_id": "{result.contact_id}",
+        "field": "{field}",
+        "value": "{value}"
+       },
+       "out": "R_update_contact",
+       "as": "updated",
+       "deadline_s": 10
+      }
+     },
+     "ambiguous": {
+      "body": {
+       "node": "code",
+       "label": "nothing to write",
+       "code": "s => ({})"
+      }
+     },
+     "not_found": {
+      "body": {
+       "node": "code",
+       "label": "not found",
+       "code": "s => ({})"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

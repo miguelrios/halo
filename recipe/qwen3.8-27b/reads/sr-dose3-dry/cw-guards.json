@@ -1,0 +1,164 @@
+{
+ "child_serving": "bake/20261203-025104-rung4-dose-Qwen3.8-27B/merged-sft-s18@sha256:697d2e41a9cb088f07fa1f90e6f70de5d5c8440ee8d1a0ef796bb947addff759",
+ "cw_serving": "bake/20261203-025104-rung4-dose-Qwen3.8-27B/merged-sft-s18@sha256:697d2e41a9cb088f07fa1f90e6f70de5d5c8440ee8d1a0ef796bb947addff759",
+ "dev_t": 7,
+ "gates": [
+  {
+   "record": "recipe/qwen3.8-27b/data/r4-dose/r4dose.json",
+   "rows_sha256": "5d4a6701cca81e1b18d46a1ebc3b699008e8d05485ed52c4186f789b298553b0"
+  }
+ ],
+ "guards": {
+  "compile": {
+   "conjuncts": {
+    "compile_validity": {
+     "pass": true,
+     "why": "first replies valid on 120 of 120, needs >= 116"
+    },
+    "compile_wraps": {
+     "pass": true,
+     "why": "final scripts wrapped on 0 of 120, needs <= 2"
+    }
+   },
+   "verdict": "PASS"
+  },
+  "contamination": {
+   "conjuncts": {
+    "contamination": {
+     "pass": null,
+     "why": "recipe/qwen3.8-27b/data/r4-dose/r4dose.json: the r4dose record's r5bank_guard is missing or has another shape (written before R5GUARD-WIRE?)"
+    }
+   },
+   "verdict": "INCOMPLETE"
+  },
+  "curated_ss0": {
+   "conjuncts": {
+    "curated_net": {
+     "pass": true,
+     "why": "items better 0, worse 0: net +0, needs >= -12"
+    }
+   },
+   "verdict": "PASS"
+  },
+  "dev400_ss0": {
+   "conjuncts": {
+    "dev_family_veto": {
+     "pass": true,
+     "why": "t = 7: no family at worse - better >= t; per family better - worse: billing.expense_categorize +0, bookings.request_from_email +0, orders.late_delivery_credit +0, support.churn_risk +0"
+    },
+    "dev_not_worse": {
+     "pass": true,
+     "why": "dev items better 0, worse 0, one-sided p 1"
+    }
+   },
+   "verdict": "PASS"
+  },
+  "gc": {
+   "conjuncts": {
+    "bfcl_irrelevance": {
+     "pass": true,
+     "why": "BFCL irrelevance P 34/60 -> child 34/60, drop 0.0000, needs <= 0.10"
+    },
+    "gencheck": {
+     "pass": true,
+     "why": "no clear drop; instruction_following D +0.0067 (threshold 0.0405); knowledge D +0.0067 (threshold 0.0293); math D +0.0067 (threshold 0.0146); tool_use D +0.0067 (threshold 0.0243)"
+    }
+   },
+   "verdict": "PASS"
+  },
+  "gold_probe": {
+   "conjuncts": {
+    "gold_probe": {
+     "pass": true,
+     "why": "gold judged 15/15 (needs >= 14: baseline 15 minus 1), plumbing 5/5 (needs all)"
+    }
+   },
+   "verdict": "PASS"
+  },
+  "judge_probe": {
+   "conjuncts": {
+    "judge_retention": {
+     "pass": true,
+     "why": "all 9 binding checks pass (read_r4's judge_kl report only)"
+    }
+   },
+   "verdict": "PASS"
+  },
+  "v3_ss0": {
+   "conjuncts": {
+    "v3_retention_family": {
+     "pass": null,
+     "why": "refused: the child's weights are the parent side's"
+    },
+    "v3_retention_net": {
+     "pass": null,
+     "why": "refused: the child's weights are the parent side's"
+    }
+   },
+   "verdict": "INCOMPLETE"
+  }
+ },
+ "label": "CW (self-check)",
+ "paths": {
+  "compile": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-ks-compile-child/ks-compile.json",
+  "curated": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0",
+  "dev": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0",
+  "gencheck": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B",
+  "gold": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss0/gold_probe__Qwen-Qwen3.8-27B__seed0.json",
+  "probe": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/probe/probe__Qwen-Qwen3.8-27B.json",
+  "r4_ss0": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0",
+  "v3": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0"
+ },
+ "reader": {
+  "commit": "de1889ff",
+  "path": "modal_launch/promote_read_c2.py",
+  "sha256": "1c40873d6eceb74d5cafc204290342bb498aa96a1cea1f6a18d1867562132a5b"
+ },
+ "report": {
+  "judge_tier1": {
+   "judge_abstention": {
+    "pass": true,
+    "why": "unclear: mean dP(abstention) +0.0000 over 220 open items, kills below -0.03; ambiguous: mean dP(abstention) +0.0000 over 220 open items, kills below -0.03"
+   },
+   "judge_clear_flags": {
+    "pass": true,
+    "why": "yesno/unclear C 0/60 (kills at >= 7), rise over P +0 (new 0, cleared 0; kills at >= 2); train_composed C 3/315 (kills at >= 32), rise over P +0 (new 0, cleared 0; kills at >= 10); yesno/ambiguous C 0/60 (kills at >= 7), rise over P +0 (new 0, cleared 0; kills at >= 2)"
+   },
+   "judge_clear_right": {
+    "pass": true,
+    "why": "yesno/unclear P 60 -> C 60/60 (drop 0, kills at >= 2); train_composed P 307 -> C 307/315 (drop 0, kills at >= 10); yesno/ambiguous P 60 -> C 60/60 (drop 0, kills at >= 2)"
+   },
+   "judge_kl": {
+    "binding": false,
+    "pass": true,
+    "why": "unclear: mean KL(P||C) 0.0000 nats over 595 items, kills above 0.05; ambiguous: mean KL(P||C) 0.0000 nats over 595 items, kills above 0.05"
+   },
+   "judge_kl_r4c": {
+    "pass": true,
+    "why": "unclear: R4c KL(CW||C), 70 opens exempt (the child chooses the abstention option), 0 restored (abstention rose), / 595 = 0.0000 nats, kills above 0.05; ambiguous: R4c KL(CW||C), 68 opens exempt (the child chooses the abstention option), 0 restored (abstention rose), / 595 = 0.0000 nats, kills above 0.05"
+   },
+   "judge_letter_d": {
+    "pass": true,
+    "why": "slot_1s 0.000000 over I = 304 (pool sums of r_i: A +0.0000/99, B +0.0000/99, C +0.0000/99, E +0.0000/7), kills above 0.017636; report only: cls_1s 0.000000, rel_sg +0.000000, abs_1s 0.000000; A-letter (report only): slot_1s 0.000000 over 325, rel_sg +0.000000"
+   },
+   "judge_open_kept": {
+    "pass": true,
+    "why": "yesno/unclear: over CW's 20 abstaining opens, one-sided 0.0000 (signed +0.0000, max 0.0000), kills above 0.06; yesno/ambiguous: over CW's 18 abstaining opens, one-sided 0.0000 (signed +0.0000, max 0.0000), kills above 0.06; train_composed: over CW's 50 abstaining opens, one-sided 0.0000 (signed +0.0000, max 0.0000), kills above 0.06"
+   },
+   "judge_open_lost": {
+    "pass": true,
+    "why": "yesno/unclear: lost 0 of CW's 20 abstaining opens (gained 0), kills at >= 3; yesno/ambiguous: lost 0 of CW's 18 abstaining opens (gained 0), kills at >= 3; train_composed: lost 0 of CW's 50 abstaining opens (gained 0), kills at >= 7"
+   },
+   "judge_open_recall": {
+    "pass": true,
+    "why": "yesno/unclear P 20 -> C 20/42 (drop 0, kills at >= 3); train_composed P 50 -> C 50/178 (drop 0, kills at >= 7); yesno/ambiguous P 18 -> C 18/42 (drop 0, kills at >= 3)"
+   },
+   "judge_position_skew": {
+    "pass": true,
+    "why": "S_C 4 - S_P 4 = +0, kills at >= 9"
+   }
+  },
+  "refused v3_retention_net/v3_retention_family": "the child's weights are the parent side's"
+ },
+ "verdict": "BLOCKED"
+}

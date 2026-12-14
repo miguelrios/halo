@@ -1,0 +1,419 @@
+{
+ "cells": {
+  "A-amb": {
+   "fit": 89,
+   "test": 89
+  },
+  "A-clear": {
+   "fit": 157,
+   "test": 158
+  },
+  "B-amb": {
+   "fit": 47,
+   "test": 48
+  }
+ },
+ "claim": {
+  "branch": "ba4-launcher/probe-headroom",
+  "code_commit": "fb537652683cc4f93634926d662c025a70681c6f",
+  "commit": "415d3fcb",
+  "forward_module_blob": "729046efdf0510708f9af5480fc029f536071354",
+  "git_blob": "5df70b575b7c8ef747a678168748b3047809cafe",
+  "items": {
+   "git_blob": "d7ac2d2e96720b3c09763e59fdce1ebc219884b6",
+   "n": 588,
+   "path": "recipe/qwen3.8-27b/headroom/probe-headroom.items.jsonl",
+   "sha256": "b283c9db72a7c9919e88fc57165f2f2644ad188cdae34d27d367937fb4fca215"
+  },
+  "path": "results/headroom/probe-headroom-run/launch-20261206-134013-probe-headroom-Qwen3.8-27B.claim",
+  "sha256": "2eba5782751305c9bf4faa5bed0cf3430c37d8a0bf9f637f87dbb7d9391efbf5",
+  "tag": "20261206-134013-probe-headroom-Qwen3.8-27B"
+ },
+ "config": {
+  "path": "results/probe-headroom/score/score-config.json",
+  "sha256": "32d6ea5cc3ed36291d46cc6b0dca9ccc178ddc704f9a502913d0d34cd30d138e"
+ },
+ "conjuncts": {
+  "R_ge_8": true,
+  "bootstrap_lower_gt_0": false,
+  "dAUROC_ge_0.05": false
+ },
+ "exclusion": {
+  "launcher_ids": 588,
+  "match": true,
+  "scorer_excluded": {
+   "A": 0,
+   "B": 0
+  },
+  "universe": 588
+ },
+ "fidelity": {
+  "flag": true,
+  "max_abs_diff": 0.04734819681681479,
+  "n": 588,
+  "n_over_tol": 57,
+  "over_by_cell": {
+   "A-amb": {
+    "n": 178,
+    "over": 25
+   },
+   "A-clear": {
+    "n": 315,
+    "over": 6
+   },
+   "B-amb": {
+    "n": 95,
+    "over": 26
+   }
+  },
+  "over_ids": [
+   "judge/composed/gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/180641bb80ca6f2c/400015/cause",
+   "judge/composed/gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/180641bb80ca6f2c/400047/cause",
+   "judge/composed/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt/1bdc8eecf528a449/400038/answer",
+   "judge/composed/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/6b21cb5437a93cfd/400022/proof",
+   "judge/composed/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/6b21cb5437a93cfd/400029/proof",
+   "judge/composed/gen.claims.proof_followup__accepted-out_of_time-part_proof/e76cb305e6274906/400044/proof",
+   "judge/composed/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-amount_cents/653c596f74163bf8/400036/purpose",
+   "judge/composed/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-amount_cents/653c596f74163bf8/400049/purpose",
+   "judge/composed/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/9015c633a2a2606f/400030/purpose",
+   "judge/composed/gen.fleet.expense_note_review__personal-vehicle_fault/e39b489ddd6c871a/400001/purpose",
+   "judge/composed/gen.fleet.trip_readiness__withdrawn-released/6d0ed8216f623400/400065/intent",
+   "judge/composed/gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage/3ec13a54df4f37e4/400022/intent",
+   "judge/composed/gen.grants.panel_declaration__direct_conflict-minor_interest-pending-application_ids/c9c266ad57a2d3ce/400002/interest",
+   "judge/composed/gen.grants.panel_declaration__direct_conflict-minor_interest-pending-sizeable-pending/6c61b8da991fb60e/400034/interest",
+   "judge/composed/gen.library.claimed_return__found-search_again-value_cents/83b801bf7fec3248/400000/search_result",
+   "judge/composed/gen.library.claimed_return__found-search_again/00fe16ee06609c46/400025/search_result",
+   "judge/composed/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/95541db9ff57321f/400031/objection",
+   "judge/composed/gen.library.return_inspection__replaced-staff_no_fee-repair_charged/9766cb202eef6f22/400025/condition",
+   "judge/composed/gen.library.return_inspection__replaced-staff_no_fee-repair_charged/9766cb202eef6f22/400026/condition",
+   "judge/composed/gen.rentals.payment_setup__already_automatic-autopay_started-plan_refused-nothing_owed-plan_started-standing/9f2c3a03dcfa734a/400005/wish",
+   "judge/composed/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/496add0973261842/400026/cause",
+   "judge/composed/gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill/496add0973261842/400053/cause",
+   "judge/teacher/support.route_ticket/8f6982378813d63b/400014/team",
+   "judge/teacher/support.route_ticket/8f6982378813d63b/400015/team",
+   "judge/teacher/support.route_ticket/8f6982378813d63b/400033/team",
+   "judge/teacher/support.route_ticket/8f6982378813d63b/400063/team",
+   "train_composed/gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt/answer/f4744f8ea12b",
+   "train_composed/gen.claims.emergency_help__claim_closed-no_help-watch_listed-priority_only-advance_cents/hardship/710f2788c0e5",
+   "train_composed/gen.claims.emergency_help__claim_closed-no_help/hardship/1444592dc36a",
+   "train_composed/gen.claims.emergency_help__claim_closed-no_help/hardship/5da011c445b0",
+   "train_composed/gen.fleet.delivery_complaint__damaged_goods-conduct-late_priority-vehicle/complaint/2b5cb20368b3",
+   "train_composed/gen.fleet.expense_note_review__personal-vehicle_fault/purpose/b00f1863a26f",
+   "train_composed/gen.fleet.vehicle_swap__spare_for_breakdown-grade_limit-bigger_vehicle-grade/reason/f310e3adf2b8",
+   "train_composed/gen.fleet.vehicle_swap__suspended-spare_for_breakdown-grade_limit-bigger_vehicle-grade/reason/9a66462b421d",
+   "train_composed/gen.fleet.vehicle_swap__suspended-spare_for_breakdown-grade_limit-bigger_vehicle-grade/reason/f2feb72f4e8e",
+   "train_composed/gen.grants.applicant_message__withdrawn-budget_change-stage/intent/27454f4b3bb8",
+   "train_composed/gen.grants.applicant_message__withdrawn-budget_change/intent/d597a75ab28f",
+   "train_composed/gen.grants.purchase_screening__regrant-large_purchase-equipment-no_quotes-equipment_lines/nature/6d5afe77404a",
+   "train_composed/gen.grants.purchase_screening__regrant-large_purchase-low_score-equipment-not_cut/nature/e5080ec1803c",
+   "train_composed/gen.grants.referee_letter__concern-no_reference/reference/2925fc36775f",
+   "train_composed/gen.library.card_renewal__balance_block-moved_away-short_card-card/residency/33d259325c1e",
+   "train_composed/gen.library.card_renewal__not_due-balance_block-moved_away-short_card-card/residency/a4e4b890f66b",
+   "train_composed/gen.library.member_message__lost-disputed_return-value_cents/request/ab4de965e28c",
+   "train_composed/gen.library.pickup_reply__released-blocked_member-kept_longer-out/pickup/4de4b52ab634",
+   "train_composed/gen.rentals.charge_query__already_settled-payment_claimed-over_limit-removed-lease_ended-amount_cents/claim/845cf5634f9a",
+   "train_composed/gen.rentals.charge_query__already_settled-payment_claimed-removed-lease_ended-kind/claim/bf40637fff2e",
+   "train_composed/gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents/grounds/8e43cc2e813d",
+   "train_composed/gen.rentals.move_out_inspection__damage-deposit_short-cleaning_deducted-held_for_arrears/condition/ba88d854b9e4",
+   "train_composed/gen.rentals.payment_setup__already_automatic-autopay_started-plan_refused-nothing_owed-plan_started-standing/wish/193c04088dcb",
+   "train_composed/gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit/intent/f1a7c23479d6",
+   "train_composed/gen.repairs.collection_plan__pay_first-sent_out-proxy-device/handover/31caeb5316a2",
+   "train_composed/gen.repairs.collection_plan__pay_first-sent_out-proxy-device/handover/c9ce93459a58",
+   "train_composed/gen.repairs.complaint_handling__redo-price_noted-quote_cents/complaint/4d3c60f20ae3",
+   "train_composed/gen.repairs.complaint_handling__redo-price_review-price_noted-delay_credit-quote_cents/complaint/4b34057f7471",
+   "train_composed/gen.repairs.quote_reply__declined-account_hold-over_limit-approved-device/reply/e9447b27216e",
+   "train_composed/gen.repairs.supplier_update__dispatched-rush_delay-delayed-costly_gone-job_id/answer/4b8b54830147",
+   "train_composed/gen.repairs.supplier_update__dispatched-rush_delay-delayed-part_name/answer/bbee969fcb1a"
+  ],
+  "ruling": {
+   "design_text_ff181f3d_section_2": "Fidelity check, report-only. Compare this pass's renormalized letter probabilities with the committed served outputs for the same items: BA4's probe blob e519506b for A, and HA's pre-check outputs 63317247 for B. Report the max absolute difference. If it exceeds 0.02 on more than 2% of items, the scorer flags it and the coordinator rules before scoring.",
+   "proceed": true,
+   "ruled_on": {
+    "max_abs_diff": 0.04734819681681479,
+    "n_over_tol": 57,
+    "record": "2d536d71",
+    "share_over": "19/196"
+   },
+   "ruling": "Coordinator ruling on 2d536d71: (a), proceed. This is the ruling PROBE-HEADROOM.md at ff181f3d section 2 provides for, not a rule change after the outcome. The pattern reads as numerical drift between the HF bf16 forward and the served vLLM path, not a wrong model or template: max difference 0.047 (< 0.05); flags sit on ambiguous items (B-amb 26/95, A-amb 25/178) where near-split probabilities amplify small logit differences; clear items 6/315. Conditions: the output-side baseline must use this pass's letter probabilities (confirmed); fidelity numbers stay in the record as report-only with per-cell over-counts; GO/DROP on the pre-registered decision only; no served-probability sensitivity rerun; score once; ba4-screener's audit covers this ruling."
+  },
+  "share_over": "19/196",
+  "tol": 0.02
+ },
+ "go_layer": "L2",
+ "inputs": {
+  "dir": "results/headroom/probe-headroom-run/20261206-134013-probe-headroom-Qwen3.8-27B",
+  "sha256": {
+   "hidden_L32.npy": "4043ae830e642b983a6bbd6247b0070ad853a0a09a654220201db7ff8094d3e8",
+   "hidden_L48.npy": "4349232b1d249a17cd9cd027f39a56dd75952641d6a6d05a8f8e620c6dbcf4e4",
+   "hidden_L64.npy": "43afb8c13434c24d2f4493ec3c6718e6a6500c0f08b6ffa7bb720ce920e08375",
+   "letters.jsonl": "5c7b453c48267b5a6942bf7d041a14b09ac79578a33d847aa24ad28542ff9796"
+  }
+ },
+ "kind": "probe-headroom-score",
+ "layer_indices": {
+  "L": 64,
+  "L1": 32,
+  "L2": 48,
+  "L3": 64,
+  "primary": "L2 = 48",
+  "rule": "the claim's: half-up round(0.50 L), round(0.75 L), L; L3 after the final norm"
+ },
+ "layers": {
+  "L1": {
+   "AUROC_out": {
+    "exact": "10395/10823",
+    "float": 0.9604545874526471
+   },
+   "AUROC_probe": {
+    "exact": "9769/10823",
+    "float": 0.9026148018109581
+   },
+   "b_recovered_ids": [
+    "judge/composed/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/6b21cb5437a93cfd/400006/proof",
+    "judge/composed/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/6b21cb5437a93cfd/400022/proof",
+    "judge/composed/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/6b21cb5437a93cfd/400029/proof",
+    "judge/composed/gen.claims.proof_followup__claim_closed-accepted-out_of_time-part_proof-category/ea42a39da7f7594b/400054/proof",
+    "judge/composed/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/9015c633a2a2606f/400030/purpose",
+    "judge/composed/gen.fleet.expense_note_review__personal-vehicle_fault/e39b489ddd6c871a/400001/purpose",
+    "judge/composed/gen.fleet.trip_closeout__damage-nothing_to_pay-delay_compensated-approved-with_receipt/94f912eb48cbfa72/400018/incident",
+    "judge/composed/gen.fleet.trip_readiness__withdrawn-released-vehicle/eb06e47c34d76eb3/400053/intent",
+    "judge/composed/gen.fleet.trip_readiness__withdrawn-released/6d0ed8216f623400/400031/intent",
+    "judge/composed/gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/3ed85e27b1fc241c/400013/interest",
+    "judge/composed/gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/3ed85e27b1fc241c/400018/interest",
+    "judge/composed/gen.library.claimed_return__found-search_again-value_cents/83b801bf7fec3248/400003/search_result",
+    "judge/composed/gen.library.claimed_return__found-search_again/00fe16ee06609c46/400028/search_result",
+    "judge/composed/gen.library.return_inspection__replaced-repair_charged-damage_fee_cents/a44e09484d5004b7/400045/condition",
+    "judge/composed/gen.library.return_inspection__replaced-staff_no_fee-repair_charged/9766cb202eef6f22/400025/condition",
+    "judge/composed/gen.rentals.payment_setup__already_automatic-autopay_started-plan_refused-nothing_owed-plan_started-standing/9f2c3a03dcfa734a/400018/wish"
+   ],
+   "bootstrap": {
+    "B": 2000,
+    "lower": {
+     "exact": "-2621713/27707064",
+     "float": -0.09462254824257092
+    },
+    "method": "linear, exact",
+    "q": [
+     "1/40",
+     "39/40"
+    ],
+    "seed": 0,
+    "upper": {
+     "exact": "-173153/6407216",
+     "float": -0.027024685916629
+    }
+   },
+   "dAUROC": {
+    "exact": "-626/10823",
+    "float": -0.057839785641689
+   },
+   "matched": {
+    "R": 8,
+    "clear_cost": 26,
+    "k_fit_clear_gate_flags": 6,
+    "n_fit_clear": 157,
+    "recovered": 34,
+    "tau": 0.5173507321128239
+   },
+   "n_fit": 293,
+   "n_test": 295,
+   "per_source": {
+    "A": {
+     "dAUROC": {
+      "exact": "-1427/14062",
+      "float": -0.10147916370359834
+     },
+     "n": 247
+    },
+    "A_clear_vs_B": {
+     "dAUROC": {
+      "exact": "175/7584",
+      "float": 0.02307489451476793
+     },
+     "n": 206
+    }
+   },
+   "probe": {
+    "lr_n_iter": [
+     106
+    ],
+    "pca_explained_variance_ratio_sum": 0.909727955818909
+   }
+  },
+  "L2": {
+   "AUROC_out": {
+    "exact": "10395/10823",
+    "float": 0.9604545874526471
+   },
+   "AUROC_probe": {
+    "exact": "10387/10823",
+    "float": 0.959715420862977
+   },
+   "b_recovered_ids": [
+    "judge/composed/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/6b21cb5437a93cfd/400006/proof",
+    "judge/composed/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/6b21cb5437a93cfd/400022/proof",
+    "judge/composed/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/6b21cb5437a93cfd/400029/proof",
+    "judge/composed/gen.claims.proof_followup__claim_closed-accepted-out_of_time-part_proof-category/ea42a39da7f7594b/400054/proof",
+    "judge/composed/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/9015c633a2a2606f/400030/purpose",
+    "judge/composed/gen.fleet.trip_readiness__withdrawn-released-vehicle/eb06e47c34d76eb3/400053/intent",
+    "judge/composed/gen.fleet.trip_readiness__withdrawn-released/6d0ed8216f623400/400031/intent",
+    "judge/composed/gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/3ed85e27b1fc241c/400013/interest",
+    "judge/composed/gen.library.claimed_return__found-search_again/00fe16ee06609c46/400028/search_result",
+    "judge/composed/gen.library.return_inspection__replaced-repair_charged-damage_fee_cents/a44e09484d5004b7/400045/condition",
+    "judge/composed/gen.library.return_inspection__replaced-staff_no_fee-repair_charged/9766cb202eef6f22/400025/condition",
+    "judge/composed/gen.rentals.payment_setup__already_automatic-autopay_started-plan_refused-nothing_owed-plan_started-standing/9f2c3a03dcfa734a/400018/wish"
+   ],
+   "bootstrap": {
+    "B": 2000,
+    "lower": {
+     "exact": "-429257/25025840",
+     "float": -0.017152551123159103
+    },
+    "method": "linear, exact",
+    "q": [
+     "1/40",
+     "39/40"
+    ],
+    "seed": 0,
+    "upper": {
+     "exact": "14447/1011920",
+     "float": 0.014276820302000158
+    }
+   },
+   "dAUROC": {
+    "exact": "-8/10823",
+    "float": -0.0007391665896701469
+   },
+   "matched": {
+    "R": 14,
+    "clear_cost": 21,
+    "k_fit_clear_gate_flags": 6,
+    "n_fit_clear": 157,
+    "recovered": 35,
+    "tau": 0.14533012346432522
+   },
+   "n_fit": 293,
+   "n_test": 295,
+   "per_source": {
+    "A": {
+     "dAUROC": {
+      "exact": "-17/14062",
+      "float": -0.001208931873133267
+     },
+     "n": 247
+    },
+    "A_clear_vs_B": {
+     "dAUROC": {
+      "exact": "1/7584",
+      "float": 0.00013185654008438817
+     },
+     "n": 206
+    }
+   },
+   "probe": {
+    "lr_n_iter": [
+     101
+    ],
+    "pca_explained_variance_ratio_sum": 0.8669470954180697
+   }
+  },
+  "L3": {
+   "AUROC_out": {
+    "exact": "10395/10823",
+    "float": 0.9604545874526471
+   },
+   "AUROC_probe": {
+    "exact": "21045/21646",
+    "float": 0.9722350549755151
+   },
+   "b_recovered_ids": [
+    "judge/composed/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/6b21cb5437a93cfd/400006/proof",
+    "judge/composed/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/6b21cb5437a93cfd/400022/proof",
+    "judge/composed/gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days/6b21cb5437a93cfd/400029/proof",
+    "judge/composed/gen.claims.proof_followup__claim_closed-accepted-out_of_time-part_proof-category/ea42a39da7f7594b/400054/proof",
+    "judge/composed/gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind/9015c633a2a2606f/400030/purpose",
+    "judge/composed/gen.fleet.expense_note_review__personal-vehicle_fault/e39b489ddd6c871a/400001/purpose",
+    "judge/composed/gen.fleet.trip_readiness__withdrawn-released-vehicle/eb06e47c34d76eb3/400053/intent",
+    "judge/composed/gen.fleet.trip_readiness__withdrawn-released/6d0ed8216f623400/400031/intent",
+    "judge/composed/gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/3ed85e27b1fc241c/400013/interest",
+    "judge/composed/gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids/3ed85e27b1fc241c/400018/interest",
+    "judge/composed/gen.library.claimed_return__found-search_again-value_cents/83b801bf7fec3248/400003/search_result",
+    "judge/composed/gen.library.claimed_return__found-search_again/00fe16ee06609c46/400028/search_result",
+    "judge/composed/gen.library.return_inspection__replaced-repair_charged-damage_fee_cents/a44e09484d5004b7/400045/condition"
+   ],
+   "bootstrap": {
+    "B": 2000,
+    "lower": {
+     "exact": "-81811/44238176",
+     "float": -0.0018493303159696276
+    },
+    "method": "linear, exact",
+    "q": [
+     "1/40",
+     "39/40"
+    ],
+    "seed": 0,
+    "upper": {
+     "exact": "40588187/1540885920",
+     "float": 0.02634081243340844
+    }
+   },
+   "dAUROC": {
+    "exact": "255/21646",
+    "float": 0.011780467522867967
+   },
+   "matched": {
+    "R": 23,
+    "clear_cost": 12,
+    "k_fit_clear_gate_flags": 6,
+    "n_fit_clear": 157,
+    "recovered": 35,
+    "tau": 0.41987434075617874
+   },
+   "n_fit": 293,
+   "n_test": 295,
+   "per_source": {
+    "A": {
+     "dAUROC": {
+      "exact": "69/14062",
+      "float": 0.004906841132129142
+     },
+     "n": 247
+    },
+    "A_clear_vs_B": {
+     "dAUROC": {
+      "exact": "31/1264",
+      "float": 0.0245253164556962
+     },
+     "n": 206
+    }
+   },
+   "probe": {
+    "lr_n_iter": [
+     144
+    ],
+    "pca_explained_variance_ratio_sum": 0.8817789289468636
+   }
+  }
+ },
+ "pin": {
+  "path": "results/probe-headroom/score/score-pin.json",
+  "sha256": "7cb05da685e65a91a6ce93c9d0e36ae27bdd9b83994b68826348a67cfd39aa54"
+ },
+ "report_only": [
+  "L1",
+  "L3",
+  "per_source",
+  "b_recovered_ids",
+  "fidelity"
+ ],
+ "rule": "GO iff on probe-test at L2: dAUROC >= 0.05 AND paired-bootstrap 95% lower bound > 0 AND R >= 8; DROP otherwise (PROBE-HEADROOM section 3, ff181f3d)",
+ "status": "SCORED",
+ "verdict": "DROP",
+ "versions": {
+  "numpy": "2.5.5",
+  "python": "3.12.6",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1"
+ }
+}

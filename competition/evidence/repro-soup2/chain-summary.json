@@ -1,0 +1,95 @@
+{
+  "submitted_commit": "0bc5e0d2669601dfb547c9aa4f2e08df3513d7d1",
+  "command": "bash recipe/soup2_chain.sh",
+  "training_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "image_digest": "sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "verifier_passed": true,
+  "chain_rc": 0,
+  "stage_count": 13,
+  "stages": [
+    {
+      "step": 1,
+      "stage": "rft1_sft",
+      "rc": 0,
+      "wall_seconds": 513
+    },
+    {
+      "step": 2,
+      "stage": "merge_rft1_sft",
+      "rc": 0,
+      "wall_seconds": 369
+    },
+    {
+      "step": 3,
+      "stage": "soup2_fit_s42",
+      "rc": 0,
+      "wall_seconds": 2059
+    },
+    {
+      "step": 4,
+      "stage": "merge_soup2_fit_s42",
+      "rc": 0,
+      "wall_seconds": 323
+    },
+    {
+      "step": 5,
+      "stage": "soup2_fit_s43",
+      "rc": 0,
+      "wall_seconds": 1946
+    },
+    {
+      "step": 6,
+      "stage": "merge_soup2_fit_s43",
+      "rc": 0,
+      "wall_seconds": 332
+    },
+    {
+      "step": 7,
+      "stage": "soup2_fit_s44",
+      "rc": 0,
+      "wall_seconds": 1950
+    },
+    {
+      "step": 8,
+      "stage": "merge_soup2_fit_s44",
+      "rc": 0,
+      "wall_seconds": 333
+    },
+    {
+      "step": 9,
+      "stage": "soup2_fit_s45",
+      "rc": 0,
+      "wall_seconds": 1952
+    },
+    {
+      "step": 10,
+      "stage": "merge_soup2_fit_s45",
+      "rc": 0,
+      "wall_seconds": 360
+    },
+    {
+      "step": 11,
+      "stage": "soup2_fit_s46",
+      "rc": 0,
+      "wall_seconds": 1998
+    },
+    {
+      "step": 12,
+      "stage": "merge_soup2_fit_s46",
+      "rc": 0,
+      "wall_seconds": 336
+    },
+    {
+      "step": 13,
+      "stage": "soup2_merge",
+      "rc": 0,
+      "wall_seconds": 285
+    }
+  ],
+  "stage_wall_seconds_sum": 12756,
+  "chain_wall_seconds": 12774.2,
+  "rebuild_job_wall_seconds": 12825.5,
+  "h100_count": 2,
+  "rebuild_h100_hours": 7.1253,
+  "timing_method": "Each stage runs from its command-start log to its success log, at one-second resolution. A completion stamp requires exit code zero. Chain time includes the initial verifier. H100-hours cover the entire rebuild job on two H100s."
+}

@@ -1,0 +1,2535 @@
+{
+ "args": {
+  "bank_gate": true,
+  "change": null,
+  "checker": "842ec2db70",
+  "checker_node": "node",
+  "composed": true,
+  "decontam": [
+   "bfcl.jsonl",
+   "gsm8k.jsonl",
+   "ifeval.jsonl",
+   "mmlu.jsonl"
+  ],
+  "dialect_checker": "fd651a1507",
+  "equivalence_base_url": true,
+  "equivalence_calibration": true,
+  "equivalence_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "family_jaccard": 0.5,
+  "format": "js",
+  "general_frac": 0.15,
+  "general_harmony": null,
+  "general_pool": "general-pool-v1.jsonl",
+  "judged_text_check": true,
+  "k_unseen": 4,
+  "max_teacher_per_family": 3,
+  "max_workers": 16,
+  "n_composed": 3,
+  "n_teacher": 6,
+  "node_adapters": "openai",
+  "out": "sft-q3b-js-train6h",
+  "runner": "agentrun_bridge:Runner",
+  "script_gate": "unclear",
+  "seed": 0,
+  "sources": "sft-sources.json",
+  "teacher": [
+   "codemode__deepseek-ai-DeepSeek-V4.1-Flash-1017__train6.trajectories.jsonl"
+  ],
+  "teacher_all": false,
+  "verify": "all",
+  "verify_base_url": false,
+  "verify_cache": "verify-cache-js.jsonl",
+  "verify_extra_body": null,
+  "verify_model": null,
+  "worlds": "halo_worlds"
+ },
+ "bank_texts": {
+  "examples": [],
+  "gate": true,
+  "keys": 1412,
+  "min_key": 25,
+  "prefix": 50,
+  "rows": 0,
+  "texts": 1685,
+  "too_short_to_match": 273
+ },
+ "candidate": {
+  "build_code_commit": "c5c080c",
+  "checker_cli_sha256": "2176620ac6a8483593a72c8fd231e389a959d71225a9089a84798f50d4439203",
+  "checker_node_version": "v24.22.3",
+  "checker_pin": "842ec2db70",
+  "dialect_cli_sha256": "a7af9f3e75a5f0f88b9f2a5830477c62b9a2e3fed2902176c1d2a630a058d281",
+  "dialect_pin": "fd651a1507",
+  "gate": {
+   "bank_text": true,
+   "general_ngram": true,
+   "judged_text": true,
+   "pass": true,
+   "provenance_allowlist": true
+  },
+  "lane_a_gate": {
+   "result": "pass",
+   "worlds_commit": "169b26d",
+   "rows_sha256": "0823e283eacf270b88dcb7f043b5caca5da9a9e79b15be4cacc95cfe632e031b",
+   "worlds_fingerprint": "9858c47c01182e9e",
+   "judged_text": {
+    "record": "worlds/audit/gate-sft-0823e283.judged-text.json",
+    "matcher_blob": "8964a1bd",
+    "exit": 0,
+    "cases": 0,
+    "rows": 1440,
+    "row_worlds": 2964,
+    "stale": false
+   },
+   "six_word_audit": {
+    "record": "worlds/audit/matcher-6-vs-8.sft-0823e283.json",
+    "row_cases": 3,
+    "row_worlds": 2,
+    "at_eight_words": 0,
+    "note": "row cases are general-pool sign-off sentences; the row worlds are department lists vs orders.written_policy_return"
+   },
+   "provenance": {
+    "record": "worlds/audit/gate-sft-0823e283.provenance.json",
+    "tool": "worlds/tools/rows_provenance_check.py",
+    "ok": true,
+    "script_rows": {
+     "compose": 864,
+     "teacher_1017": 360
+    },
+    "seeds_below_train_limit": 9144,
+    "bank_text_hits": 0,
+    "bank_keys": 1412
+   },
+   "contamination": {
+    "record": "worlds/audit/gate-sft-0823e283.contamination.json",
+    "fresh_seed": 700,
+    "spec_exact": 0,
+    "spec_family_seed": 0,
+    "fresh_block_exact": 1,
+    "fresh_block_exact_family": "support.close_stale"
+   }
+  },
+  "name": "submission rows B: rung 1 retrained on them (lead option (a), 12-02 ~08:58 UTC)",
+  "previous": {
+   "build_code_commit": "12642fa",
+   "checker_cli_sha256": "2176620ac6a8483593a72c8fd231e389a959d71225a9089a84798f50d4439203",
+   "checker_pin": "842ec2db70",
+   "dialect_cli": "bridge/agentrun_bridge/vendor/bin/agentrun-host.mjs (the bridge-vendored CLI at pin fd651a1507; its sha256 is asserted at build time)",
+   "dialect_cli_sha256": "a7af9f3e75a5f0f88b9f2a5830477c62b9a2e3fed2902176c1d2a630a058d281",
+   "dialect_pin": "fd651a1507",
+   "gate": {
+    "bank_text": true,
+    "general_ngram": true,
+    "judged_text": true,
+    "pass": true,
+    "provenance_allowlist": true
+   },
+   "name": "rung-1 climb rows A (worlds 06efced)",
+   "on_final_worlds": {
+    "gate": "bank_text 0 hits; judged_text 0 findings in the rows and 0 in the row worlds, 1 case = the check's stale flag (the rows record 06efced); contamination overlap report equal field for field to B's (results/sft-rows-b)",
+    "known_open_at_06efced": "the build's judged_text gate found 3 known_open cases in A's row worlds (tool-side tables, never in a row's text): world.tables.policy.text in 165 worlds of 5 orders train families, shared with orders.written_policy_return exception/returnable; world.tables.expenses.description in 129 worlds of 5 billing train families, shared with billing.expense_categorize/category. 0 in B.",
+    "prompts_rendering_differently": 61,
+    "prompts_rendering_the_same": 1379,
+    "worlds_fingerprint": "9858c47c01182e9e"
+   },
+   "previous": {
+    "build_code_commit": "2c5bbac",
+    "checker_pin": "842ec2db70",
+    "dialect_cli_sha256": "a7af9f3e75a5f0f88b9f2a5830477c62b9a2e3fed2902176c1d2a630a058d281",
+    "dialect_pin": "fd651a1507",
+    "manifest_build": "deterministic rebuild at 2c5bbac (decontam hit order by text position); two builds under different hash seeds wrote this manifest byte for byte",
+    "name": "Q3b candidate (lead C-ORACLE, C-PIN, C-PIN2, 12-02)",
+    "oracle_commit": "3950130",
+    "regate": "fd651a1507 refused 0 of 398 cached verdicts; rows byte-equal to the 00ff5b5a19 build (itself byte-equal to 213d19daa4)",
+    "rows": 1440,
+    "rows_sha256": "45e652b8290ca6cbe04b1b8c3ed670bd6606f560b0f2377b35ac19664986da96",
+    "status": "rung-0 pipeline shakedown only: its 360 teacher rows come from scripts written on curated eval items, and the eval-seed gate refuses them; recipe/make_configs.py still pins it as SHAKEDOWN_ONLY_SFT",
+    "worlds_commit": "4c9933b",
+    "worlds_fingerprint": "24ef017059e374df"
+   },
+   "replaces": "45e652b8 (its 360 teacher rows came from scripts written on 60 curated train-split eval items; the eval-seed gate refuses all 360)",
+   "reproducibility": "six builds from the same argv wrote the same rows sha. Two computed all 398 verification verdicts from scratch, the per-script eq-v2 verdicts included: f35094d (Node 24.22.3 first on PATH) and 12642fa (no cache; Node given by absolute path, its version asserted). Four (f2484ef with the bridge-vendored dialect CLI, ff38e0e, 88db53e, 8cccdb2) read f35094d's verdicts from its saved cache.",
+   "rows": 1440,
+   "rows_sha256": "770199144f975f89d64fb97f83b6cc48cb3a34b4e865c91c04583ba859a93068",
+   "status": "rung-1 climb read only (lead, 12-02 ~08:58 UTC): built on worlds 06efced2472849fb, before b5bc67c and 968b81c moved training items to train-only policy and expense pools. The submission rows are B (0823e283).",
+   "teacher_harvest": {
+    "argv": "the js-v3-1017 job (results/q1/js-v3-1017/job.json) with --splits train --train_block 6",
+    "code_commit": "a8500de",
+    "file": "results/q1/js-v3-1017-train6/codemode__deepseek-ai-DeepSeek-V4.1-Flash-1017__train6.trajectories.jsonl",
+    "sha256": "160f1c8ca9d3930e987ea2879cfc2ef1331cb6a5cb2380e9db0b776600c63461"
+   },
+   "vs_45e652b8": "same argv except --teacher. General rows byte-equal (216). Composed rows (864): messages byte-equal; provenance.verify gains the empty 'crossed' and 'off_labels' fields, because the worlds fingerprint changed (24ef017059e374df -> 06efced2472849fb) and every verdict was recomputed instead of read from the cache. Teacher rows (360, 3 scripts x 6 renders in each of the 20 train families): all replaced.",
+   "worlds_fingerprint": "06efced2472849fb"
+  },
+  "replaces": "77019914 (climb rows A, worlds 06efced2472849fb)",
+  "reproducibility": "one uncached build from a git archive of c5c080c: all 398 verification verdicts computed (0 cached), the checker's Node v24.22.3 given by absolute path and asserted. The build calls 1017 live (equivalence), so a rebuild is checked against this sha, not assumed equal.",
+  "rows": 1440,
+  "rows_sha256": "0823e283eacf270b88dcb7f043b5caca5da9a9e79b15be4cacc95cfe632e031b",
+  "teacher_harvest": {
+   "argv": "the js-v3-1017 job (results/q1/js-v3-1017/job.json) with --splits train --train_block 6",
+   "code_commit": "a8500de",
+   "file": "results/q1/js-v3-1017-train6/codemode__deepseek-ai-DeepSeek-V4.1-Flash-1017__train6.trajectories.jsonl",
+   "sha256": "160f1c8ca9d3930e987ea2879cfc2ef1331cb6a5cb2380e9db0b776600c63461"
+  },
+  "vs_77019914": "same argv and teacher file; same 1,440 ids in the same order; every assistant message byte-equal. 155 rows differ, all from the worlds change: 61 have a different prompt input (29 prompt only, 32 also verify seeds), 94 differ only in provenance.verify's unseen_seeds and runs (126 rows in all pick other unseen seeds: backends.derive_unseen_seeds stratifies by each family.sample). 0 verdicts flip, 0 model-call counts differ, 0 rows in one set only (results/sft-rows-b/diff-a-vs-b.json).",
+  "worlds_commit": "968b81c",
+  "worlds_fingerprint": "9858c47c01182e9e"
+ },
+ "change": null,
+ "compile_families": 308,
+ "compile_targets": {
+  "composed": 288,
+  "teacher": 60
+ },
+ "composed_families": {
+  "other_splits_left_out": 0,
+  "train": 288
+ },
+ "composed_scripts": {
+  "targets": 288
+ },
+ "decontam": {
+  "dropped": [
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/12453"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/2683",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/12454"
+   },
+   {
+    "hits": [
+     "ifeval/2439"
+    ],
+    "id": "instruction_following/train/12458"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/12435"
+   },
+   {
+    "hits": [
+     "ifeval/2439"
+    ],
+    "id": "instruction_following/train/12436"
+   },
+   {
+    "hits": [
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/12437"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/12439"
+   },
+   {
+    "hits": [
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/12441"
+   },
+   {
+    "hits": [
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/8643"
+   },
+   {
+    "hits": [
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/8650"
+   },
+   {
+    "hits": [
+     "ifeval/2164",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/10096"
+   },
+   {
+    "hits": [
+     "ifeval/2216"
+    ],
+    "id": "instruction_following/train/10097"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/10101"
+   },
+   {
+    "hits": [
+     "ifeval/2164"
+    ],
+    "id": "instruction_following/train/22992"
+   },
+   {
+    "hits": [
+     "ifeval/2216"
+    ],
+    "id": "instruction_following/train/22995"
+   },
+   {
+    "hits": [
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/22990"
+   },
+   {
+    "hits": [
+     "ifeval/2216"
+    ],
+    "id": "instruction_following/train/20365"
+   },
+   {
+    "hits": [
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/20367"
+   },
+   {
+    "hits": [
+     "ifeval/2216",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/33031"
+   },
+   {
+    "hits": [
+     "ifeval/2683",
+     "ifeval/2216"
+    ],
+    "id": "instruction_following/train/33033"
+   },
+   {
+    "hits": [
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/33038"
+   },
+   {
+    "hits": [
+     "ifeval/2683",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/19989"
+   },
+   {
+    "hits": [
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/19990"
+   },
+   {
+    "hits": [
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/19992"
+   },
+   {
+    "hits": [
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/19993"
+   },
+   {
+    "hits": [
+     "ifeval/1219",
+     "ifeval/2216"
+    ],
+    "id": "instruction_following/train/19994"
+   },
+   {
+    "hits": [
+     "ifeval/2216"
+    ],
+    "id": "instruction_following/train/19995"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/19997"
+   },
+   {
+    "hits": [
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/25495"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/25496"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/2683",
+     "ifeval/2216"
+    ],
+    "id": "instruction_following/train/25497"
+   },
+   {
+    "hits": [
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/25498"
+   },
+   {
+    "hits": [
+     "ifeval/2216"
+    ],
+    "id": "instruction_following/train/25499"
+   },
+   {
+    "hits": [
+     "ifeval/2683",
+     "ifeval/2216"
+    ],
+    "id": "instruction_following/train/25502"
+   },
+   {
+    "hits": [
+     "ifeval/2216",
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/31724"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/1219",
+     "ifeval/143"
+    ],
+    "id": "instruction_following/train/31725"
+   },
+   {
+    "hits": [
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/31727"
+   },
+   {
+    "hits": [
+     "ifeval/2683",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/31728"
+   },
+   {
+    "hits": [
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/31730"
+   },
+   {
+    "hits": [
+     "ifeval/1219",
+     "ifeval/143"
+    ],
+    "id": "instruction_following/train/4244"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/1219",
+     "ifeval/143"
+    ],
+    "id": "instruction_following/train/4245"
+   },
+   {
+    "hits": [
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/4246"
+   },
+   {
+    "hits": [
+     "ifeval/2683",
+     "ifeval/2887"
+    ],
+    "id": "instruction_following/train/4247"
+   },
+   {
+    "hits": [
+     "ifeval/2683",
+     "ifeval/2216",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/4251"
+   },
+   {
+    "hits": [
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/23852"
+   },
+   {
+    "hits": [
+     "ifeval/2216",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/23853"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/23854"
+   },
+   {
+    "hits": [
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/23855"
+   },
+   {
+    "hits": [
+     "ifeval/2164"
+    ],
+    "id": "instruction_following/train/23856"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/2216"
+    ],
+    "id": "instruction_following/train/23857"
+   },
+   {
+    "hits": [
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/562"
+   },
+   {
+    "hits": [
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/565"
+   },
+   {
+    "hits": [
+     "ifeval/2439"
+    ],
+    "id": "instruction_following/train/566"
+   },
+   {
+    "hits": [
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/568"
+   },
+   {
+    "hits": [
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/18720"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/18721"
+   },
+   {
+    "hits": [
+     "ifeval/2683",
+     "ifeval/2216",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/18725"
+   },
+   {
+    "hits": [
+     "ifeval/2439"
+    ],
+    "id": "instruction_following/train/18726"
+   },
+   {
+    "hits": [
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/18727"
+   },
+   {
+    "hits": [
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/30595"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/30596"
+   },
+   {
+    "hits": [
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/30599"
+   },
+   {
+    "hits": [
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/30600"
+   },
+   {
+    "hits": [
+     "ifeval/2216"
+    ],
+    "id": "instruction_following/train/30601"
+   },
+   {
+    "hits": [
+     "ifeval/2683",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/19970"
+   },
+   {
+    "hits": [
+     "ifeval/2164",
+     "ifeval/2683"
+    ],
+    "id": "instruction_following/train/19976"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/2683",
+     "ifeval/2216"
+    ],
+    "id": "instruction_following/train/19977"
+   },
+   {
+    "hits": [
+     "ifeval/2439",
+     "ifeval/2216"
+    ],
+    "id": "instruction_following/train/2764"
+   },
+   {
+    "hits": [
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/2767"
+   },
+   {
+    "hits": [
+     "ifeval/2683",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/2768"
+   },
+   {
+    "hits": [
+     "ifeval/1219",
+     "ifeval/143"
+    ],
+    "id": "instruction_following/train/2770"
+   },
+   {
+    "hits": [
+     "ifeval/2164",
+     "ifeval/2683",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/27944"
+   },
+   {
+    "hits": [
+     "ifeval/2164",
+     "ifeval/1219"
+    ],
+    "id": "instruction_following/train/27947"
+   }
+  ],
+  "ngrams": 467165,
+  "pool": 670,
+  "reference_items": 16942
+ },
+ "dialect_gate": {
+  "checked": {
+   "composed": 288,
+   "teacher": 110
+  },
+  "cli_sha256": "a7af9f3e75a5f0f88b9f2a5830477c62b9a2e3fed2902176c1d2a630a058d281",
+  "codes": {
+   "async-function": 1,
+   "await-non-effect": 1,
+   "effect-in-try": 1,
+   "effect-not-awaited": 1,
+   "helper-return": 1,
+   "outer-mutation": 1
+  },
+  "pin": "fd651a1507",
+  "refused": {
+   "teacher": 2
+  },
+  "refused_by_verification_checker": {
+   "teacher": 21
+  },
+  "refused_targets": [
+   {
+    "codes": [
+     "async-function",
+     "await-non-effect",
+     "effect-not-awaited",
+     "helper-return"
+    ],
+    "family_id": "support.close_stale",
+    "key": "75dca4ffaccb4e30",
+    "ok": false,
+    "pin": "fd651a1507",
+    "source": "teacher"
+   },
+   {
+    "codes": [
+     "effect-in-try",
+     "outer-mutation"
+    ],
+    "family_id": "support.close_stale",
+    "key": "fc6eb3bf31e46203",
+    "ok": false,
+    "pin": "fd651a1507",
+    "source": "teacher"
+   }
+  ],
+  "rescued": {
+   "teacher": 19
+  }
+ },
+ "equivalence_calibration": {
+  "checked": 108,
+  "failed": [],
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "not_checked": 0,
+  "not_checked_examples": [],
+  "passed": 108,
+  "scripts": 108,
+  "wording": "eq-v2"
+ },
+ "family_overlap": {
+  "billing.apply_payment": {
+   "dropped": false,
+   "jaccard": 0.0031,
+   "nearest": "billing.dispute_triage"
+  },
+  "billing.client_statement": {
+   "dropped": false,
+   "jaccard": 0.0223,
+   "nearest": "inventory.stock_lookup"
+  },
+  "billing.expense_approval": {
+   "dropped": false,
+   "jaccard": 0.04,
+   "nearest": "billing.expense_categorize"
+  },
+  "billing.late_fees": {
+   "dropped": false,
+   "jaccard": 0.0084,
+   "nearest": "billing.dispute_triage"
+  },
+  "billing.overdue_reminders": {
+   "dropped": false,
+   "jaccard": 0.0122,
+   "nearest": "billing.dispute_triage"
+  },
+  "bookings.book_room": {
+   "dropped": false,
+   "jaccard": 0.0472,
+   "nearest": "bookings.request_from_email"
+  },
+  "bookings.cancel_with_fee": {
+   "dropped": false,
+   "jaccard": 0.0129,
+   "nearest": "bookings.monthly_overage"
+  },
+  "bookings.find_and_book": {
+   "dropped": false,
+   "jaccard": 0.3593,
+   "nearest": "bookings.request_from_email"
+  },
+  "bookings.maintenance_closure": {
+   "dropped": false,
+   "jaccard": 0.0056,
+   "nearest": "bookings.request_from_email"
+  },
+  "bookings.reschedule": {
+   "dropped": false,
+   "jaccard": 0.0528,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file": {
+   "dropped": false,
+   "jaccard": 0.018,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.cover_check__late_filing-not_covered-basic_plan-peril": {
+   "dropped": false,
+   "jaccard": 0.004,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.claims.cover_check__late_filing-not_covered-police_report-basic_plan-peril": {
+   "dropped": false,
+   "jaccard": 0.0039,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.claims.depreciation_sweep__accepted-aged-fast_wearing-reduced-item_ids-value_before_cents": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.claims.depreciation_sweep__accepted-aged-fast_wearing-reduced-value_before_cents": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.claims.depreciation_sweep__accepted-aged-fast_wearing-value_before_cents-oldest_item": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt": {
+   "dropped": false,
+   "jaccard": 0.0039,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-not_new-items_without_receipt": {
+   "dropped": false,
+   "jaccard": 0.0039,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.claims.document_reply__received-no_proof-proceed_without-no_receipt-pending-items_without_receipt": {
+   "dropped": false,
+   "jaccard": 0.0173,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.emergency_help__claim_closed-no_help": {
+   "dropped": false,
+   "jaccard": 0.0181,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.emergency_help__claim_closed-no_help-watch_listed-priority_only-advance_cents": {
+   "dropped": false,
+   "jaccard": 0.0037,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.claims.emergency_help__no_help-watch_listed-priority_only-advance_cents": {
+   "dropped": false,
+   "jaccard": 0.0169,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.goodwill_credit__not_rejected-arrears": {
+   "dropped": false,
+   "jaccard": 0.0233,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.goodwill_credit__not_rejected-arrears-not_loyal": {
+   "dropped": false,
+   "jaccard": 0.0213,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.goodwill_credit__not_rejected-fraud_watch-arrears-not_loyal-plan": {
+   "dropped": false,
+   "jaccard": 0.0205,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.holder_exposure__high_exposure-frequent-open-not_urgent": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.claims.holder_exposure__high_exposure-frequent-open-not_urgent-open_claims": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.claims.holder_exposure__no_open_claims-high_exposure-frequent-open-large-claim_ids": {
+   "dropped": false,
+   "jaccard": 0.0209,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.holder_message__withdrawn-high_value_dispute-disputed-claimed_cents": {
+   "dropped": false,
+   "jaccard": 0.0191,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.holder_message__withdrawn-high_value_dispute-disputed-overdue-claimed_cents": {
+   "dropped": false,
+   "jaccard": 0.0178,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.holder_message__withdrawn-high_value_dispute-disputed-overdue-state": {
+   "dropped": false,
+   "jaccard": 0.0039,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.claims.intake_gate__late_filing-fast_track-days_to_file-claimed_cents": {
+   "dropped": false,
+   "jaccard": 0.023,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.intake_gate__late_filing-fraud_watch-below_deductible-claimed_cents-peril": {
+   "dropped": false,
+   "jaccard": 0.0217,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.intake_gate__late_filing-fraud_watch-claimed_cents-peril": {
+   "dropped": false,
+   "jaccard": 0.023,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.item_review__pending-receipt-recent-accepted-item_ids-largest": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.claims.item_review__pending-receipt-recent-item_ids-accepted_cents-largest": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.claims.item_review__pending-receipt-within_limit-accepted-item_ids-largest": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.claims.payout_calc__below_deductible-accepted-within_limit-lines": {
+   "dropped": false,
+   "jaccard": 0.0215,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.payout_calc__below_deductible-over_cap-accepted-gross_cents": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.claims.payout_calc__below_deductible-over_cap-accepted-within_limit-lines": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.claims.proof_followup__accepted-out_of_time-part_proof": {
+   "dropped": false,
+   "jaccard": 0.0055,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.claims.proof_followup__accepted-out_of_time-part_proof-open_days": {
+   "dropped": false,
+   "jaccard": 0.0055,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.claims.proof_followup__claim_closed-accepted-out_of_time-part_proof-category": {
+   "dropped": false,
+   "jaccard": 0.0054,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.claims.receipt_sweep__no_receipt-not_new-declined-item_ids-oldest": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.claims.receipt_sweep__no_receipt-valuable-undecided-declined-item_ids-declined_cents": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.claims.receipt_sweep__no_receipt-valuable-undecided-item_ids-declined_cents-oldest": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.claims.recovery_check__no_recovery-own_fault-too_small": {
+   "dropped": false,
+   "jaccard": 0.0187,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.recovery_check__no_recovery-repeat_own_fault-own_fault-peril": {
+   "dropped": false,
+   "jaccard": 0.0185,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.recovery_check__no_recovery-repeat_own_fault-own_fault-too_small-recovery_cents": {
+   "dropped": false,
+   "jaccard": 0.0039,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.claims.repeat_peril__already_watched-repeat-first_of_kind-same_peril-not_withdrawn-claim_ids": {
+   "dropped": false,
+   "jaccard": 0.0225,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.repeat_peril__already_watched-repeat-first_of_kind-same_peril-recent-not_withdrawn-claim_ids": {
+   "dropped": false,
+   "jaccard": 0.0214,
+   "nearest": "leave.decide_request"
+  },
+  "gen.claims.repeat_peril__repeat-first_of_kind-same_peril-not_withdrawn-largest_claim": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.claims.settlement_offer__not_approved-arrears-over_claimed-over_reserve": {
+   "dropped": false,
+   "jaccard": 0.0032,
+   "nearest": "inventory.damage_writeoff"
+  },
+  "gen.claims.settlement_offer__not_approved-arrears-over_claimed-over_reserve-claimed_cents": {
+   "dropped": false,
+   "jaccard": 0.0033,
+   "nearest": "inventory.damage_writeoff"
+  },
+  "gen.claims.settlement_offer__not_approved-over_claimed": {
+   "dropped": false,
+   "jaccard": 0.0037,
+   "nearest": "inventory.damage_writeoff"
+  },
+  "gen.claims.stale_followup__closed-already_urgent-premium_plan-stale-waiting_days-state": {
+   "dropped": false,
+   "jaccard": 0.0076,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.claims.stale_followup__closed-already_urgent-stale-waiting_days-state": {
+   "dropped": false,
+   "jaccard": 0.0084,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.claims.stale_followup__closed-premium_plan-stale-waiting_days": {
+   "dropped": false,
+   "jaccard": 0.0231,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.advance_recovery__not_completed-no_advance-grade": {
+   "dropped": false,
+   "jaccard": 0.0202,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.advance_recovery__not_completed-no_advance-paid_cents": {
+   "dropped": false,
+   "jaccard": 0.0197,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.advance_recovery__not_completed-suspended_driver-no_advance-grade": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.fleet.advance_request__over_max-still_owing-half_on_probation-grade": {
+   "dropped": false,
+   "jaccard": 0.0031,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.fleet.advance_request__suspended-over_max-half_on_probation": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.fleet.advance_request__suspended-over_max-still_owing-half_on_probation-grade": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.fleet.delivery_complaint__damaged_goods-conduct-late_priority-fee_cents": {
+   "dropped": false,
+   "jaccard": 0.004,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.fleet.delivery_complaint__damaged_goods-conduct-late_priority-vehicle": {
+   "dropped": false,
+   "jaccard": 0.0176,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.delivery_complaint__damaged_goods-repeat_conduct-conduct-late_priority-fee_cents": {
+   "dropped": false,
+   "jaccard": 0.0038,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.fleet.driver_spend__no_trips-over_cap-busy-finished-priority-trip_ids": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.fleet.driver_spend__no_trips-over_cap-finished-priority-trip_ids": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.fleet.driver_spend__over_cap-busy-finished-long_haul-trips": {
+   "dropped": false,
+   "jaccard": 0.0222,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.expense_approval__submitted-in_time-item_ids-total_cents": {
+   "dropped": false,
+   "jaccard": 0.005,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.fleet.expense_approval__submitted-with_receipt-in_time-item_ids-total_cents-largest": {
+   "dropped": false,
+   "jaccard": 0.0044,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.fleet.expense_approval__submitted-within_cap-in_time-approved-total_cents": {
+   "dropped": false,
+   "jaccard": 0.0047,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.fleet.expense_correction__already_paid-increase-kind": {
+   "dropped": false,
+   "jaccard": 0.0236,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.expense_correction__already_paid-trip_settled-increase-no_change-kind": {
+   "dropped": false,
+   "jaccard": 0.0217,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.expense_correction__trip_settled-increase-no_change": {
+   "dropped": false,
+   "jaccard": 0.0034,
+   "nearest": "inventory.damage_writeoff"
+  },
+  "gen.fleet.expense_note_review__personal-vehicle_fault": {
+   "dropped": false,
+   "jaccard": 0.0045,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-amount_cents": {
+   "dropped": false,
+   "jaccard": 0.0167,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.expense_note_review__personal-vehicle_fault-receipt_missing-over_item_cap-kind": {
+   "dropped": false,
+   "jaccard": 0.0038,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.fleet.incident_report__damage-delay_paid-days_since_end": {
+   "dropped": false,
+   "jaccard": 0.0051,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.fleet.incident_report__late_report-damage-days_since_end": {
+   "dropped": false,
+   "jaccard": 0.0044,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.fleet.incident_report__late_report-damage-delay_paid-delay_noted-days_since_end": {
+   "dropped": false,
+   "jaccard": 0.0173,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.licence_check__not_planned-licence_expired-grade_mismatch": {
+   "dropped": false,
+   "jaccard": 0.0098,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.fleet.licence_check__not_planned-licence_expired-grade_mismatch-renew_soon-grade": {
+   "dropped": false,
+   "jaccard": 0.0075,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.fleet.licence_check__not_planned-licence_expired-renew_soon": {
+   "dropped": false,
+   "jaccard": 0.0086,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.fleet.mileage_claim__not_completed-suspended_driver-paid_with_bonus-billable_km": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.fleet.mileage_claim__not_completed-suspended_driver-probation_review-paid_with_bonus": {
+   "dropped": false,
+   "jaccard": 0.0191,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.mileage_claim__not_completed-suspended_driver-probation_review-paid_with_bonus-base_cents": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.fleet.stale_trips__planned-stale-normal-voided-planned_km": {
+   "dropped": false,
+   "jaccard": 0.0051,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.fleet.stale_trips__planned-stale-normal-voided-trip_ids-planned_km": {
+   "dropped": false,
+   "jaccard": 0.0049,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.fleet.stale_trips__planned-stale-not_long_haul-voided-oldest_vehicle": {
+   "dropped": false,
+   "jaccard": 0.0048,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.fleet.trip_closeout__damage-nothing_to_pay-delay_compensated-approved-with_receipt": {
+   "dropped": false,
+   "jaccard": 0.0037,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses": {
+   "dropped": false,
+   "jaccard": 0.0034,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.fleet.trip_closeout__damage-over_trip_cap-delay_compensated-approved-with_receipt-expenses": {
+   "dropped": false,
+   "jaccard": 0.0035,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.fleet.trip_readiness__withdrawn-released": {
+   "dropped": false,
+   "jaccard": 0.0209,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.trip_readiness__withdrawn-released-vehicle": {
+   "dropped": false,
+   "jaccard": 0.0206,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.trip_readiness__withdrawn-suspended_driver-licence_expired-released-route": {
+   "dropped": false,
+   "jaccard": 0.0043,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.fleet.trip_reimbursement__nothing_due-over_trip_cap-approved-not_fuel-items": {
+   "dropped": false,
+   "jaccard": 0.0034,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.fleet.trip_reimbursement__nothing_due-over_trip_cap-capped_at_allowance-approved-with_receipt-item_ids": {
+   "dropped": false,
+   "jaccard": 0.0031,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.fleet.trip_reimbursement__over_trip_cap-capped_at_allowance-approved-items": {
+   "dropped": false,
+   "jaccard": 0.0033,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.fleet.trip_settlement__late_report-suspended_driver-days_since_end-route": {
+   "dropped": false,
+   "jaccard": 0.0224,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.trip_settlement__not_completed-late_report-over_distance-mileage_cents-days_since_end": {
+   "dropped": false,
+   "jaccard": 0.0204,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.trip_settlement__over_distance-suspended_driver-mileage_cents": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.fleet.vehicle_swap__spare_for_breakdown-grade_limit-bigger_vehicle-grade": {
+   "dropped": false,
+   "jaccard": 0.0184,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.vehicle_swap__suspended-spare_for_breakdown-bigger_vehicle-grade": {
+   "dropped": false,
+   "jaccard": 0.0186,
+   "nearest": "leave.decide_request"
+  },
+  "gen.fleet.vehicle_swap__suspended-spare_for_breakdown-grade_limit-bigger_vehicle-grade": {
+   "dropped": false,
+   "jaccard": 0.0177,
+   "nearest": "leave.decide_request"
+  },
+  "gen.grants.applicant_history__none_funded-over_yearly_cap-frequent-funded-sizeable-applications": {
+   "dropped": false,
+   "jaccard": 0.0213,
+   "nearest": "leave.decide_request"
+  },
+  "gen.grants.applicant_history__none_funded-over_yearly_cap-funded-youth_or_health-application_ids": {
+   "dropped": false,
+   "jaccard": 0.0224,
+   "nearest": "leave.decide_request"
+  },
+  "gen.grants.applicant_history__over_yearly_cap-frequent-funded-sizeable-application_ids": {
+   "dropped": false,
+   "jaccard": 0.0217,
+   "nearest": "leave.decide_request"
+  },
+  "gen.grants.applicant_message__withdrawn-budget_change": {
+   "dropped": false,
+   "jaccard": 0.0047,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.grants.applicant_message__withdrawn-budget_change-stage": {
+   "dropped": false,
+   "jaccard": 0.0045,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.grants.applicant_message__withdrawn-late_change-audit_hold-budget_change-stage": {
+   "dropped": false,
+   "jaccard": 0.0041,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.grants.award_payment__not_approved-audit_hold-capped-paid_in_full": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.grants.award_payment__not_approved-audit_hold-capped-paid_in_full-award_cents": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.grants.award_payment__not_approved-paid_in_full-award_cents": {
+   "dropped": false,
+   "jaccard": 0.0213,
+   "nearest": "leave.decide_request"
+  },
+  "gen.grants.budget_trim__proposed-travel_or_venue-cut": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.grants.budget_trim__proposed-travel_or_venue-minor-line_ids-trimmed_cents": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.grants.budget_trim__proposed-unquoted-minor-cut": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.grants.bulk_screen__submitted-scored-matched-screened-requested_cents-strongest": {
+   "dropped": false,
+   "jaccard": 0.0035,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.grants.bulk_screen__submitted-scored-screened-application_ids-strongest": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.grants.bulk_screen__submitted-within_max-matched-application_ids-requested_cents": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.grants.change_amount__closed-increase-stage": {
+   "dropped": false,
+   "jaccard": 0.0035,
+   "nearest": "inventory.damage_writeoff"
+  },
+  "gen.grants.change_amount__closed-over_max": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.grants.change_amount__closed-over_max-increase-audit_hold-stage": {
+   "dropped": false,
+   "jaccard": 0.0208,
+   "nearest": "leave.decide_request"
+  },
+  "gen.grants.eligibility_gate__over_max-short_notice-low_match-requested_cents-area": {
+   "dropped": false,
+   "jaccard": 0.0211,
+   "nearest": "leave.decide_request"
+  },
+  "gen.grants.eligibility_gate__short_notice-low_match-requested_cents-area": {
+   "dropped": false,
+   "jaccard": 0.0041,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.grants.eligibility_gate__short_notice-reporting_history-lead_days": {
+   "dropped": false,
+   "jaccard": 0.0043,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.grants.line_change_request__removed-substitution-already_cut": {
+   "dropped": false,
+   "jaccard": 0.0041,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents": {
+   "dropped": false,
+   "jaccard": 0.0037,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.grants.line_change_request__removed-substitution-already_cut-category": {
+   "dropped": false,
+   "jaccard": 0.0041,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.grants.overhead_cap__closed-no_overhead-over_cap-overhead-live": {
+   "dropped": false,
+   "jaccard": 0.0214,
+   "nearest": "leave.decide_request"
+  },
+  "gen.grants.overhead_cap__closed-no_overhead-over_cap-overhead-live-cap_cents": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.grants.overhead_cap__closed-over_cap-overhead-lines": {
+   "dropped": false,
+   "jaccard": 0.0032,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.grants.panel_declaration__direct_conflict-minor_interest-pending-application_ids": {
+   "dropped": false,
+   "jaccard": 0.0175,
+   "nearest": "leave.decide_request"
+  },
+  "gen.grants.panel_declaration__direct_conflict-minor_interest-pending-sizeable-pending": {
+   "dropped": false,
+   "jaccard": 0.0037,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.grants.panel_declaration__direct_conflict-nothing_pending-minor_interest-pending-sizeable-application_ids": {
+   "dropped": false,
+   "jaccard": 0.0036,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.grants.purchase_screening__regrant-large_purchase-equipment-no_quotes-equipment_lines": {
+   "dropped": false,
+   "jaccard": 0.0168,
+   "nearest": "leave.decide_request"
+  },
+  "gen.grants.purchase_screening__regrant-large_purchase-low_score-equipment-not_cut": {
+   "dropped": false,
+   "jaccard": 0.0037,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.grants.purchase_screening__regrant-large_purchase-low_score-equipment-not_cut-equipment_lines": {
+   "dropped": false,
+   "jaccard": 0.016,
+   "nearest": "leave.decide_request"
+  },
+  "gen.grants.quote_check__proposed-large-goods-queried-line_ids-largest": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.grants.quote_check__proposed-large-no_quotes-line_ids-largest": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.grants.quote_check__proposed-no_quotes-queried-queried_cents-largest": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.grants.referee_letter__concern-no_reference": {
+   "dropped": false,
+   "jaccard": 0.0044,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.grants.referee_letter__concern-no_reference-new_score": {
+   "dropped": false,
+   "jaccard": 0.0042,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.grants.referee_letter__concern_low_score-concern-no_reference-new_score": {
+   "dropped": false,
+   "jaccard": 0.004,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.grants.report_extension__not_paid-already_overdue-too_long-reporting_history": {
+   "dropped": false,
+   "jaccard": 0.0243,
+   "nearest": "leave.decide_request"
+  },
+  "gen.grants.report_extension__not_paid-already_overdue-too_long-reporting_history-days_until_due": {
+   "dropped": false,
+   "jaccard": 0.0047,
+   "nearest": "leave.decide_request"
+  },
+  "gen.grants.report_extension__not_paid-too_long-reporting_history-days_until_due": {
+   "dropped": false,
+   "jaccard": 0.0049,
+   "nearest": "leave.decide_request"
+  },
+  "gen.grants.report_followup__not_paid-in_grace-repeat_late": {
+   "dropped": false,
+   "jaccard": 0.0148,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.grants.report_followup__not_paid-not_due-in_grace-days_late": {
+   "dropped": false,
+   "jaccard": 0.0153,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.grants.report_followup__not_paid-not_due-in_grace-repeat_late-days_late": {
+   "dropped": false,
+   "jaccard": 0.0168,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.grants.report_review__not_delivered-partial-area": {
+   "dropped": false,
+   "jaccard": 0.0041,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.grants.report_review__not_delivered-partial_repeat-partial": {
+   "dropped": false,
+   "jaccard": 0.0039,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.grants.report_review__not_delivered-partial_repeat-partial-requested_cents": {
+   "dropped": false,
+   "jaccard": 0.004,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.library.card_renewal__balance_block-moved_away-short_card-card": {
+   "dropped": false,
+   "jaccard": 0.0182,
+   "nearest": "leave.decide_request"
+  },
+  "gen.library.card_renewal__not_due-balance_block-moved_away-short_card-card": {
+   "dropped": false,
+   "jaccard": 0.0054,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.library.card_renewal__not_due-moved_away-short_card": {
+   "dropped": false,
+   "jaccard": 0.006,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.library.claimed_return__found-search_again": {
+   "dropped": false,
+   "jaccard": 0.0044,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.library.claimed_return__found-search_again-value_cents": {
+   "dropped": false,
+   "jaccard": 0.0044,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.library.claimed_return__not_claimed-found-search_again-repeat_claim-value_cents": {
+   "dropped": false,
+   "jaccard": 0.0039,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.library.desk_payment__nothing_owed-overpayment-blocked_member-cleared-card": {
+   "dropped": false,
+   "jaccard": 0.0031,
+   "nearest": "inventory.damage_writeoff"
+  },
+  "gen.library.desk_payment__nothing_owed-overpayment-cleared-card": {
+   "dropped": false,
+   "jaccard": 0.0225,
+   "nearest": "leave.decide_request"
+  },
+  "gen.library.desk_payment__overpayment-blocked_member-cleared": {
+   "dropped": false,
+   "jaccard": 0.0223,
+   "nearest": "leave.decide_request"
+  },
+  "gen.library.dispute_ruling__not_disputed-item_lost-kind": {
+   "dropped": false,
+   "jaccard": 0.0227,
+   "nearest": "leave.decide_request"
+  },
+  "gen.library.dispute_ruling__not_disputed-item_lost-replacement_fee": {
+   "dropped": false,
+   "jaccard": 0.0031,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.library.dispute_ruling__not_disputed-item_lost-too_old-replacement_fee-kind": {
+   "dropped": false,
+   "jaccard": 0.0197,
+   "nearest": "leave.decide_request"
+  },
+  "gen.library.fee_objection__payment_claimed-written_off-disputed": {
+   "dropped": false,
+   "jaccard": 0.0042,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.library.fee_objection__payment_claimed-written_off-disputed-kind": {
+   "dropped": false,
+   "jaccard": 0.0184,
+   "nearest": "leave.decide_request"
+  },
+  "gen.library.fee_objection__payment_claimed-written_off-item_lost-disputed-amount_cents": {
+   "dropped": false,
+   "jaccard": 0.0179,
+   "nearest": "leave.decide_request"
+  },
+  "gen.library.fee_reminders__open-aged-first_time-reminders-fee_ids-largest": {
+   "dropped": false,
+   "jaccard": 0.0043,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.library.fee_reminders__open-first_time-fee_ids-largest": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.library.fee_reminders__open-sizeable-first_time-reminders-amount_cents-largest": {
+   "dropped": false,
+   "jaccard": 0.0036,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.library.lost_item__not_long_enough-staff_loan-days_late": {
+   "dropped": false,
+   "jaccard": 0.0152,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.library.lost_item__not_long_enough-staff_loan-low_value": {
+   "dropped": false,
+   "jaccard": 0.015,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.library.lost_item__not_out-not_long_enough-staff_loan-low_value-days_late": {
+   "dropped": false,
+   "jaccard": 0.0136,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.library.member_message__lost-disputed_return-recalled-item_kind": {
+   "dropped": false,
+   "jaccard": 0.0181,
+   "nearest": "leave.decide_request"
+  },
+  "gen.library.member_message__lost-disputed_return-recalled-limit_reached-item_kind": {
+   "dropped": false,
+   "jaccard": 0.0038,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.library.member_message__lost-disputed_return-value_cents": {
+   "dropped": false,
+   "jaccard": 0.0043,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.library.member_standing__balance_high-at_limit-out-renewed-next_due": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.library.member_standing__nothing_out-balance_high-at_limit-out-past_due-loan_ids": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.library.member_standing__nothing_out-balance_high-at_limit-out-renewed": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.library.overdue_fee__on_time-senior_half": {
+   "dropped": false,
+   "jaccard": 0.0166,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.library.overdue_fee__on_time-staff_exempt-magazine_free-full_fee_cents": {
+   "dropped": false,
+   "jaccard": 0.0211,
+   "nearest": "leave.decide_request"
+  },
+  "gen.library.overdue_fee__on_time-staff_exempt-senior_half": {
+   "dropped": false,
+   "jaccard": 0.0216,
+   "nearest": "leave.decide_request"
+  },
+  "gen.library.overdue_notices__out-late-no_hold-loan_ids-longest_overdue": {
+   "dropped": false,
+   "jaccard": 0.0047,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.library.overdue_notices__out-late-valuable-notices-loan_ids-value_cents": {
+   "dropped": false,
+   "jaccard": 0.0045,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.library.overdue_notices__out-late-value_cents-longest_overdue": {
+   "dropped": false,
+   "jaccard": 0.0048,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.library.pickup_reply__released-blocked_member-kept_longer-at_limit-out": {
+   "dropped": false,
+   "jaccard": 0.0037,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.library.pickup_reply__released-blocked_member-kept_longer-at_limit-out-not_magazine-loans_out": {
+   "dropped": false,
+   "jaccard": 0.0037,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.library.pickup_reply__released-blocked_member-kept_longer-out": {
+   "dropped": false,
+   "jaccard": 0.0039,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.library.renewal_check__member_blocked-limit_reached-item_kind": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.library.renewal_check__member_blocked-limit_reached-too_late-renewals-days_past_due": {
+   "dropped": false,
+   "jaccard": 0.0041,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.library.renewal_check__member_blocked-recalled-too_late-item_kind": {
+   "dropped": false,
+   "jaccard": 0.0044,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.library.return_inspection__replaced-repair_charged-damage_fee_cents": {
+   "dropped": false,
+   "jaccard": 0.0179,
+   "nearest": "leave.decide_request"
+  },
+  "gen.library.return_inspection__replaced-staff_no_fee-repair_charged": {
+   "dropped": false,
+   "jaccard": 0.0174,
+   "nearest": "leave.decide_request"
+  },
+  "gen.library.return_inspection__replaced-staff_no_fee-small_item_no_fee-repair_charged-damage_fee_cents": {
+   "dropped": false,
+   "jaccard": 0.0162,
+   "nearest": "leave.decide_request"
+  },
+  "gen.library.settle_loan_fees__nothing_open-capped-open-not_processing": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.library.settle_loan_fees__nothing_open-too_small-capped-open-not_processing-fee_ids": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.library.settle_loan_fees__nothing_open-too_small-open-not_processing-billed_cents": {
+   "dropped": false,
+   "jaccard": 0.0214,
+   "nearest": "leave.decide_request"
+  },
+  "gen.library.small_fee_waiver__open-small-not_replacement-lines-written_off_cents": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.library.small_fee_waiver__open-small-overdue_kind-lines": {
+   "dropped": false,
+   "jaccard": 0.0042,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.library.small_fee_waiver__open-small-overdue_kind-lines-written_off_cents": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.rentals.charge_query__already_settled-payment_claimed-over_limit-removed-kind": {
+   "dropped": false,
+   "jaccard": 0.018,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.charge_query__already_settled-payment_claimed-over_limit-removed-lease_ended-amount_cents": {
+   "dropped": false,
+   "jaccard": 0.0039,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.rentals.charge_query__already_settled-payment_claimed-removed-lease_ended-kind": {
+   "dropped": false,
+   "jaccard": 0.0182,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.charge_reminders__due-large-reminders-open_cents-oldest": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.rentals.charge_reminders__due-large-unreminded-charge_ids-open_cents-oldest": {
+   "dropped": false,
+   "jaccard": 0.0037,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.rentals.charge_reminders__due-overdue-reminders-charge_ids-largest": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.rentals.deposit_settlement__not_ended-damage_over_deposit": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.rentals.deposit_settlement__not_ended-damage_over_deposit-kept_cents": {
+   "dropped": false,
+   "jaccard": 0.0223,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.deposit_settlement__not_ended-damage_over_deposit-nothing_to_return-deductions_cents": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.rentals.early_exit__not_active-near_term_end-too_early-days_early": {
+   "dropped": false,
+   "jaccard": 0.0068,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.rentals.early_exit__not_active-near_term_end-too_early-portfolio_tenant-days_early": {
+   "dropped": false,
+   "jaccard": 0.0065,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.rentals.early_exit__not_active-too_early-portfolio_tenant": {
+   "dropped": false,
+   "jaccard": 0.0069,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.rentals.fee_waiver__bank_error-over_limit-hardship-late_fees_cents": {
+   "dropped": false,
+   "jaccard": 0.0037,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.rentals.fee_waiver__bank_error-over_limit-repeat_hardship-hardship-late_fees_cents": {
+   "dropped": false,
+   "jaccard": 0.0036,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.rentals.fee_waiver__bank_error-repeat_hardship-hardship-late_fees_cents": {
+   "dropped": false,
+   "jaccard": 0.0038,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.rentals.late_fee_run__nothing_late-arrears-due-late-rent_only": {
+   "dropped": false,
+   "jaccard": 0.0201,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.late_fee_run__nothing_late-payment_plan-arrears-due-late-rent_only-charge_ids": {
+   "dropped": false,
+   "jaccard": 0.0191,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.late_fee_run__nothing_late-payment_plan-arrears-due-late-rent_only-overdue_cents": {
+   "dropped": false,
+   "jaccard": 0.0031,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.rentals.maintenance_triage__emergency-tenant_job": {
+   "dropped": false,
+   "jaccard": 0.0197,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.maintenance_triage__emergency-tenant_job-lease_ended-arrears_hold": {
+   "dropped": false,
+   "jaccard": 0.004,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.rentals.maintenance_triage__emergency-tenant_job-lease_ended-arrears_hold-unit": {
+   "dropped": false,
+   "jaccard": 0.004,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.rentals.move_out_inspection__damage-deposit_short-cleaning_deducted": {
+   "dropped": false,
+   "jaccard": 0.0165,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.move_out_inspection__damage-deposit_short-cleaning_deducted-held_for_arrears": {
+   "dropped": false,
+   "jaccard": 0.0036,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.rentals.move_out_inspection__damage-deposit_short-cleaning_deducted-held_for_arrears-unit": {
+   "dropped": false,
+   "jaccard": 0.0156,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.notice_check__not_on_notice-before_term_end-short_notice-poor_standing": {
+   "dropped": false,
+   "jaccard": 0.0223,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.notice_check__not_on_notice-before_term_end-short_notice-poor_standing-notice_days_given": {
+   "dropped": false,
+   "jaccard": 0.022,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.notice_check__not_on_notice-short_notice-poor_standing-notice_days_given": {
+   "dropped": false,
+   "jaccard": 0.0232,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.old_charge_cleanup__not_due-lease_running-too_large-amount_cents-lease_status": {
+   "dropped": false,
+   "jaccard": 0.0034,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.rentals.old_charge_cleanup__not_due-too_recent-lease_running-age_days-lease_status": {
+   "dropped": false,
+   "jaccard": 0.0082,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.rentals.old_charge_cleanup__not_due-too_recent-lease_running-too_large-age_days-lease_status": {
+   "dropped": false,
+   "jaccard": 0.0077,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.rentals.payment_setup__already_automatic-autopay_started-plan_refused-nothing_owed-plan_started-standing": {
+   "dropped": false,
+   "jaccard": 0.0039,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started": {
+   "dropped": false,
+   "jaccard": 0.0043,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.rentals.payment_setup__already_automatic-autopay_started-plan_started-pay_method_before": {
+   "dropped": false,
+   "jaccard": 0.0041,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.rentals.pet_request__not_active-too_many_pets": {
+   "dropped": false,
+   "jaccard": 0.0224,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.pet_request__not_active-too_many_pets-poor_standing-pets": {
+   "dropped": false,
+   "jaccard": 0.0206,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.pet_request__too_many_pets-poor_standing": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.rentals.renewal_check__not_active-on_probation-too_many_pets-days_left": {
+   "dropped": false,
+   "jaccard": 0.0075,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.rentals.renewal_check__not_active-too_early-on_probation-too_many_pets-days_left": {
+   "dropped": false,
+   "jaccard": 0.0067,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.rentals.renewal_check__not_active-too_many_pets-unit": {
+   "dropped": false,
+   "jaccard": 0.0224,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.renewal_offers__active-ending-pet_free-offers-first_to_end": {
+   "dropped": false,
+   "jaccard": 0.0041,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.rentals.renewal_offers__active-ending-pet_free-offers-lease_ids-current_rent_cents": {
+   "dropped": false,
+   "jaccard": 0.0041,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.rentals.renewal_offers__active-pet_free-long_let-offers-lease_ids-first_to_end": {
+   "dropped": false,
+   "jaccard": 0.004,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.rentals.renewal_reply__short_notice-notice-arrears_hold-renewed-unit": {
+   "dropped": false,
+   "jaccard": 0.0038,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.rentals.renewal_reply__short_notice-notice-renewed-current_rent_cents": {
+   "dropped": false,
+   "jaccard": 0.0213,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.renewal_reply__short_notice-notice-renewed-unit": {
+   "dropped": false,
+   "jaccard": 0.0039,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.rentals.tenant_review__no_running_lease-needs_guarantor-several_units-running-ending_soon": {
+   "dropped": false,
+   "jaccard": 0.0207,
+   "nearest": "leave.decide_request"
+  },
+  "gen.rentals.tenant_review__no_running_lease-needs_guarantor-several_units-running-ending_soon-lease_ids": {
+   "dropped": false,
+   "jaccard": 0.0035,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.rentals.tenant_review__no_running_lease-needs_guarantor-several_units-running-with_pets-leases": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.repairs.collection_plan__pay_first-sent_out-proxy-device": {
+   "dropped": false,
+   "jaccard": 0.0184,
+   "nearest": "leave.decide_request"
+  },
+  "gen.repairs.collection_plan__pay_first-sent_out-proxy_on_hold-proxy-device": {
+   "dropped": false,
+   "jaccard": 0.0039,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.repairs.collection_plan__sent_out-proxy_on_hold-proxy": {
+   "dropped": false,
+   "jaccard": 0.0042,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.repairs.complaint_handling__redo-price_noted-quote_cents": {
+   "dropped": false,
+   "jaccard": 0.0201,
+   "nearest": "leave.decide_request"
+  },
+  "gen.repairs.complaint_handling__redo-price_review-price_noted-delay_credit-quote_cents": {
+   "dropped": false,
+   "jaccard": 0.0037,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.repairs.complaint_handling__redo-price_review-price_noted-quote_cents": {
+   "dropped": false,
+   "jaccard": 0.0042,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.repairs.customer_exposure__none_open-over_credit-regular-open-rush-jobs": {
+   "dropped": false,
+   "jaccard": 0.0032,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.repairs.customer_exposure__none_open-over_credit-regular-open-unpaid-job_ids": {
+   "dropped": false,
+   "jaccard": 0.0031,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.repairs.customer_exposure__over_credit-regular-open-job_ids": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.repairs.data_handling__backup-locked_device-wipe-storage_gb": {
+   "dropped": false,
+   "jaccard": 0.0176,
+   "nearest": "leave.decide_request"
+  },
+  "gen.repairs.data_handling__backup_too_large-backup-locked_device-wipe-storage_gb": {
+   "dropped": false,
+   "jaccard": 0.0037,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.repairs.data_handling__backup_too_large-backup-wipe-storage_gb": {
+   "dropped": false,
+   "jaccard": 0.0038,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.repairs.deposit_refund__not_cancelled-no_deposit-nothing_left-arrived-not_returnable-parts": {
+   "dropped": false,
+   "jaccard": 0.0211,
+   "nearest": "leave.decide_request"
+  },
+  "gen.repairs.deposit_refund__not_cancelled-no_deposit-nothing_left-arrived-parts": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.repairs.deposit_refund__not_cancelled-nothing_left-arrived-not_returnable-kept_cents": {
+   "dropped": false,
+   "jaccard": 0.0032,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.repairs.loyalty_review__already_trade-on_hold-upgrade-thank_you-collected-with_deposit-jobs": {
+   "dropped": false,
+   "jaccard": 0.0205,
+   "nearest": "leave.decide_request"
+  },
+  "gen.repairs.loyalty_review__on_hold-upgrade-collected-recent-dearest_device": {
+   "dropped": false,
+   "jaccard": 0.0037,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.repairs.loyalty_review__on_hold-upgrade-thank_you-collected-with_deposit-jobs": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.repairs.part_swap__not_on_order-cheaper-too_dear-charged_cents": {
+   "dropped": false,
+   "jaccard": 0.0211,
+   "nearest": "leave.decide_request"
+  },
+  "gen.repairs.part_swap__not_on_order-cheaper-too_dear-charged_cents-part_name": {
+   "dropped": false,
+   "jaccard": 0.0029,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.repairs.part_swap__not_on_order-cheaper-too_dear-old_cost_cents-part_name": {
+   "dropped": false,
+   "jaccard": 0.003,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.repairs.parts_bill__nothing_fitted-over_limit-fitted-multi-lines": {
+   "dropped": false,
+   "jaccard": 0.0034,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.repairs.parts_bill__nothing_fitted-over_quote-over_limit-fitted-multi-part_ids": {
+   "dropped": false,
+   "jaccard": 0.0032,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.repairs.parts_bill__over_quote-over_limit-fitted-multi": {
+   "dropped": false,
+   "jaccard": 0.0034,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.repairs.parts_chase__ordered-late-costly-chased-cost_cents-first_due": {
+   "dropped": false,
+   "jaccard": 0.0036,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.repairs.parts_chase__ordered-late-unchased-chased-part_ids-first_due": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.repairs.parts_chase__ordered-late-unchased-cost_cents-first_due": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.repairs.pickup_reminders__ready-balance_due-reminded-job_ids-longest_waiting": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "gen.repairs.pickup_reminders__ready-waiting-normal-reminded-job_ids-quote_cents": {
+   "dropped": false,
+   "jaccard": 0.0044,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.repairs.pickup_reminders__ready-waiting-reminded-job_ids": {
+   "dropped": false,
+   "jaccard": 0.0048,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.repairs.quote_decision__account_hold-over_limit-deposit_missing-quote_cents-device": {
+   "dropped": false,
+   "jaccard": 0.0226,
+   "nearest": "leave.decide_request"
+  },
+  "gen.repairs.quote_decision__account_hold-over_limit-waited_long-days_waiting": {
+   "dropped": false,
+   "jaccard": 0.004,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.repairs.quote_decision__deposit_missing-waited_long-quote_cents-device": {
+   "dropped": false,
+   "jaccard": 0.0229,
+   "nearest": "leave.decide_request"
+  },
+  "gen.repairs.quote_reply__declined-account_hold-approved": {
+   "dropped": false,
+   "jaccard": 0.0046,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.repairs.quote_reply__declined-account_hold-approved-quote_cents": {
+   "dropped": false,
+   "jaccard": 0.0045,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.repairs.quote_reply__declined-account_hold-over_limit-approved-device": {
+   "dropped": false,
+   "jaccard": 0.0041,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.repairs.rush_upgrade__already_rush-too_late": {
+   "dropped": false,
+   "jaccard": 0.0243,
+   "nearest": "leave.decide_request"
+  },
+  "gen.repairs.rush_upgrade__already_rush-too_late-account_hold": {
+   "dropped": false,
+   "jaccard": 0.0034,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.repairs.rush_upgrade__already_rush-too_late-account_hold-free_for_trade-status": {
+   "dropped": false,
+   "jaccard": 0.0031,
+   "nearest": "orders.written_policy_return"
+  },
+  "gen.repairs.storage_fee__not_ready-abandoned-fee_due-days_ready": {
+   "dropped": false,
+   "jaccard": 0.0226,
+   "nearest": "leave.decide_request"
+  },
+  "gen.repairs.storage_fee__not_ready-abandoned-vip_waived-fee_due-days_ready": {
+   "dropped": false,
+   "jaccard": 0.0075,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.repairs.storage_fee__not_ready-fee_due-days_ready": {
+   "dropped": false,
+   "jaccard": 0.0091,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "gen.repairs.supplier_update__dispatched-delayed": {
+   "dropped": false,
+   "jaccard": 0.0047,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.repairs.supplier_update__dispatched-rush_delay-delayed-costly_gone-job_id": {
+   "dropped": false,
+   "jaccard": 0.0038,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.repairs.supplier_update__dispatched-rush_delay-delayed-part_name": {
+   "dropped": false,
+   "jaccard": 0.0043,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.repairs.warranty_claim__customer_damage-goodwill": {
+   "dropped": false,
+   "jaccard": 0.0042,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill": {
+   "dropped": false,
+   "jaccard": 0.0039,
+   "nearest": "bookings.request_from_email"
+  },
+  "gen.repairs.warranty_claim__out_of_warranty-customer_damage-goodwill-not_covered-days_since_collection": {
+   "dropped": false,
+   "jaccard": 0.0038,
+   "nearest": "bookings.request_from_email"
+  },
+  "orders.cancel_unshipped": {
+   "dropped": false,
+   "jaccard": 0.0052,
+   "nearest": "leave.cancel_request"
+  },
+  "orders.complaint_triage": {
+   "dropped": false,
+   "jaccard": 0.0513,
+   "nearest": "orders.written_policy_return"
+  },
+  "orders.order_status_lookup": {
+   "dropped": false,
+   "jaccard": 0.0312,
+   "nearest": "inventory.stock_lookup"
+  },
+  "orders.refund_all_returns": {
+   "dropped": false,
+   "jaccard": 0.0,
+   "nearest": "support.reply_with_macro"
+  },
+  "orders.return_refund": {
+   "dropped": false,
+   "jaccard": 0.0067,
+   "nearest": "orders.written_policy_return"
+  },
+  "support.close_stale": {
+   "dropped": false,
+   "jaccard": 0.0045,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "support.refund_request": {
+   "dropped": false,
+   "jaccard": 0.0071,
+   "nearest": "bookings.monthly_overage"
+  },
+  "support.route_ticket": {
+   "dropped": false,
+   "jaccard": 0.0324,
+   "nearest": "support.reply_with_macro"
+  },
+  "support.sla_breach_sweep": {
+   "dropped": false,
+   "jaccard": 0.0089,
+   "nearest": "orders.late_delivery_credit"
+  },
+  "support.update_contact": {
+   "dropped": false,
+   "jaccard": 0.0052,
+   "nearest": "leave.cancel_request"
+  }
+ },
+ "files": {
+  "messages.jsonl": "0823e283eacf270b88dcb7f043b5caca5da9a9e79b15be4cacc95cfe632e031b",
+  "qwen.jsonl": "0823e283eacf270b88dcb7f043b5caca5da9a9e79b15be4cacc95cfe632e031b"
+ },
+ "format": "js",
+ "gate": {
+  "bank_text": {
+   "hits": 0,
+   "index": "hand-written eval bank texts (halo_env.bank_gate)",
+   "keys": 1412,
+   "match": "first 50 chars",
+   "pass": true
+  },
+  "general_ngram": {
+   "dropped_before_pick": true,
+   "hits": 73,
+   "index": [
+    "bfcl.jsonl",
+    "gsm8k.jsonl",
+    "ifeval.jsonl",
+    "mmlu.jsonl"
+   ],
+   "items": 16942,
+   "ngram": 13,
+   "pass": true
+  },
+  "judged_text": {
+   "cases": 0,
+   "cases_by_kind": {
+    "row_worlds": 0,
+    "rows": 0
+   },
+   "check": "judged_text",
+   "check_sha256": "5f4cd1e0e441baeb265347e1f92bff5f6369ff084df274aede52a9ae8ad0759b",
+   "judged_fragments": 7345,
+   "ok": true,
+   "pass": true,
+   "pass_reads": "rows",
+   "rows_written": 1440,
+   "sources": [
+    {
+     "cases": 0,
+     "findings": [],
+     "kind": "rows",
+     "recorded_worlds_fingerprint": [],
+     "source": "messages.jsonl",
+     "stale": false,
+     "units": 1440
+    },
+    {
+     "cases": 0,
+     "findings": [],
+     "kind": "row_worlds",
+     "source": "messages.jsonl",
+     "units": 2964
+    }
+   ],
+   "worlds_fingerprint": "9858c47c01182e9e"
+  },
+  "pass": true,
+  "provenance_allowlist": {
+   "pass": true,
+   "ranges": {
+    "prompt_seeds": [
+     0,
+     9999
+    ],
+    "unseen_seeds": "backends.unseen_seed_pool(p) for a training prompt seed p, within [100001, 999999]"
+   },
+   "rows_checked": 1440,
+   "rows_refused": 0
+  }
+ },
+ "general_fraction": 0.15,
+ "general_refused": {
+  "tool schema: non-string default on an enum parameter": 6
+ },
+ "gptoss_render": "skipped: script rows carry no plan to put in the reasoning channel",
+ "prompt_overlap": {
+  "by_split": {
+   "heldout_family": 18
+  },
+  "highest": {
+   "family_id": "orders.complaint_triage",
+   "jaccard": 0.5472,
+   "nearest": "orders.written_policy_return"
+  },
+  "pair_task_jaccard": {
+   "orders.complaint_triage -> orders.written_policy_return": 0.0513
+  },
+  "pairs": {
+   "orders.complaint_triage -> orders.written_policy_return": 18
+  },
+  "rows": 18,
+  "threshold": 0.5
+ },
+ "prompt_version": "js-v3",
+ "renders": {
+  "qwen": {
+   "by_category": {
+    "compile": 1224,
+    "instruction_following": 54,
+    "knowledge": 54,
+    "math": 54,
+    "tool_use": 54
+   },
+   "by_source": {
+    "composed": 864,
+    "general:HuggingFaceTB/smoltalk": 54,
+    "general:nvidia/Nemotron-Post-Training-Dataset-v1": 162,
+    "teacher:deepseek-ai/DeepSeek-V4.1-Flash-1017": 360
+   },
+   "by_teacher_model": {
+    "DeepSeek-R1-0528": 108,
+    "Qwen/Qwen2.5-72B-Instruct": 54,
+    "Qwen3-235B-A22B": 54,
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017": 360
+   },
+   "duplicates_dropped": 0,
+   "general_without_reanswer": 0,
+   "refused": {},
+   "rows": 1440
+  }
+ },
+ "sources_allowlist": {
+  "answer_models": {
+   "DeepSeek-R1-0528": {
+    "license": "MIT"
+   },
+   "Qwen/Qwen2.5-72B-Instruct": {
+    "license": "Qwen license (open weights)"
+   },
+   "Qwen3-235B-A22B": {
+    "license": "Apache-2.0"
+   },
+   "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+    "checked": "2026-12-02: model card front matter license: mit; README: licensed under the MIT License; LICENSE file: MIT",
+    "license": "MIT",
+    "license_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/LICENSE"
+   },
+   "gpt-oss-120b": {
+    "license": "Apache-2.0"
+   }
+  },
+  "composed": [
+   "halo_worlds.compose"
+  ],
+  "general_datasets": {
+   "HuggingFaceTB/smoltalk": {
+    "license": "Apache-2.0"
+   },
+   "nvidia/Nemotron-Post-Training-Dataset-v1": {
+    "license": "CC-BY-4.0"
+   }
+  },
+  "teachers": {
+   "deepseek-ai/DeepSeek-V4.1-Flash": {
+    "checked": "2026-12-02: model card front matter license: mit; README: licensed under the MIT License; LICENSE file: MIT",
+    "license": "MIT",
+    "license_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/LICENSE"
+   },
+   "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+    "checked": "2026-12-02: model card front matter license: mit; README: licensed under the MIT License; LICENSE file: MIT",
+    "license": "MIT",
+    "license_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/LICENSE"
+   },
+   "deepseek-v4-flash": {
+    "license": "to confirm"
+   },
+   "deepseek-v4-pro": {
+    "license": "to confirm"
+   },
+   "gemma-4-31b": {
+    "license": "to confirm"
+   },
+   "glm-5.1": {
+    "license": "to confirm"
+   },
+   "glm-5.3-flash": {
+    "license": "to confirm"
+   },
+   "gpt-oss-120b": {
+    "license": "Apache-2.0"
+   },
+   "kimi-k2.6": {
+    "license": "to confirm"
+   },
+   "kimi-k3": {
+    "license": "to confirm"
+   },
+   "minimax-m3": {
+    "license": "to confirm"
+   },
+   "qwen3.8-27b": {
+    "license": "to confirm"
+   }
+  }
+ },
+ "teacher_files": {
+  "distinct_scripts": 110,
+  "episodes": 112,
+  "files": [
+   "codemode__deepseek-ai-DeepSeek-V4.1-Flash-1017__train6.trajectories.jsonl"
+  ],
+  "harvests": [
+   {
+    "episodes": 112,
+    "file": "codemode__deepseek-ai-DeepSeek-V4.1-Flash-1017__train6.trajectories.jsonl",
+    "mode": "codemode",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "prompt_seeds": [
+     6000,
+     6586
+    ],
+    "purpose": "train",
+    "sha256": "160f1c8ca9d3930e987ea2879cfc2ef1331cb6a5cb2380e9db0b776600c63461",
+    "splits": [
+     "train"
+    ],
+    "train_block": 6,
+    "unseen_seeds": [
+     640001,
+     692744
+    ]
+   }
+  ],
+  "not_solved_in_run": 2
+ },
+ "verification": {
+  "checked": 398,
+  "checker": "842ec2db70",
+  "checker_cli_sha256": "2176620ac6a8483593a72c8fd231e389a959d71225a9089a84798f50d4439203",
+  "checker_node_version": "v24.22.3",
+  "crossed_targets": {},
+  "dropped_by_reason": {},
+  "equivalence_calibrated": false,
+  "equivalence_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "equivalence_threshold": 0.5,
+  "equivalence_wording": "eq-v2",
+  "extra_questions": {},
+  "failed": [],
+  "infra": 0,
+  "judge": "oracle (instance labels)",
+  "k_unseen": 4,
+  "off_label_targets": {},
+  "passed": 398,
+  "policy": {
+   "composed": "oracle runs; equivalence by construction",
+   "teacher": "oracle runs, then eq-v2 equivalence through 1017"
+  },
+  "script_gate": "unclear"
+ },
+ "worlds_fingerprint": "9858c47c01182e9e"
+}

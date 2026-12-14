@@ -1,0 +1,508 @@
+{
+ "v": 2,
+ "name": "support-churn-risk-bool-from-script",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "description": "Ticket to check"
+    }
+   },
+   "required": [
+    "ticket_id"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "threatens_cancel": {
+     "type": "boolean",
+     "description": "Whether the customer threatens to leave"
+    },
+    "action": {
+     "type": "string",
+     "description": "What was done",
+     "enum": [
+      "escalated",
+      "tagged",
+      "none",
+      "needs_review"
+     ]
+    }
+   },
+   "required": [
+    "threatens_cancel",
+    "action"
+   ],
+   "additionalProperties": false
+  },
+  "R_add_tag": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "R_escalate_ticket": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "ticket_id": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "ticket_id",
+      "to"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "R_get_account": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "R_get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "churn_mrr_threshold_cents": {
+       "type": "integer"
+      },
+      "refund_limit_cents": {
+       "type": "integer"
+      },
+      "refund_window_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "churn_mrr_threshold_cents",
+      "refund_limit_cents",
+      "refund_window_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "R_get_ticket": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "Q_L2": {
+   "type": "object",
+   "properties": {
+    "churn": {
+     "type": "boolean",
+     "description": "Is the customer saying they will or may end their subscription or move to another vendor?",
+     "criteria": {
+      "true": "They say they will or may cancel, not renew, or move to another vendor.",
+      "false": "They do not: ordinary complaints, cancelled meetings or ending a trial of an add-on do not count."
+     }
+    }
+   },
+   "required": [
+    "churn"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "L1 tools.get_ticket",
+    "via": "tool",
+    "tool": "get_ticket",
+    "args": {
+     "ticket_id": "{ticket_id}"
+    },
+    "out": "R_get_ticket",
+    "as": "get_ticket_1",
+    "deadline_s": 10
+   },
+   {
+    "node": "judge",
+    "label": "L2 models.classify",
+    "state": {
+     "ticket_body": "{get_ticket_1.ticket.body}"
+    },
+    "out": "Q_L2",
+    "as": "read",
+    "metadata": {
+     "classify_model": {
+      "provider": "typesafe",
+      "id": "jev-latest"
+     }
+    }
+   },
+   {
+    "node": "code",
+    "label": "L15-16 pure",
+    "code": "s => { const p = s['read$answers'].answers.churn.noul; return { p, if_L16: p > 0.25 && p < 0.75 ? 'then' : 'else' }; }"
+   },
+   {
+    "node": "route",
+    "label": "L16 if",
+    "valuePath": "if_L16",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "call",
+         "label": "L17 tools.escalate_ticket",
+         "via": "tool",
+         "tool": "escalate_ticket",
+         "args": {
+          "ticket_id": "{get_ticket_1.ticket.id}",
+          "to": "support_lead",
+          "reason": "needs_review",
+          "note": "Unclear whether the customer intends to leave."
+         },
+         "out": "R_escalate_ticket",
+         "as": "escalate_ticket_1",
+         "deadline_s": 10
+        },
+        {
+         "node": "code",
+         "label": "L18 return",
+         "code": "s => ({ threatens_cancel: false, action: 'needs_review' })",
+         "as": "result"
+        }
+       ]
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L20 pure",
+         "code": "s => ({ if_L20: s.p < 0.5 ? 'then' : 'else' })"
+        },
+        {
+         "node": "route",
+         "label": "L20 if",
+         "valuePath": "if_L20",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "code",
+            "label": "L20 return",
+            "code": "s => ({ threatens_cancel: false, action: 'none' })",
+            "as": "result"
+           }
+          },
+          "else": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "parallel",
+              "label": "L22-25 Promise.all",
+              "branches": [
+               {
+                "node": "call",
+                "label": "L23 tools.get_account",
+                "via": "tool",
+                "tool": "get_account",
+                "args": {
+                 "account_id": "{get_ticket_1.ticket.account_id}"
+                },
+                "out": "R_get_account",
+                "as": "get_account_1",
+                "deadline_s": 10
+               },
+               {
+                "node": "call",
+                "label": "L24 tools.get_policy",
+                "via": "tool",
+                "tool": "get_policy",
+                "args": {},
+                "out": "R_get_policy",
+                "as": "get_policy_1",
+                "deadline_s": 10
+               }
+              ]
+             },
+             {
+              "node": "code",
+              "label": "L26 pure",
+              "code": "s => ({ if_L26: s.get_account_1.account.mrr_cents >= s.get_policy_1.policy.churn_mrr_threshold_cents ? 'then' : 'else' })"
+             },
+             {
+              "node": "route",
+              "label": "L26 if",
+              "valuePath": "if_L26",
+              "branches": {
+               "then": {
+                "body": {
+                 "node": "chain",
+                 "steps": [
+                  {
+                   "node": "call",
+                   "label": "L27 tools.escalate_ticket",
+                   "via": "tool",
+                   "tool": "escalate_ticket",
+                   "args": {
+                    "ticket_id": "{get_ticket_1.ticket.id}",
+                    "to": "account_manager",
+                    "reason": "churn_risk",
+                    "note": "Customer is talking about leaving."
+                   },
+                   "out": "R_escalate_ticket",
+                   "as": "escalate_ticket_2",
+                   "deadline_s": 10
+                  },
+                  {
+                   "node": "code",
+                   "label": "L28 return",
+                   "code": "s => ({ threatens_cancel: true, action: 'escalated' })",
+                   "as": "result"
+                  }
+                 ]
+                }
+               },
+               "else": {
+                "body": {
+                 "node": "chain",
+                 "steps": [
+                  {
+                   "node": "call",
+                   "label": "L30 tools.add_tag",
+                   "via": "tool",
+                   "tool": "add_tag",
+                   "args": {
+                    "ticket_id": "{get_ticket_1.ticket.id}",
+                    "tag": "churn_risk"
+                   },
+                   "out": "R_add_tag",
+                   "as": "add_tag_1",
+                   "deadline_s": 10
+                  },
+                  {
+                   "node": "code",
+                   "label": "L31 return",
+                   "code": "s => ({ threatens_cancel: true, action: 'tagged' })",
+                   "as": "result"
+                  }
+                 ]
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

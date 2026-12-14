@@ -1,0 +1,82 @@
+{
+ "ok": true,
+ "diagnostics": [],
+ "facts": {
+  "tools": [
+   {
+    "name": "get_ticket",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     1
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "escalate_ticket",
+    "effect": "write",
+    "handover": true,
+    "calls": 2,
+    "lines": [
+     17,
+     27
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "get_account",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     23
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "get_policy",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     24
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "add_tag",
+    "effect": "write",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     30
+    ],
+    "inLoop": false
+   }
+  ],
+  "writes": [
+   "escalate_ticket",
+   "add_tag"
+  ],
+  "handovers": [
+   "escalate_ticket"
+  ],
+  "modelCalls": [
+   {
+    "kind": "classify",
+    "line": 2,
+    "model": "JUDGE",
+    "questions": [
+     {
+      "id": "churn",
+      "type": "bool"
+     }
+    ],
+    "inLoop": false
+   }
+  ],
+  "loops": [],
+  "effectSites": 7
+ }
+}

@@ -1,0 +1,579 @@
+[
+ {
+  "name": "cancel_order",
+  "description": "Cancel an order that has not shipped yet (status 'paid').",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Order id"
+    }
+   },
+   "required": [
+    "order_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "order": {
+     "properties": {
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": "null"
+      },
+      "id": {
+       "type": "string"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "customer_id",
+      "delivered_on",
+      "id",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "escalate",
+  "description": "Hand an order to a human supervisor. Use when policy does not let you act.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Order id"
+    },
+    "reason": {
+     "type": "string",
+     "description": "Escalation reason",
+     "enum": [
+      "over_limit",
+      "needs_review",
+      "suspected_fraud"
+     ]
+    },
+    "note": {
+     "type": "string",
+     "description": "Short note for the supervisor"
+    }
+   },
+   "required": [
+    "order_id",
+    "reason",
+    "note"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "order_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": true
+ },
+ {
+  "name": "get_order",
+  "description": "Fetch one order with its line items.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Order id, e.g. ORD-4410"
+    }
+   },
+   "required": [
+    "order_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "order": {
+     "properties": {
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "id": {
+       "type": "string"
+      },
+      "items": {
+       "items": {
+        "properties": {
+         "category": {
+          "type": "string"
+         },
+         "final_sale": {
+          "type": "boolean"
+         },
+         "id": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "order_id": {
+          "type": "string"
+         },
+         "qty": {
+          "type": "integer"
+         },
+         "sku": {
+          "type": "string"
+         },
+         "unit_price_cents": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "category",
+         "final_sale",
+         "id",
+         "name",
+         "order_id",
+         "qty",
+         "sku",
+         "unit_price_cents"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "customer_id",
+      "delivered_on",
+      "id",
+      "items",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "get_policy",
+  "description": "Read the store's current policy: numeric limits and the written return policy text.",
+  "parameters": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "approval_limit_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "late_credit_cap_cents": {
+       "type": "integer"
+      },
+      "late_credit_cents_per_day": {
+       "type": "integer"
+      },
+      "restocking_fee_pct": {
+       "type": "integer"
+      },
+      "return_window_days": {
+       "type": "integer"
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "approval_limit_cents",
+      "id",
+      "late_credit_cap_cents",
+      "late_credit_cents_per_day",
+      "restocking_fee_pct",
+      "return_window_days",
+      "text"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "issue_credit",
+  "description": "Grant store credit to a customer, tied to one of their orders.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "customer_id": {
+     "type": "string",
+     "description": "Customer id"
+    },
+    "order_id": {
+     "type": "string",
+     "description": "Order the credit relates to"
+    },
+    "amount_cents": {
+     "type": "integer",
+     "description": "Amount in cents",
+     "minimum": 1
+    },
+    "reason": {
+     "type": "string",
+     "description": "Reason for the credit",
+     "enum": [
+      "late_delivery",
+      "goodwill",
+      "price_adjustment"
+     ]
+    }
+   },
+   "required": [
+    "customer_id",
+    "order_id",
+    "amount_cents",
+    "reason"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "credit": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "customer_id": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "customer_id",
+      "id",
+      "order_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "credit"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "issue_refund",
+  "description": "Refund money on an order. Give order_item_id for a single line, omit it for a whole-order refund.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Order id"
+    },
+    "order_item_id": {
+     "type": "string",
+     "description": "Line item id the refund is for"
+    },
+    "amount_cents": {
+     "type": "integer",
+     "description": "Amount in cents",
+     "minimum": 1
+    },
+    "reason": {
+     "type": "string",
+     "description": "Why the refund is issued",
+     "enum": [
+      "return",
+      "damaged",
+      "cancellation",
+      "goodwill"
+     ]
+    }
+   },
+   "required": [
+    "order_id",
+    "amount_cents",
+    "reason"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "refund": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "order_item_id": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "id",
+      "order_id",
+      "order_item_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "refund"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "list_refunds",
+  "description": "List refunds already issued on an order.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Order id"
+    }
+   },
+   "required": [
+    "order_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "refunds": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "order_id": {
+        "type": "string"
+       },
+       "order_item_id": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "created_on",
+       "id",
+       "order_id",
+       "order_item_id",
+       "reason"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "refunds"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "list_returns",
+  "description": "List the return records for all items of an order.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Order id"
+    }
+   },
+   "required": [
+    "order_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "returns": {
+     "items": {
+      "properties": {
+       "condition": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "order_item_id": {
+        "type": "string"
+       },
+       "qty": {
+        "type": "integer"
+       },
+       "received_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "condition",
+       "id",
+       "order_item_id",
+       "qty",
+       "received_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "returns"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ }
+]

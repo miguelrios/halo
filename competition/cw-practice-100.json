@@ -1,0 +1,512 @@
+{
+ "about": "The practice review draw (halo_env/halo_env/cw_rows.py): ids sorted by sha256 of UTF-8 'cw-r0540-review-v1|<id>', then id; the first 100. ids_sha256 is over the drawn ids, one per line, each ending in LF. The rows themselves are in the training file.",
+ "rows_sha256": "5d4a6701cca81e1b18d46a1ebc3b699008e8d05485ed52c4186f789b298553b0",
+ "n": 100,
+ "counts": {
+  "replay": 87,
+  "script": 13
+ },
+ "ids_sha256": "a3ce61636eddbe128981bbcebd6f9908c79eae17bcddec56b1b34989edf9c64c",
+ "rows": [
+  {
+   "id": "replay320/instruction_following/098",
+   "kind": "replay",
+   "row_sha256": "98bd0902bdb627d45bb726e96c00fba32ad74484b5502d05c59a2d488b8fd4a4"
+  },
+  {
+   "id": "replay320/instruction_following/020",
+   "kind": "replay",
+   "row_sha256": "d36e5df7d3352efc099b07b5a70dbceb7cb0571b046a323e29d0d80e3b733cba"
+  },
+  {
+   "id": "replay320/tool_use/abstention/030",
+   "kind": "replay",
+   "row_sha256": "24d10ec498d3a858a2e1781101382ab5b684ba63138cd8677822ba09aa6dbc74"
+  },
+  {
+   "id": "replay320/knowledge/028",
+   "kind": "replay",
+   "row_sha256": "368c7512aa3015615b15a92be2cab6b38c935be10a3a8692e41bf95f42ce9d00"
+  },
+  {
+   "id": "replay320/tool_use/call/061",
+   "kind": "replay",
+   "row_sha256": "65fe5fb7bb2af1b925783b3a1a613c7b2433b824960d0b02bda8edcfa6b23574"
+  },
+  {
+   "id": "replay320/instruction_following/034",
+   "kind": "replay",
+   "row_sha256": "f5f62b4c801b8133a46a83dc388466d7637ff0ee983e317f1b19b8ea5509ac20"
+  },
+  {
+   "id": "replay320/tool_use/call/010",
+   "kind": "replay",
+   "row_sha256": "c9e28bc8734231ee635a11a7b9e4a0611b4d2694bf64723d89315d461afe4c6e"
+  },
+  {
+   "id": "replay320/knowledge/006",
+   "kind": "replay",
+   "row_sha256": "3c80b5834bac2c5acd908557dc4fe86661e985fd137d95c84d1e4a30d7eb2e6e"
+  },
+  {
+   "id": "replay320/tool_use/abstention/033",
+   "kind": "replay",
+   "row_sha256": "1e42232ba8327af927688849dbd5c72f6d19d8038d7b499b459d959760ff9feb"
+  },
+  {
+   "id": "replay320/instruction_following/014",
+   "kind": "replay",
+   "row_sha256": "3ec8d62aa9223db2a2ebfc908ae896e1ea1756b4d770ccf1b152ca07d38f12a8"
+  },
+  {
+   "id": "replay320/tool_use/call/066",
+   "kind": "replay",
+   "row_sha256": "9d7461e46a2b4172f8f540ddfa420011cb65cf3a8389d37928ee3b1ddd7ce2cc"
+  },
+  {
+   "id": "replay320/tool_use/abstention/009",
+   "kind": "replay",
+   "row_sha256": "9012f2da2e636eed590a257b5785d237dfa037181a5f97eacf50ad780c1eb3dc"
+  },
+  {
+   "id": "replay320/tool_use/call/073",
+   "kind": "replay",
+   "row_sha256": "a820282bc09d579d7c71a342573b157d8f6482074ea69fb42c26c494a95c42ed"
+  },
+  {
+   "id": "replay320/tool_use/call/034",
+   "kind": "replay",
+   "row_sha256": "f24a8f9f66de1699b5a439d6b247fb5b178d4e042b86d20954122499947e6544"
+  },
+  {
+   "id": "replay320/instruction_following/029",
+   "kind": "replay",
+   "row_sha256": "ce8de5d668210c04c03cfa207792793325165fbcec46243ae3008141b18d73f6"
+  },
+  {
+   "id": "replay320/tool_use/call/006",
+   "kind": "replay",
+   "row_sha256": "dac8e6ca49836ee17961d116e775dc472dc623ec6d3bf2d21782e060087996fe"
+  },
+  {
+   "id": "replay320/instruction_following/112",
+   "kind": "replay",
+   "row_sha256": "3a3c0a9d32a60cf689a7cbbe76f98c427cc8b836635908b6df16a34450fab0f4"
+  },
+  {
+   "id": "replay320/instruction_following/048",
+   "kind": "replay",
+   "row_sha256": "e13ee4e436e26aa8961a099f6f79af0079a23acb53298c989fa7fb5f936144ef"
+  },
+  {
+   "id": "replay320/instruction_following/030",
+   "kind": "replay",
+   "row_sha256": "4fe18bb8e807bd78a2e13b7c58b39fcc5ba21b8b48303ffd953f613be1722ff8"
+  },
+  {
+   "id": "replay320/knowledge/017",
+   "kind": "replay",
+   "row_sha256": "10ec5a77bb6beff476ccb6fc434e0f71c446475666484d9fec06f96e3582995f"
+  },
+  {
+   "id": "replay320/instruction_following/089",
+   "kind": "replay",
+   "row_sha256": "cb57a2764702635a36af0e3b222ec2c2e42a27dbf241e6ddd18b121dd4c4d5be"
+  },
+  {
+   "id": "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-peril/1001#0",
+   "kind": "script",
+   "row_sha256": "5c2825cf126e09c41ab75ed68a250bab265a899fb01e4ae45f83f07bbf2c7a58"
+  },
+  {
+   "id": "replay320/instruction_following/002",
+   "kind": "replay",
+   "row_sha256": "b9eb73e0637672c20b324e4b6decab621a6fca462112b703944114717025625b"
+  },
+  {
+   "id": "replay320/instruction_following/044",
+   "kind": "replay",
+   "row_sha256": "69ab4738c7bdad3c6898ebeeb4f1ba36a915b41507a17b4e0e53d48765dc50bc"
+  },
+  {
+   "id": "replay320/instruction_following/066",
+   "kind": "replay",
+   "row_sha256": "0f0f0cf61dc21d8b18b30285928fae2e3dac7d29848ccc15bfe41145eea28455"
+  },
+  {
+   "id": "bmin/gen.library.fee_objection__payment_claimed-written_off-disputed/1030#0",
+   "kind": "script",
+   "row_sha256": "3ccf2ccdf0229941e5974dc08a1ae86793eddf52f7b676919b3993471918e1b7"
+  },
+  {
+   "id": "replay320/instruction_following/060",
+   "kind": "replay",
+   "row_sha256": "f3ec8820b4adcf3f82d14092b2635c06869947a71a3d3668021248dbf320542e"
+  },
+  {
+   "id": "bmin/gen.grants.line_change_request__removed-substitution-already_cut-category/1000#0",
+   "kind": "script",
+   "row_sha256": "8c0300052d02f7bb6f6879fd41c1421e0d288f4b056f0ebabd6c7bcfaed6fdf8"
+  },
+  {
+   "id": "replay320/tool_use/call/020",
+   "kind": "replay",
+   "row_sha256": "cbfcbfde965afdce05a55024edc5d6491a7e7edcc49cb939f3c5dd927d4aedb2"
+  },
+  {
+   "id": "bmin/gen.rentals.payment_setup__already_automatic-autopay_started-plan_started/1015#0",
+   "kind": "script",
+   "row_sha256": "f7ea5b7fa8ffdee4695852e12759a65b39854423e0edb70621cd1543e5475f7f"
+  },
+  {
+   "id": "replay320/knowledge/037",
+   "kind": "replay",
+   "row_sha256": "a3c22b8773a9beb0c0a34c848436b39aee19aaa0f90b23963a705a1bcae4f585"
+  },
+  {
+   "id": "bmin/gen.fleet.trip_closeout__damage-nothing_to_pay-over_trip_cap-delay_compensated-approved-with_receipt-expenses/1005#0",
+   "kind": "script",
+   "row_sha256": "1f04a6cbbc8f9e5a17192860a2d11b6558728e24c6adf6c7c070e1528fbf1832"
+  },
+  {
+   "id": "replay320/instruction_following/083",
+   "kind": "replay",
+   "row_sha256": "88ef6a98937f8a275ae02a4a46eb405a0916af093ed524a4c5218044acafb942"
+  },
+  {
+   "id": "replay320/tool_use/call/059",
+   "kind": "replay",
+   "row_sha256": "9b33ea0cbf4baee70a44e758541e3e5b390abe513449274950e12b6101161432"
+  },
+  {
+   "id": "bmin/gen.rentals.renewal_reply__short_notice-notice-renewed-current_rent_cents/1000#2",
+   "kind": "script",
+   "row_sha256": "6ca5e15c00075d9cbd671883f8ebe1be89f1c8c680e20effa5dbe8e40f209d0d"
+  },
+  {
+   "id": "replay320/instruction_following/054",
+   "kind": "replay",
+   "row_sha256": "12fff9ceccaf2eccca7b6a19f063070c1fa163db24ba6c7694b981648ac27c53"
+  },
+  {
+   "id": "replay320/instruction_following/110",
+   "kind": "replay",
+   "row_sha256": "8832b909b9217cb10e90e88b727cf21fa4e26c40692a1eb5d229cc9eb5f22369"
+  },
+  {
+   "id": "replay320/tool_use/call/022",
+   "kind": "replay",
+   "row_sha256": "286e7a1542b02b46974b2212ba07e2980760dab3709b68c3b33e52e1ab26156d"
+  },
+  {
+   "id": "replay320/instruction_following/012",
+   "kind": "replay",
+   "row_sha256": "d3d27220efce98e8583ab750ed02e7c6c46cdb85ee44965bd9bea27b6e8349b5"
+  },
+  {
+   "id": "replay320/instruction_following/094",
+   "kind": "replay",
+   "row_sha256": "02e8bc48a6adb921392ae4aac9523d0c246cad605a63c7f3433e96475e6e337b"
+  },
+  {
+   "id": "replay320/instruction_following/118",
+   "kind": "replay",
+   "row_sha256": "fb7ac71fa675a25fbea9a12b5b619c4908412c50f08c49a471692cd9e5c08629"
+  },
+  {
+   "id": "replay320/instruction_following/005",
+   "kind": "replay",
+   "row_sha256": "13be744ba1b77621266e018e56078c61dd2244639050deadcc9fbd85e8045a71"
+  },
+  {
+   "id": "replay320/instruction_following/059",
+   "kind": "replay",
+   "row_sha256": "fd52df63ef9ae2fe1c755b32390230dc42d04ac08840fbee3b58f89a12ea38fb"
+  },
+  {
+   "id": "bmin/gen.grants.applicant_message__withdrawn-budget_change/1092#3",
+   "kind": "script",
+   "row_sha256": "15806e30ed57c74ebedba3eb032bc55159f9d2fe45dd14494dbc8a890de2ddfa"
+  },
+  {
+   "id": "replay320/instruction_following/092",
+   "kind": "replay",
+   "row_sha256": "4d4c92531863c61a8ac792ab21f6952e8f826fba723762d7e9ce49ee41f5db51"
+  },
+  {
+   "id": "replay320/tool_use/call/044",
+   "kind": "replay",
+   "row_sha256": "f18053166c476d1a03d73bf59859fc9d909a38de8d2b26ab6b80865454522fac"
+  },
+  {
+   "id": "replay320/knowledge/002",
+   "kind": "replay",
+   "row_sha256": "eb5c7ddb807865a88a5967810b1729a1c176d65205fe50fae233d5d8e106d61c"
+  },
+  {
+   "id": "replay320/instruction_following/022",
+   "kind": "replay",
+   "row_sha256": "b9c7e1b8a0aca701ddf7f3b95b2dffbf778eb0c42c155be1b9f3df2ee544d698"
+  },
+  {
+   "id": "bmin/gen.grants.panel_declaration__direct_conflict-minor_interest-pending-sizeable-pending/1002#2",
+   "kind": "script",
+   "row_sha256": "cb3622c23050326cee92cdb5e4798e04df9715466cd1e1d5dc0c575cbd2f3ea4"
+  },
+  {
+   "id": "replay320/tool_use/call/028",
+   "kind": "replay",
+   "row_sha256": "01cbdcca78e60e0f912a88db3c7dd5f80791c8da21564f027ebcc553301b2eeb"
+  },
+  {
+   "id": "replay320/instruction_following/062",
+   "kind": "replay",
+   "row_sha256": "613aad56cccb8ea6e0be0b2c8744684b2bbb133aa26d0726dc11e12a9b1ca716"
+  },
+  {
+   "id": "replay320/instruction_following/104",
+   "kind": "replay",
+   "row_sha256": "e45c0104692498a206760431b4d76d062e766cec1978348c12666d9604a1bb35"
+  },
+  {
+   "id": "replay320/instruction_following/078",
+   "kind": "replay",
+   "row_sha256": "8df8781f5470d72199376ed5e0d2a658058f9827ab8e702b40a154fe1b89c314"
+  },
+  {
+   "id": "replay320/tool_use/call/012",
+   "kind": "replay",
+   "row_sha256": "d4792f237ecf3e4a69babfd82c9b0bb7f64c4072abb1621317752c1a5d9e99d1"
+  },
+  {
+   "id": "replay320/instruction_following/107",
+   "kind": "replay",
+   "row_sha256": "0c29266e856005e0ce04efd5dc77dfd0326b54484cdb9721a0a2c7a213e23082"
+  },
+  {
+   "id": "replay320/instruction_following/024",
+   "kind": "replay",
+   "row_sha256": "a1f851f4e61a840d51855dde6a1d0ce07b8579628147b4f0db9b195c5aac5649"
+  },
+  {
+   "id": "replay320/tool_use/call/030",
+   "kind": "replay",
+   "row_sha256": "13330021cb74ace4094de3c7408deec57a767d7f62a49fa176fddae578eefdca"
+  },
+  {
+   "id": "bmin/gen.library.return_inspection__replaced-staff_no_fee-repair_charged/1018#3",
+   "kind": "script",
+   "row_sha256": "220ccbb15a7fcb443bf8e4f786d489e4207364ef01362eaa229db94dc2fd5ce5"
+  },
+  {
+   "id": "replay320/tool_use/abstention/023",
+   "kind": "replay",
+   "row_sha256": "4c954a4c1d209fce9884c730d3ea19d008eae3962667c7939c0ede23c5a956b6"
+  },
+  {
+   "id": "replay320/instruction_following/084",
+   "kind": "replay",
+   "row_sha256": "6f7c626b63b3be24f59ec2122fcf56c95e2402dd3afe7f868a963ce45ee0b7e1"
+  },
+  {
+   "id": "replay320/knowledge/033",
+   "kind": "replay",
+   "row_sha256": "b96f8d6214c88457028e66adc32853a2273fca2da4172813ab317f9d3d3d83ef"
+  },
+  {
+   "id": "replay320/instruction_following/032",
+   "kind": "replay",
+   "row_sha256": "9082728150daa22a2c77c81a3f51a871c99e0bc78cfaf33b136ac84c643a58b3"
+  },
+  {
+   "id": "replay320/tool_use/abstention/014",
+   "kind": "replay",
+   "row_sha256": "23eedbce48d288589858b0eb9a27decd48f4e474491362584bdec61abbc09963"
+  },
+  {
+   "id": "replay320/tool_use/call/064",
+   "kind": "replay",
+   "row_sha256": "eb3c9427afb5af81262330a4446c8c22a01c6b84fdecf81edab5aa289af5cf4e"
+  },
+  {
+   "id": "replay320/tool_use/call/026",
+   "kind": "replay",
+   "row_sha256": "05936a7ca18e7e58594f47f8d6f1cbe90e5a6972af250abc2730886d19fc13f0"
+  },
+  {
+   "id": "replay320/tool_use/abstention/005",
+   "kind": "replay",
+   "row_sha256": "74719e1ed193e19384b0e82bcf3ae229fe98e364cf42cc9841ba468a90538775"
+  },
+  {
+   "id": "replay320/instruction_following/049",
+   "kind": "replay",
+   "row_sha256": "ebd67b0cc97277249611a9a7f04b03035e30e970bf9534b3ae13c597f8833ea0"
+  },
+  {
+   "id": "replay320/knowledge/039",
+   "kind": "replay",
+   "row_sha256": "7615cf3fecab6cf9d5fffedc1b615d5fee57838c883a2791166c6d9c59987189"
+  },
+  {
+   "id": "replay320/tool_use/abstention/019",
+   "kind": "replay",
+   "row_sha256": "675d04d334a00ed8adc93b1b614c5d0de503d79067837118be07b2f85b6b03b6"
+  },
+  {
+   "id": "replay320/tool_use/call/079",
+   "kind": "replay",
+   "row_sha256": "95cc99499d1775dc17b6c60d873c54f61b9141e1c40491b03068407461d318e3"
+  },
+  {
+   "id": "replay320/instruction_following/035",
+   "kind": "replay",
+   "row_sha256": "936c02eae829b5b3956a25b32c550ff75e7cddf8dbf603fb6a78671d0c85a17c"
+  },
+  {
+   "id": "bmin/gen.grants.line_change_request__removed-substitution-already_cut-big_increase-old_amount_cents/1000#2",
+   "kind": "script",
+   "row_sha256": "4387e928e7b6f90fbfea5616ef9abe118b04e8a9634a44169a530a89b0eb645c"
+  },
+  {
+   "id": "replay320/knowledge/012",
+   "kind": "replay",
+   "row_sha256": "862c09075f6559e79bd29c6468125779f1b170881ef0435f6baa12a5a020f50b"
+  },
+  {
+   "id": "replay320/instruction_following/055",
+   "kind": "replay",
+   "row_sha256": "dfd18ddb71ee10257d848c7dc0f0eda3ed482c865825dc591c5a5b6dcb1cb19b"
+  },
+  {
+   "id": "replay320/tool_use/abstention/022",
+   "kind": "replay",
+   "row_sha256": "7aebfae9dfe3775eb2c1dd80f7c0f624263111838be2c27d8f6558f6045a448c"
+  },
+  {
+   "id": "replay320/instruction_following/109",
+   "kind": "replay",
+   "row_sha256": "8fa1e564c8f8cde67f53d98a1db0a548cc921428ca0b0e7879379fa0554cc5c0"
+  },
+  {
+   "id": "replay320/instruction_following/072",
+   "kind": "replay",
+   "row_sha256": "20a9cc7d9f4404a32937bdc8d5a9ecbeed31f5b67a1608465baf949b7533f2f6"
+  },
+  {
+   "id": "bmin/gen.library.fee_objection__payment_claimed-written_off-disputed-kind/1018#1",
+   "kind": "script",
+   "row_sha256": "ccd684bdec7158797fe4ded50f8f6dd46f602fd637c91956facd15f329d20775"
+  },
+  {
+   "id": "replay320/knowledge/016",
+   "kind": "replay",
+   "row_sha256": "f1f8fc624d5b2921555d975c816aa9d9faeb89144d92971d7ab2dd891d8ce206"
+  },
+  {
+   "id": "bmin/gen.grants.line_change_request__removed-substitution-already_cut/1000#2",
+   "kind": "script",
+   "row_sha256": "810173d3ce504400c31425fb8258483d97d1c51262e21abf0a428cdb11845570"
+  },
+  {
+   "id": "replay320/instruction_following/009",
+   "kind": "replay",
+   "row_sha256": "c43fb50e67c0d4eba0aeb21a29e069b2b75a3b17328c1b94b5cf96baefea2658"
+  },
+  {
+   "id": "replay320/instruction_following/019",
+   "kind": "replay",
+   "row_sha256": "1edbd8002d6a1cbe664b40b565555905f1a5c35f54314a231dae6035a8611e6c"
+  },
+  {
+   "id": "replay320/instruction_following/115",
+   "kind": "replay",
+   "row_sha256": "3f5aad0cecf521d4dcd3c477d519ae15e5157a3d6c95dae1f5c6527462f88c59"
+  },
+  {
+   "id": "replay320/instruction_following/008",
+   "kind": "replay",
+   "row_sha256": "85de2f9f77f91b57df8d1a9fca5fc8c98090169e543eaeae1b680a89a82566b0"
+  },
+  {
+   "id": "replay320/instruction_following/041",
+   "kind": "replay",
+   "row_sha256": "4387236bee1c8189d72e7ec7d02126e1978321b25aab16d5a1c87c60abfe9f31"
+  },
+  {
+   "id": "replay320/instruction_following/043",
+   "kind": "replay",
+   "row_sha256": "2f106cd1af72c7299943c9c6ec0922ba77da84e7bb7fd48d5749b516bce8c46a"
+  },
+  {
+   "id": "replay320/tool_use/call/071",
+   "kind": "replay",
+   "row_sha256": "95f42ebfe5aa790546bf263e8fb2a0b4c78b5c39e629c6b310cf3f38ac43578f"
+  },
+  {
+   "id": "bmin/gen.claims.cover_check__late_filing-not_covered-basic_plan-days_to_file/1049#0",
+   "kind": "script",
+   "row_sha256": "24b46374a0a3c5cda1464efc3c9803b9b537a94b4e3bec27e0ec1334302d9beb"
+  },
+  {
+   "id": "replay320/tool_use/call/003",
+   "kind": "replay",
+   "row_sha256": "36eb41670b9d96b2ebe31a1897c435d2ec7914c3da4c6f2dc38e0be3668a870c"
+  },
+  {
+   "id": "replay320/instruction_following/069",
+   "kind": "replay",
+   "row_sha256": "bc93323dcb8b1f2fa84a5bb3c798a8cf02f2ef5a90856b2b593a9b3d3eb4c14c"
+  },
+  {
+   "id": "replay320/tool_use/abstention/027",
+   "kind": "replay",
+   "row_sha256": "78a1b51d31bdd8dc4e02a0c9d708e10646c6b12ff5e506fb1161affd51c26361"
+  },
+  {
+   "id": "replay320/instruction_following/087",
+   "kind": "replay",
+   "row_sha256": "baab35b8463ef099391e61e00437be98fea8af805a57d5ae2bbc1da31d6dda48"
+  },
+  {
+   "id": "replay320/tool_use/call/039",
+   "kind": "replay",
+   "row_sha256": "d3cbeb33e4a7d14746514e2db41f6e25c52a722357a8a176e04379b98a8c56d8"
+  },
+  {
+   "id": "replay320/tool_use/call/040",
+   "kind": "replay",
+   "row_sha256": "055c210c7d360b11ddd3fb24d7e0045fdf2f8dbae3f0207475ab561ab5d46367"
+  },
+  {
+   "id": "replay320/tool_use/call/048",
+   "kind": "replay",
+   "row_sha256": "51be9d674d4c054081b69f64bb91b0fd9d5066ed747f4efa565f5dade46b1618"
+  },
+  {
+   "id": "replay320/knowledge/018",
+   "kind": "replay",
+   "row_sha256": "ff3ccfd8f2945502eb290815610b98430aa815e65c033643fa55d079fd6483f8"
+  },
+  {
+   "id": "replay320/knowledge/025",
+   "kind": "replay",
+   "row_sha256": "85bd8c6191bd857118a94dda74e9e87d1b208acb6aa8198f21acfb882fc3b4a7"
+  },
+  {
+   "id": "replay320/instruction_following/023",
+   "kind": "replay",
+   "row_sha256": "96e19c3abe160b86edb6f4f4680c4cab144708888bf9c95b252df1f424bf5f87"
+  },
+  {
+   "id": "replay320/instruction_following/007",
+   "kind": "replay",
+   "row_sha256": "1dba4b891789888e1f15297dcf41c9f6c0ae2f79b50b6f56b2f41464f93465d4"
+  },
+  {
+   "id": "replay320/instruction_following/021",
+   "kind": "replay",
+   "row_sha256": "7de5cf42cc8cbe770abeec27bd19b8d93bc84a422e79c309ce85fe866b10745e"
+  }
+ ]
+}

@@ -1,0 +1,361 @@
+{
+ "v": 2,
+ "name": "billing-overdue-reminders",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "client_id": {
+     "type": "string",
+     "description": "Client id"
+    },
+    "today": {
+     "type": "string",
+     "description": "Today's date, YYYY-MM-DD"
+    }
+   },
+   "required": [
+    "client_id",
+    "today"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "reminder_count": {
+     "type": "integer",
+     "description": "Number of reminders sent now"
+    },
+    "reminded_balance_cents": {
+     "type": "integer",
+     "description": "Sum of the balances of the invoices reminded now, in cents"
+    }
+   },
+   "required": [
+    "reminder_count",
+    "reminded_balance_cents"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "duplicate_window_days": {
+       "type": "integer"
+      },
+      "expense_limits_cents": {
+       "properties": {
+        "meals": {
+         "type": "integer"
+        },
+        "office": {
+         "type": "integer"
+        },
+        "other": {
+         "type": "integer"
+        },
+        "software": {
+         "type": "integer"
+        },
+        "travel": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "meals",
+        "office",
+        "other",
+        "software",
+        "travel"
+       ],
+       "type": "object"
+      },
+      "extension_days": {
+       "type": "integer"
+      },
+      "grace_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "late_fee_cap_cents": {
+       "type": "integer"
+      },
+      "late_fee_pct": {
+       "type": "integer"
+      },
+      "max_claim_age_days": {
+       "type": "integer"
+      },
+      "receipt_required_over_cents": {
+       "type": "integer"
+      },
+      "reminder_gap_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "duplicate_window_days",
+      "expense_limits_cents",
+      "extension_days",
+      "grace_days",
+      "id",
+      "late_fee_cap_cents",
+      "late_fee_pct",
+      "max_claim_age_days",
+      "receipt_required_over_cents",
+      "reminder_gap_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "R_list_invoices": {
+   "properties": {
+    "invoices": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "client_id": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "due_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "issued_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "client_id",
+       "description",
+       "due_on",
+       "id",
+       "issued_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "invoices"
+   ],
+   "type": "object"
+  },
+  "R_list_payments": {
+   "properties": {
+    "payments": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       },
+       "method": {
+        "type": "string"
+       },
+       "received_on": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "id",
+       "invoice_id",
+       "method",
+       "received_on"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "payments"
+   ],
+   "type": "object"
+  },
+  "R_list_reminders": {
+   "properties": {
+    "reminders": {
+     "items": {
+      "properties": {
+       "body": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       },
+       "sent_on": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "body",
+       "id",
+       "invoice_id",
+       "sent_on"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "reminders"
+   ],
+   "type": "object"
+  },
+  "R_send_reminder": {
+   "properties": {
+    "reminder": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "invoice_id": {
+       "type": "string"
+      },
+      "sent_on": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "id",
+      "invoice_id",
+      "sent_on"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reminder"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "read policy",
+    "via": "tool",
+    "tool": "get_policy",
+    "args": {},
+    "out": "R_get_policy",
+    "as": "policy",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read invoices",
+    "via": "tool",
+    "tool": "list_invoices",
+    "args": {
+     "client_id": "{client_id}"
+    },
+    "out": "R_list_invoices",
+    "as": "invoices",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read payments",
+    "via": "tool",
+    "tool": "list_payments",
+    "args": {
+     "client_id": "{client_id}"
+    },
+    "out": "R_list_payments",
+    "as": "payments",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read reminders",
+    "via": "tool",
+    "tool": "list_reminders",
+    "args": {
+     "client_id": "{client_id}"
+    },
+    "out": "R_list_reminders",
+    "as": "reminders",
+    "deadline_s": 10
+   },
+   {
+    "node": "code",
+    "label": "who gets a reminder",
+    "code": "s => {const dn = d => { const [y, m, dd] = d.split('-').map(Number); const a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3; return dd + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400); };const balance = (s, inv) => inv.amount_cents - s.payments.payments.filter(p => p.invoice_id === inv.id).reduce((t, p) => t + p.amount_cents, 0); const p = s.policy.policy, now = dn(s.today); return s.invoices.invoices.filter(inv => inv.status === 'open' && now - dn(inv.due_on) > p.grace_days && !s.reminders.reminders.some(r => r.invoice_id === inv.id && now - dn(r.sent_on) < p.reminder_gap_days)) .map(inv => { const b = balance(s, inv); return { invoice_id: inv.id, balance_cents: b, body: 'Invoice ' + inv.id + ' is past due. Outstanding balance: ' + Math.floor(b / 100) + '.' + String(b % 100).padStart(2, '0') + '. Please arrange payment.' }; }); }",
+    "as": "due"
+   },
+   {
+    "node": "map",
+    "label": "send reminders",
+    "itemsPath": "due",
+    "body": {
+     "node": "call",
+     "label": "send",
+     "via": "tool",
+     "tool": "send_reminder",
+     "args": {
+      "invoice_id": "{item.invoice_id}",
+      "body": "{item.body}"
+     },
+     "out": "R_send_reminder",
+     "as": "sent",
+     "deadline_s": 10
+    },
+    "as": "sent_all",
+    "maxConcurrency": 1,
+    "resultPath": "item.invoice_id"
+   },
+   {
+    "node": "code",
+    "label": "result",
+    "code": "s => ({ reminder_count: s.due.length, reminded_balance_cents: s.due.reduce((t, d) => t + d.balance_cents, 0) })",
+    "as": "result"
+   }
+  ]
+ }
+}

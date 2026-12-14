@@ -1,0 +1,377 @@
+{
+ "v": 2,
+ "name": "bookings.reschedule",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "reservation_id": {
+     "type": "string",
+     "description": "Reservation to move"
+    },
+    "new_date": {
+     "type": "string",
+     "description": "New date, YYYY-MM-DD"
+    },
+    "new_start_hour": {
+     "type": "integer",
+     "description": "New start hour, 24h clock"
+    },
+    "new_end_hour": {
+     "type": "integer",
+     "description": "New end hour, 24h clock"
+    }
+   },
+   "required": [
+    "reservation_id",
+    "new_date",
+    "new_start_hour",
+    "new_end_hour"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "decision": {
+     "type": "string",
+     "description": "Outcome",
+     "enum": [
+      "moved",
+      "conflict",
+      "not_active"
+     ]
+    }
+   },
+   "required": [
+    "decision"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_reservation": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "R_list_maintenance": {
+   "properties": {
+    "maintenance": {
+     "items": {
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "date",
+       "id",
+       "note",
+       "room_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "maintenance"
+   ],
+   "type": "object"
+  },
+  "R_list_reservations": {
+   "properties": {
+    "reservations": {
+     "items": {
+      "properties": {
+       "attendees": {
+        "type": "integer"
+       },
+       "date": {
+        "type": "string"
+       },
+       "end_hour": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "member_id": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       },
+       "start_hour": {
+        "type": "integer"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "attendees",
+       "date",
+       "end_hour",
+       "id",
+       "member_id",
+       "room_id",
+       "start_hour",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "reservations"
+   ],
+   "type": "object"
+  },
+  "R_move_reservation": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #2",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1\": ({ reservation_id: input.reservation_id }) };\n}"
+   },
+   {
+    "node": "call",
+    "label": "L1 tools.get_reservation #1",
+    "via": "tool",
+    "tool": "get_reservation",
+    "args": {
+     "reservation_id": "{a1.reservation_id}"
+    },
+    "out": "R_get_reservation",
+    "as": "t1",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "L2 if #3",
+    "code": "(__s) => {\nconst { reservation } = __s[\"t1\"];\nreturn { \"v_reservation\": reservation, \"c95\": ((reservation.status !== \"booked\") ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L2 if #4",
+    "valuePath": "c95",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "code",
+       "label": "L2 return #5",
+       "code": "(__s) => {\nreturn { \"result\": ({ decision: \"not_active\" }) };\n}"
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L4 prepare #8",
+         "code": "(__s) => {\nconst input = __s.g_input;\nlet reservation = __s[\"v_reservation\"];\nreturn { \"v_reservation\": reservation, \"a2_0\": ({ date: input.new_date }), \"a2_1\": ({ date: input.new_date, room_id: reservation.room_id }) };\n}"
+        },
+        {
+         "node": "parallel",
+         "label": "L4 Promise.all #9",
+         "branches": [
+          {
+           "node": "call",
+           "label": "L5 tools.list_maintenance #6",
+           "via": "tool",
+           "tool": "list_maintenance",
+           "args": {
+            "date": "{a2_0.date}"
+           },
+           "out": "R_list_maintenance",
+           "as": "t2_0",
+           "deadline_s": 30
+          },
+          {
+           "node": "call",
+           "label": "L6 tools.list_reservations #7",
+           "via": "tool",
+           "tool": "list_reservations",
+           "args": {
+            "date": "{a2_1.date}",
+            "room_id": "{a2_1.room_id}"
+           },
+           "out": "R_list_reservations",
+           "as": "t2_1",
+           "deadline_s": 30
+          }
+         ]
+        },
+        {
+         "node": "code",
+         "label": "L13 if #10",
+         "code": "(__s) => {\nconst input = __s.g_input;\nlet reservation = __s[\"v_reservation\"];\nconst [{ maintenance }, { reservations }] = [__s[\"t2_0\"], __s[\"t2_1\"]];\nconst closed = maintenance.some((m) => m.room_id === reservation.room_id);\nconst clash = reservations.some(\n  (r) => r.id !== reservation.id && r.room_id === reservation.room_id && r.status === \"booked\" &&\n    r.start_hour < input.new_end_hour && input.new_start_hour < r.end_hour,\n);\nreturn { \"v_reservation\": reservation, \"v_maintenance\": maintenance, \"v_reservations\": reservations, \"v_closed\": closed, \"v_clash\": clash, \"c656\": ((closed || clash) ? \"then\" : \"else\") };\n}"
+        },
+        {
+         "node": "route",
+         "label": "L13 if #11",
+         "valuePath": "c656",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "code",
+            "label": "L13 return #12",
+            "code": "(__s) => {\nreturn { \"result\": ({ decision: \"conflict\" }) };\n}"
+           }
+          },
+          "else": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L15 prepare #14",
+              "code": "(__s) => {\nconst input = __s.g_input;\nlet reservation = __s[\"v_reservation\"];\nreturn { \"v_reservation\": reservation, \"a3\": ({\n  reservation_id: reservation.id, date: input.new_date, start_hour: input.new_start_hour, end_hour: input.new_end_hour,\n}) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L15 tools.move_reservation #13",
+              "via": "tool",
+              "tool": "move_reservation",
+              "args": {
+               "reservation_id": "{a3.reservation_id}",
+               "date": "{a3.date}",
+               "start_hour": "{a3.start_hour}",
+               "end_hour": "{a3.end_hour}"
+              },
+              "out": "R_move_reservation",
+              "as": "t3",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L18 return #15",
+              "code": "(__s) => {\nreturn { \"result\": ({ decision: \"moved\" }) };\n}"
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

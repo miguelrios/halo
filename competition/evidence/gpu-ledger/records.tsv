@@ -1,0 +1,669 @@
+kind	gpus	gpu_basis	seconds	seconds_basis	h100_s	record_path
+other			151.9	wall_s		results/ba4/backup/ba4-backup-run1.json
+other			354.4	wall_s		results/bakeoff/Qwen-Qwen3.8-27B/adapter-serve/g1-fold-20261206T032813Z.json
+eval	1	assumed 1 (TP 1)	51.6	meta.wall_s	51.56443833	results/bakeoff/Qwen-Qwen3.8-27B/adapter-serve/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+other	1	gpu H100!	2092.6	wall_s.total	2092.6	results/bakeoff/Qwen-Qwen3.8-27B/ba4-on-soup-child/ba4soup__20261206-130513-ba4soup-Qwen3.8-27B.json
+other	1	gpu H100!	257.4	wall_s.total	257.4	results/bakeoff/Qwen-Qwen3.8-27B/ba4-on-soup-child/canary__20261206-125913-ba4soup-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	44.7	meta.wall_s	44.689497982999995	results/bakeoff/Qwen-Qwen3.8-27B/ba4-on-soup-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	109.5	meta.wall_s	109.52169002800001	results/bakeoff/Qwen-Qwen3.8-27B/ba4-on-soup-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	194.8	meta.wall_s	194.800812398	results/bakeoff/Qwen-Qwen3.8-27B/ba4-on-soup-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	185.1	meta.wall_s	185.114564267	results/bakeoff/Qwen-Qwen3.8-27B/ba4-on-soup-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	336.8	meta.wall_s	336.8	results/bakeoff/Qwen-Qwen3.8-27B/ba4-on-soup-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	366.3	meta.wall_s	366.28188421500005	results/bakeoff/Qwen-Qwen3.8-27B/ba4-on-soup-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	91.4	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/ba4-on-soup-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	99.4	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/ba4-on-soup-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	486.2	meta.wall_s	486.218661192	results/bakeoff/Qwen-Qwen3.8-27B/ba4-on-soup-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	43.1	meta.wall_s	43.112774013	results/bakeoff/Qwen-Qwen3.8-27B/brier-a25-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	105.4	meta.wall_s	105.41163565599999	results/bakeoff/Qwen-Qwen3.8-27B/brier-a25-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	182.3	meta.wall_s	182.33093828399998	results/bakeoff/Qwen-Qwen3.8-27B/brier-a25-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	134.8	meta.wall_s	134.826826515	results/bakeoff/Qwen-Qwen3.8-27B/brier-a25-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	371.9	meta.wall_s	371.9	results/bakeoff/Qwen-Qwen3.8-27B/brier-a25-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	384.5	meta.wall_s	384.54622741	results/bakeoff/Qwen-Qwen3.8-27B/brier-a25-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	105.2	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/brier-a25-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	110.4	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/brier-a25-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	457.2	meta.wall_s	457.155551989	results/bakeoff/Qwen-Qwen3.8-27B/brier-a25-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	39.9	meta.wall_s	39.926261665	results/bakeoff/Qwen-Qwen3.8-27B/brier-a50-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	106.3	meta.wall_s	106.263740699	results/bakeoff/Qwen-Qwen3.8-27B/brier-a50-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	180.2	meta.wall_s	180.22069257299998	results/bakeoff/Qwen-Qwen3.8-27B/brier-a50-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	139.1	meta.wall_s	139.07628152799998	results/bakeoff/Qwen-Qwen3.8-27B/brier-a50-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	370.4	meta.wall_s	370.4	results/bakeoff/Qwen-Qwen3.8-27B/brier-a50-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	361.5	meta.wall_s	361.483029409	results/bakeoff/Qwen-Qwen3.8-27B/brier-a50-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	106.8	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/brier-a50-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	109.0	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/brier-a50-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	459.6	meta.wall_s	459.553397777	results/bakeoff/Qwen-Qwen3.8-27B/brier-a50-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+fit	1	gpu H100!	2662.9	wall_s.total	2662.9	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-between-soft-child/brier__20261206-123358-brier-anchor-4-between-soft-Qwen3.8-27B.json
+fit	1	gpu H100!	2680.9	wall_s.total	2680.9	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-child/brier__20261206-090752-brier-anchor-4-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	40.4	meta.wall_s	40.36901594	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+fit	1	gpu H100!	3257.1	wall_s.total	3257.1	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-e3-child/brier__20261206-110740-brier-anchor-4-e3-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	42.7	meta.wall_s	42.715833038	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-e3-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	109.6	meta.wall_s	109.624540132	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-e3-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	183.4	meta.wall_s	183.390209698	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-e3-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	133.2	meta.wall_s	133.19095531300002	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-e3-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	352.1	meta.wall_s	352.1	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-e3-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	382.1	meta.wall_s	382.14476935100004	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-e3-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	101.8	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-e3-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	111.9	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-e3-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	429.3	meta.wall_s	429.30312392099995	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-e3-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+fit	1	gpu H100!	2517.5	wall_s.total	2517.5	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-hard-ambig-child/brier__20261206-130518-brier-anchor-4-hard-ambig-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	111.5	meta.wall_s	111.488054162	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	358.0	meta.wall_s	358.034480357	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-r4cal-child/r4/ss1/r4__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	400.3	meta.wall_s	400.265025487	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-r4cal-child/r4/ss2/r4__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	177.4	meta.wall_s	177.404098748	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	128.7	meta.wall_s	128.66092718299998	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	347.9	meta.wall_s	347.9	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	367.3	meta.wall_s	367.28246277799997	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	103.0	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	106.3	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	442.0	meta.wall_s	442.03739517500003	results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+fit	1	gpu H100!	423.9	fit.fit_s	423.9	results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-child/brier__20261206-041155-brier-cal-Qwen3.8-27B.json
+fit	1	gpu H100!	2900.7	wall_s.total	2900.7	results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-child/brier__20261206-045143-brier-cal-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	42.3	meta.wall_s	42.272371984	results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	107.2	meta.wall_s	107.223988834	results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	201.3	meta.wall_s	201.27403125	results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	474.5	meta.wall_s	474.538537624	results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	365.0	meta.wall_s	365.0	results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	380.8	meta.wall_s	380.80629051700004	results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	103.8	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	109.8	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	445.8	meta.wall_s	445.77500798	results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+fit	1	gpu H100!	3011.2	wall_s.total	3011.2	results/bakeoff/Qwen-Qwen3.8-27B/brier-on-rr-child/brier__20261206-130252-brier-on-rr-Qwen3.8-27B.json
+other			510.6	local_wall_s		results/bakeoff/Qwen-Qwen3.8-27B/chain/diag__20261202-050039-chaindiag-Qwen3.8-27B.json
+bake	3	gpu H100:3	837.9	local_wall_s	2513.7	results/bakeoff/Qwen-Qwen3.8-27B/chain/env_grpo__20261202-032458-chain-Qwen3.8-27B.json
+bake	3	gpu H100:3	261.2	local_wall_s	783.5999999999999	results/bakeoff/Qwen-Qwen3.8-27B/chain/env_grpo__20261202-040938-chain-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	194.3	meta.wall_s	194.31900432499998	results/bakeoff/Qwen-Qwen3.8-27B/codemode__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	386.6	meta.wall_s	386.594594514	results/bakeoff/Qwen-Qwen3.8-27B/cw-r5bank/r5/ss0/r5__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	353.3	meta.wall_s	353.289799909	results/bakeoff/Qwen-Qwen3.8-27B/cw-r5bank/r5/ss1/r5__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	359.5	meta.wall_s	359.52619333999996	results/bakeoff/Qwen-Qwen3.8-27B/cw-r5bank/r5/ss2/r5__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	129.8	meta.wall_s	129.77461552199998	results/bakeoff/Qwen-Qwen3.8-27B/dev400-base/codemode_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	136.7	meta.wall_s	136.658110095	results/bakeoff/Qwen-Qwen3.8-27B/dev400-base/codemode_dev400_ss1__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	130.5	meta.wall_s	130.542059079	results/bakeoff/Qwen-Qwen3.8-27B/dev400-base/codemode_dev400_ss2__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	102.3	meta.wall_s	102.322156583	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-15-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	193.7	meta.wall_s	193.653208768	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-15-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	148.4	meta.wall_s	148.413649726	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-15-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	428.6	meta.wall_s	428.6	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-15-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	43.2	meta.wall_s	43.216716868	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-15-read-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	404.4	meta.wall_s	404.44012723699996	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-15-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	106.7	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-15-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	106.3	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-15-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	461.6	meta.wall_s	461.644944711	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-15-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	111.1	meta.wall_s	111.12681212300001	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-27-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	197.2	meta.wall_s	197.222982684	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-27-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	145.6	meta.wall_s	145.58099125299998	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-27-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	383.9	meta.wall_s	383.9	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-27-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	48.3	meta.wall_s	48.304181962	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-27-read-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	389.5	meta.wall_s	389.521614978	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-27-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	114.2	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-27-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	116.2	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-27-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	419.8	meta.wall_s	419.805077593	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-27-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	112.4	meta.wall_s	112.447115114	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-50-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	194.5	meta.wall_s	194.507402589	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-50-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	144.6	meta.wall_s	144.587241239	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-50-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	398.0	meta.wall_s	398.0	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-50-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	48.2	meta.wall_s	48.183324891000005	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-50-read-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	409.0	meta.wall_s	408.953046303	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-50-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	107.5	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-50-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	107.6	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-50-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	464.4	meta.wall_s	464.374769625	results/bakeoff/Qwen-Qwen3.8-27B/dose-alpha-50-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	177.1	meta.wall_s	177.106140787	results/bakeoff/Qwen-Qwen3.8-27B/dose3-dpo-b-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	139.6	meta.wall_s	139.64264996199998	results/bakeoff/Qwen-Qwen3.8-27B/dose3-dpo-b-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+other			1088.9	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/dose3-dpo-b-child/dose3_dpo__20261206-023054-dose3-dpo-b-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	365.1	meta.wall_s	365.1	results/bakeoff/Qwen-Qwen3.8-27B/dose3-dpo-b-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	45.1	meta.wall_s	45.101498139	results/bakeoff/Qwen-Qwen3.8-27B/dose3-dpo-b-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	372.2	meta.wall_s	372.237575036	results/bakeoff/Qwen-Qwen3.8-27B/dose3-dpo-b-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	116.6	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/dose3-dpo-b-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	113.0	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/dose3-dpo-b-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	51.5	meta.wall_s	51.501773539	results/bakeoff/Qwen-Qwen3.8-27B/dose3-dpo-b-child/stage2-r2/route-stage2__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	434.8	meta.wall_s	434.780887939	results/bakeoff/Qwen-Qwen3.8-27B/dose3-dpo-b-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	106.5	meta.wall_s	106.458564701	results/bakeoff/Qwen-Qwen3.8-27B/dose3-dpo-b-ks-compile-child/ks-compile.json
+other			50.8	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-child/canary__20261206-042705-fp32soup-Qwen3.8-27B.json
+other	1	gpu H100!	149.1	wall_s.total	149.1	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-child/canary__20261206-044312-fp32soup-Qwen3.8-27B.json
+other			996.3	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-child/fp32soup__20261206-043012-fp32soup-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	47.5	meta.wall_s	47.501046457	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+other	1	gpu H100!	204.2	wall_s.total	204.2	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-gptq-child/canary__20261206-052021-fp32gptq-Qwen3.8-27B.json
+other	1	gpu H100!	197.1	wall_s.total	197.1	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-gptq-child/canary__20261206-055710-fp32gptq-Qwen3.8-27B.json
+other	1	gpu H100!	1762.5	wall_s.total	1762.5	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-gptq-child/fp32gptq__20261206-090938-fp32gptq-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	46.2	meta.wall_s	46.175725340999996	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-gptq-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	113.9	meta.wall_s	113.908497548	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-gptq-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	196.6	meta.wall_s	196.62618102	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-gptq-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	145.4	meta.wall_s	145.35321051699998	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-gptq-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	393.0	meta.wall_s	393.0	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-gptq-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	378.0	meta.wall_s	377.986437628	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-gptq-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	106.7	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-gptq-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	109.2	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-gptq-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	500.6	meta.wall_s	500.566544527	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-gptq-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	116.4	meta.wall_s	116.41164605600001	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	199.1	meta.wall_s	199.071345157	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	137.8	meta.wall_s	137.815967084	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	391.4	meta.wall_s	391.4	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	376.1	meta.wall_s	376.086654383	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	107.8	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	113.8	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	424.9	meta.wall_s	424.873530626	results/bakeoff/Qwen-Qwen3.8-27B/fp32-soup-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	181.3	meta.wall_s	181.320617066	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	131.5	meta.wall_s	131.50443558299997	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+other	3	gpu H100:3	1582.3	wall_s.total	4746.9	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-child/gate_pairs__20261205-205924-gate-pairs-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	392.1	meta.wall_s	392.1	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	41.3	meta.wall_s	41.312610621	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	377.3	meta.wall_s	377.339611541	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	103.6	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	112.1	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	443.7	meta.wall_s	443.72562815099997	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	110.1	meta.wall_s	110.05638781500001	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	185.6	meta.wall_s	185.626251973	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-v2-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	119.8	meta.wall_s	119.822918809	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-v2-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+other	3	gpu H100:3	2012.2	wall_s.total	6036.6	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-v2-child/gate_pairs_v2__20261206-012109-gate-pairs-v2-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	404.3	meta.wall_s	404.3	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-v2-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	45.9	meta.wall_s	45.935232754	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-v2-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	353.6	meta.wall_s	353.627009756	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-v2-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	105.1	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-v2-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	109.8	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-v2-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	425.3	meta.wall_s	425.275528797	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-v2-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	110.1	meta.wall_s	110.103714783	results/bakeoff/Qwen-Qwen3.8-27B/gate-pairs-v2-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	416.7	meta.wall_s	416.7	results/bakeoff/Qwen-Qwen3.8-27B/gencheck-base-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	411.3	meta.wall_s	411.3	results/bakeoff/Qwen-Qwen3.8-27B/gencheck-base-s456/general_check__Qwen-Qwen3.8-27B__s456/summary.json
+eval	1	assumed 1 (TP 1)	39.4	meta.wall_s	39.416642449	results/bakeoff/Qwen-Qwen3.8-27B/interp-child/a0.5000/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	190.7	meta.wall_s	190.677964206	results/bakeoff/Qwen-Qwen3.8-27B/interp-child/a0.6500/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	130.2	meta.wall_s	130.16326790300002	results/bakeoff/Qwen-Qwen3.8-27B/interp-child/a0.6500/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	427.4	meta.wall_s	427.4	results/bakeoff/Qwen-Qwen3.8-27B/interp-child/a0.6500/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	39.2	meta.wall_s	39.208995017	results/bakeoff/Qwen-Qwen3.8-27B/interp-child/a0.6500/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	396.6	meta.wall_s	396.62608367	results/bakeoff/Qwen-Qwen3.8-27B/interp-child/a0.6500/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	112.5	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/interp-child/a0.6500/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	90.5	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/interp-child/a0.6500/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	408.9	meta.wall_s	408.927642625	results/bakeoff/Qwen-Qwen3.8-27B/interp-child/a0.6500/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+other			678.9	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/interp-child/interp__20261205-234721-interp-a1.0000-Qwen3.8-27B.json
+other			518.2	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/interp-child/interp__20261206-000132-interp-a0.5000-Qwen3.8-27B.json
+other			715.7	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/interp-child/interp__20261206-001800-interp-a0.6500-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	114.2	meta.wall_s	114.235478866	results/bakeoff/Qwen-Qwen3.8-27B/interp-ks-compile-child/a0.6500/ks-compile.json
+other	1	gpu H100!	559.4	fit.fit_s	559.4	results/bakeoff/Qwen-Qwen3.8-27B/judge-distill-child/jd__20261206-054755-judge-distill-Qwen3.8-27B.json
+other	1	gpu H100!	2670.7	wall_s.total	2670.7	results/bakeoff/Qwen-Qwen3.8-27B/judge-distill-child/jd__20261206-060918-judge-distill-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	44.5	meta.wall_s	44.51710871	results/bakeoff/Qwen-Qwen3.8-27B/judge-distill-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	108.8	meta.wall_s	108.821210132	results/bakeoff/Qwen-Qwen3.8-27B/judge-distill-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	189.9	meta.wall_s	189.918578955	results/bakeoff/Qwen-Qwen3.8-27B/judge-distill-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	139.2	meta.wall_s	139.16451550899998	results/bakeoff/Qwen-Qwen3.8-27B/judge-distill-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	386.6	meta.wall_s	386.6	results/bakeoff/Qwen-Qwen3.8-27B/judge-distill-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	395.8	meta.wall_s	395.77711222100004	results/bakeoff/Qwen-Qwen3.8-27B/judge-distill-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	113.2	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/judge-distill-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	117.0	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/judge-distill-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	449.5	meta.wall_s	449.509387879	results/bakeoff/Qwen-Qwen3.8-27B/judge-distill-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+other	3	gpu H100:3	1142.9	wall_s.total	3428.7000000000003	results/bakeoff/Qwen-Qwen3.8-27B/l1-pairs-child/l1_pairs__20261205-221817-l1-pairs-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	47.8	meta.wall_s	47.790127369	results/bakeoff/Qwen-Qwen3.8-27B/l1-pairs-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	110.2	meta.wall_s	110.20068712400001	results/bakeoff/Qwen-Qwen3.8-27B/lines-15-50-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	184.3	meta.wall_s	184.34180549299998	results/bakeoff/Qwen-Qwen3.8-27B/lines-15-50-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	143.2	meta.wall_s	143.177969934	results/bakeoff/Qwen-Qwen3.8-27B/lines-15-50-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	410.6	meta.wall_s	410.6	results/bakeoff/Qwen-Qwen3.8-27B/lines-15-50-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	68.8	meta.wall_s	68.785272162	results/bakeoff/Qwen-Qwen3.8-27B/lines-15-50-read-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	415.6	meta.wall_s	415.572631474	results/bakeoff/Qwen-Qwen3.8-27B/lines-15-50-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	109.5	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/lines-15-50-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	128.4	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/lines-15-50-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	422.7	meta.wall_s	422.66231602100004	results/bakeoff/Qwen-Qwen3.8-27B/lines-15-50-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	402.4	meta.wall_s	402.359348674	results/bakeoff/Qwen-Qwen3.8-27B/lines-seeds/lines-15-50/r4/ss1/r4__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	379.3	meta.wall_s	379.349949492	results/bakeoff/Qwen-Qwen3.8-27B/lines-seeds/lines-15-50/r4/ss2/r4__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	187.5	meta.wall_s	187.514000992	results/bakeoff/Qwen-Qwen3.8-27B/lr-arms-eval/arm-i/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	139.4	meta.wall_s	139.356260748	results/bakeoff/Qwen-Qwen3.8-27B/lr-arms-eval/arm-i/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	211.9	meta.wall_s	211.908939656	results/bakeoff/Qwen-Qwen3.8-27B/lr-arms-eval/arm-ii/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	152.2	meta.wall_s	152.2108417	results/bakeoff/Qwen-Qwen3.8-27B/lr-arms-eval/arm-ii/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	405.1	meta.wall_s	405.1	results/bakeoff/Qwen-Qwen3.8-27B/lr-arms-gencheck/arm-i/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	399.1	meta.wall_s	399.1	results/bakeoff/Qwen-Qwen3.8-27B/lr-arms-gencheck/arm-ii/general_check__Qwen-Qwen3.8-27B/summary.json
+other			590.9	local_wall_s		results/bakeoff/Qwen-Qwen3.8-27B/lr-arms/drift__20261202-092422-drift-lr-ii-fold-each.json
+other			518.0	local_wall_s		results/bakeoff/Qwen-Qwen3.8-27B/lr-arms/drift__20261202-100202-drift-lr-i-fold-each.json
+other			433.0	local_wall_s		results/bakeoff/Qwen-Qwen3.8-27B/lr-arms/drift__20261202-123052-drift-lr-iii-fold-each.json
+merge	3	gpu H100:3	497.5	local_wall_s	1492.5	results/bakeoff/Qwen-Qwen3.8-27B/lr-arms/merge__20261202-072822-lr-i-3e6cos-Qwen3.8-27B__merged-s64.json
+merge	3	gpu H100:3	479.0	local_wall_s	1437.0	results/bakeoff/Qwen-Qwen3.8-27B/lr-arms/merge__20261202-072841-lr-ii-1e5const-Qwen3.8-27B__merged-s64.json
+eval	1	assumed 1 (TP 1)	57.7	meta.wall_s	57.732320758	results/bakeoff/Qwen-Qwen3.8-27B/opd-pairs-child/transfer/b/bmin-stepopd-transfer-ss0.json
+other			405.9	wall_s		results/bakeoff/Qwen-Qwen3.8-27B/opd-pairs-child/transfer/b/bmin_screen.record.json
+other			255.8	wall_s		results/bakeoff/Qwen-Qwen3.8-27B/opd-pairs-child/transfer/cw-canary/bmin_canary.record.json
+eval	1	assumed 1 (TP 1)	49.9	meta.wall_s	49.889439617	results/bakeoff/Qwen-Qwen3.8-27B/opd-pairs-child/transfer/cw/bmin-stepopd-transfer-ss0.json
+other			309.2	wall_s		results/bakeoff/Qwen-Qwen3.8-27B/opd-pairs-child/transfer/cw/bmin_screen.record.json
+eval	1	assumed 1 (TP 1)	393.8	meta.wall_s	393.778350516	results/bakeoff/Qwen-Qwen3.8-27B/r4base/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	376.6	meta.wall_s	376.55090427	results/bakeoff/Qwen-Qwen3.8-27B/r4base/ss1/r4__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	396.3	meta.wall_s	396.287222724	results/bakeoff/Qwen-Qwen3.8-27B/r4base/ss2/r4__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	565.1	meta.wall_s	565.062492143	results/bakeoff/Qwen-Qwen3.8-27B/react-base/curated-ss0/react_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	636.3	meta.wall_s	636.349796532	results/bakeoff/Qwen-Qwen3.8-27B/react-base/curated-ss1/react_ss1__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	563.9	meta.wall_s	563.8895121539999	results/bakeoff/Qwen-Qwen3.8-27B/react-base/curated-ss2/react_ss2__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	236.6	meta.wall_s	236.578264312	results/bakeoff/Qwen-Qwen3.8-27B/react-base/dev400-ss0/react_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	281.1	meta.wall_s	281.088164731	results/bakeoff/Qwen-Qwen3.8-27B/react-base/dev400-ss1/react_dev400_ss1__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	262.4	meta.wall_s	262.44339700499995	results/bakeoff/Qwen-Qwen3.8-27B/react-base/dev400-ss2/react_dev400_ss2__Qwen-Qwen3.8-27B__seed0.json
+bake			187.5	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/rebuild-1-child/v2__20261206-225933-rebuild-1-Qwen3.8-27B.dose3_sft.json
+stage0			106.7	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/rebuild-1-child/v2__20261206-225933-rebuild-1-Qwen3.8-27B.s0.json
+fit			2182.4	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/rebuild-1-child/v2__20261206-233540-rebuild-1-Qwen3.8-27B.brier_fit.json
+bake			535.3	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/rebuild-1-child/v2__20261206-233540-rebuild-1-Qwen3.8-27B.dose3_sft.json
+merge			504.3	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/rebuild-1-child/v2__20261206-233540-rebuild-1-Qwen3.8-27B.merge_brier_fit.json
+merge			838.5	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/rebuild-1-child/v2__20261206-233540-rebuild-1-Qwen3.8-27B.merge_dose3_sft.json
+stage0			97.2	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/rebuild-1-child/v2__20261206-233540-rebuild-1-Qwen3.8-27B.s0.json
+eval	1	assumed 1 (TP 1)	175.8	meta.wall_s	175.845825661	results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	149.4	meta.wall_s	149.35404403500002	results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	392.0	meta.wall_s	392.0	results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	46.5	meta.wall_s	46.523161873999996	results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	370.5	meta.wall_s	370.491597051	results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+other	3	gpu H100:3	1195.3	wall_s.total	3585.8999999999996	results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/ref_reset__20261205-232558-ref-reset-Qwen3.8-27B.json
+cpu-replay	0	replay, no server	107.6	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	106.6	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	445.2	meta.wall_s	445.207051309	results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	118.7	meta.wall_s	118.730867017	results/bakeoff/Qwen-Qwen3.8-27B/ref-reset-ks-compile-child/ks-compile.json
+bake	3	gpu H100:3	74.9	local_wall_s	224.70000000000002	results/bakeoff/Qwen-Qwen3.8-27B/resume/env_grpo__20261202-041352-envgrpo-Qwen3.8-27B..resume1.json
+bake	3	gpu H100:3	925.0	local_wall_s	2775.0	results/bakeoff/Qwen-Qwen3.8-27B/resume/env_grpo__20261202-041352-envgrpo-Qwen3.8-27B.json
+bake	3	gpu H100:3	559.8	local_wall_s	1679.3999999999999	results/bakeoff/Qwen-Qwen3.8-27B/resume/env_grpo__20261202-050111-envgrpo-Qwen3.8-27B..resume1.json
+bake	3	gpu H100:3	776.1	local_wall_s	2328.3	results/bakeoff/Qwen-Qwen3.8-27B/resume/env_grpo__20261202-050111-envgrpo-Qwen3.8-27B.json
+other			139.3	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/rr-adapter-child/rradapter__20261206-083936-rr-adapter-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	250.4	meta.wall_s	250.399505798	results/bakeoff/Qwen-Qwen3.8-27B/rr-adapter-serve/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+bake	3	gpu H100:3	620.3	local_wall_s	1860.8999999999999	results/bakeoff/Qwen-Qwen3.8-27B/rung0-cw-smoke/cw_smoke__20261203-074653-rung0-cw-smoke-Qwen3.8-27B.json
+other			203.1	local_wall_s		results/bakeoff/Qwen-Qwen3.8-27B/rung1-b-sft/drift__20261202-095949-drift-rung1-b-v2.json
+bake	3	gpu H100:3	2772.8	local_wall_s	8318.400000000001	results/bakeoff/Qwen-Qwen3.8-27B/rung1-b-sft/sft_rung__20261202-085547-rung1-b-sft-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	208.8	meta.wall_s	208.8	results/bakeoff/Qwen-Qwen3.8-27B/rung1-gencheck-s456conf/general_check__Qwen-Qwen3.8-27B__s456/summary.json
+eval	1	assumed 1 (TP 1)	111.3	meta.wall_s	111.34478899999999	results/bakeoff/Qwen-Qwen3.8-27B/rung1-post-codemode/codemode_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	115.9	meta.wall_s	115.91016117600003	results/bakeoff/Qwen-Qwen3.8-27B/rung1-post-codemode/codemode_dev400_ss1__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	117.5	meta.wall_s	117.54081200899998	results/bakeoff/Qwen-Qwen3.8-27B/rung1-post-codemode/codemode_dev400_ss2__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	164.5	meta.wall_s	164.45887579499998	results/bakeoff/Qwen-Qwen3.8-27B/rung1-post-codemode/codemode_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	154.2	meta.wall_s	154.20749970499998	results/bakeoff/Qwen-Qwen3.8-27B/rung1-post-codemode/codemode_ss1__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	161.8	meta.wall_s	161.76430220999998	results/bakeoff/Qwen-Qwen3.8-27B/rung1-post-codemode/codemode_ss2__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	209.0	meta.wall_s	209.0	results/bakeoff/Qwen-Qwen3.8-27B/rung1-post-codemode/general_check__Qwen-Qwen3.8-27B/summary.json
+other			89.6	local_wall_s		results/bakeoff/Qwen-Qwen3.8-27B/rung1-sft/drift__20261202-080326-drift-rung1-sft.FAILED-probe-v1.json
+other			150.4	local_wall_s		results/bakeoff/Qwen-Qwen3.8-27B/rung1-sft/drift__20261202-081842-drift-rung1-sft.json
+other			169.6	local_wall_s		results/bakeoff/Qwen-Qwen3.8-27B/rung1-sft/drift__20261202-092553-drift-rung1-a-fold-each-repro.json
+bake	3	gpu H100:3	2955.8	local_wall_s	8867.400000000001	results/bakeoff/Qwen-Qwen3.8-27B/rung1-sft/sft_rung__20261202-065222-rung1-sft-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	161.3	meta.wall_s	161.306823715	results/bakeoff/Qwen-Qwen3.8-27B/rung1b-post-codemode-cur/ss0/codemode_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	151.6	meta.wall_s	151.64034521800002	results/bakeoff/Qwen-Qwen3.8-27B/rung1b-post-codemode-cur/ss1/codemode_ss1__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	154.6	meta.wall_s	154.566968137	results/bakeoff/Qwen-Qwen3.8-27B/rung1b-post-codemode-cur/ss2/codemode_ss2__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	116.8	meta.wall_s	116.803208013	results/bakeoff/Qwen-Qwen3.8-27B/rung1b-post-codemode/codemode_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	103.0	meta.wall_s	103.01474588	results/bakeoff/Qwen-Qwen3.8-27B/rung1b-post-codemode/codemode_dev400_ss1__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	106.9	meta.wall_s	106.867764798	results/bakeoff/Qwen-Qwen3.8-27B/rung1b-post-codemode/codemode_dev400_ss2__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	219.2	meta.wall_s	219.2	results/bakeoff/Qwen-Qwen3.8-27B/rung1b-post-codemode/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	418.9	meta.wall_s	418.9	results/bakeoff/Qwen-Qwen3.8-27B/rung2-gate1-bracket-s10-s456/general_check__Qwen-Qwen3.8-27B__s456/summary.json
+eval	1	assumed 1 (TP 1)	414.0	meta.wall_s	414.0	results/bakeoff/Qwen-Qwen3.8-27B/rung2-gate1-bracket-s10/general_check__Qwen-Qwen3.8-27B/summary.json
+merge	3	gpu H100:3	454.0	local_wall_s	1362.0	results/bakeoff/Qwen-Qwen3.8-27B/rung2-gate1-bracket-s10/merge__20261202-102220-lr-iii-6e6cos-Qwen3.8-27B__merged-s10.json
+bake	3	gpu H100:3	1164.9	local_wall_s	3494.7000000000003	results/bakeoff/Qwen-Qwen3.8-27B/rung3-judge/sft_rung__20261202-214027-rung3-judge-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	125.3	meta.wall_s	125.289847158	results/bakeoff/Qwen-Qwen3.8-27B/rung3-ks-compile-P/ks-compile.json
+eval	1	assumed 1 (TP 1)	134.2	meta.wall_s	134.229218672	results/bakeoff/Qwen-Qwen3.8-27B/rung3-ks-compile-pilot/ks-compile.json
+other			218.3	wall_s		results/bakeoff/Qwen-Qwen3.8-27B/rung3-replay/replay__20261202-143739-rung3-replay-Qwen3.8-27B.json
+other			90.7	wall_s		results/bakeoff/Qwen-Qwen3.8-27B/rung3-replay/replay__20261202-174040-rung3-replay-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	178.7	meta.wall_s	178.67735202499998	results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	125.6	meta.wall_s	125.55814759300002	results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	398.3	meta.wall_s	398.3	results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+merge	3	gpu H100:3	467.7	local_wall_s	1403.1	results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/merge__20261203-025104-rung4-dose-Qwen3.8-27B__merged-sft-s18.json
+eval	1	assumed 1 (TP 1)	417.7	meta.wall_s	417.658918313	results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	367.3	meta.wall_s	367.323034147	results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss1/r4__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	371.5	meta.wall_s	371.49296274700004	results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/r4/ss2/r4__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	469.2	meta.wall_s	469.20800971	results/bakeoff/Qwen-Qwen3.8-27B/rung4-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+bake	2	gpus_allocated	311.1	local_wall_s	622.2	results/bakeoff/Qwen-Qwen3.8-27B/rung4-cw-wce-sel/canary/sft_r4__20261206-021958-rung4-cw-wce-sel-canary-Qwen3.8-27B.json
+bake	2	gpus_allocated	377.8	local_wall_s	755.6	results/bakeoff/Qwen-Qwen3.8-27B/rung4-cw-wce-sel/sft_r4__20261206-024052-rung4-cw-wce-sel-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	109.4	meta.wall_s	109.421951526	results/bakeoff/Qwen-Qwen3.8-27B/rung4-dose-scale-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	179.9	meta.wall_s	179.940170383	results/bakeoff/Qwen-Qwen3.8-27B/rung4-dose-scale-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	127.4	meta.wall_s	127.35754049300002	results/bakeoff/Qwen-Qwen3.8-27B/rung4-dose-scale-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	375.6	meta.wall_s	375.6	results/bakeoff/Qwen-Qwen3.8-27B/rung4-dose-scale-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	378.1	meta.wall_s	378.099640588	results/bakeoff/Qwen-Qwen3.8-27B/rung4-dose-scale-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	105.0	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/rung4-dose-scale-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	103.6	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/rung4-dose-scale-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	473.6	meta.wall_s	473.58218108700004	results/bakeoff/Qwen-Qwen3.8-27B/rung4-dose-scale-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+bake	2	gpus_allocated	221.8	local_wall_s	443.6	results/bakeoff/Qwen-Qwen3.8-27B/rung4-dose-scale/canary/sft_r4__20261206-063632-rung4-dose-scale-canary-Qwen3.8-27B.json
+merge			726.6	local_wall_s		results/bakeoff/Qwen-Qwen3.8-27B/rung4-dose-scale/merge__20261206-065420-rung4-dose-scale-Qwen3.8-27B__merged-sft-s93.json
+eval	1	assumed 1 (TP 1)	40.0	meta.wall_s	40.009966392	results/bakeoff/Qwen-Qwen3.8-27B/rung4-dose-scale/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+bake	2	gpus_allocated	777.1	local_wall_s	1554.2	results/bakeoff/Qwen-Qwen3.8-27B/rung4-dose-scale/sft_r4__20261206-065420-rung4-dose-scale-Qwen3.8-27B.json
+bake	2	gpu H100:2	339.6	local_wall_s	679.2	results/bakeoff/Qwen-Qwen3.8-27B/rung4-dose/sft_r4__20261203-025104-rung4-dose-Qwen3.8-27B.json
+merge	3	gpu H100:3	466.9	local_wall_s	1400.6999999999998	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-child/merge__20261205-193248-rung4-gate-Qwen3.8-27B__merged-sft-s16.json
+eval	1	assumed 1 (TP 1)	41.9	meta.wall_s	41.913372374999994	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-child/probe-adopt-r2/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	95.0	meta.wall_s	95.016247303	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	189.3	meta.wall_s	189.30946052200002	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	134.3	meta.wall_s	134.339081502	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	388.4	meta.wall_s	388.4	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+merge	3	gpu H100:3	507.1	local_wall_s	1521.3000000000002	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/merge__20261205-212620-rung4-gate-dose3-Qwen3.8-27B__merged-sft-s51.json
+eval	1	assumed 1 (TP 1)	44.1	meta.wall_s	44.140620618999996	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	382.7	meta.wall_s	382.71513154	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	104.1	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	104.4	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/replay-onoff/gate-onoff.js.tau-off.json
+bake	2	gpu H100:2	621.9	local_wall_s	1243.8	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/sft_r4__20261205-212620-rung4-gate-dose3-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	482.9	meta.wall_s	482.935176262	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+merge	3	gpu H100:3	745.9	local_wall_s	2237.7	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-e3-child/merge__20261205-193248-rung4-gate-e3-Qwen3.8-27B__merged-sft-s24.json
+eval	1	assumed 1 (TP 1)	44.8	meta.wall_s	44.776032455	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-e3-child/probe-adopt-r2/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+bake	2	gpu H100:2	338.6	local_wall_s	677.2	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-e3/sft_r4__20261205-193248-rung4-gate-e3-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	94.5	meta.wall_s	94.45928072000001	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce-ks-compile-child/ks-compile.json
+bake	2	gpu H100:2	143.4	local_wall_s	286.8	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce/canary/sft_r4__20261205-224023-rung4-gate-wce-canary-Qwen3.8-27B.json
+bake	2	gpu H100:2	216.6	local_wall_s	433.2	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce/canary/sft_r4__20261205-225131-rung4-gate-wce-canary-Qwen3.8-27B.json
+bake	2	gpu H100:2	208.0	local_wall_s	416.0	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce/canary/sft_r4__20261205-225636-rung4-gate-wce-canary-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	180.9	meta.wall_s	180.917128886	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	118.3	meta.wall_s	118.291144405	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	388.2	meta.wall_s	388.2	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+merge			606.6	local_wall_s		results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce/merge__20261205-230048-rung4-gate-wce-Qwen3.8-27B__merged-sft-s16.cut-600s.json
+merge	3	gpu H100:3	672.9	local_wall_s	2018.6999999999998	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce/merge__20261205-230048-rung4-gate-wce-Qwen3.8-27B__merged-sft-s16.json
+eval	1	assumed 1 (TP 1)	38.8	meta.wall_s	38.838679832	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	376.7	meta.wall_s	376.661219076	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	92.2	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	96.4	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce/replay-onoff/gate-onoff.js.tau-off.json
+bake	2	gpu H100:2	300.6	local_wall_s	601.2	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce/sft_r4__20261205-230048-rung4-gate-wce-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	389.4	meta.wall_s	389.41168887000003	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-wce/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+bake	2	gpu H100:2	276.1	local_wall_s	552.2	results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate/sft_r4__20261205-193248-rung4-gate-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	107.8	meta.wall_s	107.755812658	results/bakeoff/Qwen-Qwen3.8-27B/rung4-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	168.2	meta.wall_s	168.24246499400002	results/bakeoff/Qwen-Qwen3.8-27B/rung4-post-codemode/cur/codemode_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	161.0	meta.wall_s	160.955730959	results/bakeoff/Qwen-Qwen3.8-27B/rung4-post-codemode/cur/codemode_ss1__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	161.6	meta.wall_s	161.61645528100001	results/bakeoff/Qwen-Qwen3.8-27B/rung4-post-codemode/cur/codemode_ss2__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	118.3	meta.wall_s	118.289787078	results/bakeoff/Qwen-Qwen3.8-27B/rung4-post-codemode/dev/codemode_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	113.3	meta.wall_s	113.27405928900001	results/bakeoff/Qwen-Qwen3.8-27B/rung4-post-codemode/dev/codemode_dev400_ss1__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	117.3	meta.wall_s	117.316643021	results/bakeoff/Qwen-Qwen3.8-27B/rung4-post-codemode/dev/codemode_dev400_ss2__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	155.4	meta.wall_s	155.44230307	results/bakeoff/Qwen-Qwen3.8-27B/rung4-vote-sft-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	283.9	meta.wall_s	283.862567147	results/bakeoff/Qwen-Qwen3.8-27B/rung4-vote-sft-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	234.8	meta.wall_s	234.828918337	results/bakeoff/Qwen-Qwen3.8-27B/rung4-vote-sft-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	385.7	meta.wall_s	385.7	results/bakeoff/Qwen-Qwen3.8-27B/rung4-vote-sft-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	604.7	meta.wall_s	604.7168281520001	results/bakeoff/Qwen-Qwen3.8-27B/rung4-vote-sft-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	75.3	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/rung4-vote-sft-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	766.1	meta.wall_s	766.091886981	results/bakeoff/Qwen-Qwen3.8-27B/rung4-vote-sft-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+bake	2	gpus_allocated	239.7	local_wall_s	479.4	results/bakeoff/Qwen-Qwen3.8-27B/rung4-vote-sft/canary/sft_r4__20261206-063625-rung4-vote-sft-canary-Qwen3.8-27B.json
+merge			432.4	local_wall_s		results/bakeoff/Qwen-Qwen3.8-27B/rung4-vote-sft/merge__20261206-064926-rung4-vote-sft-Qwen3.8-27B__merged-sft-s54.json
+eval	1	assumed 1 (TP 1)	65.5	meta.wall_s	65.490527706	results/bakeoff/Qwen-Qwen3.8-27B/rung4-vote-sft/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+bake	2	gpus_allocated	573.9	local_wall_s	1147.8	results/bakeoff/Qwen-Qwen3.8-27B/rung4-vote-sft/sft_r4__20261206-064926-rung4-vote-sft-Qwen3.8-27B.json
+bake	3	gpu H100:3	1138.5	local_wall_s	3415.5	results/bakeoff/Qwen-Qwen3.8-27B/rung5-judge-screen-a-e2/judge_screen__20261203-220313-rung5-judge-screen-a-e2-Qwen3.8-27B.json
+bake	3	gpu H100:3	1624.3	local_wall_s	4872.9	results/bakeoff/Qwen-Qwen3.8-27B/rung5-judge-screen-a-lr1/judge_screen__20261203-220310-rung5-judge-screen-a-lr1-Qwen3.8-27B.json
+bake	3	gpu H100:3	1035.7	local_wall_s	3107.1000000000004	results/bakeoff/Qwen-Qwen3.8-27B/rung5-judge-screen-a-lr4/judge_screen__20261203-220310-rung5-judge-screen-a-lr4-Qwen3.8-27B.json
+bake	3	gpu H100:3	1154.4	local_wall_s	3463.2000000000003	results/bakeoff/Qwen-Qwen3.8-27B/rung5-judge-screen-a-rot-bal1/judge_screen__20261204-074000-rung5-judge-screen-a-rot-bal1-Qwen3.8-27B.json
+bake	3	gpu H100:3	789.3	local_wall_s	2367.8999999999996	results/bakeoff/Qwen-Qwen3.8-27B/rung5-judge-screen-a-rot-x1/judge_screen__20261204-025736-rung5-judge-screen-a-rot-x1-Qwen3.8-27B.json
+bake	3	gpu H100:3	946.8	local_wall_s	2840.3999999999996	results/bakeoff/Qwen-Qwen3.8-27B/rung5-judge-screen/judge_screen__20261203-204944-rung5-judge-screen-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	111.2	meta.wall_s	111.230831367	results/bakeoff/Qwen-Qwen3.8-27B/rung5-ks-compile-a-e2-r2/ks-compile.json
+eval	1	assumed 1 (TP 1)	112.9	meta.wall_s	112.857653204	results/bakeoff/Qwen-Qwen3.8-27B/rung5-ks-compile-a-lr1/ks-compile.json
+eval	1	assumed 1 (TP 1)	115.0	meta.wall_s	115.000744382	results/bakeoff/Qwen-Qwen3.8-27B/rung5-ks-compile-a-lr4/ks-compile.json
+eval	1	assumed 1 (TP 1)	107.2	meta.wall_s	107.24958868200001	results/bakeoff/Qwen-Qwen3.8-27B/rung5-ks-compile-a-rot-bal1/ks-compile.json
+eval	1	assumed 1 (TP 1)	106.7	meta.wall_s	106.716623954	results/bakeoff/Qwen-Qwen3.8-27B/rung5-ks-compile-a-rot-x1/ks-compile.json
+eval	1	assumed 1 (TP 1)	112.7	meta.wall_s	112.66835807	results/bakeoff/Qwen-Qwen3.8-27B/rung5-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	109.2	meta.wall_s	109.23166893199999	results/bakeoff/Qwen-Qwen3.8-27B/rung5-ks-compile-smpo/ks-compile.json
+other	3	gpu H100:3	1401.1	local_wall_s	4203.299999999999	results/bakeoff/Qwen-Qwen3.8-27B/rung5-smpo-screen/smpo_screen__20261204-234125-rung5-smpo-screen-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	438.9	meta.wall_s	438.907427978	results/bakeoff/Qwen-Qwen3.8-27B/seed-check/ref-reset/r4/ss1/r4__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	411.6	meta.wall_s	411.629790058	results/bakeoff/Qwen-Qwen3.8-27B/seed-check/ref-reset/r4/ss2/r4__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	380.4	meta.wall_s	380.36141601699995	results/bakeoff/Qwen-Qwen3.8-27B/seed-check/sft-dose3-s51/r4/ss1/r4__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	375.8	meta.wall_s	375.80373853000003	results/bakeoff/Qwen-Qwen3.8-27B/seed-check/sft-dose3-s51/r4/ss2/r4__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	188.7	meta.wall_s	188.663117415	results/bakeoff/Qwen-Qwen3.8-27B/seeded-base/codemode_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	177.0	meta.wall_s	176.980829032	results/bakeoff/Qwen-Qwen3.8-27B/seeded-base/codemode_ss1__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	175.4	meta.wall_s	175.44540080999997	results/bakeoff/Qwen-Qwen3.8-27B/seeded-base/codemode_ss2__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	107.2	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/ship-gate-a8/r5/ss0/onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	99.6	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/ship-gate-a8/r5/ss0/onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	350.3	meta.wall_s	350.319023122	results/bakeoff/Qwen-Qwen3.8-27B/ship-gate-a8/r5/ss0/r5__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	366.7	meta.wall_s	366.65711757199995	results/bakeoff/Qwen-Qwen3.8-27B/ship-gate/r5/ss0/r5__Qwen-Qwen3.8-27B__seed0.json
+merge			547.0	local_wall_s		results/bakeoff/Qwen-Qwen3.8-27B/shot6b/merge__20261206-024052-rung4-cw-wce-sel-Qwen3.8-27B__merged-sft-s24-cpucheck.json
+merge			437.0	local_wall_s		results/bakeoff/Qwen-Qwen3.8-27B/shot6b/merge__20261206-024052-rung4-cw-wce-sel-Qwen3.8-27B__merged-sft-s24.json
+eval	1	assumed 1 (TP 1)	38.4	meta.wall_s	38.424674439	results/bakeoff/Qwen-Qwen3.8-27B/shot6b/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	48.5	meta.wall_s	48.530804432	results/bakeoff/Qwen-Qwen3.8-27B/shot6b/stage2/route-stage2__Qwen-Qwen3.8-27B__seed0.json
+bake	3	gpu H100:3	768.1	local_wall_s	2304.3	results/bakeoff/Qwen-Qwen3.8-27B/smoke/env_grpo__20261202-014623-envgrpo-Qwen3.8-27B.json
+bake	3	gpu H100:3	203.5	local_wall_s	610.5	results/bakeoff/Qwen-Qwen3.8-27B/smoke/smoke__20261202-005623-Qwen3.8-27B.json
+bake	3	gpu H100:3	185.6	local_wall_s	556.8	results/bakeoff/Qwen-Qwen3.8-27B/smoke/smoke__20261202-010307-Qwen3.8-27B.json
+bake	3	gpu H100:3	1208.0	local_wall_s	3624.0	results/bakeoff/Qwen-Qwen3.8-27B/smoke/smoke__20261202-012126-Qwen3.8-27B.json
+other			158.2	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/soup-adapter-child/soupadapter__20261206-044356-soupadapter-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	82.1	meta.wall_s	82.075482462	results/bakeoff/Qwen-Qwen3.8-27B/soup-adapter-serve/probe-adopt-r2/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+other			2.5	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/soup-child/canary__20261206-013700-soup-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	189.2	meta.wall_s	189.189608166	results/bakeoff/Qwen-Qwen3.8-27B/soup-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	140.3	meta.wall_s	140.29910664099998	results/bakeoff/Qwen-Qwen3.8-27B/soup-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	381.0	meta.wall_s	381.0	results/bakeoff/Qwen-Qwen3.8-27B/soup-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	42.9	meta.wall_s	42.862726955	results/bakeoff/Qwen-Qwen3.8-27B/soup-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	42.3	meta.wall_s	42.266672801	results/bakeoff/Qwen-Qwen3.8-27B/soup-child/probe-rerun-h100/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	357.4	meta.wall_s	357.36269449	results/bakeoff/Qwen-Qwen3.8-27B/soup-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	111.2	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/soup-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	106.8	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/soup-child/replay-onoff/gate-onoff.js.tau-off.json
+other			538.0	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/soup-child/soup__20261206-014212-soup-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	469.2	meta.wall_s	469.188098062	results/bakeoff/Qwen-Qwen3.8-27B/soup-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	114.1	meta.wall_s	114.119811194	results/bakeoff/Qwen-Qwen3.8-27B/soup-ks-compile-child/ks-compile.json
+other			50.7	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-child/canary__20261206-015312-ties-Qwen3.8-27B.json
+other			6.8	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-child/canary__20261206-020720-ties-Qwen3.8-27B.json
+other			14.4	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-d50-child/canary__20261206-021747-ties-d50-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	186.1	meta.wall_s	186.06332419	results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-d50-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	130.0	meta.wall_s	130.010270235	results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-d50-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	379.8	meta.wall_s	379.8	results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-d50-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	44.7	meta.wall_s	44.657779933	results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-d50-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	398.8	meta.wall_s	398.774741034	results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-d50-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	106.7	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-d50-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	108.6	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-d50-child/replay-onoff/gate-onoff.js.tau-off.json
+other			985.3	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-d50-child/ties__20261206-022328-ties-d50-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	467.7	meta.wall_s	467.66828885999996	results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-d50-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	112.3	meta.wall_s	112.286571709	results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-d50-ks-compile-child/ks-compile.json
+other			18.1	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-d80-child/canary__20261206-021839-ties-d80-Qwen3.8-27B.json
+other			1054.6	wall_s.total		results/bakeoff/Qwen-Qwen3.8-27B/soup-ties-d80-child/ties__20261206-022331-ties-d80-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	103.2	meta.wall_s	103.207304064	results/bakeoff/Qwen-Qwen3.8-27B/sr-dose3-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	181.9	meta.wall_s	181.89047893400001	results/bakeoff/Qwen-Qwen3.8-27B/sr-dose3-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	142.0	meta.wall_s	142.007325824	results/bakeoff/Qwen-Qwen3.8-27B/sr-dose3-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	386.4	meta.wall_s	386.4	results/bakeoff/Qwen-Qwen3.8-27B/sr-dose3-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	364.0	meta.wall_s	364.008015682	results/bakeoff/Qwen-Qwen3.8-27B/sr-dose3-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	116.2	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/sr-dose3-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	115.6	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/sr-dose3-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	449.9	meta.wall_s	449.868999858	results/bakeoff/Qwen-Qwen3.8-27B/sr-dose3-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	123.2	meta.wall_s	123.22050630899999	results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-ks-compile-child/ks-compile.json
+eval	1	assumed 1 (TP 1)	215.0	meta.wall_s	215.0138963	results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	480.9	meta.wall_s	480.853199999	results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	408.8	meta.wall_s	408.8	results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	46.3	meta.wall_s	46.255330913	results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child/probe-adopt/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	434.5	meta.wall_s	434.456953352	results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	120.8	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	120.9	meta.wall_s	0.0	results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	495.6	meta.wall_s	495.628761142	results/bakeoff/Qwen-Qwen3.8-27B/sr-ref-reset-read-child/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	470.3	meta.wall_s	470.34187643999996	results/bakeoff/Qwen-Qwen3.8-27B/v3cal-base/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	451.4	meta.wall_s	451.35261757	results/bakeoff/Qwen-Qwen3.8-27B/v3cal-base/ss1/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	427.5	meta.wall_s	427.546411785	results/bakeoff/Qwen-Qwen3.8-27B/v3cal-base/ss2/v3__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	1477.4	meta.wall_s	1477.405459584	results/bakeoff/Qwen-Qwen3.8-27B/wf-composed-screen/emit-js_composed-judged__Qwen-Qwen3.8-27B__train0.json
+eval	1	assumed 1 (TP 1)	143.0	meta.wall_s	143.00766429200002	results/bakeoff/Qwen-Qwen3.8-27B/wf-dev400-base/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	177.0	meta.wall_s	177.041540601	results/bakeoff/Qwen-Qwen3.8-27B/wf-dev400-base/emit-js_dev400_ss1__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	150.9	meta.wall_s	150.935232509	results/bakeoff/Qwen-Qwen3.8-27B/wf-dev400-base/emit-js_dev400_ss2__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	224.5	meta.wall_s	224.50515078700002	results/bakeoff/Qwen-Qwen3.8-27B/wf-seeded-base/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	203.2	meta.wall_s	203.178885941	results/bakeoff/Qwen-Qwen3.8-27B/wf-seeded-base/emit-js_ss1__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	203.1	meta.wall_s	203.065108083	results/bakeoff/Qwen-Qwen3.8-27B/wf-seeded-base/emit-js_ss2__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	91.9	meta.wall_s	91.873141789	results/bakeoff/google-gemma-4-26B-A4B-it/codemode__google-gemma-4-26B-A4B-it__seed0.json
+bake	3	gpu H100:3	428.7	local_wall_s	1286.1	results/bakeoff/google-gemma-4-26B-A4B-it/smoke/env_grpo__20261202-010307-envgrpo-gemma-4-26B-A4B-it.json
+bake	3	gpu H100:3	385.6	local_wall_s	1156.8000000000002	results/bakeoff/google-gemma-4-26B-A4B-it/smoke/env_grpo__20261202-012126-envgrpo-gemma-4-26B-A4B-it.json
+bake	3	gpu H100:3	685.8	local_wall_s	2057.3999999999996	results/bakeoff/google-gemma-4-26B-A4B-it/smoke/env_grpo__20261202-013757-envgrpo-gemma-4-26B-A4B-it.json
+bake	3	gpu H100:3	172.1	local_wall_s	516.3	results/bakeoff/google-gemma-4-26B-A4B-it/smoke/smoke__20261202-003349-gemma-4-26B-A4B-it.json
+bake	3	gpu H100:3	711.9	local_wall_s	2135.7	results/bakeoff/google-gemma-4-26B-A4B-it/smoke/smoke__20261202-004122-gemma-4-26B-A4B-it.json
+eval	1	assumed 1 (TP 1)	109.9	meta.wall_s	109.86071431299999	results/baselines/emit__Qwen-Qwen3-8B__seed0.json
+eval	1	assumed 1 (TP 1)	48.8	meta.wall_s	48.827460005999995	results/baselines/emit__unsloth-gpt-oss-20b-BF16__seed0.json
+eval	1	assumed 1 (TP 1)	75.6	meta.wall_s	75.59873525	results/baselines/emit_fewshot__Qwen-Qwen3-8B__seed0.json
+eval	1	assumed 1 (TP 1)	51.1	meta.wall_s	51.066440555000014	results/baselines/emit_fewshot__unsloth-gpt-oss-20b-BF16__seed0.json
+eval	1	assumed 1 (TP 1)	270.5	meta.wall_s	270.511616297	results/baselines/qwen3-8b-thinking/react__Qwen-Qwen3-8B__seed0.json
+eval	1	assumed 1 (TP 1)	5.7	meta.wall_s	5.659202983	results/baselines/react__Qwen-Qwen3-8B__seed0.json
+eval	1	assumed 1 (TP 1)	31.0	meta.wall_s	30.98109273	results/baselines/react__unsloth-gpt-oss-20b-BF16__seed0.json
+eval	1	assumed 1 (TP 1)	66.9	meta.wall_s	66.93361135500001	results/baselines/round2/emit_fenced__Qwen-Qwen3-8B__seed0.json
+eval	1	assumed 1 (TP 1)	64.4	meta.wall_s	64.392778214	results/baselines/round2/emit_fenced__unsloth-gpt-oss-20b-BF16__seed0.json
+eval	1	assumed 1 (TP 1)	41.8	meta.wall_s	41.78451608600001	results/baselines/round2/emit_fewshot_fenced__Qwen-Qwen3-8B__seed0.json
+eval	1	assumed 1 (TP 1)	57.9	meta.wall_s	57.890307385	results/baselines/round2/emit_fewshot_fenced__unsloth-gpt-oss-20b-BF16__seed0.json
+eval	1	assumed 1 (TP 1)	283.4	meta.wall_s	283.43456754299996	results/baselines/round2/emit_turns2__Qwen-Qwen3-8B__seed0.json
+eval	1	assumed 1 (TP 1)	87.5	meta.wall_s	87.54755711199999	results/baselines/round2/emit_turns2__unsloth-gpt-oss-20b-BF16__seed0.json
+eval	1	assumed 1 (TP 1)	48.3	meta.wall_s	48.3	results/baselines/round2/general_check__Qwen-Qwen3-8B/summary.json
+eval	1	assumed 1 (TP 1)	58.7	meta.wall_s	58.7	results/baselines/round2/general_check__Qwen-Qwen3-8B__run1/summary.json
+eval	1	assumed 1 (TP 1)	58.2	meta.wall_s	58.2	results/baselines/round2/general_check__unsloth-gpt-oss-20b-BF16/summary.json
+eval	1	assumed 1 (TP 1)	21.3	meta.wall_s	21.322154322000003	results/baselines/round2/python__Qwen-Qwen3-8B__seed0.json
+eval	1	assumed 1 (TP 1)	35.3	meta.wall_s	35.326744463	results/baselines/round2/python__unsloth-gpt-oss-20b-BF16__seed0.json
+other			92.0	wall_s		results/bench/bfmt/run-4bd797eb/pilot/pilot/pilot.json
+other			148.0	wall_s		results/bench/bfmt/run-7425de5b/pilot/pilot/pilot.json
+other			2220.6	wall_s		results/bench/tau2/cw/airline/shard-0/entry.json
+other			2359.6	wall_s		results/bench/tau2/cw/airline/shard-1/entry.json
+other			2157.3	wall_s		results/bench/tau2/cw/retail/shard-0/entry.json
+other			2180.0	wall_s		results/bench/tau2/cw/retail/shard-1/entry.json
+other			2161.5	wall_s		results/bench/tau2/cw/retail/shard-2/entry.json
+other			2214.9	wall_s		results/bench/tau2/cw/retail/shard-3/entry.json
+other			1803.9	wall_s		results/bench/tau2/cw/telecom/shard-0/entry.json
+other			1857.2	wall_s		results/bench/tau2/cw/telecom/shard-1/entry.json
+other			1825.5	wall_s		results/bench/tau2/cw/telecom/shard-2/entry.json
+other			1856.1	wall_s		results/bench/tau2/cw/telecom/shard-3/entry.json
+other			2403.7	wall_s		results/bench/tau2/stock/airline/shard-0/entry.json
+other			2509.6	wall_s		results/bench/tau2/stock/airline/shard-1/entry.json
+other			2251.0	wall_s		results/bench/tau2/stock/retail/shard-0/entry.json
+other			2331.2	wall_s		results/bench/tau2/stock/retail/shard-1/entry.json
+other			2307.7	wall_s		results/bench/tau2/stock/retail/shard-2/entry.json
+other			2359.1	wall_s		results/bench/tau2/stock/retail/shard-3/entry.json
+other			1905.5	wall_s		results/bench/tau2/stock/telecom/shard-0/entry.json
+other			2078.4	wall_s		results/bench/tau2/stock/telecom/shard-1/entry.json
+other			1987.9	wall_s		results/bench/tau2/stock/telecom/shard-2/entry.json
+other			2142.2	wall_s		results/bench/tau2/stock/telecom/shard-3/entry.json
+other			457.2	local_wall_s		results/composition-precheck/20261203-011844-composition-precheck.json
+eval	1	assumed 1 (TP 1)	6.7	meta.wall_s	6.7	results/demo-p/run-20261203T025755Z/run.json
+other			225.9	wall_s		results/demo-p/run-20261203T025755Z/run.record.json
+other			31.6	wall_s		results/dose-epoch/canary-20261206T021119Z.json
+eval	1	assumed 1 (TP 1)	966.3	meta.wall_s	966.2965504979948	results/dose-scale/1017-harvest/scale-1017-ss0.json
+eval	1	assumed 1 (TP 1)	982.5	meta.wall_s	982.5038714960101	results/dose-scale/1017-harvest/scale-1017-ss1.json
+eval	1	assumed 1 (TP 1)	915.7	meta.wall_s	915.7430253400089	results/dose-scale/1017-harvest/scale-1017-ss2.json
+eval	1	assumed 1 (TP 1)	899.2	meta.wall_s	899.2043143029878	results/dose-scale/1017-harvest/scale-1017-ss3.json
+other	1	gpu H100!	239.3	wall_s	239.3	results/dose-scale/f3-reverify/20261206-053637/gate_reverify.record.json
+other	1	gpu H100!	338.2	wall_s	338.2	results/dose-scale/f3-reverify/20261206-054429/gate_reverify.record.json
+other			180.9	wall_s.total		results/dose-scale/fit-canary-2/reeval.json
+bake	2	gpus_allocated	187.0	local_wall_s	374.0	results/dose-scale/fit-canary-2/sft_r4__20261206-064206-rung4-dose-scale-canary-Qwen3.8-27B.json
+other			1187.6	wall_s		results/e1-sizing/counts.json
+eval	1	assumed 1 (TP 1)	259.9	meta.wall_s	259.9	results/exploratory/ba4-gc-if-mmlu-s456/ba4/general_check__Qwen-Qwen3.8-27B__s456/summary.json
+eval	1	assumed 1 (TP 1)	293.3	meta.wall_s	293.3	results/exploratory/ba4-gc-if-mmlu-s456/stock/general_check__Qwen-Qwen3.8-27B__s456/summary.json
+eval	1	assumed 1 (TP 1)	293.7	meta.wall_s	293.704105389	results/fs2/runs/fs2-cue.json
+eval	1	assumed 1 (TP 1)	128.9	meta.wall_s	128.892903781	results/fs2/runs/fs2-diag.json
+eval	1	assumed 1 (TP 1)	249.8	meta.wall_s	249.76718646999996	results/fs2/runs/fs2-uncued.json
+other			1041.0	wall_s		results/fs5a/read.json
+other			241.8	wall_s		results/fs5a/run/fs5a_judge.record.json
+other			301.1	wall_s		results/fs5b/run/fs5a_judge.record.json
+eval	1	assumed 1 (TP 1)	275.2	meta.wall_s	275.241752536	results/gate-pairs-v2/harvest/bmin-v2route-ss0.json
+eval	1	assumed 1 (TP 1)	284.6	meta.wall_s	284.638126145	results/gate-pairs-v2/harvest/bmin-v2route-ss1.json
+eval	1	assumed 1 (TP 1)	287.5	meta.wall_s	287.463565556	results/gate-pairs-v2/harvest/bmin-v2route-ss2.json
+eval	1	assumed 1 (TP 1)	282.4	meta.wall_s	282.44808085200003	results/gate-pairs-v2/harvest/bmin-v2route-ss3.json
+other			714.9	wall_s		results/gate-pairs-v2/harvest/bmin_screen.record.json
+other			365.2	wall_s		results/gate-pairs-v2/reverify/v2_reverify.record.json
+bake			294.3	local_wall_s		results/grpo/smoke__20261201-215647.json
+cpu-replay	0	replay, no server	226.3	meta.wall_s	0.0	results/judge-replay/base6.js.json
+eval	1	assumed 1 (TP 1)	226.3	meta.wall_s	226.25462457584217	results/judge-replay/base6.summary.json
+other			158.3	wall_s		<scratch>/cw-backup/cw-backup__20261203-cw-merged-sft-s18.json
+other			23.0	wall_s		<scratch>/cw-release/receipts/cw-path.json
+eval	1	assumed 1 (TP 1)	40.1	meta.wall_s	40.090766221999985	<scratch>/bt-f/a/cw/eff-emitjs-composed__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	44.1	meta.wall_s	44.07388173300001	<scratch>/bt-f/a/cw/eff-emitjs-dev400__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	88.2	meta.wall_s	88.16479951699998	<scratch>/bt-f/a/cw/eff-react-composed__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	97.1	meta.wall_s	97.129472288	<scratch>/bt-f/a/cw/eff-react-dev400__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	43.6	meta.wall_s	43.573001954000006	<scratch>/bt-f/a/p/eff-emitjs-composed__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	40.6	meta.wall_s	40.580960592	<scratch>/bt-f/a/p/eff-emitjs-dev400__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	106.8	meta.wall_s	106.81807286100002	<scratch>/bt-f/a/p/eff-react-composed__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	91.9	meta.wall_s	91.90475340600001	<scratch>/bt-f/a/p/eff-react-dev400__Qwen-Qwen3.8-27B__seed0.json
+other			94.2	wall_s		<scratch>/oneq/run-20261205-0214/oneq-cw.json
+other			111.7	wall_s		<scratch>/oneq/run-20261205-0214/oneq-stock.json
+eval	1	assumed 1 (TP 1)	310.4	wall_s	310.4	<scratch>/t2/run-20261205-0244/t2-cw.json
+eval	1	assumed 1 (TP 1)	286.5	wall_s	286.5	<scratch>/t2/run-20261205-0244/t2-icl.json
+other			1.2	wall_s		<scratch>/t2/run-20261205-0244/t2-icl_wrapstrip.json
+eval	1	assumed 1 (TP 1)	322.9	wall_s	322.9	<scratch>/t2/run-20261205-0244/t2-stock.json
+other			15.8	wall_s		<scratch>/t2/run-20261205-0244/t2-wrapstrip.json
+eval	1	assumed 1 (TP 1)	268.5	meta.wall_s	268.48997407100006	competition/evidence/cw-vs-agent/20261205-023001.read.json#cw_wf-comp-c1
+eval	1	assumed 1 (TP 1)	75.5	meta.wall_s	75.548482939	competition/evidence/cw-vs-agent/20261205-023001.read.json#cw_wf-comp-c4
+eval	1	assumed 1 (TP 1)	364.8	meta.wall_s	364.811228932	competition/evidence/cw-vs-agent/20261205-023001.read.json#cw_wf-dev-c1
+eval	1	assumed 1 (TP 1)	97.9	meta.wall_s	97.92736541499994	competition/evidence/cw-vs-agent/20261205-023001.read.json#cw_wf-dev-c4
+eval	1	assumed 1 (TP 1)	458.1	meta.wall_s	458.06139517099996	competition/evidence/cw-vs-agent/20261205-023001.read.json#stock_agent-comp-c1
+eval	1	assumed 1 (TP 1)	144.6	meta.wall_s	144.63769553399993	competition/evidence/cw-vs-agent/20261205-023001.read.json#stock_agent-comp-c4
+eval	1	assumed 1 (TP 1)	558.5	meta.wall_s	558.46490608	competition/evidence/cw-vs-agent/20261205-023001.read.json#stock_agent-dev-c1
+eval	1	assumed 1 (TP 1)	168.8	meta.wall_s	168.836683494	competition/evidence/cw-vs-agent/20261205-023001.read.json#stock_agent-dev-c4
+eval	1	assumed 1 (TP 1)	367.4	meta.wall_s	367.3814959680001	competition/evidence/cw-vs-agent/20261205-023001.read.json#stock_wf-comp-c1
+eval	1	assumed 1 (TP 1)	109.6	meta.wall_s	109.56993223399968	competition/evidence/cw-vs-agent/20261205-023001.read.json#stock_wf-comp-c4
+eval	1	assumed 1 (TP 1)	385.6	meta.wall_s	385.595407473	competition/evidence/cw-vs-agent/20261205-023001.read.json#stock_wf-dev-c1
+eval	1	assumed 1 (TP 1)	107.8	meta.wall_s	107.833145651	competition/evidence/cw-vs-agent/20261205-023001.read.json#stock_wf-dev-c4
+other			39.4	wall_s		<scratch>/gate/dry-v2/gate_reverify.record.json
+other			40.6	wall_s		<scratch>/gate/dry-v6/gate_reverify.record.json
+other			42.6	wall_s		<scratch>/gate/dry-v7/gate_reverify.record.json
+other			40.6	wall_s		<scratch>/gate/dry-v8/gate_reverify.record.json
+other			320.7	wall_s		<scratch>/gate/reverify/gate_reverify.record.json
+eval	1	assumed 1 (TP 1)	340.5	meta.wall_s	340.53147935600003	<scratch>/matched/c1-20261205-013159/cw/cw_wf/pareto-c1-cw_wf__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	610.8	meta.wall_s	610.7951709399999	<scratch>/matched/c1-20261205-013159/p/stock_agent/pareto-c1-stock_agent__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	388.1	meta.wall_s	388.059679759	<scratch>/matched/c1-20261205-013159/p/stock_wf/pareto-c1-stock_wf__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	2.7	meta.wall_s	0.0	results/plumbing-ldc/replay/base-asis.js.json
+cpu-replay	0	replay, no server	2.7	meta.wall_s	0.0	results/plumbing-ldc/replay/invoke.js.json
+cpu-replay	0	replay, no server	2.7	meta.wall_s	0.0	results/plumbing-ldc/replay/unwrap.js.json
+eval	1	assumed 1 (TP 1)	50.0	meta.wall_s	49.962034956	results/q1/js-v1/codemode__Qwen-Qwen3-8B__seed0.json
+eval	1	assumed 1 (TP 1)	85.9	meta.wall_s	85.85050188700001	results/q1/js-v1/codemode__unsloth-gpt-oss-20b-BF16__seed0.json
+eval	1	assumed 1 (TP 1)	250.7	meta.wall_s	250.67997282906435	results/q1/js-v2-1017/codemode__deepseek-ai-DeepSeek-V4.1-Flash-1017__seed0.json
+eval	1	assumed 1 (TP 1)	114.0	meta.wall_s	113.96649830400001	results/q1/js-v2/codemode__Qwen-Qwen3-8B__seed0.json
+eval	1	assumed 1 (TP 1)	91.9	meta.wall_s	91.893383614	results/q1/js-v2/codemode__unsloth-gpt-oss-20b-BF16__seed0.json
+eval	1	assumed 1 (TP 1)	177.9	meta.wall_s	177.87788580008782	results/q1/js-v3-1017-train6/codemode__deepseek-ai-DeepSeek-V4.1-Flash-1017__train6.json
+eval	1	assumed 1 (TP 1)	254.1	meta.wall_s	254.13774139806628	results/q1/js-v3-1017/codemode__deepseek-ai-DeepSeek-V4.1-Flash-1017__seed0.json
+eval	1	assumed 1 (TP 1)	63.0	meta.wall_s	62.954618745	results/q1/js-v3/codemode__Qwen-Qwen3-8B__seed0.json
+eval	1	assumed 1 (TP 1)	98.2	meta.wall_s	98.16710960200001	results/q1/js-v3/codemode__unsloth-gpt-oss-20b-BF16__seed0.json
+eval	1	assumed 1 (TP 1)	1155.1	meta.wall_s	1155.149459665	results/r4harvest/bmin-harvest-full/bmin-harvest-ss0.json
+eval	1	assumed 1 (TP 1)	1142.7	meta.wall_s	1142.6544292219999	results/r4harvest/bmin-harvest-full/bmin-harvest-ss1.json
+eval	1	assumed 1 (TP 1)	1148.0	meta.wall_s	1148.0467445919999	results/r4harvest/bmin-harvest-full/bmin-harvest-ss2.json
+eval	1	assumed 1 (TP 1)	1150.8	meta.wall_s	1150.832202023	results/r4harvest/bmin-harvest-full/bmin-harvest-ss3.json
+other			1807.7	wall_s		results/r4harvest/bmin-harvest-full/bmin_screen.record.json
+eval	1	assumed 1 (TP 1)	55.2	meta.wall_s	55.187709807999994	results/r4harvest/bmin-screen-dry/bmin-screen-ss0.json
+other			314.6	wall_s		results/r4harvest/bmin-screen-dry/bmin_screen.record.json
+eval	1	assumed 1 (TP 1)	85.2	meta.wall_s	85.232894628	results/r4harvest/bmin-screen-full/bmin-screen-ss0.json
+eval	1	assumed 1 (TP 1)	74.1	meta.wall_s	74.065639939	results/r4harvest/bmin-screen-full/bmin-screen-ss1.json
+eval	1	assumed 1 (TP 1)	69.2	meta.wall_s	69.238383379	results/r4harvest/bmin-screen-full/bmin-screen-ss2.json
+eval	1	assumed 1 (TP 1)	326.0	meta.wall_s	325.983310752	results/r4harvest/bmin-screen-full/bmin-screen-ss3.json
+other			668.3	wall_s		results/r4harvest/bmin-screen-full/bmin_screen.record.json
+cpu-replay	0	replay, no server	48.4	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-ds-1017.codemode.json
+cpu-replay	0	replay, no server	25.0	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-ds-1017.js.json
+cpu-replay	0	replay, no server	42.7	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-gemma4-26b.codemode.json
+cpu-replay	0	replay, no server	14.8	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-gemma4-26b.js.json
+cpu-replay	0	replay, no server	2.5	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-gptoss-20b-infra-rerun.codemode.json
+cpu-replay	0	replay, no server	1.8	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-gptoss-20b-infra-rerun.js.json
+cpu-replay	0	replay, no server	75.7	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-gptoss-20b.codemode.json
+cpu-replay	0	replay, no server	33.1	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-gptoss-20b.js.json
+cpu-replay	0	replay, no server	0.0	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-qwen3-8b-infra-rerun.codemode.json
+cpu-replay	0	replay, no server	0.0	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-qwen3-8b-infra-rerun.js.json
+cpu-replay	0	replay, no server	95.2	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-qwen3-8b.codemode.json
+cpu-replay	0	replay, no server	14.5	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-qwen3-8b.js.json
+cpu-replay	0	replay, no server	0.0	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-qwen38-27b-infra-rerun.codemode.json
+cpu-replay	0	replay, no server	0.0	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-qwen38-27b-infra-rerun.js.json
+cpu-replay	0	replay, no server	40.1	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-qwen38-27b.codemode.json
+cpu-replay	0	replay, no server	25.1	meta.wall_s	0.0	results/replay/q4-judged-00ff5b5a19-qwen38-27b.js.json
+cpu-replay	0	replay, no server	42.9	meta.wall_s	0.0	results/replay/q4-judged-fd651a1507-ds-1017.codemode.json
+cpu-replay	0	replay, no server	19.4	meta.wall_s	0.0	results/replay/q4-judged-fd651a1507-ds-1017.js.json
+cpu-replay	0	replay, no server	39.8	meta.wall_s	0.0	results/replay/q4-judged-fd651a1507-qwen38-27b.codemode.json
+cpu-replay	0	replay, no server	28.7	meta.wall_s	0.0	results/replay/q4-judged-fd651a1507-qwen38-27b.js.json
+cpu-replay	0	replay, no server	28.9	meta.wall_s	0.0	results/replay/q4-pairing-ds-1017.codemode.json
+cpu-replay	0	replay, no server	11.8	meta.wall_s	0.0	results/replay/q4-pairing-ds-1017.js.json
+cpu-replay	0	replay, no server	34.6	meta.wall_s	0.0	results/replay/q4-pairing-qwen38-27b.codemode.json
+cpu-replay	0	replay, no server	24.7	meta.wall_s	0.0	results/replay/q4-pairing-qwen38-27b.js.json
+cpu-replay	0	replay, no server	93.4	meta.wall_s	0.0	results/replay/q4-plain-00ff5b5a19-ds-1017.codemode.json
+cpu-replay	0	replay, no server	91.8	meta.wall_s	0.0	results/replay/q4-plain-00ff5b5a19-ds-1017.js.json
+cpu-replay	0	replay, no server	70.6	meta.wall_s	0.0	results/replay/q4-plain-00ff5b5a19-gemma4-26b.codemode.json
+cpu-replay	0	replay, no server	39.3	meta.wall_s	0.0	results/replay/q4-plain-00ff5b5a19-gemma4-26b.js.json
+cpu-replay	0	replay, no server	186.5	meta.wall_s	0.0	results/replay/q4-plain-00ff5b5a19-gptoss-20b.codemode.json
+cpu-replay	0	replay, no server	177.6	meta.wall_s	0.0	results/replay/q4-plain-00ff5b5a19-gptoss-20b.js.json
+cpu-replay	0	replay, no server	162.9	meta.wall_s	0.0	results/replay/q4-plain-00ff5b5a19-qwen3-8b.codemode.json
+cpu-replay	0	replay, no server	26.3	meta.wall_s	0.0	results/replay/q4-plain-00ff5b5a19-qwen3-8b.js.json
+cpu-replay	0	replay, no server	70.0	meta.wall_s	0.0	results/replay/q4-plain-00ff5b5a19-qwen38-27b.codemode.json
+cpu-replay	0	replay, no server	49.1	meta.wall_s	0.0	results/replay/q4-plain-00ff5b5a19-qwen38-27b.js.json
+cpu-replay	0	replay, no server	95.6	meta.wall_s	0.0	results/replay/q4-plain-fd651a1507-ds-1017.codemode.json
+cpu-replay	0	replay, no server	95.7	meta.wall_s	0.0	results/replay/q4-plain-fd651a1507-ds-1017.js.json
+cpu-replay	0	replay, no server	70.4	meta.wall_s	0.0	results/replay/q4-plain-fd651a1507-qwen38-27b.codemode.json
+cpu-replay	0	replay, no server	52.3	meta.wall_s	0.0	results/replay/q4-plain-fd651a1507-qwen38-27b.js.json
+eval	1	assumed 1 (TP 1)	288.8	meta.wall_s	288.8	results/rung1-ck32/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+merge	3	gpu H100:3	495.2	local_wall_s	1485.6	results/rung1-ck32/merge__20261202-085547-rung1-b-sft-Qwen3.8-27B__merged-sft-s32.json
+eval	1	assumed 1 (TP 1)	171.7	meta.wall_s	171.696930633	results/rung1-ck32/wf-cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	139.8	meta.wall_s	139.82663084200001	results/sft_v1/checks/emit_turns2__composed__base__20261201-220522.json
+eval	1	assumed 1 (TP 1)	42.0	meta.wall_s	41.98634457200001	results/sft_v1/checks/emit_turns2__composed__sft-v1__20261201-220522.json
+eval	1	assumed 1 (TP 1)	186.2	meta.wall_s	186.187862372	results/sft_v1/checks/emit_turns2__train__base__20261201-220522.json
+eval	1	assumed 1 (TP 1)	82.2	meta.wall_s	82.210775405	results/sft_v1/checks/emit_turns2__train__sft-v1__20261201-220522.json
+eval	1	assumed 1 (TP 1)	158.7	meta.wall_s	158.698626501	results/sft_v1/ckpt_curve/emit_turns2__ckpt60__20261201-225532.json
+eval	1	assumed 1 (TP 1)	134.0	meta.wall_s	133.993559334	results/sft_v1/ckpt_curve/emit_turns2__ckpt90__20261201-225532.json
+eval	1	assumed 1 (TP 1)	149.2	meta.wall_s	149.2	results/sft_v1/ckpt_curve/general_check__ckpt60__20261201-225532/summary.json
+eval	1	assumed 1 (TP 1)	116.4	meta.wall_s	116.4	results/sft_v1/ckpt_curve/general_check__ckpt90__20261201-225532/summary.json
+eval	1	assumed 1 (TP 1)	258.5	meta.wall_s	258.470130562	results/sft_v1/emit_turns2__base__20261201-211707.json
+eval	1	assumed 1 (TP 1)	148.6	meta.wall_s	148.590983174	results/sft_v1/emit_turns2__sft-v1__20261201-211707.json
+eval	1	assumed 1 (TP 1)	74.3	meta.wall_s	74.3	results/sft_v1/general_check__sft-v1__20261201-211707/summary.json
+other	2	gpus_allocated	857.7	wall_s.total	1715.4	results/shots/SFT-DOSE3-E5/fit__20261206-021549-rung4-gate-dose3-e5-Qwen3.8-27B.json
+merge			756.0	wall_s.total		results/shots/SFT-DOSE3-E5/merge__20261206-021549-rung4-gate-dose3-e5-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	48.5	meta.wall_s	48.531359146	results/shots/SFT-DOSE3-E5/probe/20261206-021549-rung4-gate-dose3-e5-Qwen3.8-27B/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	350.1	meta.wall_s	350.148811522	results/shots/SFT-DOSE3-E5/read/20261206-021549-rung4-gate-dose3-e5-Qwen3.8-27B/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	129.2	meta.wall_s	129.199146553	results/shots/SFT-DOSE3-E5/read/20261206-021549-rung4-gate-dose3-e5-Qwen3.8-27B/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	403.8	meta.wall_s	403.8	results/shots/SFT-DOSE3-E5/read/20261206-021549-rung4-gate-dose3-e5-Qwen3.8-27B/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	109.0	meta.wall_s	109.041674207	results/shots/SFT-DOSE3-E5/read/20261206-021549-rung4-gate-dose3-e5-Qwen3.8-27B/ks-compile/ks-compile.json
+eval	1	assumed 1 (TP 1)	380.4	meta.wall_s	380.44721841200004	results/shots/SFT-DOSE3-E5/read/20261206-021549-rung4-gate-dose3-e5-Qwen3.8-27B/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	107.2	meta.wall_s	0.0	results/shots/SFT-DOSE3-E5/read/20261206-021549-rung4-gate-dose3-e5-Qwen3.8-27B/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	111.5	meta.wall_s	0.0	results/shots/SFT-DOSE3-E5/read/20261206-021549-rung4-gate-dose3-e5-Qwen3.8-27B/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	457.1	meta.wall_s	457.055407487	results/shots/SFT-DOSE3-E5/read/20261206-021549-rung4-gate-dose3-e5-Qwen3.8-27B/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+other	2	gpus_allocated	1201.5	wall_s.total	2403.0	results/shots/SFT-DOSE3-E8/fit__20261206-021548-rung4-gate-dose3-e8-Qwen3.8-27B.json
+merge			538.4	wall_s.total		results/shots/SFT-DOSE3-E8/merge__20261206-021548-rung4-gate-dose3-e8-Qwen3.8-27B.json
+eval	1	assumed 1 (TP 1)	42.1	meta.wall_s	42.137922630000006	results/shots/SFT-DOSE3-E8/probe/20261206-021548-rung4-gate-dose3-e8-Qwen3.8-27B/gate-probe__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	190.5	meta.wall_s	190.529372483	results/shots/SFT-DOSE3-E8/read/20261206-021548-rung4-gate-dose3-e8-Qwen3.8-27B/cur-ss0/emit-js_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	123.7	meta.wall_s	123.692708134	results/shots/SFT-DOSE3-E8/read/20261206-021548-rung4-gate-dose3-e8-Qwen3.8-27B/dev-ss0/emit-js_dev400_ss0__Qwen-Qwen3.8-27B__seed0.json
+eval	1	assumed 1 (TP 1)	362.6	meta.wall_s	362.6	results/shots/SFT-DOSE3-E8/read/20261206-021548-rung4-gate-dose3-e8-Qwen3.8-27B/gencheck-s123/general_check__Qwen-Qwen3.8-27B/summary.json
+eval	1	assumed 1 (TP 1)	108.1	meta.wall_s	108.132827624	results/shots/SFT-DOSE3-E8/read/20261206-021548-rung4-gate-dose3-e8-Qwen3.8-27B/ks-compile/ks-compile.json
+eval	1	assumed 1 (TP 1)	393.3	meta.wall_s	393.256919738	results/shots/SFT-DOSE3-E8/read/20261206-021548-rung4-gate-dose3-e8-Qwen3.8-27B/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0.json
+cpu-replay	0	replay, no server	105.6	meta.wall_s	0.0	results/shots/SFT-DOSE3-E8/read/20261206-021548-rung4-gate-dose3-e8-Qwen3.8-27B/replay-onoff/gate-onoff.js.gate-off.json
+cpu-replay	0	replay, no server	111.6	meta.wall_s	0.0	results/shots/SFT-DOSE3-E8/read/20261206-021548-rung4-gate-dose3-e8-Qwen3.8-27B/replay-onoff/gate-onoff.js.tau-off.json
+eval	1	assumed 1 (TP 1)	462.5	meta.wall_s	462.547948954	results/shots/SFT-DOSE3-E8/read/20261206-021548-rung4-gate-dose3-e8-Qwen3.8-27B/v3/ss0/v3__Qwen-Qwen3.8-27B__seed0.json
+other			211.4	wall_s		results/step-opd/canary-20261205T204318Z/bmin_canary.record.json
+other			191.6	wall_s		results/step-opd/canary-20261205T205245Z/bmin_canary.record.json
+other			8.4	wall_s		results/step-opd/canary-t1-20261205T231932Z/bmin_canary.record.json
+other			1109.3	wall_s		results/step-opd/s1-20261205T205631Z/bmin_screen.record.json
+eval	1	assumed 1 (TP 1)	102.8	meta.wall_s	102.84997981996275	results/teachers/screen/screen__deepseek-ai-DeepSeek-V4.1-Flash.json
+eval	1	assumed 1 (TP 1)	108.2	meta.wall_s	108.16460427409038	results/teachers/screen/screen__deepseek-v4-flash.json
+eval	1	assumed 1 (TP 1)	127.3	meta.wall_s	127.32302541402169	results/teachers/screen/screen__deepseek-v4-pro.json
+eval	1	assumed 1 (TP 1)	52.4	meta.wall_s	52.359738488914445	results/teachers/screen/screen__gemma-4-31b.json
+eval	1	assumed 1 (TP 1)	712.5	meta.wall_s	712.4817679300904	results/teachers/screen/screen__glm-5.1.json
+eval	1	assumed 1 (TP 1)	300.6	meta.wall_s	300.63905470399186	results/teachers/screen/screen__glm-5.3-flash.json
+eval	1	assumed 1 (TP 1)	744.5	meta.wall_s	744.5130513750482	results/teachers/screen/screen__gpt-oss-120b.json
+eval	1	assumed 1 (TP 1)	386.5	meta.wall_s	386.4522861361038	results/teachers/screen/screen__kimi-k2.6.json
+eval	1	assumed 1 (TP 1)	458.2	meta.wall_s	458.1874796759803	results/teachers/screen/screen__kimi-k3.json
+eval	1	assumed 1 (TP 1)	340.1	meta.wall_s	340.1487686219625	results/teachers/screen/screen__minimax-m3.json
+eval	1	assumed 1 (TP 1)	109.3	meta.wall_s	109.27521799318492	results/teachers/screen/screen__qwen3.8-27b.json
+other			39.6	wall_s		results/witness/v3.2-cw-pass/20261205T233455Z/canary.receipt.json
+other			141.3	wall_s		results/witness/v3.2-cw-pass/20261205T233455Z/receipt.json
+other			1427.8	wall_s		results/workflow_mode/reward-disagreement.json

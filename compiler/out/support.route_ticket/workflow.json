@@ -1,0 +1,577 @@
+{
+ "v": 2,
+ "name": "support.route_ticket",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "description": "The new ticket"
+    }
+   },
+   "required": [
+    "ticket_id"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "team": {
+     "type": "string",
+     "description": "Team the ticket was assigned to, 'unassigned' if none",
+     "enum": [
+      "billing",
+      "technical",
+      "account_access",
+      "sales",
+      "unassigned"
+     ]
+    },
+    "priority": {
+     "type": "string",
+     "description": "Priority that was set, 'unset' if none",
+     "enum": [
+      "low",
+      "normal",
+      "high",
+      "urgent",
+      "unset"
+     ]
+    }
+   },
+   "required": [
+    "team",
+    "priority"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_ticket": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "Q_t2": {
+   "type": "object",
+   "properties": {
+    "topic": {
+     "type": "string",
+     "enum": [
+      "billing",
+      "technical",
+      "account_access",
+      "sales"
+     ],
+     "description": "Which team should handle this support ticket?",
+     "criteria": {
+      "billing": "Invoices, charges, payment.",
+      "technical": "The product misbehaves.",
+      "account_access": "Logins, roles, invitations, ownership.",
+      "sales": "Plans, quotes, demos, buying more."
+     }
+    }
+   },
+   "required": [
+    "topic"
+   ],
+   "additionalProperties": false
+  },
+  "R_escalate_ticket": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "ticket_id": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "ticket_id",
+      "to"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "Q_t4": {
+   "type": "object",
+   "properties": {
+    "outage": {
+     "type": "boolean",
+     "description": "Is the customer reporting that the product is completely unusable for their whole organization right now?",
+     "criteria": {
+      "true": "The product is completely unusable for their whole organization right now.",
+      "false": "Anything less: one user, one feature, a slowdown, or a question."
+     }
+    }
+   },
+   "required": [
+    "outage"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_account": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "R_assign_ticket": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "R_set_priority": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #2",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1\": ({ ticket_id: input.ticket_id }) };\n}"
+   },
+   {
+    "node": "call",
+    "label": "L1 tools.get_ticket #1",
+    "via": "tool",
+    "tool": "get_ticket",
+    "args": {
+     "ticket_id": "{a1.ticket_id}"
+    },
+    "out": "R_get_ticket",
+    "as": "t1",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "L2 prepare #4",
+    "code": "(__s) => {\nconst { ticket } = __s[\"t1\"];\nreturn { \"v_ticket\": ticket, \"a2\": ({ ticket_body: ticket.body }) };\n}"
+   },
+   {
+    "node": "judge",
+    "label": "L2 models.classify #3",
+    "state": {
+     "ticket_body": "{a2.ticket_body}"
+    },
+    "out": "Q_t2",
+    "as": "t2",
+    "metadata": {
+     "classify_model": "JUDGE"
+    }
+   },
+   {
+    "node": "code",
+    "label": "L18 if #5",
+    "code": "(__s) => {\nconst __wm_answers = (raw) => ({ answers: Object.fromEntries(Object.entries((raw && raw.answers) || {}).map(([id, a]) => [id, a.type === \"noul\" ? { type: \"bool\", probability: a.noul } : a.type === \"score\" ? { type: \"score\", score: a.score, confidence: a.confidence } : { type: \"choice\", choice: a.choice, probabilities: a.probabilities, confidence: a.confidence }])), stopReason: \"stop\" });\nconst routed = __wm_answers(__s[\"t2$answers\"]);\nconst { choice: team, confidence } = routed.answers.topic;\nreturn { \"v_routed\": routed, \"v_team\": team, \"v_confidence\": confidence, \"c594\": ((confidence < 0.6) ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L18 if #6",
+    "valuePath": "c594",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L19 prepare #8",
+         "code": "(__s) => {\nlet ticket = __s[\"v_ticket\"];\nreturn { \"v_ticket\": ticket, \"a3\": ({\n    ticket_id: ticket.id, to: \"support_lead\", reason: \"needs_review\",\n    note: \"The ticket could belong to more than one team.\",\n  }) };\n}"
+        },
+        {
+         "node": "call",
+         "label": "L19 tools.escalate_ticket #7",
+         "via": "tool",
+         "tool": "escalate_ticket",
+         "args": {
+          "ticket_id": "{a3.ticket_id}",
+          "to": "{a3.to}",
+          "reason": "{a3.reason}",
+          "note": "{a3.note}"
+         },
+         "out": "R_escalate_ticket",
+         "as": "t3",
+         "deadline_s": 30
+        },
+        {
+         "node": "code",
+         "label": "L23 return #9",
+         "code": "(__s) => {\nreturn { \"result\": ({ team: \"unassigned\", priority: \"unset\" }) };\n}"
+        }
+       ]
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L26 prepare #11",
+         "code": "(__s) => {\nlet ticket = __s[\"v_ticket\"];\nreturn { \"v_ticket\": ticket, \"a4\": ({ ticket_body: ticket.body }) };\n}"
+        },
+        {
+         "node": "judge",
+         "label": "L26 models.classify #10",
+         "state": {
+          "ticket_body": "{a4.ticket_body}"
+         },
+         "out": "Q_t4",
+         "as": "t4",
+         "metadata": {
+          "classify_model": "JUDGE"
+         }
+        },
+        {
+         "node": "code",
+         "label": "L40 if #12",
+         "code": "(__s) => {\nconst __wm_answers = (raw) => ({ answers: Object.fromEntries(Object.entries((raw && raw.answers) || {}).map(([id, a]) => [id, a.type === \"noul\" ? { type: \"bool\", probability: a.noul } : a.type === \"score\" ? { type: \"score\", score: a.score, confidence: a.confidence } : { type: \"choice\", choice: a.choice, probabilities: a.probabilities, confidence: a.confidence }])), stopReason: \"stop\" });\nconst severity = __wm_answers(__s[\"t4$answers\"]);\nlet priority = \"urgent\";\nreturn { \"v_severity\": severity, \"v_priority\": priority, \"c1349\": ((severity.answers.outage.probability < 0.5) ? \"then\" : \"else\") };\n}"
+        },
+        {
+         "node": "route",
+         "label": "L40 if #13",
+         "valuePath": "c1349",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L41 prepare #15",
+              "code": "(__s) => {\nlet ticket = __s[\"v_ticket\"];\nreturn { \"v_ticket\": ticket, \"a5\": ({ account_id: ticket.account_id }) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L41 tools.get_account #14",
+              "via": "tool",
+              "tool": "get_account",
+              "args": {
+               "account_id": "{a5.account_id}"
+              },
+              "out": "R_get_account",
+              "as": "t5",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L42 code #16",
+              "code": "(__s) => {\nlet priority = __s[\"v_priority\"];\nconst { account } = __s[\"t5\"];\npriority = { enterprise: \"high\", growth: \"normal\", starter: \"low\" }[account.plan];\nreturn { \"v_priority\": priority, \"v_account\": account };\n}"
+             }
+            ]
+           }
+          },
+          "else": {
+           "body": {
+            "node": "code",
+            "label": "L40 nothing #17",
+            "code": "(__s) => ({})"
+           }
+          }
+         }
+        },
+        {
+         "node": "code",
+         "label": "L45 prepare #19",
+         "code": "(__s) => {\nlet ticket = __s[\"v_ticket\"];\nlet team = __s[\"v_team\"];\nreturn { \"v_ticket\": ticket, \"v_team\": team, \"a6\": ({ ticket_id: ticket.id, team }) };\n}"
+        },
+        {
+         "node": "call",
+         "label": "L45 tools.assign_ticket #18",
+         "via": "tool",
+         "tool": "assign_ticket",
+         "args": {
+          "ticket_id": "{a6.ticket_id}",
+          "team": "{a6.team}"
+         },
+         "out": "R_assign_ticket",
+         "as": "t6",
+         "deadline_s": 30
+        },
+        {
+         "node": "code",
+         "label": "L46 prepare #21",
+         "code": "(__s) => {\nlet ticket = __s[\"v_ticket\"];\nlet priority = __s[\"v_priority\"];\nreturn { \"v_ticket\": ticket, \"v_priority\": priority, \"a7\": ({ ticket_id: ticket.id, priority }) };\n}"
+        },
+        {
+         "node": "call",
+         "label": "L46 tools.set_priority #20",
+         "via": "tool",
+         "tool": "set_priority",
+         "args": {
+          "ticket_id": "{a7.ticket_id}",
+          "priority": "{a7.priority}"
+         },
+         "out": "R_set_priority",
+         "as": "t7",
+         "deadline_s": 30
+        },
+        {
+         "node": "code",
+         "label": "L47 return #22",
+         "code": "(__s) => {\nlet team = __s[\"v_team\"];\nlet priority = __s[\"v_priority\"];\nreturn { \"result\": ({ team, priority }) };\n}"
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

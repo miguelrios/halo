@@ -1,0 +1,29 @@
+{
+ "files": {
+  "prepared-gain-bars.json": "d5b2cfed47f439fd881e522d21e02beb8a41f5fa121b03f15983d5c94ead4903",
+  "prepared-gain-parent.json": "2dd97212b5bb541a1a1fb95ff86e4f4974c900149ddee82bace565e23ca2b3f3",
+  "prepared-spec.json": "fe121a9416ef05773794fbcdccac2bb20b571669a200569ec94274453d942e09",
+  "prepared-spec.net.json": "b444787597a80ad91108f02422093d93bdd027b6b4d80fd069d7506bc46c7105",
+  "rcs": "7ef09351741520d6a4d601cac0d26d172bf7172097ad9a2c36104c6446267859",
+  "ref-reset-gain.json": "54f1fac7e9d207813dce8b681052003e2855168f0ee6ed7e56a1e91d4993986d",
+  "ref-reset-guards.json": "12dc21038e7f0e7aab6621d166a36c86b45f092627f26caee289f848f2280f39",
+  "ref-reset-guards.log": "ab910545f9142451ab69ce4373337c273090fa31998e4615fcaa615fa476e830",
+  "spec-ref-reset.json": "a66fc75a1a79b3cbdd0739bb8446d8dbcc2b9e5f0f6c8a7542bc6543026a31dc",
+  "sr-ref-reset.dry.standard.json": "141b6c3ef6f08587355f0f4482d6b8e896b4375653e1a30e9c0550f5e5fb98d1",
+  "ss0-launch.template.json": "9d0180f70c74bd0ef535f53429c5d3cae972da380412371872f0a5463f003b35"
+ },
+ "launch_template": {
+  "from": "INTERP-1 b635881f lines, weights/outs/expect-digest swapped to bake/srfold-20261206-043529/ref-reset/sr-s0@sha256:867e723a; outs as lane-sync sent",
+  "path": "ss0-launch.template.json",
+  "sha256": "9d0180f70c74bd0ef535f53429c5d3cae972da380412371872f0a5463f003b35"
+ },
+ "not_run": "replay, status and decide need the session outputs; launch tree 967f4de5 took FP32-SOUP-1 through them (9b820457)",
+ "steps": {
+  "cw": "the CW self-checks are reader-level and the readers are the same blobs: see ../sr-dose3-dry (net SELF_CHECK_OK; guards BLOCKED exactly as the 00:30Z CW record, CW-as-child only)",
+  "prepare": "standard_decide prepare with parent REF-RESET: OK (gain-parent names REF-RESET's r4_ss0 and serving)",
+  "ref-reset-gain": "pinned shot_read_gain blob 5ab233a3 arm with SR-REF-RESET's prepared gain-parent/bars: rc 0; vs parent REF-RESET 288 tied, net +0 (identity)",
+  "ref-reset-guards": "guard_read --spec spec-ref-reset.json (SR-REF-RESET's prepared spec, REF-RESET's committed records as the child, same three gates): rc 0, every group reads; contamination PASS on r5bank-guard.json and gate-pairs/pairs.json"
+ },
+ "tree": "throwaway detached worktree at 476cd58a (reader pin rev 3 d44424dc, driver blob 4b8789f5) plus two throwaway commits: the launch template and the dry config (parent and anchor REF-RESET 0d57a61c, gates = REF-RESET's three stages)",
+ "what": "SR-REF-RESET (-27) dry read on committed records, before any SR-REF-RESET session (registration 05:58Z)"
+}

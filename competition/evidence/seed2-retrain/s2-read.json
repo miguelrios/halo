@@ -1,0 +1,34 @@
+{
+  "ambiguous": 137,
+  "arm": "s2",
+  "ba4_auc": 0.9604545874526471,
+  "ba4_letters_sha256": "5c7b453c48267b5a6942bf7d041a14b09ac79578a33d847aa24ad28542ff9796",
+  "ba4_matched_ambiguous": 85,
+  "ba4_test_gate_total": 95,
+  "components": {
+    "s2": {
+      "adapter": {
+        "adapter_config_sha256": "caf345b802216c6a01187c4544533d3b6133b4718ef05fe55370ef9ade57ec6b",
+        "adapter_model_sha256": "2e1e02e78cda9cb255ad9b1b714f899ef607782c85a87339f8ded19fd6e176ab",
+        "revision": null
+      },
+      "head": "bb1a0f5f3ac0594cc8ef30fc32a61cf7436540ed",
+      "letters_sha256": "cdcdd894d2011f26438e56b20359d7155926714f1d7862d187657fc66255c044",
+      "weights": "sha256:f536bd87491c6b6ad51eb00f60a1abdf559da3d10f839b2ff563529270b4e288"
+    }
+  },
+  "k": 4,
+  "prereg_sha256": "b68d9ef4e16d305b260c1a023a0f511ad6d7343ac5f9afef8c8f91f7e3b45527",
+  "s2_stability": {
+    "amb_flags": 91,
+    "auc": 0.9514459946410422,
+    "ba4_amb_flags": 91,
+    "ba4_clear_flags": 4,
+    "ba4_flags": 95,
+    "clear_flags": 7,
+    "dauroc": -0.009008592811604916,
+    "flags": 98,
+    "inside": false
+  },
+  "test_n": 295
+}

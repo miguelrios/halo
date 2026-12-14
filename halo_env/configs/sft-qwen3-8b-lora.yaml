@@ -1,0 +1,63 @@
+# SFT warm start — Qwen3-8B LoRA on the gold compile rows (halo_env.sft_data), one 8-GPU node or one GPU.
+# Data:   python -m halo_env.sft_data --n 24 --out data/compile-sft.jsonl      (20 train families x 24 instances)
+# Launch: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True accelerate launch \
+#           --config_file launcher-configs/accelerate/fsdp2_gradop_config.yaml scripts/training/sft.py <this config>
+# Swap to Qwen/Qwen3.5-9B: natively multimodal; keep the multimodal class (no text_only_model) so a later GRPO weight
+# sync matches the server's names; the target names below hit only the language model.
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-8B
+# Thinking off for the whole Qwen line (SFT, GRPO, eval): the gold targets carry no reasoning, and the hybrid
+# template renders a closed, empty think block before each answer, which is what the policy learns to emit.
+chat_template: jinja-templates/qwen3/qwen3-reasoning-effort.jinja
+force_chat_template: true
+
+# --- Dataset ---
+dataset:
+- data/compile-sft.jsonl
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: 0.05
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+# 480 rows of ~3-4k tokens; 3 epochs x 480 / 16 per step = 90 steps. The targets repeat per family, so watch the
+# dev-family eval (python -m halo_env.eval --splits dev) rather than the train loss for overfitting.
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+num_train_epochs: 3.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 8
+
+# --- Sequence Length & Packing ---
+max_length: 8192          # measured: system ~1.0k + user up to ~2.4k + target up to ~1k tokens
+packing: true
+
+# --- Output ---
+output_dir: checkpoints/sft-qwen3-8b-compile-lora
+eval_strategy: steps
+eval_steps: 20
+save_steps: 30
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none

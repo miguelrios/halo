@@ -1,0 +1,30 @@
+{
+ "what": "the clean label build's items for the two hand-written families BA4 took from 1017 teacher scripts: straight from the generator (judge_rows --generator_items), BA4's per-label counts (45 items, five options each)",
+ "quota": {
+  "orders.complaint_triage": {
+   "damaged": 5,
+   "late_delivery": 4,
+   "other": 5,
+   "unclear": 5,
+   "wrong_item": 3
+  },
+  "support.route_ticket": {
+   "account_access": 4,
+   "billing": 4,
+   "sales": 3,
+   "technical": 3,
+   "unclear": 9
+  }
+ },
+ "seeds": {
+  "start": 400000,
+  "count": 300
+ },
+ "seeds_note": "lead ruling 2026-12-09 (step-2 prereg amendment 3): 400,000-400,299 in order; 400,000-400,099 left complaint_triage 2 unclear short, because the no-repeat rule covers every bank text a world draws (3 per orders world)",
+ "criteria_override": {
+  "orders.complaint_triage": {
+   "other": "A question or request about something else, not the item's condition, identity or delivery date."
+  }
+ },
+ "criteria_override_note": "lead ruling 2026-12-09 (step-2 amendment 4): the spec's 'other' criterion reads as a catch-all, which brier_rows refuses to rotate; this wording is ours (no model) and maps onto the other three options: condition, identity, delivery date"
+}

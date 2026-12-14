@@ -1,0 +1,8 @@
+{
+ "arm": "VALID-JEV-3",
+ "about": "The JEV-3c Brier fit (recipe/valid_jev3.py FIT_CFG): brier_train.cfg_for over the bundle's trained items and retention rows with these loss weights and training settings; every other field is BA4's FitCfg default. allow_fixed_labels takes the yes/no and 0..K-1 score items (one identity-order row each) beside the rotated choice and pick items.",
+ "rows": "recipe/qwen3.8-27b/jev3c/stage2.rows.jsonl",
+ "rows_sha256": "3ec45707e7ad6e6277d23105f9f5b9ddb9fad9c7db96297dc8b39c394a04ff82",
+ "loss_over": {"w_kl": 4.0, "w_rot": 0.25, "w_ret": 0.5, "allow_fixed_labels": true},
+ "train": {"learning_rate": 6e-05, "epochs": 2, "items_per_step": 16, "seed": 42}
+}

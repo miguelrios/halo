@@ -1,0 +1,5 @@
+{
+ "label": "SFT-DOSE3",
+ "r4_ss0": "results/bakeoff/Qwen-Qwen3.8-27B/rung4-gate-dose3/r4/ss0/r4__Qwen-Qwen3.8-27B__seed0",
+ "serving": "bake/20261205-212620-rung4-gate-dose3-Qwen3.8-27B/merged-sft-s51@sha256:7fd3dc2cd80245e7a68e5868b5eaba9bd9cecb0b18c565686a497ee921802b15"
+}

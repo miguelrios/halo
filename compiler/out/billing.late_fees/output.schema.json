@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"fee_count": {"type": "integer", "description": "Number of late fees added now"}, "total_fee_cents": {"type": "integer", "description": "Sum of the late fees added now, in cents"}}, "required": ["fee_count", "total_fee_cents"], "additionalProperties": false}

@@ -1,0 +1,460 @@
+{
+ "v": 2,
+ "name": "support-route-ticket",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "description": "The new ticket"
+    }
+   },
+   "required": [
+    "ticket_id"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "team": {
+     "type": "string",
+     "description": "Team the ticket was assigned to, 'unassigned' if none",
+     "enum": [
+      "billing",
+      "technical",
+      "account_access",
+      "sales",
+      "unassigned"
+     ]
+    },
+    "priority": {
+     "type": "string",
+     "description": "Priority that was set, 'unset' if none",
+     "enum": [
+      "low",
+      "normal",
+      "high",
+      "urgent",
+      "unset"
+     ]
+    }
+   },
+   "required": [
+    "team",
+    "priority"
+   ],
+   "additionalProperties": false
+  },
+  "Triage": {
+   "type": "object",
+   "properties": {
+    "topic": {
+     "type": "string",
+     "enum": [
+      "billing",
+      "technical",
+      "account_access",
+      "sales"
+     ],
+     "description": "Which team should handle this ticket: billing (invoices, charges, payment), technical (the product misbehaves), account_access (logins, roles, invitations, ownership) or sales (plans, quotes, demos, buying more)?"
+    },
+    "outage": {
+     "type": "boolean",
+     "description": "Is the customer reporting that the product is completely unusable for their whole organization right now?"
+    }
+   },
+   "required": [
+    "topic",
+    "outage"
+   ],
+   "additionalProperties": false
+  },
+  "R_assign_ticket": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "R_escalate_ticket": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "ticket_id": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "ticket_id",
+      "to"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "R_get_account": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "R_get_ticket": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "R_set_priority": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "read ticket",
+    "via": "tool",
+    "tool": "get_ticket",
+    "args": {
+     "ticket_id": "{ticket_id}"
+    },
+    "out": "R_get_ticket",
+    "as": "ticket",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read account",
+    "via": "tool",
+    "tool": "get_account",
+    "args": {
+     "account_id": "{ticket.ticket.account_id}"
+    },
+    "out": "R_get_account",
+    "as": "account",
+    "deadline_s": 10
+   },
+   {
+    "node": "judge",
+    "label": "read the ticket",
+    "state": {
+     "ticket_body": "{ticket.ticket.body}"
+    },
+    "out": "Triage",
+    "as": "triage"
+   },
+   {
+    "node": "code",
+    "label": "decide",
+    "code": "s => s['triage$answers'].confidence.topic < 0.7 ? { team: 'unassigned', priority: 'unset' } : { team: s.triage.topic, priority: s.triage.outage ? 'urgent' : { enterprise: 'high', growth: 'normal', starter: 'low' }[s.account.account.plan] }",
+    "as": "result"
+   },
+   {
+    "node": "route",
+    "label": "act",
+    "valuePath": "result.team",
+    "branches": {
+     "unassigned": {
+      "body": {
+       "node": "call",
+       "label": "hand over",
+       "via": "tool",
+       "tool": "escalate_ticket",
+       "args": {
+        "ticket_id": "{ticket_id}",
+        "to": "support_lead",
+        "reason": "needs_review",
+        "note": "The ticket could belong to more than one team."
+       },
+       "out": "R_escalate_ticket",
+       "as": "escalation",
+       "deadline_s": 10
+      }
+     },
+     "assign": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "call",
+         "label": "assign team",
+         "via": "tool",
+         "tool": "assign_ticket",
+         "args": {
+          "ticket_id": "{ticket_id}",
+          "team": "{result.team}"
+         },
+         "out": "R_assign_ticket",
+         "as": "assigned",
+         "deadline_s": 10
+        },
+        {
+         "node": "call",
+         "label": "set priority",
+         "via": "tool",
+         "tool": "set_priority",
+         "args": {
+          "ticket_id": "{ticket_id}",
+          "priority": "{result.priority}"
+         },
+         "out": "R_set_priority",
+         "as": "prioritized",
+         "deadline_s": 10
+        }
+       ]
+      }
+     }
+    },
+    "otherwise": "assign"
+   }
+  ]
+ }
+}

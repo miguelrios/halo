@@ -1,0 +1,238 @@
+{
+ "kind": "rebuild-1-step1-v2-recount",
+ "tag": "20261206-233540-rebuild-1-Qwen3.8-27B",
+ "by": "brier-reader",
+ "python": "3.11.9",
+ "verdict_line": "RECOUNT AGREES: PASS",
+ "agrees": {
+  "reader_out": {
+   "commit": "45ba1e85",
+   "path": "results/headroom/rebuild-1/step1-v2__20261206-233540-rebuild-1-Qwen3.8-27B.json",
+   "sha256_prefix": "c3ff5466"
+  },
+  "recomputed_headline": "STEP1 DIFFERENT 11 | F1_L2 pooled 0.6048525604819469 over 256 targets | LOSS_BAR PASS e1 -0.00003 (0.00 SE) e2 -0.00032 (0.03 SE) e3 -0.00067 (0.08 SE)",
+  "reader_headline": "STEP1 DIFFERENT 11 | F1_L2 pooled 0.6048525604819469 over 256 targets | LOSS_BAR PASS e1 -0.00003 (0.00 SE) e2 -0.00032 (0.03 SE) e3 -0.00067 (0.08 SE)",
+  "epoch_values": "delta, SE and z equal the reader's out file to every printed digit (compared after my computation)"
+ },
+ "differs_on_one_field_not_the_verdict": {
+  "field": "loss_bar.stdout_scan.lines: reader 0, recount 51",
+  "cause": "the committed dose3_sft stdout log keeps tqdm's carriage returns: each trainer dict line sits after '\\r  N%|...\\r' on the same newline-delimited line, so ^\\{'[^\\n]*\\}$ (re.M) over the bytes as decoded matches nothing. bake_train._dict_lines uses the same regex on text whose newlines were translated, which is how sft_loss_by_step got its 51 steps. The reader's non-finite scan therefore read 0 of 51 loss lines.",
+  "effect": "none on this read: with \\r translated to \\n the scan finds 51 'loss' lines and no non-finite field, and sft_loss_by_step has 51 finite values; the 7b nonfinite condition holds. The reader's stdout scan is vacuous on carriage-return logs and should be fixed before the next read (reader issue; not edited here)"
+ },
+ "q1_loss_bar": {
+  "rule_7b": "per epoch e (steps 1-17, 18-34, 35-51): FAIL if |mean_e(rebuilt) - mean_e(DOSE3)| > 3 * stdev_e(DOSE3) / sqrt(17); 1-3 SE is PASS with a report-only band",
+  "original": "DOSE3 sft_loss_by_step at 29b1c645, file sha256 248a3f76... (matches the config's pin)",
+  "epochs": [
+   {
+    "epoch": 1,
+    "steps": "1-17",
+    "mean_rebuilt": 0.16110823529411766,
+    "mean_dose3": 0.16114117647058823,
+    "delta": -3.2941176470568934e-05,
+    "se": 0.009863759644540185,
+    "z": 0.0033396167037385814,
+    "band": "<1 SE"
+   },
+   {
+    "epoch": 2,
+    "steps": "18-34",
+    "mean_rebuilt": 0.1184235294117647,
+    "mean_dose3": 0.11874588235294116,
+    "delta": -0.0003223529411764542,
+    "se": 0.010909136957656166,
+    "z": 0.029548894878455342,
+    "band": "<1 SE"
+   },
+   {
+    "epoch": 3,
+    "steps": "35-51",
+    "mean_rebuilt": 0.10050058823529412,
+    "mean_dose3": 0.10117235294117646,
+    "delta": -0.0006717647058823439,
+    "se": 0.007942717276991201,
+    "z": 0.08457618248962988,
+    "band": "<1 SE"
+   }
+  ],
+  "step1_abs_diff": 0.0,
+  "max_abs_diff": 0.0022000000000000075,
+  "outcome": "PASS",
+  "stdout_log": {
+   "sha256": "6cc5157b828a9c8f462c39788c0c5f46da62b4f7dae33507ba6c9a8c9c085559",
+   "record_stdout_sha256": "6cc5157b828a9c8f462c39788c0c5f46da62b4f7dae33507ba6c9a8c9c085559",
+   "equal": true,
+   "scan_bytes_as_committed": {
+    "loss_lines": 0,
+    "nonfinite": []
+   },
+   "scan_universal_newlines": {
+    "loss_lines": 51,
+    "nonfinite": [],
+    "why": "the committed log keeps tqdm's carriage returns, so each trainer dict line is preceded by '\\r  N%|...\\r' on the same \\n-line; bake_train's parser saw the text with newlines translated (51 steps parsed), so this view is what the parser read"
+   }
+  }
+ },
+ "q2_validity": {
+  "problems": [],
+  "detail": {
+   "problems": [],
+   "pins_seen": {
+    "dose3_sft": {
+     "torch": "2.11.0+cu130",
+     "triton": "3.6.0+git5d72932fc5.nv26.3",
+     "tilelang": "0.1.16",
+     "transformers": "5.24.1",
+     "peft": "0.22.0",
+     "flash-linear-attention": "0.6.0"
+    },
+    "merge_dose3_sft": {
+     "torch": "2.11.0+cu130",
+     "triton": "3.6.0+git5d72932fc5.nv26.3",
+     "tilelang": "0.1.16",
+     "transformers": "5.24.1",
+     "peft": "0.22.0",
+     "flash-linear-attention": "0.6.0"
+    },
+    "brier_fit": {
+     "torch": "2.11.0+cu130",
+     "triton": "3.6.0+git5d72932fc5.nv26.3",
+     "tilelang": "0.1.16",
+     "transformers": "5.24.1",
+     "peft": "0.22.0",
+     "flash-linear-attention": "0.6.0"
+    },
+    "merge_brier_fit": {
+     "torch": "2.11.0+cu130",
+     "triton": "3.6.0+git5d72932fc5.nv26.3",
+     "tilelang": "0.1.16",
+     "transformers": "5.24.1",
+     "peft": "0.22.0",
+     "flash-linear-attention": "0.6.0"
+    }
+   },
+   "versions_tilelang": {
+    "dose3_sft": "0.1.16",
+    "merge_dose3_sft": "0.1.16",
+    "brier_fit": "0.1.16",
+    "merge_brier_fit": "0.1.16"
+   },
+   "smi_devices": {
+    "dose3_sft": 2,
+    "brier_fit": 1
+   },
+   "image_ids": {
+    "s0": "im-VWDm1h4DWM3KIlk8xsnbY0",
+    "dose3_sft": "im-VWDm1h4DWM3KIlk8xsnbY0",
+    "merge_dose3_sft": "im-VWDm1h4DWM3KIlk8xsnbY0",
+    "brier_fit": "im-VWDm1h4DWM3KIlk8xsnbY0",
+    "merge_brier_fit": "im-VWDm1h4DWM3KIlk8xsnbY0"
+   },
+   "image_expected": "im-VWDm1h4DWM3KIlk8xsnbY0",
+   "base_recheck_equal_to_s0": {
+    "dose3_sft": true,
+    "merge_dose3_sft": true,
+    "brier_fit": true
+   },
+   "s0_files_equal_files_after": true,
+   "rerun_flag_present": {
+    "s0": false,
+    "dose3_sft": false,
+    "merge_dose3_sft": false,
+    "brier_fit": false,
+    "merge_brier_fit": false
+   }
+  },
+  "verdict": "VALID",
+  "rule_7b": "every run_stage record must carry distributions on these pins ... a pin with a local part matches the recorded version whole ... gpus: len(smi.devices): dose3_sft 2, brier_fit 1; smi.requested ... is never read",
+  "note": "tilelang 0.1.16 exact in distributions and in versions on all four run_stage records; triton matched whole incl. its local part; rerun_flag.present false on all five; base_recheck.equal_to_s0 true on dose3_sft, merge_dose3_sft and brier_fit (merge_brier_fit's record carries no base_recheck: its base is merged-dose3); s0 base.files == files_after"
+ },
+ "q3_merge_rc_1": {
+  "merge_dose3_sft": {
+   "rc": [
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "argv_at_1": [
+    [
+     "/usr/bin/python",
+     "modal_launch/chain_check.py",
+     "logits"
+    ]
+   ],
+   "logits": {
+    "status": "failed",
+    "phase": "run",
+    "rc": 1,
+    "stopped": false,
+    "exception": "RuntimeError",
+    "message": "Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.nvidia.com/Download/index.aspx",
+    "deadline_s": 1800
+   },
+   "gates": {
+    "identity": 0,
+    "weights": 0
+   },
+   "bit_check_ok": true,
+   "differing_elements": 0
+  },
+  "merge_brier_fit": {
+   "rc": [
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "argv_at_1": [
+    [
+     "/usr/bin/python",
+     "modal_launch/chain_check.py",
+     "logits"
+    ]
+   ],
+   "logits": {
+    "status": "failed",
+    "phase": "run",
+    "rc": 1,
+    "stopped": false,
+    "exception": "RuntimeError",
+    "message": "Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.nvidia.com/Download/index.aspx",
+    "deadline_s": 1800
+   },
+   "gates": {
+    "identity": 0,
+    "weights": 0
+   },
+   "bit_check_ok": true,
+   "differing_elements": 0
+  },
+  "what": "rc list index 3 is the fourth argv, modal_launch/chain_check.py logits, in both merges; the record's logits block: status failed, phase run, rc 1, RuntimeError 'Found no NVIDIA driver on your system' (the merge runs on a CPU slot). Identity and weights gates are 0, bit_check ok with 0 differing elements, fold_check (argv 5) rc 0",
+  "rule_7b_quoted": "\"logits\": \"per merge, report only: status ok -> 'ok'; failed with phase start -> 'not computed (logits did not start: <exception class>)' (reader-5); other failed -> 'not computed (cuda unavailable)' (12c.1); ...\" and report_only: \"bit_check.differing_elements, gates and the logits line of both merges\"",
+  "ruling": "report-only under 7b, not a validity issue: validity reads only the version pins and smi device counts, and no 7b stop names a merge rc. Reported as 'not computed (cuda unavailable)'"
+ },
+ "q4_meaning": {
+  "STEP1 DIFFERENT 11": "merge_brier_fit's merged.files_sha256 differs from BA4's (8bc64bb9) on 11 of the 26 registered compared entries (model-00001..00011-of-00012.safetensors; model-00012 and the 14 non-weight files match; the archival original_adapter_config/adapter_config.json is recorded, not compared, and differs). This IS the 7b IDENTICAL/DIFFERENT verdict (reader-3 rule, unchanged): the rebuild did not reproduce BA4's bytes. It is reported beside the loss bar and does not change it ('the IDENTICAL/DIFFERENT verdict is reported beside it unchanged').",
+  "F1_L2 pooled 0.6049 over 256 targets": "merge_dose3_sft.l2_drift.pooled: the rebuilt DOSE3 merge vs the original DOSE3 merge over the 256 LoRA target tensors (record marks it report_only true, complete true). 7b lists it under report_only ('merge_dose3_sft.l2_drift (pooled, or not computed)'); it enters no verdict.",
+  "loss_bar": "LOSS_BAR is the 7b bar that sets the exit code (0 PASS, 4 FAIL, 2 INCOMPLETE): PASS"
+ },
+ "inputs": {
+  "records": "ba4-screener/rebuild-1-v2-build at 4fbfbab2 (s0 553ea310, dose3_sft 4aa5ade5, merge_dose3_sft 20763b55, brier_fit 67f8038c, merge_brier_fit 4fbfbab2)",
+  "stdout_log": "84206997 on ba4-screener/rebuild-1-v2-runs",
+  "dose3": "29b1c645",
+  "ba4": "8bc64bb9",
+  "sha256": {
+   "s0.json": "a4d09547b02fe4f30d17de1295af9558bb3f9a25f5c166801021fc16cc02c5f5",
+   "dose3_sft.json": "a352da1f8680765b561694cc702894e2e0a35b3e222ddae978ad85edf27487ca",
+   "merge_dose3_sft.json": "04a09aa3eaeed5da6f571732cab609677e10fcf70f888d2254d27c0787ba80b3",
+   "brier_fit.json": "d348def560b5cd98188e9f9b52dfd226d94920991d7fba9cfe488818573d8c78",
+   "merge_brier_fit.json": "c3a2ba568183d254bc39f3a717259b9428c6ed5f0b28ac138fc9c335768b4656",
+   "dose3_sft.stdout.log": "6cc5157b828a9c8f462c39788c0c5f46da62b4f7dae33507ba6c9a8c9c085559",
+   "dose3_bake.json (29b1c645)": "248a3f765a5ebd4743de3b0b73bc9c83f24d8beb1f12062e738f6e3ad0258624",
+   "ba4_build.json (8bc64bb9)": "5b9057e40f4dad6fb4a7d9f774d0ae22d8fe074cb397f0b0faadf6dda2d669d6"
+  }
+ },
+ "not_opened": "no *.compare.json, no launch app/done files, no launcher artifacts, no recipe sidecars; merged.digest not read; rebuild1_step1.py not imported (its stdout_nonfinite function was read as text, after my recount, to explain the one field that differs)"
+}

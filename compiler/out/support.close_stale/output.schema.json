@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"closed_ids": {"type": "array", "items": {"type": "string"}, "description": "Ids of the tickets closed, any order"}, "skipped_count": {"type": "integer", "description": "Stale tickets left open because they are exempt"}}, "required": ["closed_ids", "skipped_count"], "additionalProperties": false}

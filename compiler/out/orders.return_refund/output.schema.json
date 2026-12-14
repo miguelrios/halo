@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"decision": {"type": "string", "description": "Outcome", "enum": ["refunded", "denied", "escalated"]}, "amount_cents": {"type": "integer", "description": "Refund issued in cents, 0 unless refunded"}}, "required": ["decision", "amount_cents"], "additionalProperties": false}

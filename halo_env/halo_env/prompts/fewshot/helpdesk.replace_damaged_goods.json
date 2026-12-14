@@ -1,0 +1,318 @@
+{
+  "family_id": "helpdesk.replace_damaged_goods",
+  "app": "helpdesk",
+  "request": "When a ticket comes in, decide whether the customer reports goods damaged in shipping. If so, tag it shipping-damage and open a replacement for the ticket's order; otherwise tag it general. Return the tag and the replacement id (null when none was opened).",
+  "inputs": {
+    "ticket_id": "T-881"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "ticket_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "ticket_id"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "tag": {
+        "type": "string",
+        "enum": [
+          "shipping-damage",
+          "general"
+        ]
+      },
+      "replacement_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "tag",
+      "replacement_id"
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_ticket",
+      "effect": "read",
+      "description": "Fetch a support ticket.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string"
+          },
+          "order_id": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "order_id",
+          "subject",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "add_tag",
+      "effect": "write",
+      "description": "Add a tag to a ticket.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "tag"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ticket_id",
+          "tags"
+        ]
+      }
+    },
+    {
+      "name": "create_replacement",
+      "effect": "write",
+      "description": "Ship a replacement for an order.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "reason"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "replacement_id": {
+            "type": "string"
+          },
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "replacement_id",
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "refund_order",
+      "effect": "write",
+      "description": "Refund an amount on an order.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "order_id",
+          "amount"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "refund_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "refund_id"
+        ]
+      }
+    }
+  ],
+  "workflow": {
+    "v": 2,
+    "name": "replace-damaged-goods",
+    "schemas": {
+      "Input": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      },
+      "Output": {
+        "type": "object",
+        "properties": {
+          "tag": {
+            "type": "string",
+            "enum": [
+              "shipping-damage",
+              "general"
+            ]
+          },
+          "replacement_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "tag",
+          "replacement_id"
+        ]
+      }
+    },
+    "input": {
+      "schemaId": "Input"
+    },
+    "output": {
+      "schemaId": "Output",
+      "path": "result"
+    },
+    "root": {
+      "node": "chain",
+      "steps": [
+        {
+          "node": "call",
+          "label": "get-ticket",
+          "via": "tool",
+          "tool": "get_ticket",
+          "args": {
+            "ticket_id": "{ticket_id}"
+          },
+          "as": "ticket"
+        },
+        {
+          "node": "route",
+          "label": "classify",
+          "state": {
+            "subject": "{ticket.subject}",
+            "body": "{ticket.body}"
+          },
+          "instructions": "Does the customer report goods that arrived damaged in shipping?",
+          "as": "category",
+          "branches": {
+            "damaged": {
+              "criteria": "The customer says the goods arrived broken, dented, crushed or otherwise damaged in transit.",
+              "body": {
+                "node": "chain",
+                "steps": [
+                  {
+                    "node": "call",
+                    "label": "tag-damage",
+                    "via": "tool",
+                    "tool": "add_tag",
+                    "args": {
+                      "ticket_id": "{ticket_id}",
+                      "tag": "shipping-damage"
+                    },
+                    "as": "tagged"
+                  },
+                  {
+                    "node": "call",
+                    "label": "replace",
+                    "via": "tool",
+                    "tool": "create_replacement",
+                    "args": {
+                      "order_id": "{ticket.order_id}",
+                      "reason": "damaged in shipping"
+                    },
+                    "as": "replacement"
+                  },
+                  {
+                    "node": "code",
+                    "label": "result-damaged",
+                    "code": "(s) => ({ result: { tag: 'shipping-damage', replacement_id: s.replacement.replacement_id } })"
+                  }
+                ]
+              }
+            },
+            "other": {
+              "criteria": "Any other request or complaint.",
+              "body": {
+                "node": "chain",
+                "steps": [
+                  {
+                    "node": "call",
+                    "label": "tag-general",
+                    "via": "tool",
+                    "tool": "add_tag",
+                    "args": {
+                      "ticket_id": "{ticket_id}",
+                      "tag": "general"
+                    },
+                    "as": "tagged"
+                  },
+                  {
+                    "node": "code",
+                    "label": "result-general",
+                    "code": "(s) => ({ result: { tag: 'general', replacement_id: null } })"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

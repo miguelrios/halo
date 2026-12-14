@@ -1,0 +1,335 @@
+{
+ "v": 2,
+ "name": "orders-refund-all-returns",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "description": "Order id"
+    }
+   },
+   "required": [
+    "order_id"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "refund_count": {
+     "type": "integer",
+     "description": "Number of refunds issued"
+    },
+    "total_refund_cents": {
+     "type": "integer",
+     "description": "Sum of the refunds issued, in cents"
+    }
+   },
+   "required": [
+    "refund_count",
+    "total_refund_cents"
+   ],
+   "additionalProperties": false
+  },
+  "R_get_order": {
+   "properties": {
+    "order": {
+     "properties": {
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "id": {
+       "type": "string"
+      },
+      "items": {
+       "items": {
+        "properties": {
+         "category": {
+          "type": "string"
+         },
+         "final_sale": {
+          "type": "boolean"
+         },
+         "id": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "order_id": {
+          "type": "string"
+         },
+         "qty": {
+          "type": "integer"
+         },
+         "sku": {
+          "type": "string"
+         },
+         "unit_price_cents": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "category",
+         "final_sale",
+         "id",
+         "name",
+         "order_id",
+         "qty",
+         "sku",
+         "unit_price_cents"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "customer_id",
+      "delivered_on",
+      "id",
+      "items",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  },
+  "R_issue_refund": {
+   "properties": {
+    "refund": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "order_item_id": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "id",
+      "order_id",
+      "order_item_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "refund"
+   ],
+   "type": "object"
+  },
+  "R_list_refunds": {
+   "properties": {
+    "refunds": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "order_id": {
+        "type": "string"
+       },
+       "order_item_id": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "created_on",
+       "id",
+       "order_id",
+       "order_item_id",
+       "reason"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "refunds"
+   ],
+   "type": "object"
+  },
+  "R_list_returns": {
+   "properties": {
+    "returns": {
+     "items": {
+      "properties": {
+       "condition": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "order_item_id": {
+        "type": "string"
+       },
+       "qty": {
+        "type": "integer"
+       },
+       "received_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "condition",
+       "id",
+       "order_item_id",
+       "qty",
+       "received_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "returns"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "call",
+    "label": "read order",
+    "via": "tool",
+    "tool": "get_order",
+    "args": {
+     "order_id": "{order_id}"
+    },
+    "out": "R_get_order",
+    "as": "order",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read returns",
+    "via": "tool",
+    "tool": "list_returns",
+    "args": {
+     "order_id": "{order_id}"
+    },
+    "out": "R_list_returns",
+    "as": "returns",
+    "deadline_s": 10
+   },
+   {
+    "node": "call",
+    "label": "read refunds",
+    "via": "tool",
+    "tool": "list_refunds",
+    "args": {
+     "order_id": "{order_id}"
+    },
+    "out": "R_list_refunds",
+    "as": "refunds",
+    "deadline_s": 10
+   },
+   {
+    "node": "code",
+    "label": "amounts owed",
+    "code": "s => s.order.order.items.filter(i => !i.final_sale).map(i => { const returned = s.returns.returns.filter(r => r.order_item_id === i.id && r.status === 'approved').reduce((t, r) => t + r.qty, 0); const paid = s.refunds.refunds.filter(r => r.order_item_id === i.id).reduce((t, r) => t + r.amount_cents, 0); return { order_item_id: i.id, amount_cents: Math.min(i.qty, returned) * i.unit_price_cents - paid }; }).filter(d => d.amount_cents > 0)",
+    "as": "due"
+   },
+   {
+    "node": "map",
+    "label": "refund each line",
+    "itemsPath": "due",
+    "body": {
+     "node": "call",
+     "label": "issue refund",
+     "via": "tool",
+     "tool": "issue_refund",
+     "args": {
+      "order_id": "{order_id}",
+      "order_item_id": "{item.order_item_id}",
+      "amount_cents": "{item.amount_cents}",
+      "reason": "return"
+     },
+     "out": "R_issue_refund",
+     "as": "refund",
+     "deadline_s": 10
+    },
+    "as": "issued",
+    "maxConcurrency": 1,
+    "resultPath": "refund.refund.id"
+   },
+   {
+    "node": "code",
+    "label": "result",
+    "code": "s => ({ refund_count: s.due.length, total_refund_cents: s.due.reduce((t, d) => t + d.amount_cents, 0) })",
+    "as": "result"
+   }
+  ]
+ }
+}

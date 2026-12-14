@@ -1,0 +1,5416 @@
+{
+ "billing": {
+  "add_late_fee": {
+   "properties": {
+    "fee": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "invoice_id": {
+       "type": "string"
+      },
+      "period": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "id",
+      "invoice_id",
+      "period"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "fee"
+   ],
+   "type": "object"
+  },
+  "decide_expense": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  },
+  "delete_payment": {
+   "properties": {
+    "deleted": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "deleted"
+   ],
+   "type": "object"
+  },
+  "escalate": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "subject_id": {
+       "type": "string"
+      },
+      "subject_type": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "subject_id",
+      "subject_type"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "find_client": {
+   "properties": {
+    "client": {
+     "properties": {
+      "contact": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "fee_waiver": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "terms_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "contact",
+      "email",
+      "fee_waiver",
+      "id",
+      "name",
+      "terms_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "client"
+   ],
+   "type": "object"
+  },
+  "get_client": {
+   "properties": {
+    "client": {
+     "properties": {
+      "contact": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "fee_waiver": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "terms_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "contact",
+      "email",
+      "fee_waiver",
+      "id",
+      "name",
+      "terms_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "client"
+   ],
+   "type": "object"
+  },
+  "get_employee": {
+   "properties": {
+    "employee": {
+     "properties": {
+      "department": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "manager_id": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "department",
+      "id",
+      "manager_id",
+      "name"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "employee"
+   ],
+   "type": "object"
+  },
+  "get_expense": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  },
+  "get_invoice": {
+   "properties": {
+    "invoice": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "client_id": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "due_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "issued_on": {
+       "type": "string"
+      },
+      "payments": {
+       "items": {
+        "properties": {
+         "amount_cents": {
+          "type": "integer"
+         },
+         "id": {
+          "type": "string"
+         },
+         "invoice_id": {
+          "type": "string"
+         },
+         "method": {
+          "type": "string"
+         },
+         "received_on": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "amount_cents",
+         "id",
+         "invoice_id",
+         "method",
+         "received_on"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "client_id",
+      "description",
+      "due_on",
+      "id",
+      "issued_on",
+      "payments",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "invoice"
+   ],
+   "type": "object"
+  },
+  "get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "duplicate_window_days": {
+       "type": "integer"
+      },
+      "expense_limits_cents": {
+       "properties": {
+        "meals": {
+         "type": "integer"
+        },
+        "office": {
+         "type": "integer"
+        },
+        "other": {
+         "type": "integer"
+        },
+        "software": {
+         "type": "integer"
+        },
+        "travel": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "meals",
+        "office",
+        "other",
+        "software",
+        "travel"
+       ],
+       "type": "object"
+      },
+      "extension_days": {
+       "type": "integer"
+      },
+      "grace_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "late_fee_cap_cents": {
+       "type": "integer"
+      },
+      "late_fee_pct": {
+       "type": "integer"
+      },
+      "max_claim_age_days": {
+       "type": "integer"
+      },
+      "receipt_required_over_cents": {
+       "type": "integer"
+      },
+      "reminder_gap_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "duplicate_window_days",
+      "expense_limits_cents",
+      "extension_days",
+      "grace_days",
+      "id",
+      "late_fee_cap_cents",
+      "late_fee_pct",
+      "max_claim_age_days",
+      "receipt_required_over_cents",
+      "reminder_gap_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "list_expenses": {
+   "properties": {
+    "expenses": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "category": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "employee_id": {
+        "type": "string"
+       },
+       "has_receipt": {
+        "type": "boolean"
+       },
+       "id": {
+        "type": "string"
+       },
+       "incurred_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "category",
+       "description",
+       "employee_id",
+       "has_receipt",
+       "id",
+       "incurred_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "expenses"
+   ],
+   "type": "object"
+  },
+  "list_fees": {
+   "properties": {
+    "fees": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       },
+       "period": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "created_on",
+       "id",
+       "invoice_id",
+       "period"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "fees"
+   ],
+   "type": "object"
+  },
+  "list_invoices": {
+   "properties": {
+    "invoices": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "client_id": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "due_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "issued_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "client_id",
+       "description",
+       "due_on",
+       "id",
+       "issued_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "invoices"
+   ],
+   "type": "object"
+  },
+  "list_payments": {
+   "properties": {
+    "payments": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       },
+       "method": {
+        "type": "string"
+       },
+       "received_on": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "id",
+       "invoice_id",
+       "method",
+       "received_on"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "payments"
+   ],
+   "type": "object"
+  },
+  "list_reminders": {
+   "properties": {
+    "reminders": {
+     "items": {
+      "properties": {
+       "body": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       },
+       "sent_on": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "body",
+       "id",
+       "invoice_id",
+       "sent_on"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "reminders"
+   ],
+   "type": "object"
+  },
+  "mark_invoice_paid": {
+   "properties": {
+    "invoice": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "client_id": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "due_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "issued_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "client_id",
+      "description",
+      "due_on",
+      "id",
+      "issued_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "invoice"
+   ],
+   "type": "object"
+  },
+  "record_payment": {
+   "properties": {
+    "payment": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "invoice_id": {
+       "type": "string"
+      },
+      "method": {
+       "type": "string"
+      },
+      "received_on": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "id",
+      "invoice_id",
+      "method",
+      "received_on"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "payment"
+   ],
+   "type": "object"
+  },
+  "send_reminder": {
+   "properties": {
+    "reminder": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "invoice_id": {
+       "type": "string"
+      },
+      "sent_on": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "id",
+      "invoice_id",
+      "sent_on"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reminder"
+   ],
+   "type": "object"
+  },
+  "set_due_date": {
+   "properties": {
+    "invoice": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "client_id": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "due_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "issued_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "client_id",
+      "description",
+      "due_on",
+      "id",
+      "issued_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "invoice"
+   ],
+   "type": "object"
+  },
+  "set_expense_category": {
+   "properties": {
+    "expense": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "category": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "has_receipt": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "incurred_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "category",
+      "description",
+      "employee_id",
+      "has_receipt",
+      "id",
+      "incurred_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "expense"
+   ],
+   "type": "object"
+  },
+  "set_fee_waiver": {
+   "properties": {
+    "client": {
+     "properties": {
+      "contact": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "fee_waiver": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "terms_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "contact",
+      "email",
+      "fee_waiver",
+      "id",
+      "name",
+      "terms_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "client"
+   ],
+   "type": "object"
+  },
+  "update_client_email": {
+   "properties": {
+    "client": {
+     "properties": {
+      "contact": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "fee_waiver": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "terms_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "contact",
+      "email",
+      "fee_waiver",
+      "id",
+      "name",
+      "terms_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "client"
+   ],
+   "type": "object"
+  },
+  "void_invoice": {
+   "properties": {
+    "invoice": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "client_id": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "due_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "issued_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "client_id",
+      "description",
+      "due_on",
+      "id",
+      "issued_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "invoice"
+   ],
+   "type": "object"
+  }
+ },
+ "bookings": {
+  "add_charge": {
+   "properties": {
+    "charge": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "period": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "reservation_id": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "id",
+      "kind",
+      "member_id",
+      "period",
+      "reservation_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "charge"
+   ],
+   "type": "object"
+  },
+  "add_maintenance": {
+   "properties": {
+    "maintenance": {
+     "properties": {
+      "date": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "date",
+      "id",
+      "note",
+      "room_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "maintenance"
+   ],
+   "type": "object"
+  },
+  "cancel_reservation": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "create_reservation": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "delete_reservation": {
+   "properties": {
+    "deleted": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "deleted"
+   ],
+   "type": "object"
+  },
+  "escalate": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "member_id",
+      "note",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "find_member": {
+   "properties": {
+    "member": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "member"
+   ],
+   "type": "object"
+  },
+  "get_member": {
+   "properties": {
+    "member": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "member"
+   ],
+   "type": "object"
+  },
+  "get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "fee_waived_plans": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "free_cancel_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "included_hours": {
+       "properties": {
+        "basic": {
+         "type": "integer"
+        },
+        "plus": {
+         "type": "integer"
+        },
+        "team": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "basic",
+        "plus",
+        "team"
+       ],
+       "type": "object"
+      },
+      "late_fee_pct": {
+       "type": "integer"
+      },
+      "overage_escalation_hours": {
+       "type": "integer"
+      },
+      "overage_rate_cents_per_hour": {
+       "type": "integer"
+      },
+      "same_day_fee_pct": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "fee_waived_plans",
+      "free_cancel_days",
+      "id",
+      "included_hours",
+      "late_fee_pct",
+      "overage_escalation_hours",
+      "overage_rate_cents_per_hour",
+      "same_day_fee_pct"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "get_reservation": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "get_room": {
+   "properties": {
+    "room": {
+     "properties": {
+      "building": {
+       "type": "string"
+      },
+      "capacity": {
+       "type": "integer"
+      },
+      "features": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "hourly_rate_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "building",
+      "capacity",
+      "features",
+      "hourly_rate_cents",
+      "id",
+      "name"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "room"
+   ],
+   "type": "object"
+  },
+  "list_charges": {
+   "properties": {
+    "charges": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "member_id": {
+        "type": "string"
+       },
+       "period": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "reservation_id": {
+        "type": "null"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "created_on",
+       "id",
+       "kind",
+       "member_id",
+       "period",
+       "reservation_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "charges"
+   ],
+   "type": "object"
+  },
+  "list_maintenance": {
+   "properties": {
+    "maintenance": {
+     "items": {
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "date",
+       "id",
+       "note",
+       "room_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "maintenance"
+   ],
+   "type": "object"
+  },
+  "list_member_reservations": {
+   "properties": {
+    "reservations": {
+     "items": {
+      "properties": {
+       "attendees": {
+        "type": "integer"
+       },
+       "date": {
+        "type": "string"
+       },
+       "end_hour": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "member_id": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       },
+       "start_hour": {
+        "type": "integer"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "attendees",
+       "date",
+       "end_hour",
+       "id",
+       "member_id",
+       "room_id",
+       "start_hour",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "reservations"
+   ],
+   "type": "object"
+  },
+  "list_reservations": {
+   "properties": {
+    "reservations": {
+     "items": {
+      "properties": {
+       "attendees": {
+        "type": "integer"
+       },
+       "date": {
+        "type": "string"
+       },
+       "end_hour": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "member_id": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       },
+       "start_hour": {
+        "type": "integer"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "attendees",
+       "date",
+       "end_hour",
+       "id",
+       "member_id",
+       "room_id",
+       "start_hour",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "reservations"
+   ],
+   "type": "object"
+  },
+  "list_rooms": {
+   "properties": {
+    "rooms": {
+     "items": {
+      "properties": {
+       "building": {
+        "type": "string"
+       },
+       "capacity": {
+        "type": "integer"
+       },
+       "features": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       "hourly_rate_cents": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "building",
+       "capacity",
+       "features",
+       "hourly_rate_cents",
+       "id",
+       "name"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "rooms"
+   ],
+   "type": "object"
+  },
+  "move_reservation": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  },
+  "send_notice": {
+   "properties": {
+    "notice": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "created_on",
+      "id",
+      "member_id",
+      "subject"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "notice"
+   ],
+   "type": "object"
+  },
+  "set_member_plan": {
+   "properties": {
+    "member": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "member"
+   ],
+   "type": "object"
+  },
+  "update_room_rate": {
+   "properties": {
+    "room": {
+     "properties": {
+      "building": {
+       "type": "string"
+      },
+      "capacity": {
+       "type": "integer"
+      },
+      "features": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "hourly_rate_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "building",
+      "capacity",
+      "features",
+      "hourly_rate_cents",
+      "id",
+      "name"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "room"
+   ],
+   "type": "object"
+  }
+ },
+ "inventory": {
+  "adjust_stock": {
+   "properties": {
+    "adjustment": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "product_id": {
+       "type": "string"
+      },
+      "qty": {
+       "type": "integer"
+      },
+      "warehouse_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "kind",
+      "note",
+      "product_id",
+      "qty",
+      "warehouse_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "adjustment"
+   ],
+   "type": "object"
+  },
+  "cancel_purchase_order": {
+   "properties": {
+    "purchase_order": {
+     "properties": {
+      "expected_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "ordered_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "supplier_id": {
+       "type": "string"
+      },
+      "warehouse_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "expected_on",
+      "id",
+      "ordered_on",
+      "status",
+      "supplier_id",
+      "warehouse_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "purchase_order"
+   ],
+   "type": "object"
+  },
+  "confirm_purchase_order": {
+   "properties": {
+    "purchase_order": {
+     "properties": {
+      "expected_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "ordered_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "supplier_id": {
+       "type": "string"
+      },
+      "warehouse_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "expected_on",
+      "id",
+      "ordered_on",
+      "status",
+      "supplier_id",
+      "warehouse_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "purchase_order"
+   ],
+   "type": "object"
+  },
+  "delete_product": {
+   "properties": {
+    "deleted": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "deleted"
+   ],
+   "type": "object"
+  },
+  "flag_product": {
+   "properties": {
+    "product": {
+     "properties": {
+      "category": {
+       "type": "string"
+      },
+      "discontinued": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "quality_hold": {
+       "type": "boolean"
+      },
+      "reorder_point": {
+       "type": "integer"
+      },
+      "reorder_qty": {
+       "type": "integer"
+      },
+      "sku": {
+       "type": "string"
+      },
+      "supplier_id": {
+       "type": "string"
+      },
+      "supply_risk": {
+       "type": "boolean"
+      },
+      "unit_cost_cents": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "category",
+      "discontinued",
+      "id",
+      "name",
+      "quality_hold",
+      "reorder_point",
+      "reorder_qty",
+      "sku",
+      "supplier_id",
+      "supply_risk",
+      "unit_cost_cents"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "product"
+   ],
+   "type": "object"
+  },
+  "get_purchase_order": {
+   "properties": {
+    "purchase_order": {
+     "properties": {
+      "expected_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "lines": {
+       "items": {
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "po_id": {
+          "type": "string"
+         },
+         "product_id": {
+          "type": "string"
+         },
+         "qty_ordered": {
+          "type": "integer"
+         },
+         "qty_received": {
+          "type": "integer"
+         },
+         "unit_cost_cents": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "id",
+         "po_id",
+         "product_id",
+         "qty_ordered",
+         "qty_received",
+         "unit_cost_cents"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "ordered_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "supplier_id": {
+       "type": "string"
+      },
+      "warehouse_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "expected_on",
+      "id",
+      "lines",
+      "ordered_on",
+      "status",
+      "supplier_id",
+      "warehouse_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "purchase_order"
+   ],
+   "type": "object"
+  },
+  "get_supplier": {
+   "properties": {
+    "supplier": {
+     "properties": {
+      "contact_email": {
+       "type": "string"
+      },
+      "contact_name": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "lead_days": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "contact_email",
+      "contact_name",
+      "id",
+      "lead_days",
+      "name",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "supplier"
+   ],
+   "type": "object"
+  },
+  "get_warehouse": {
+   "properties": {
+    "warehouse": {
+     "properties": {
+      "capacity_units": {
+       "type": "integer"
+      },
+      "city": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "capacity_units",
+      "city",
+      "id",
+      "name"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "warehouse"
+   ],
+   "type": "object"
+  },
+  "get_warehouse_rules": {
+   "properties": {
+    "rules": {
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "max_fill_pct": {
+       "type": "integer"
+      },
+      "max_supplier_delay_days": {
+       "type": "integer"
+      },
+      "writeoff_limit_cents": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "id",
+      "max_fill_pct",
+      "max_supplier_delay_days",
+      "writeoff_limit_cents"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "rules"
+   ],
+   "type": "object"
+  },
+  "list_purchase_orders": {
+   "properties": {
+    "purchase_orders": {
+     "items": {
+      "properties": {
+       "expected_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "lines": {
+        "items": {
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "po_id": {
+           "type": "string"
+          },
+          "product_id": {
+           "type": "string"
+          },
+          "qty_ordered": {
+           "type": "integer"
+          },
+          "qty_received": {
+           "type": "integer"
+          },
+          "unit_cost_cents": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "po_id",
+          "product_id",
+          "qty_ordered",
+          "qty_received",
+          "unit_cost_cents"
+         ],
+         "type": "object"
+        },
+        "type": "array"
+       },
+       "ordered_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "supplier_id": {
+        "type": "string"
+       },
+       "warehouse_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "expected_on",
+       "id",
+       "lines",
+       "ordered_on",
+       "status",
+       "supplier_id",
+       "warehouse_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "purchase_orders"
+   ],
+   "type": "object"
+  },
+  "list_stock_levels": {
+   "properties": {
+    "stock": {
+     "items": {
+      "properties": {
+       "b_stock": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "on_hand": {
+        "type": "integer"
+       },
+       "product_id": {
+        "type": "string"
+       },
+       "reserved": {
+        "type": "integer"
+       },
+       "warehouse_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "b_stock",
+       "id",
+       "on_hand",
+       "product_id",
+       "reserved",
+       "warehouse_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "stock"
+   ],
+   "type": "object"
+  },
+  "list_supplier_products": {
+   "properties": {
+    "products": {
+     "items": {
+      "properties": {
+       "category": {
+        "type": "string"
+       },
+       "discontinued": {
+        "type": "boolean"
+       },
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "quality_hold": {
+        "type": "boolean"
+       },
+       "reorder_point": {
+        "type": "integer"
+       },
+       "reorder_qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       },
+       "supplier_id": {
+        "type": "string"
+       },
+       "supply_risk": {
+        "type": "boolean"
+       },
+       "unit_cost_cents": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "category",
+       "discontinued",
+       "id",
+       "name",
+       "quality_hold",
+       "reorder_point",
+       "reorder_qty",
+       "sku",
+       "supplier_id",
+       "supply_risk",
+       "unit_cost_cents"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "products"
+   ],
+   "type": "object"
+  },
+  "list_warehouse_stock": {
+   "properties": {
+    "stock": {
+     "items": {
+      "properties": {
+       "b_stock": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "on_hand": {
+        "type": "integer"
+       },
+       "product_id": {
+        "type": "string"
+       },
+       "reserved": {
+        "type": "integer"
+       },
+       "warehouse_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "b_stock",
+       "id",
+       "on_hand",
+       "product_id",
+       "reserved",
+       "warehouse_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "stock"
+   ],
+   "type": "object"
+  },
+  "lookup_product": {
+   "properties": {
+    "product": {
+     "properties": {
+      "category": {
+       "type": "string"
+      },
+      "discontinued": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "quality_hold": {
+       "type": "boolean"
+      },
+      "reorder_point": {
+       "type": "integer"
+      },
+      "reorder_qty": {
+       "type": "integer"
+      },
+      "sku": {
+       "type": "string"
+      },
+      "supplier_id": {
+       "type": "string"
+      },
+      "supply_risk": {
+       "type": "boolean"
+      },
+      "unit_cost_cents": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "category",
+      "discontinued",
+      "id",
+      "name",
+      "quality_hold",
+      "reorder_point",
+      "reorder_qty",
+      "sku",
+      "supplier_id",
+      "supply_risk",
+      "unit_cost_cents"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "product"
+   ],
+   "type": "object"
+  },
+  "move_stock": {
+   "properties": {
+    "transfer": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "from_warehouse_id": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "product_id": {
+       "type": "string"
+      },
+      "qty": {
+       "type": "integer"
+      },
+      "to_warehouse_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "from_warehouse_id",
+      "id",
+      "product_id",
+      "qty",
+      "to_warehouse_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "transfer"
+   ],
+   "type": "object"
+  },
+  "order_product": {
+   "properties": {
+    "purchase_order": {
+     "properties": {
+      "expected_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "lines": {
+       "items": {
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "po_id": {
+          "type": "string"
+         },
+         "product_id": {
+          "type": "string"
+         },
+         "qty_ordered": {
+          "type": "integer"
+         },
+         "qty_received": {
+          "type": "integer"
+         },
+         "unit_cost_cents": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "id",
+         "po_id",
+         "product_id",
+         "qty_ordered",
+         "qty_received",
+         "unit_cost_cents"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "ordered_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "supplier_id": {
+       "type": "string"
+      },
+      "warehouse_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "expected_on",
+      "id",
+      "lines",
+      "ordered_on",
+      "status",
+      "supplier_id",
+      "warehouse_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "purchase_order"
+   ],
+   "type": "object"
+  },
+  "push_expected_date": {
+   "properties": {
+    "purchase_order": {
+     "properties": {
+      "expected_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "ordered_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "supplier_id": {
+       "type": "string"
+      },
+      "warehouse_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "expected_on",
+      "id",
+      "ordered_on",
+      "status",
+      "supplier_id",
+      "warehouse_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "purchase_order"
+   ],
+   "type": "object"
+  },
+  "receive_po_line": {
+   "properties": {
+    "line": {
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "po_id": {
+       "type": "string"
+      },
+      "product_id": {
+       "type": "string"
+      },
+      "qty_ordered": {
+       "type": "integer"
+      },
+      "qty_received": {
+       "type": "integer"
+      },
+      "unit_cost_cents": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "id",
+      "po_id",
+      "product_id",
+      "qty_ordered",
+      "qty_received",
+      "unit_cost_cents"
+     ],
+     "type": "object"
+    },
+    "stock": {
+     "properties": {
+      "b_stock": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "on_hand": {
+       "type": "integer"
+      },
+      "product_id": {
+       "type": "string"
+      },
+      "reserved": {
+       "type": "integer"
+      },
+      "warehouse_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "b_stock",
+      "id",
+      "on_hand",
+      "product_id",
+      "reserved",
+      "warehouse_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "line",
+    "stock"
+   ],
+   "type": "object"
+  },
+  "record_discrepancy": {
+   "properties": {
+    "discrepancy": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "po_line_id": {
+       "type": "string"
+      },
+      "qty": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "kind",
+      "po_line_id",
+      "qty"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "discrepancy"
+   ],
+   "type": "object"
+  },
+  "request_review": {
+   "properties": {
+    "review": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "subject_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "subject_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "review"
+   ],
+   "type": "object"
+  },
+  "set_po_status": {
+   "properties": {
+    "purchase_order": {
+     "properties": {
+      "expected_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "ordered_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "supplier_id": {
+       "type": "string"
+      },
+      "warehouse_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "expected_on",
+      "id",
+      "ordered_on",
+      "status",
+      "supplier_id",
+      "warehouse_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "purchase_order"
+   ],
+   "type": "object"
+  },
+  "set_reorder_point": {
+   "properties": {
+    "product": {
+     "properties": {
+      "category": {
+       "type": "string"
+      },
+      "discontinued": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "quality_hold": {
+       "type": "boolean"
+      },
+      "reorder_point": {
+       "type": "integer"
+      },
+      "reorder_qty": {
+       "type": "integer"
+      },
+      "sku": {
+       "type": "string"
+      },
+      "supplier_id": {
+       "type": "string"
+      },
+      "supply_risk": {
+       "type": "boolean"
+      },
+      "unit_cost_cents": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "category",
+      "discontinued",
+      "id",
+      "name",
+      "quality_hold",
+      "reorder_point",
+      "reorder_qty",
+      "sku",
+      "supplier_id",
+      "supply_risk",
+      "unit_cost_cents"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "product"
+   ],
+   "type": "object"
+  }
+ },
+ "leave": {
+  "add_public_holiday": {
+   "properties": {
+    "holiday": {
+     "properties": {
+      "country": {
+       "type": "string"
+      },
+      "date": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "country",
+      "date",
+      "id",
+      "name"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "holiday"
+   ],
+   "type": "object"
+  },
+  "cancel_leave_request": {
+   "properties": {
+    "request": {
+     "properties": {
+      "days": {
+       "type": "integer"
+      },
+      "decided_on": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "decision_reason": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "end_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "leave_type": {
+       "type": "string"
+      },
+      "requested_on": {
+       "type": "string"
+      },
+      "start_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "days",
+      "decided_on",
+      "decision_reason",
+      "employee_id",
+      "end_on",
+      "id",
+      "leave_type",
+      "requested_on",
+      "start_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "request"
+   ],
+   "type": "object"
+  },
+  "credit_leave_days": {
+   "properties": {
+    "adjustment": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "days": {
+       "type": "integer"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "leave_type": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "days",
+      "employee_id",
+      "id",
+      "kind",
+      "leave_type"
+     ],
+     "type": "object"
+    },
+    "balance": {
+     "properties": {
+      "days_remaining": {
+       "type": "integer"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "leave_type": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "days_remaining",
+      "employee_id",
+      "id",
+      "leave_type"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "adjustment",
+    "balance"
+   ],
+   "type": "object"
+  },
+  "decide_leave_request": {
+   "properties": {
+    "request": {
+     "properties": {
+      "days": {
+       "type": "integer"
+      },
+      "decided_on": {
+       "type": "string"
+      },
+      "decision_reason": {
+       "type": "string"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "end_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "leave_type": {
+       "type": "string"
+      },
+      "requested_on": {
+       "type": "string"
+      },
+      "start_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "days",
+      "decided_on",
+      "decision_reason",
+      "employee_id",
+      "end_on",
+      "id",
+      "leave_type",
+      "requested_on",
+      "start_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "request"
+   ],
+   "type": "object"
+  },
+  "delete_leave_request": {
+   "properties": {
+    "deleted": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "deleted"
+   ],
+   "type": "object"
+  },
+  "forfeit_leave_days": {
+   "properties": {
+    "adjustment": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "days": {
+       "type": "integer"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "leave_type": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "days",
+      "employee_id",
+      "id",
+      "kind",
+      "leave_type"
+     ],
+     "type": "object"
+    },
+    "balance": {
+     "properties": {
+      "days_remaining": {
+       "type": "integer"
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "leave_type": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "days_remaining",
+      "employee_id",
+      "id",
+      "leave_type"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "adjustment",
+    "balance"
+   ],
+   "type": "object"
+  },
+  "get_leave_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "carryover_cap_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "max_consecutive_days": {
+       "type": "integer"
+      },
+      "min_team_present": {
+       "type": "integer"
+      },
+      "notice_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "carryover_cap_days",
+      "id",
+      "max_consecutive_days",
+      "min_team_present",
+      "notice_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "get_leave_request": {
+   "properties": {
+    "request": {
+     "properties": {
+      "days": {
+       "type": "integer"
+      },
+      "decided_on": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "decision_reason": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "end_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "leave_type": {
+       "type": "string"
+      },
+      "requested_on": {
+       "type": "string"
+      },
+      "start_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "days",
+      "decided_on",
+      "decision_reason",
+      "employee_id",
+      "end_on",
+      "id",
+      "leave_type",
+      "requested_on",
+      "start_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "request"
+   ],
+   "type": "object"
+  },
+  "get_staff_member": {
+   "properties": {
+    "employee": {
+     "properties": {
+      "carryover_exempt": {
+       "type": "boolean"
+      },
+      "country": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "hired_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "team_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "carryover_exempt",
+      "country",
+      "email",
+      "hired_on",
+      "id",
+      "name",
+      "team_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "employee"
+   ],
+   "type": "object"
+  },
+  "get_team": {
+   "properties": {
+    "team": {
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "lead_id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "lead_id",
+      "name"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "team"
+   ],
+   "type": "object"
+  },
+  "list_leave_balances": {
+   "properties": {
+    "balances": {
+     "items": {
+      "properties": {
+       "days_remaining": {
+        "type": "integer"
+       },
+       "employee_id": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "leave_type": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "days_remaining",
+       "employee_id",
+       "id",
+       "leave_type"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "balances"
+   ],
+   "type": "object"
+  },
+  "list_leave_requests": {
+   "properties": {
+    "requests": {
+     "items": {
+      "properties": {
+       "days": {
+        "type": "integer"
+       },
+       "decided_on": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "decision_reason": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "employee_id": {
+        "type": "string"
+       },
+       "end_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "leave_type": {
+        "type": "string"
+       },
+       "requested_on": {
+        "type": "string"
+       },
+       "start_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "days",
+       "decided_on",
+       "decision_reason",
+       "employee_id",
+       "end_on",
+       "id",
+       "leave_type",
+       "requested_on",
+       "start_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "requests"
+   ],
+   "type": "object"
+  },
+  "list_public_holidays": {
+   "properties": {
+    "holidays": {
+     "items": {
+      "properties": {
+       "country": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "country",
+       "date",
+       "id",
+       "name"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "holidays"
+   ],
+   "type": "object"
+  },
+  "list_team_leave": {
+   "properties": {
+    "requests": {
+     "items": {
+      "properties": {
+       "days": {
+        "type": "integer"
+       },
+       "decided_on": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "decision_reason": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "employee_id": {
+        "type": "string"
+       },
+       "end_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "leave_type": {
+        "type": "string"
+       },
+       "requested_on": {
+        "type": "string"
+       },
+       "start_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "days",
+       "decided_on",
+       "decision_reason",
+       "employee_id",
+       "end_on",
+       "id",
+       "leave_type",
+       "requested_on",
+       "start_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "requests"
+   ],
+   "type": "object"
+  },
+  "list_team_members": {
+   "properties": {
+    "employees": {
+     "items": {
+      "properties": {
+       "carryover_exempt": {
+        "type": "boolean"
+       },
+       "country": {
+        "type": "string"
+       },
+       "email": {
+        "type": "string"
+       },
+       "hired_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "team_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "carryover_exempt",
+       "country",
+       "email",
+       "hired_on",
+       "id",
+       "name",
+       "team_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "employees"
+   ],
+   "type": "object"
+  },
+  "log_leave": {
+   "properties": {
+    "request": {
+     "properties": {
+      "days": {
+       "type": "integer"
+      },
+      "decided_on": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "decision_reason": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "employee_id": {
+       "type": "string"
+      },
+      "end_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "leave_type": {
+       "type": "string"
+      },
+      "requested_on": {
+       "type": "string"
+      },
+      "start_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "days",
+      "decided_on",
+      "decision_reason",
+      "employee_id",
+      "end_on",
+      "id",
+      "leave_type",
+      "requested_on",
+      "start_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "request"
+   ],
+   "type": "object"
+  },
+  "refer_to_hr": {
+   "properties": {
+    "review": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "subject_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "subject_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "review"
+   ],
+   "type": "object"
+  },
+  "set_staff_team": {
+   "properties": {
+    "employee": {
+     "properties": {
+      "carryover_exempt": {
+       "type": "boolean"
+      },
+      "country": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "hired_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "team_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "carryover_exempt",
+      "country",
+      "email",
+      "hired_on",
+      "id",
+      "name",
+      "team_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "employee"
+   ],
+   "type": "object"
+  }
+ },
+ "orders": {
+  "cancel_order": {
+   "properties": {
+    "order": {
+     "properties": {
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": "null"
+      },
+      "id": {
+       "type": "string"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "customer_id",
+      "delivered_on",
+      "id",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  },
+  "create_replacement": {
+   "properties": {
+    "replacement": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "order_item_id": {
+       "type": "string"
+      },
+      "qty": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "order_item_id",
+      "qty"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "replacement"
+   ],
+   "type": "object"
+  },
+  "delete_customer": {
+   "properties": {
+    "deleted": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "deleted"
+   ],
+   "type": "object"
+  },
+  "escalate": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "order_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "find_customer": {
+   "properties": {
+    "customer": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "tier": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "tier"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "customer"
+   ],
+   "type": "object"
+  },
+  "get_customer": {
+   "properties": {
+    "customer": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "tier": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "tier"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "customer"
+   ],
+   "type": "object"
+  },
+  "get_order": {
+   "properties": {
+    "order": {
+     "properties": {
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "id": {
+       "type": "string"
+      },
+      "items": {
+       "items": {
+        "properties": {
+         "category": {
+          "type": "string"
+         },
+         "final_sale": {
+          "type": "boolean"
+         },
+         "id": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "order_id": {
+          "type": "string"
+         },
+         "qty": {
+          "type": "integer"
+         },
+         "sku": {
+          "type": "string"
+         },
+         "unit_price_cents": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "category",
+         "final_sale",
+         "id",
+         "name",
+         "order_id",
+         "qty",
+         "sku",
+         "unit_price_cents"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "customer_id",
+      "delivered_on",
+      "id",
+      "items",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  },
+  "get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "approval_limit_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "late_credit_cap_cents": {
+       "type": "integer"
+      },
+      "late_credit_cents_per_day": {
+       "type": "integer"
+      },
+      "restocking_fee_pct": {
+       "type": "integer"
+      },
+      "return_window_days": {
+       "type": "integer"
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "approval_limit_cents",
+      "id",
+      "late_credit_cap_cents",
+      "late_credit_cents_per_day",
+      "restocking_fee_pct",
+      "return_window_days",
+      "text"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "issue_credit": {
+   "properties": {
+    "credit": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "customer_id": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "customer_id",
+      "id",
+      "order_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "credit"
+   ],
+   "type": "object"
+  },
+  "issue_refund": {
+   "properties": {
+    "refund": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "order_item_id": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "created_on",
+      "id",
+      "order_id",
+      "order_item_id",
+      "reason"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "refund"
+   ],
+   "type": "object"
+  },
+  "list_credits": {
+   "properties": {
+    "credits": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "customer_id": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "order_id": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "created_on",
+       "customer_id",
+       "id",
+       "order_id",
+       "reason"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "credits"
+   ],
+   "type": "object"
+  },
+  "list_orders": {
+   "properties": {
+    "orders": {
+     "items": {
+      "properties": {
+       "customer_id": {
+        "type": "string"
+       },
+       "delivered_on": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "id": {
+        "type": "string"
+       },
+       "placed_on": {
+        "type": "string"
+       },
+       "promised_by": {
+        "type": "string"
+       },
+       "shipping_cents": {
+        "type": "integer"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "customer_id",
+       "delivered_on",
+       "id",
+       "placed_on",
+       "promised_by",
+       "shipping_cents",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "orders"
+   ],
+   "type": "object"
+  },
+  "list_refunds": {
+   "properties": {
+    "refunds": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "order_id": {
+        "type": "string"
+       },
+       "order_item_id": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "created_on",
+       "id",
+       "order_id",
+       "order_item_id",
+       "reason"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "refunds"
+   ],
+   "type": "object"
+  },
+  "list_returns": {
+   "properties": {
+    "returns": {
+     "items": {
+      "properties": {
+       "condition": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "order_item_id": {
+        "type": "string"
+       },
+       "qty": {
+        "type": "integer"
+       },
+       "received_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "condition",
+       "id",
+       "order_item_id",
+       "qty",
+       "received_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "returns"
+   ],
+   "type": "object"
+  },
+  "send_message": {
+   "properties": {
+    "message": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "customer_id": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "created_on",
+      "customer_id",
+      "id",
+      "subject"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "message"
+   ],
+   "type": "object"
+  },
+  "set_customer_tier": {
+   "properties": {
+    "customer": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "joined_on": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "tier": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "joined_on",
+      "name",
+      "tier"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "customer"
+   ],
+   "type": "object"
+  },
+  "update_shipping_address": {
+   "properties": {
+    "order": {
+     "properties": {
+      "address": {
+       "type": "string"
+      },
+      "customer_id": {
+       "type": "string"
+      },
+      "delivered_on": {
+       "type": "null"
+      },
+      "id": {
+       "type": "string"
+      },
+      "placed_on": {
+       "type": "string"
+      },
+      "promised_by": {
+       "type": "string"
+      },
+      "shipping_cents": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "address",
+      "customer_id",
+      "delivered_on",
+      "id",
+      "placed_on",
+      "promised_by",
+      "shipping_cents",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "type": "object"
+  }
+ },
+ "support": {
+  "add_note": {
+   "properties": {
+    "note": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "ticket_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "created_on",
+      "id",
+      "ticket_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "note"
+   ],
+   "type": "object"
+  },
+  "add_tag": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "assign_ticket": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "close_ticket": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "create_credit_note": {
+   "properties": {
+    "credit_note": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "amount_cents": {
+       "type": "integer"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "invoice_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_id",
+      "amount_cents",
+      "created_on",
+      "id",
+      "invoice_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "credit_note"
+   ],
+   "type": "object"
+  },
+  "delete_ticket": {
+   "properties": {
+    "deleted": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "deleted"
+   ],
+   "type": "object"
+  },
+  "escalate_ticket": {
+   "properties": {
+    "escalation": {
+     "properties": {
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "ticket_id": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "created_on",
+      "id",
+      "note",
+      "reason",
+      "ticket_id",
+      "to"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "escalation"
+   ],
+   "type": "object"
+  },
+  "find_account": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "get_account": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "get_contact": {
+   "properties": {
+    "contact": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "phone": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_id",
+      "email",
+      "id",
+      "name",
+      "phone",
+      "title"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "contact"
+   ],
+   "type": "object"
+  },
+  "get_policy": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "churn_mrr_threshold_cents": {
+       "type": "integer"
+      },
+      "refund_limit_cents": {
+       "type": "integer"
+      },
+      "refund_window_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "churn_mrr_threshold_cents",
+      "refund_limit_cents",
+      "refund_window_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "get_sla_policy": {
+   "properties": {
+    "sla_days": {
+     "properties": {
+      "high": {
+       "type": "integer"
+      },
+      "low": {
+       "type": "integer"
+      },
+      "normal": {
+       "type": "integer"
+      },
+      "urgent": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "high",
+      "low",
+      "normal",
+      "urgent"
+     ],
+     "type": "object"
+    },
+    "stale_days": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "sla_days",
+    "stale_days"
+   ],
+   "type": "object"
+  },
+  "get_ticket": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "list_credit_notes": {
+   "properties": {
+    "credit_notes": {
+     "items": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "amount_cents": {
+        "type": "integer"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "account_id",
+       "amount_cents",
+       "created_on",
+       "id",
+       "invoice_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "credit_notes"
+   ],
+   "type": "object"
+  },
+  "list_invoices": {
+   "properties": {
+    "invoices": {
+     "items": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "amount_cents": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "issued_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "account_id",
+       "amount_cents",
+       "id",
+       "issued_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "invoices"
+   ],
+   "type": "object"
+  },
+  "list_macros": {
+   "properties": {
+    "macros": {
+     "items": {
+      "properties": {
+       "body": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "key": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "body",
+       "id",
+       "key",
+       "title"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "macros"
+   ],
+   "type": "object"
+  },
+  "list_tickets": {
+   "properties": {
+    "tickets": {
+     "items": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       },
+       "contact_id": {
+        "type": "string"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "last_customer_reply_on": {
+        "type": "string"
+       },
+       "priority": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "status": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "tags": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       "team": {
+        "type": [
+         "null",
+         "string"
+        ]
+       }
+      },
+      "required": [
+       "account_id",
+       "body",
+       "contact_id",
+       "created_on",
+       "id",
+       "last_customer_reply_on",
+       "priority",
+       "status",
+       "subject",
+       "tags",
+       "team"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "tickets"
+   ],
+   "type": "object"
+  },
+  "merge_tickets": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "post_reply": {
+   "properties": {
+    "reply": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "ticket_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "created_on",
+      "id",
+      "ticket_id"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reply"
+   ],
+   "type": "object"
+  },
+  "search_contacts": {
+   "properties": {
+    "contacts": {
+     "items": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "email": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "phone": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "account_id",
+       "email",
+       "id",
+       "name",
+       "phone",
+       "title"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "contacts"
+   ],
+   "type": "object"
+  },
+  "set_account_plan": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "set_priority": {
+   "properties": {
+    "ticket": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "contact_id": {
+       "type": "string"
+      },
+      "created_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "last_customer_reply_on": {
+       "type": "string"
+      },
+      "priority": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "team": {
+       "type": [
+        "null",
+        "string"
+       ]
+      }
+     },
+     "required": [
+      "account_id",
+      "body",
+      "contact_id",
+      "created_on",
+      "id",
+      "last_customer_reply_on",
+      "priority",
+      "status",
+      "subject",
+      "tags",
+      "team"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "ticket"
+   ],
+   "type": "object"
+  },
+  "update_contact": {
+   "properties": {
+    "contact": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "phone": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_id",
+      "email",
+      "id",
+      "name",
+      "phone",
+      "title"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "contact"
+   ],
+   "type": "object"
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "ok": true,
+ "diagnostics": [],
+ "facts": {
+  "tools": [
+   {
+    "name": "get_order",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     2
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "list_returns",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     3
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "list_refunds",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     4
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "issue_refund",
+    "effect": "write",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     19
+    ],
+    "inLoop": true
+   }
+  ],
+  "writes": [
+   "issue_refund"
+  ],
+  "handovers": [],
+  "modelCalls": [],
+  "loops": [
+   {
+    "line": 9,
+    "kind": "for-of",
+    "effects": [
+     "issue_refund"
+    ]
+   }
+  ],
+  "effectSites": 4
+ }
+}

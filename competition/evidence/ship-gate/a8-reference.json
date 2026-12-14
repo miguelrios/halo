@@ -1,0 +1,50 @@
+{
+ "kind": "a8-recount-reference",
+ "source": {
+  "decision_a8": {
+   "path": "results/ship-gate/decision-a8.json",
+   "commit": "b302b69c55f1a53506075b3c46efd19041f6a40f",
+   "sha256": "e3c44410b24546774c2e283d954ecc7f8681b56d6e10b6ce58f11dc1d99a5467"
+  },
+  "a8_audit": {
+   "commit": "c94e2b0f19d06c1ae79bf0e626ab4acdf7f39aec",
+   "path": "results/ship-gate/audit-a8-read.json",
+   "evidence_sha256": "7f79c4ae55fb69dd5170293e9f95d51120abcc2dd7373879ea817da47c4df216",
+   "recount_blob": "3ba0f81761220be62760df014a8cd70947af4b6f"
+  },
+  "a8_paired": {
+   "blob": "67294d980bb9ac9db2157ee0d386b8993f34075c",
+   "sha256": "756904f08b57ee5e475f2b62d6bc687179bdbf37800b20379104a23b5ca38c6b"
+  }
+ },
+ "r5_net": {
+  "better": 75,
+  "worse": 13,
+  "net": 62
+ },
+ "r5_sign": {
+  "p": 4.663133022833751e-12,
+  "p_exact": "721584884684971/154742504910672534362390528"
+ },
+ "r5_write": {
+  "better": 74,
+  "worse": 11
+ },
+ "r5_family_veto": {
+  "vetoed": [],
+  "worst": 1
+ },
+ "r5_clear_break": {
+  "broken_clear_passes": 13,
+  "recovered_ambiguity_misses": 21
+ },
+ "identity_checks": {
+  "serving": true,
+  "session_id": true,
+  "ids": false,
+  "rc": true,
+  "runs": true,
+  "gold_probe": true,
+  "r5bank_guard": true
+ }
+}

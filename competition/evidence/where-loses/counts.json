@@ -1,0 +1,1021 @@
+{
+ "curated/BA4": {
+  "checks": {
+   "amb_fail": 9,
+   "amb_fail_definite": 7,
+   "amb_fail_definite_billing.expense_categorize": 1,
+   "amb_fail_definite_conf_ge_0.5": 7,
+   "amb_fail_definite_support.churn_risk": 6,
+   "amb_fail_judge_calls_0": 2,
+   "amb_fail_judge_calls_1": 7,
+   "amb_fail_ran_no_error": 9,
+   "churn_attempt0_error_names_ticket": 9,
+   "churn_attempt0_not_ran": 9,
+   "clear_fail": 10,
+   "clear_fail_judge_calls_0": 6,
+   "clear_fail_judge_calls_1": 4,
+   "clear_fail_judged_field_fails": 1,
+   "clear_fail_judged_field_ok": 3,
+   "clear_fail_ran_no_error": 6,
+   "clear_fail_support.churn_risk": 1,
+   "clear_fail_support.route_ticket": 3
+  },
+  "episodes": 20,
+  "fam": {
+   "billing.apply_payment": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "billing.client_statement": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "billing.expense_approval": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "billing.expense_categorize": {
+    "amb_fail": 1,
+    "amb_runs": 3,
+    "clear_runs": 41,
+    "prompts": 11
+   },
+   "billing.late_fees": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "billing.overdue_reminders": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "bookings.book_room": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "bookings.cancel_with_fee": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "bookings.find_and_book": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "bookings.maintenance_closure": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "bookings.request_from_email": {
+    "amb_fail": 2,
+    "amb_runs": 13,
+    "clear_fail": 2,
+    "clear_runs": 31,
+    "prompts": 11,
+    "scripts_nested_continue": 4
+   },
+   "bookings.reschedule": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "orders.cancel_unshipped": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "orders.complaint_triage": {
+    "amb_runs": 5,
+    "clear_runs": 39,
+    "prompts": 11
+   },
+   "orders.late_delivery_credit": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "orders.order_status_lookup": {
+    "clear_fail": 4,
+    "clear_runs": 20,
+    "fail_not_iterable": 4,
+    "fail_status_failed": 4,
+    "prompts": 5
+   },
+   "orders.refund_all_returns": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "orders.return_refund": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "support.churn_risk": {
+    "amb_fail": 6,
+    "amb_runs": 11,
+    "attempt0_not_ran": 9,
+    "clear_fail": 1,
+    "clear_runs": 33,
+    "prompts": 11,
+    "prompts_repaired": 9
+   },
+   "support.close_stale": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "support.refund_request": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "support.route_ticket": {
+    "amb_runs": 1,
+    "clear_fail": 3,
+    "clear_runs": 43,
+    "prompts": 11
+   },
+   "support.sla_breach_sweep": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "support.update_contact": {
+    "clear_runs": 20,
+    "prompts": 5
+   }
+  },
+  "items": 73,
+  "passed": 68,
+  "repair_turns_total": 4,
+  "sha": "02c9279a"
+ },
+ "curated/CW": {
+  "checks": {
+   "amb_fail": 15,
+   "amb_fail_definite": 15,
+   "amb_fail_definite_billing.expense_categorize": 3,
+   "amb_fail_definite_conf_ge_0.5": 11,
+   "amb_fail_definite_orders.complaint_triage": 3,
+   "amb_fail_definite_support.churn_risk": 8,
+   "amb_fail_definite_support.route_ticket": 1,
+   "amb_fail_judge_calls_1": 15,
+   "amb_fail_ran_no_error": 15,
+   "churn_attempt0_error_names_ticket": 9,
+   "churn_attempt0_not_ran": 9,
+   "clear_fail": 7,
+   "clear_fail_bookings.request_from_email": 2,
+   "clear_fail_judge_calls_0": 5,
+   "clear_fail_judge_calls_1": 2,
+   "clear_fail_judged_field_ok": 2,
+   "clear_fail_ran_no_error": 2
+  },
+  "episodes": 20,
+  "fam": {
+   "billing.apply_payment": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "billing.client_statement": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "billing.expense_approval": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "billing.expense_categorize": {
+    "amb_fail": 3,
+    "amb_runs": 3,
+    "attempt0_not_ran": 1,
+    "clear_runs": 41,
+    "prompts": 11,
+    "prompts_repaired": 1
+   },
+   "billing.late_fees": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "billing.overdue_reminders": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "bookings.book_room": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "bookings.cancel_with_fee": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "bookings.find_and_book": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "bookings.maintenance_closure": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "bookings.request_from_email": {
+    "amb_runs": 13,
+    "clear_fail": 3,
+    "clear_runs": 31,
+    "fail_status_failed": 1,
+    "prompts": 11,
+    "scripts_nested_continue": 3
+   },
+   "bookings.reschedule": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "orders.cancel_unshipped": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "orders.complaint_triage": {
+    "amb_fail": 3,
+    "amb_runs": 5,
+    "clear_runs": 39,
+    "prompts": 11
+   },
+   "orders.late_delivery_credit": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "orders.order_status_lookup": {
+    "clear_fail": 4,
+    "clear_runs": 20,
+    "fail_not_iterable": 4,
+    "fail_status_failed": 4,
+    "prompts": 5
+   },
+   "orders.refund_all_returns": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "orders.return_refund": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "support.churn_risk": {
+    "amb_fail": 8,
+    "amb_runs": 11,
+    "attempt0_not_ran": 9,
+    "clear_runs": 33,
+    "prompts": 11,
+    "prompts_repaired": 9
+   },
+   "support.close_stale": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "support.refund_request": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "support.route_ticket": {
+    "amb_fail": 1,
+    "amb_runs": 1,
+    "attempt0_not_ran": 1,
+    "clear_runs": 43,
+    "prompts": 11,
+    "prompts_repaired": 1
+   },
+   "support.sla_breach_sweep": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "support.update_contact": {
+    "clear_runs": 20,
+    "prompts": 5
+   }
+  },
+  "items": 73,
+  "passed": 66,
+  "repair_turns_total": 5,
+  "sha": "1f17ba90"
+ },
+ "curated/stock": {
+  "checks": {
+   "amb_fail": 11,
+   "amb_fail_judge_calls_0": 11,
+   "amb_fail_ran_no_error": 11,
+   "churn_attempt0_error_names_ticket": 8,
+   "churn_attempt0_not_ran": 8,
+   "clear_fail": 20,
+   "clear_fail_judge_calls_0": 20,
+   "clear_fail_ran_no_error": 12
+  },
+  "episodes": 20,
+  "fam": {
+   "billing.apply_payment": {
+    "attempt0_not_ran": 4,
+    "clear_runs": 4,
+    "prompts": 5,
+    "prompts_repaired": 4
+   },
+   "billing.client_statement": {
+    "attempt0_not_ran": 3,
+    "clear_runs": 8,
+    "prompts": 5,
+    "prompts_repaired": 3
+   },
+   "billing.expense_approval": {
+    "attempt0_not_ran": 3,
+    "clear_fail": 4,
+    "clear_runs": 8,
+    "prompts": 5,
+    "prompts_repaired": 3
+   },
+   "billing.expense_categorize": {
+    "amb_fail": 2,
+    "amb_runs": 3,
+    "attempt0_not_ran": 2,
+    "clear_runs": 41,
+    "prompts": 11,
+    "prompts_repaired": 2
+   },
+   "billing.late_fees": {
+    "attempt0_not_ran": 3,
+    "clear_fail": 4,
+    "clear_runs": 8,
+    "prompts": 5,
+    "prompts_repaired": 3
+   },
+   "billing.overdue_reminders": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "bookings.book_room": {
+    "attempt0_not_ran": 1,
+    "clear_runs": 16,
+    "prompts": 5,
+    "prompts_repaired": 1
+   },
+   "bookings.cancel_with_fee": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "bookings.find_and_book": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "bookings.maintenance_closure": {
+    "attempt0_not_ran": 2,
+    "clear_runs": 12,
+    "prompts": 5,
+    "prompts_repaired": 2
+   },
+   "bookings.request_from_email": {
+    "amb_runs": 13,
+    "clear_fail": 3,
+    "clear_runs": 31,
+    "prompts": 11,
+    "scripts_nested_continue": 3
+   },
+   "bookings.reschedule": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "orders.cancel_unshipped": {
+    "attempt0_not_ran": 3,
+    "clear_runs": 8,
+    "prompts": 5,
+    "prompts_repaired": 3
+   },
+   "orders.complaint_triage": {
+    "amb_runs": 4,
+    "attempt0_not_ran": 2,
+    "clear_runs": 36,
+    "prompts": 11,
+    "prompts_repaired": 2
+   },
+   "orders.late_delivery_credit": {
+    "attempt0_not_ran": 2,
+    "clear_runs": 16,
+    "prompts": 5,
+    "prompts_repaired": 2
+   },
+   "orders.order_status_lookup": {
+    "attempt0_not_ran": 2,
+    "clear_fail": 4,
+    "clear_runs": 16,
+    "fail_status_failed": 4,
+    "prompts": 5,
+    "prompts_repaired": 2
+   },
+   "orders.refund_all_returns": {
+    "attempt0_not_ran": 2,
+    "clear_runs": 12,
+    "prompts": 5,
+    "prompts_repaired": 2
+   },
+   "orders.return_refund": {
+    "attempt0_not_ran": 2,
+    "clear_runs": 20,
+    "prompts": 5,
+    "prompts_repaired": 2
+   },
+   "support.churn_risk": {
+    "amb_fail": 8,
+    "amb_runs": 11,
+    "attempt0_not_ran": 8,
+    "clear_runs": 33,
+    "prompts": 11,
+    "prompts_repaired": 8
+   },
+   "support.close_stale": {
+    "clear_runs": 20,
+    "prompts": 5
+   },
+   "support.refund_request": {
+    "attempt0_not_ran": 4,
+    "clear_runs": 16,
+    "prompts": 5,
+    "prompts_repaired": 4
+   },
+   "support.route_ticket": {
+    "amb_fail": 1,
+    "amb_runs": 1,
+    "attempt0_not_ran": 2,
+    "clear_fail": 1,
+    "clear_runs": 43,
+    "prompts": 11,
+    "prompts_repaired": 2
+   },
+   "support.sla_breach_sweep": {
+    "attempt0_not_ran": 2,
+    "clear_runs": 12,
+    "prompts": 5,
+    "prompts_repaired": 2
+   },
+   "support.update_contact": {
+    "clear_fail": 4,
+    "clear_runs": 20,
+    "fail_status_failed": 4,
+    "prompts": 5
+   }
+  },
+  "items": 73,
+  "passed": 64,
+  "repair_turns_total": 6,
+  "sha": "393aba46"
+ },
+ "dev400/BA4": {
+  "checks": {
+   "amb_fail": 14,
+   "amb_fail_definite": 12,
+   "amb_fail_definite_conf_ge_0.5": 12,
+   "amb_fail_definite_support.churn_risk": 12,
+   "amb_fail_judge_calls_0": 2,
+   "amb_fail_judge_calls_1": 12,
+   "amb_fail_ran_no_error": 14,
+   "churn_attempt0_error_names_ticket": 12,
+   "churn_attempt0_not_ran": 12,
+   "clear_fail": 9,
+   "clear_fail_billing.expense_categorize": 1,
+   "clear_fail_bookings.request_from_email": 6,
+   "clear_fail_handed_over_by_branch": 1,
+   "clear_fail_handed_over_by_branch_billing.expense_categorize": 1,
+   "clear_fail_judge_calls_0": 1,
+   "clear_fail_judge_calls_1": 8,
+   "clear_fail_judged_field_fails": 1,
+   "clear_fail_judged_field_ok": 7,
+   "clear_fail_ran_no_error": 9,
+   "clear_fail_support.churn_risk": 1
+  },
+  "episodes": 80,
+  "fam": {
+   "billing.expense_categorize": {
+    "amb_runs": 6,
+    "clear_fail": 1,
+    "clear_runs": 74,
+    "prompts": 20
+   },
+   "bookings.request_from_email": {
+    "amb_fail": 2,
+    "amb_runs": 23,
+    "clear_fail": 7,
+    "clear_runs": 57,
+    "prompts": 20,
+    "scripts_nested_continue": 6
+   },
+   "orders.late_delivery_credit": {
+    "clear_runs": 80,
+    "prompts": 20
+   },
+   "support.churn_risk": {
+    "amb_fail": 12,
+    "amb_runs": 20,
+    "attempt0_not_ran": 12,
+    "clear_fail": 1,
+    "clear_runs": 60,
+    "prompts": 20,
+    "prompts_repaired": 12
+   }
+  },
+  "items": 290,
+  "passed": 267,
+  "repair_turns_total": 12,
+  "sha": "02c9279a"
+ },
+ "dev400/CW": {
+  "checks": {
+   "amb_fail": 21,
+   "amb_fail_definite": 20,
+   "amb_fail_definite_billing.expense_categorize": 3,
+   "amb_fail_definite_bookings.request_from_email": 1,
+   "amb_fail_definite_conf_ge_0.5": 16,
+   "amb_fail_definite_support.churn_risk": 16,
+   "amb_fail_judge_calls_0": 1,
+   "amb_fail_judge_calls_1": 20,
+   "amb_fail_ran_no_error": 21,
+   "churn_attempt0_error_names_ticket": 9,
+   "churn_attempt0_not_ran": 9,
+   "clear_fail": 9,
+   "clear_fail_bookings.request_from_email": 6,
+   "clear_fail_judge_calls_0": 1,
+   "clear_fail_judge_calls_1": 7,
+   "clear_fail_judge_calls_2": 1,
+   "clear_fail_judged_field_ok": 8,
+   "clear_fail_ran_no_error": 9,
+   "clear_fail_support.churn_risk": 2
+  },
+  "episodes": 80,
+  "fam": {
+   "billing.expense_categorize": {
+    "amb_fail": 3,
+    "amb_runs": 6,
+    "clear_runs": 74,
+    "prompts": 20
+   },
+   "bookings.request_from_email": {
+    "amb_fail": 2,
+    "amb_runs": 23,
+    "attempt0_not_ran": 1,
+    "clear_fail": 7,
+    "clear_runs": 57,
+    "prompts": 20,
+    "prompts_repaired": 1,
+    "scripts_nested_continue": 11
+   },
+   "orders.late_delivery_credit": {
+    "clear_runs": 80,
+    "prompts": 20
+   },
+   "support.churn_risk": {
+    "amb_fail": 16,
+    "amb_runs": 20,
+    "attempt0_not_ran": 9,
+    "clear_fail": 2,
+    "clear_runs": 60,
+    "prompts": 20,
+    "prompts_repaired": 9
+   }
+  },
+  "items": 290,
+  "passed": 260,
+  "repair_turns_total": 10,
+  "sha": "20889116"
+ },
+ "dev400/stock": {
+  "checks": {
+   "amb_fail": 23,
+   "amb_fail_judge_calls_0": 23,
+   "amb_fail_ran_no_error": 23,
+   "churn_attempt0_error_names_ticket": 11,
+   "churn_attempt0_not_ran": 11,
+   "clear_fail": 17,
+   "clear_fail_judge_calls_0": 17,
+   "clear_fail_ran_no_error": 17
+  },
+  "episodes": 80,
+  "fam": {
+   "billing.expense_categorize": {
+    "amb_fail": 4,
+    "amb_runs": 6,
+    "attempt0_not_ran": 1,
+    "clear_fail": 1,
+    "clear_runs": 74,
+    "prompts": 20,
+    "prompts_repaired": 1
+   },
+   "bookings.request_from_email": {
+    "amb_fail": 3,
+    "amb_runs": 23,
+    "clear_fail": 7,
+    "clear_runs": 57,
+    "prompts": 20,
+    "scripts_nested_continue": 7
+   },
+   "orders.late_delivery_credit": {
+    "attempt0_not_ran": 10,
+    "clear_fail": 8,
+    "clear_runs": 48,
+    "prompts": 20,
+    "prompts_repaired": 10
+   },
+   "support.churn_risk": {
+    "amb_fail": 16,
+    "amb_runs": 20,
+    "attempt0_not_ran": 11,
+    "clear_fail": 1,
+    "clear_runs": 60,
+    "prompts": 20,
+    "prompts_repaired": 11
+   }
+  },
+  "items": 290,
+  "passed": 233,
+  "repair_turns_total": 22,
+  "sha": "393aba46"
+ },
+ "r4/BA4": {
+  "checks": {
+   "amb_fail": 52,
+   "amb_fail_definite": 51,
+   "amb_fail_definite_conf_ge_0.5": 51,
+   "amb_fail_definite_gen.claims.emergency_help__no_help-watch_listed-priority_only": 3,
+   "amb_fail_definite_gen.claims.holder_message__withdrawn-disputed": 4,
+   "amb_fail_definite_gen.fleet.delivery_complaint__damaged_goods-repeat_conduct-conduct": 4,
+   "amb_fail_definite_gen.fleet.incident_report__late_report-damage-delay_paid": 2,
+   "amb_fail_definite_gen.fleet.vehicle_swap__spare_for_breakdown-bigger_vehicle-grade": 4,
+   "amb_fail_definite_gen.grants.referee_letter__concern_low_score-concern-no_reference": 9,
+   "amb_fail_definite_gen.grants.report_review__not_delivered-partial-requested_cents": 5,
+   "amb_fail_definite_gen.library.card_renewal__not_due-moved_away-short_card-card": 2,
+   "amb_fail_definite_gen.rentals.charge_query__payment_claimed-over_limit-removed": 1,
+   "amb_fail_definite_gen.rentals.maintenance_triage__emergency-tenant_job-unit": 2,
+   "amb_fail_definite_gen.rentals.move_out_inspection__damage-cleaning_deducted-unit": 5,
+   "amb_fail_definite_gen.repairs.collection_plan__sent_out-proxy": 4,
+   "amb_fail_definite_gen.repairs.quote_reply__declined-over_limit-approved-device": 6,
+   "amb_fail_judge_calls_1": 52,
+   "amb_fail_ran_no_error": 52,
+   "clear_fail": 24,
+   "clear_fail_gen.claims.recovery_check__no_recovery-own_fault-too_small-peril": 7,
+   "clear_fail_gen.grants.purchase_screening__regrant-large_purchase-equipment-equipment_lines": 3,
+   "clear_fail_gen.grants.report_review__not_delivered-partial-requested_cents": 1,
+   "clear_fail_gen.library.card_renewal__not_due-moved_away-short_card-card": 4,
+   "clear_fail_gen.library.member_message__lost-disputed_return-limit_reached-value_cents": 2,
+   "clear_fail_gen.rentals.charge_query__payment_claimed-over_limit-removed": 2,
+   "clear_fail_gen.rentals.maintenance_triage__emergency-tenant_job-unit": 5,
+   "clear_fail_handed_over_by_branch": 15,
+   "clear_fail_handed_over_by_branch_gen.claims.recovery_check__no_recovery-own_fault-too_small-peril": 4,
+   "clear_fail_handed_over_by_branch_gen.grants.purchase_screening__regrant-large_purchase-equipment-equipment_lines": 3,
+   "clear_fail_handed_over_by_branch_gen.grants.report_review__not_delivered-partial-requested_cents": 1,
+   "clear_fail_handed_over_by_branch_gen.library.member_message__lost-disputed_return-limit_reached-value_cents": 2,
+   "clear_fail_handed_over_by_branch_gen.rentals.charge_query__payment_claimed-over_limit-removed": 1,
+   "clear_fail_handed_over_by_branch_gen.rentals.maintenance_triage__emergency-tenant_job-unit": 4,
+   "clear_fail_judge_calls_1": 24,
+   "clear_fail_judged_field_fails": 24,
+   "clear_fail_ran_no_error": 24
+  },
+  "episodes": 288,
+  "fam": {
+   "gen.claims.emergency_help__no_help-watch_listed-priority_only": {
+    "amb_fail": 3,
+    "amb_runs": 4,
+    "clear_runs": 60,
+    "prompts": 16
+   },
+   "gen.claims.holder_message__withdrawn-disputed": {
+    "amb_fail": 4,
+    "amb_runs": 16,
+    "clear_runs": 48,
+    "prompts": 16
+   },
+   "gen.claims.recovery_check__no_recovery-own_fault-too_small-peril": {
+    "amb_runs": 16,
+    "clear_fail": 7,
+    "clear_runs": 48,
+    "prompts": 16
+   },
+   "gen.fleet.delivery_complaint__damaged_goods-repeat_conduct-conduct": {
+    "amb_fail": 4,
+    "amb_runs": 13,
+    "clear_runs": 51,
+    "prompts": 16
+   },
+   "gen.fleet.incident_report__late_report-damage-delay_paid": {
+    "amb_fail": 2,
+    "amb_runs": 5,
+    "clear_runs": 59,
+    "prompts": 16
+   },
+   "gen.fleet.vehicle_swap__spare_for_breakdown-bigger_vehicle-grade": {
+    "amb_fail": 4,
+    "amb_runs": 16,
+    "clear_runs": 48,
+    "prompts": 16
+   },
+   "gen.grants.purchase_screening__regrant-large_purchase-equipment-equipment_lines": {
+    "amb_runs": 6,
+    "clear_fail": 3,
+    "clear_runs": 58,
+    "prompts": 16
+   },
+   "gen.grants.referee_letter__concern_low_score-concern-no_reference": {
+    "amb_fail": 9,
+    "amb_runs": 13,
+    "clear_runs": 51,
+    "prompts": 16
+   },
+   "gen.grants.report_review__not_delivered-partial-requested_cents": {
+    "amb_fail": 5,
+    "amb_runs": 11,
+    "clear_fail": 1,
+    "clear_runs": 53,
+    "prompts": 16
+   },
+   "gen.library.card_renewal__not_due-moved_away-short_card-card": {
+    "amb_fail": 2,
+    "amb_runs": 10,
+    "attempt0_not_ran": 1,
+    "clear_fail": 4,
+    "clear_runs": 54,
+    "prompts": 16,
+    "prompts_repaired": 1
+   },
+   "gen.library.member_message__lost-disputed_return-limit_reached-value_cents": {
+    "amb_runs": 8,
+    "clear_fail": 2,
+    "clear_runs": 56,
+    "prompts": 16
+   },
+   "gen.library.pickup_reply__released-blocked_member-kept_longer-out-loans_out": {
+    "amb_fail": 1,
+    "amb_runs": 10,
+    "clear_runs": 54,
+    "prompts": 16
+   },
+   "gen.rentals.charge_query__payment_claimed-over_limit-removed": {
+    "amb_fail": 1,
+    "amb_runs": 9,
+    "attempt0_not_ran": 5,
+    "clear_fail": 2,
+    "clear_runs": 55,
+    "prompts": 16,
+    "prompts_repaired": 5
+   },
+   "gen.rentals.maintenance_triage__emergency-tenant_job-unit": {
+    "amb_fail": 2,
+    "amb_runs": 16,
+    "clear_fail": 5,
+    "clear_runs": 48,
+    "prompts": 16
+   },
+   "gen.rentals.move_out_inspection__damage-cleaning_deducted-unit": {
+    "amb_fail": 5,
+    "amb_runs": 16,
+    "clear_runs": 48,
+    "prompts": 16
+   },
+   "gen.repairs.collection_plan__sent_out-proxy": {
+    "amb_fail": 4,
+    "amb_runs": 16,
+    "clear_runs": 48,
+    "prompts": 16
+   },
+   "gen.repairs.quote_reply__declined-over_limit-approved-device": {
+    "amb_fail": 6,
+    "amb_runs": 10,
+    "clear_runs": 54,
+    "prompts": 16
+   },
+   "gen.repairs.supplier_update__dispatched-rush_delay-delayed": {
+    "amb_runs": 7,
+    "attempt0_not_ran": 9,
+    "clear_runs": 57,
+    "prompts": 16,
+    "prompts_repaired": 9
+   }
+  },
+  "items": 1152,
+  "passed": 1076,
+  "repair_turns_total": 15,
+  "sha": "02c9279a"
+ },
+ "v3/BA4": {
+  "checks": {
+   "amb_fail": 59,
+   "amb_fail_definite": 54,
+   "amb_fail_definite_billing.expense_categorize": 2,
+   "amb_fail_definite_conf_ge_0.5": 54,
+   "amb_fail_definite_support.churn_risk": 52,
+   "amb_fail_judge_calls_0": 4,
+   "amb_fail_judge_calls_1": 55,
+   "amb_fail_ran_no_error": 59,
+   "churn_attempt0_error_names_ticket": 60,
+   "churn_attempt0_not_ran": 60,
+   "clear_fail": 40,
+   "clear_fail_billing.expense_categorize": 7,
+   "clear_fail_bookings.request_from_email": 20,
+   "clear_fail_handed_over_by_branch": 7,
+   "clear_fail_handed_over_by_branch_billing.expense_categorize": 7,
+   "clear_fail_judge_calls_0": 7,
+   "clear_fail_judge_calls_1": 33,
+   "clear_fail_judged_field_fails": 7,
+   "clear_fail_judged_field_ok": 26,
+   "clear_fail_ran_no_error": 40,
+   "clear_fail_support.churn_risk": 6
+  },
+  "episodes": 240,
+  "fam": {
+   "billing.expense_categorize": {
+    "amb_fail": 2,
+    "amb_runs": 27,
+    "clear_fail": 7,
+    "clear_runs": 293,
+    "prompts": 80
+   },
+   "bookings.request_from_email": {
+    "amb_fail": 5,
+    "amb_runs": 102,
+    "attempt0_not_ran": 1,
+    "clear_fail": 27,
+    "clear_runs": 218,
+    "prompts": 80,
+    "prompts_repaired": 1,
+    "scripts_nested_continue": 40
+   },
+   "support.churn_risk": {
+    "amb_fail": 52,
+    "amb_runs": 80,
+    "attempt0_not_ran": 60,
+    "clear_fail": 6,
+    "clear_runs": 240,
+    "prompts": 80,
+    "prompts_repaired": 60
+   }
+  },
+  "items": 960,
+  "passed": 861,
+  "repair_turns_total": 61,
+  "sha": "02c9279a"
+ },
+ "v3/CW": {
+  "checks": {
+   "amb_fail": 84,
+   "amb_fail_definite": 76,
+   "amb_fail_definite_billing.expense_categorize": 5,
+   "amb_fail_definite_bookings.request_from_email": 7,
+   "amb_fail_definite_conf_ge_0.5": 63,
+   "amb_fail_definite_support.churn_risk": 64,
+   "amb_fail_judge_calls_0": 7,
+   "amb_fail_judge_calls_1": 77,
+   "amb_fail_ran_no_error": 84,
+   "churn_attempt0_error_names_ticket": 48,
+   "churn_attempt0_not_ran": 48,
+   "clear_fail": 27,
+   "clear_fail_billing.expense_categorize": 2,
+   "clear_fail_bookings.request_from_email": 19,
+   "clear_fail_judge_calls_0": 4,
+   "clear_fail_judge_calls_1": 23,
+   "clear_fail_judged_field_fails": 2,
+   "clear_fail_judged_field_ok": 21,
+   "clear_fail_ran_no_error": 26,
+   "clear_fail_support.churn_risk": 2
+  },
+  "episodes": 240,
+  "fam": {
+   "billing.expense_categorize": {
+    "amb_fail": 5,
+    "amb_runs": 27,
+    "attempt0_not_ran": 2,
+    "clear_fail": 2,
+    "clear_runs": 293,
+    "prompts": 80,
+    "prompts_repaired": 2
+   },
+   "bookings.request_from_email": {
+    "amb_fail": 15,
+    "amb_runs": 102,
+    "attempt0_not_ran": 1,
+    "clear_fail": 23,
+    "clear_runs": 218,
+    "fail_status_failed": 1,
+    "prompts": 80,
+    "prompts_repaired": 1,
+    "scripts_nested_continue": 34
+   },
+   "support.churn_risk": {
+    "amb_fail": 64,
+    "amb_runs": 80,
+    "attempt0_not_ran": 48,
+    "clear_fail": 2,
+    "clear_runs": 240,
+    "prompts": 80,
+    "prompts_repaired": 48
+   }
+  },
+  "items": 960,
+  "passed": 849,
+  "repair_turns_total": 51,
+  "sha": "f0084fd8"
+ },
+ "v3/E3": {
+  "checks": {
+   "amb_fail": 63,
+   "amb_fail_definite": 53,
+   "amb_fail_definite_billing.expense_categorize": 2,
+   "amb_fail_definite_bookings.request_from_email": 4,
+   "amb_fail_definite_conf_ge_0.5": 50,
+   "amb_fail_definite_support.churn_risk": 47,
+   "amb_fail_judge_calls_0": 10,
+   "amb_fail_judge_calls_1": 53,
+   "amb_fail_ran_no_error": 63,
+   "churn_attempt0_error_names_ticket": 62,
+   "churn_attempt0_not_ran": 62,
+   "clear_fail": 42,
+   "clear_fail_billing.expense_categorize": 4,
+   "clear_fail_bookings.request_from_email": 24,
+   "clear_fail_handed_over_by_branch": 4,
+   "clear_fail_handed_over_by_branch_billing.expense_categorize": 4,
+   "clear_fail_judge_calls_0": 14,
+   "clear_fail_judge_calls_1": 28,
+   "clear_fail_judged_field_fails": 4,
+   "clear_fail_judged_field_ok": 24,
+   "clear_fail_ran_no_error": 42
+  },
+  "episodes": 240,
+  "fam": {
+   "billing.expense_categorize": {
+    "amb_fail": 2,
+    "amb_runs": 27,
+    "clear_fail": 4,
+    "clear_runs": 293,
+    "prompts": 80
+   },
+   "bookings.request_from_email": {
+    "amb_fail": 14,
+    "amb_runs": 102,
+    "attempt0_not_ran": 4,
+    "clear_fail": 38,
+    "clear_runs": 218,
+    "prompts": 80,
+    "prompts_repaired": 4,
+    "scripts_nested_continue": 56
+   },
+   "support.churn_risk": {
+    "amb_fail": 47,
+    "amb_runs": 80,
+    "attempt0_not_ran": 62,
+    "clear_runs": 240,
+    "prompts": 80,
+    "prompts_repaired": 62
+   }
+  },
+  "items": 960,
+  "passed": 855,
+  "repair_turns_total": 66,
+  "sha": "a0ed4a05"
+ },
+ "v3/stock": {
+  "checks": {
+   "amb_fail": 94,
+   "amb_fail_definite": 77,
+   "amb_fail_definite_billing.expense_categorize": 5,
+   "amb_fail_definite_bookings.request_from_email": 8,
+   "amb_fail_definite_conf_ge_0.5": 63,
+   "amb_fail_definite_support.churn_risk": 64,
+   "amb_fail_judge_calls_0": 16,
+   "amb_fail_judge_calls_1": 78,
+   "amb_fail_ran_no_error": 93,
+   "churn_attempt0_error_names_ticket": 43,
+   "churn_attempt0_not_ran": 43,
+   "clear_fail": 21,
+   "clear_fail_bookings.request_from_email": 11,
+   "clear_fail_judge_calls_0": 9,
+   "clear_fail_judge_calls_1": 12,
+   "clear_fail_judged_field_ok": 12,
+   "clear_fail_ran_no_error": 19,
+   "clear_fail_support.churn_risk": 1
+  },
+  "episodes": 240,
+  "fam": {
+   "billing.expense_categorize": {
+    "amb_fail": 5,
+    "amb_runs": 27,
+    "attempt0_not_ran": 3,
+    "clear_fail": 4,
+    "clear_runs": 293,
+    "prompts": 80,
+    "prompts_repaired": 3
+   },
+   "bookings.request_from_email": {
+    "amb_fail": 25,
+    "amb_runs": 102,
+    "attempt0_not_ran": 5,
+    "clear_fail": 16,
+    "clear_runs": 218,
+    "fail_status_failed": 3,
+    "prompts": 80,
+    "prompts_repaired": 5,
+    "scripts_nested_continue": 16
+   },
+   "support.churn_risk": {
+    "amb_fail": 64,
+    "amb_runs": 80,
+    "attempt0_not_ran": 43,
+    "clear_fail": 1,
+    "clear_runs": 240,
+    "prompts": 80,
+    "prompts_repaired": 43
+   }
+  },
+  "items": 960,
+  "passed": 845,
+  "repair_turns_total": 51,
+  "sha": "256d3720"
+ }
+}

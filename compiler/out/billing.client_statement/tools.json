@@ -1,0 +1,447 @@
+[
+ {
+  "name": "find_client",
+  "description": "Look up a client by exact company name.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Client company name"
+    }
+   },
+   "required": [
+    "name"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "client": {
+     "properties": {
+      "contact": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "fee_waiver": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "terms_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "contact",
+      "email",
+      "fee_waiver",
+      "id",
+      "name",
+      "terms_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "client"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "get_policy",
+  "description": "Read the current finance policy: grace periods, late fee settings, expense limits and dispute rules.",
+  "parameters": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "policy": {
+     "properties": {
+      "duplicate_window_days": {
+       "type": "integer"
+      },
+      "expense_limits_cents": {
+       "properties": {
+        "meals": {
+         "type": "integer"
+        },
+        "office": {
+         "type": "integer"
+        },
+        "other": {
+         "type": "integer"
+        },
+        "software": {
+         "type": "integer"
+        },
+        "travel": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "meals",
+        "office",
+        "other",
+        "software",
+        "travel"
+       ],
+       "type": "object"
+      },
+      "extension_days": {
+       "type": "integer"
+      },
+      "grace_days": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "late_fee_cap_cents": {
+       "type": "integer"
+      },
+      "late_fee_pct": {
+       "type": "integer"
+      },
+      "max_claim_age_days": {
+       "type": "integer"
+      },
+      "receipt_required_over_cents": {
+       "type": "integer"
+      },
+      "reminder_gap_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "duplicate_window_days",
+      "expense_limits_cents",
+      "extension_days",
+      "grace_days",
+      "id",
+      "late_fee_cap_cents",
+      "late_fee_pct",
+      "max_claim_age_days",
+      "receipt_required_over_cents",
+      "reminder_gap_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "policy"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "list_fees",
+  "description": "List the late fees charged on all invoices of a client.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "client_id": {
+     "type": "string",
+     "description": "Client id"
+    }
+   },
+   "required": [
+    "client_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "fees": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "created_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       },
+       "period": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "created_on",
+       "id",
+       "invoice_id",
+       "period"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "fees"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "list_invoices",
+  "description": "List every invoice of a client (all statuses), oldest due date first.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "client_id": {
+     "type": "string",
+     "description": "Client id"
+    }
+   },
+   "required": [
+    "client_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "invoices": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "client_id": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "due_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "issued_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "client_id",
+       "description",
+       "due_on",
+       "id",
+       "issued_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "invoices"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "list_payments",
+  "description": "List the payments recorded against all invoices of a client.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "client_id": {
+     "type": "string",
+     "description": "Client id"
+    }
+   },
+   "required": [
+    "client_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "payments": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       },
+       "method": {
+        "type": "string"
+       },
+       "received_on": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "id",
+       "invoice_id",
+       "method",
+       "received_on"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "payments"
+   ],
+   "type": "object"
+  },
+  "effect": "read",
+  "handover": false
+ },
+ {
+  "name": "mark_invoice_paid",
+  "description": "Set an open invoice's status to 'paid'.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "Invoice id"
+    }
+   },
+   "required": [
+    "invoice_id"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "invoice": {
+     "properties": {
+      "amount_cents": {
+       "type": "integer"
+      },
+      "client_id": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "due_on": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "issued_on": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount_cents",
+      "client_id",
+      "description",
+      "due_on",
+      "id",
+      "issued_on",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "invoice"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ },
+ {
+  "name": "send_reminder",
+  "description": "Send the client a payment reminder for one invoice.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "Invoice id"
+    },
+    "body": {
+     "type": "string",
+     "description": "Text of the reminder"
+    }
+   },
+   "required": [
+    "invoice_id",
+    "body"
+   ],
+   "additionalProperties": false
+  },
+  "returns": {
+   "properties": {
+    "reminder": {
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "invoice_id": {
+       "type": "string"
+      },
+      "sent_on": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "id",
+      "invoice_id",
+      "sent_on"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reminder"
+   ],
+   "type": "object"
+  },
+  "effect": "write",
+  "handover": false
+ }
+]

@@ -1,0 +1,76 @@
+{
+ "ok": true,
+ "diagnostics": [],
+ "facts": {
+  "tools": [
+   {
+    "name": "get_reservation",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     1
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "get_policy",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     7
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "get_member",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     8
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "get_room",
+    "effect": "read",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     9
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "cancel_reservation",
+    "effect": "write",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     11
+    ],
+    "inLoop": false
+   },
+   {
+    "name": "add_charge",
+    "effect": "write",
+    "handover": false,
+    "calls": 1,
+    "lines": [
+     18
+    ],
+    "inLoop": false
+   }
+  ],
+  "writes": [
+   "cancel_reservation",
+   "add_charge"
+  ],
+  "handovers": [],
+  "modelCalls": [],
+  "loops": [],
+  "effectSites": 6
+ }
+}

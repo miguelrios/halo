@@ -1,0 +1,244 @@
+{
+ "v": 2,
+ "name": "billing.client_statement",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "client_name": {
+     "type": "string",
+     "description": "Client company name"
+    },
+    "today": {
+     "type": "string",
+     "description": "Today's date, YYYY-MM-DD"
+    }
+   },
+   "required": [
+    "client_name",
+    "today"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "outstanding_cents": {
+     "type": "integer",
+     "description": "Total still owed on open invoices, in cents"
+    },
+    "overdue_count": {
+     "type": "integer",
+     "description": "Number of open invoices past their due date"
+    },
+    "oldest_overdue_invoice_id": {
+     "type": "string",
+     "description": "Id of the overdue open invoice with the earliest due date, or 'none'"
+    }
+   },
+   "required": [
+    "outstanding_cents",
+    "overdue_count",
+    "oldest_overdue_invoice_id"
+   ],
+   "additionalProperties": false
+  },
+  "R_find_client": {
+   "properties": {
+    "client": {
+     "properties": {
+      "contact": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "fee_waiver": {
+       "type": "boolean"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "terms_days": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "contact",
+      "email",
+      "fee_waiver",
+      "id",
+      "name",
+      "terms_days"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "client"
+   ],
+   "type": "object"
+  },
+  "R_list_invoices": {
+   "properties": {
+    "invoices": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "client_id": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "due_on": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "issued_on": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "client_id",
+       "description",
+       "due_on",
+       "id",
+       "issued_on",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "invoices"
+   ],
+   "type": "object"
+  },
+  "R_list_payments": {
+   "properties": {
+    "payments": {
+     "items": {
+      "properties": {
+       "amount_cents": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "invoice_id": {
+        "type": "string"
+       },
+       "method": {
+        "type": "string"
+       },
+       "received_on": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount_cents",
+       "id",
+       "invoice_id",
+       "method",
+       "received_on"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "payments"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #2",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1\": ({ name: input.client_name }) };\n}"
+   },
+   {
+    "node": "call",
+    "label": "L1 tools.find_client #1",
+    "via": "tool",
+    "tool": "find_client",
+    "args": {
+     "name": "{a1.name}"
+    },
+    "out": "R_find_client",
+    "as": "t1",
+    "deadline_s": 30
+   },
+   {
+    "node": "code",
+    "label": "L2 prepare #5",
+    "code": "(__s) => {\nconst { client } = __s[\"t1\"];\nreturn { \"v_client\": client, \"a2_0\": ({ client_id: client.id }), \"a2_1\": ({ client_id: client.id }) };\n}"
+   },
+   {
+    "node": "parallel",
+    "label": "L2 Promise.all #6",
+    "branches": [
+     {
+      "node": "call",
+      "label": "L3 tools.list_invoices #3",
+      "via": "tool",
+      "tool": "list_invoices",
+      "args": {
+       "client_id": "{a2_0.client_id}"
+      },
+      "out": "R_list_invoices",
+      "as": "t2_0",
+      "deadline_s": 30
+     },
+     {
+      "node": "call",
+      "label": "L4 tools.list_payments #4",
+      "via": "tool",
+      "tool": "list_payments",
+      "args": {
+       "client_id": "{a2_1.client_id}"
+      },
+      "out": "R_list_payments",
+      "as": "t2_1",
+      "deadline_s": 30
+     }
+    ]
+   },
+   {
+    "node": "code",
+    "label": "L13 return #7",
+    "code": "(__s) => {\nconst dates = (() => {\n  \"use strict\";\n  const DATE = /^(\\d{4})-(\\d{2})-(\\d{2})$/;\n  const leap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;\n  const monthDays = (y, m) => [31, leap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];\n  const parse = (value) => {\n    const match = typeof value === \"string\" ? DATE.exec(value) : null;\n    if (!match) return null;\n    const y = Number(match[1]), m = Number(match[2]), d = Number(match[3]);\n    return m >= 1 && m <= 12 && d >= 1 && d <= monthDays(y, m) ? [y, m, d] : null;\n  };\n  const show = (value) => (value === undefined ? \"undefined\" : JSON.stringify(value));\n  // Days since 1970-01-01 in the proleptic Gregorian calendar (H. Hinnant's days_from_civil), integers only.\n  const dayNumber = (fn, value) => {\n    const parts = parse(value);\n    if (!parts) throw new TypeError(\"dates.\" + fn + \": \" + show(value) + \" is not a YYYY-MM-DD calendar date\");\n    const [y, m, d] = parts;\n    const yy = m <= 2 ? y - 1 : y;\n    const era = Math.floor(yy / 400);\n    const yoe = yy - era * 400;\n    const doy = Math.floor((153 * (m > 2 ? m - 3 : m + 9) + 2) / 5) + d - 1;\n    return era * 146097 + yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy - 719468;\n  };\n  const fromDayNumber = (fn, n) => {\n    const z = n + 719468;\n    const era = Math.floor(z / 146097);\n    const doe = z - era * 146097;\n    const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);\n    const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));\n    const mp = Math.floor((5 * doy + 2) / 153);\n    const d = doy - Math.floor((153 * mp + 2) / 5) + 1;\n    const m = mp < 10 ? mp + 3 : mp - 9;\n    const y = yoe + era * 400 + (m <= 2 ? 1 : 0);\n    if (y < 0 || y > 9999) throw new RangeError(\"dates.\" + fn + \": the result is outside the years 0000 to 9999\");\n    return String(y).padStart(4, \"0\") + \"-\" + String(m).padStart(2, \"0\") + \"-\" + String(d).padStart(2, \"0\");\n  };\n  return Object.freeze({\n    /** Whether the value is a real calendar date written YYYY-MM-DD. */\n    isDate: (value) => parse(value) !== null,\n    /** Whole days from a to b: positive when b is later. */\n    daysBetween: (a, b) => dayNumber(\"daysBetween\", b) - dayNumber(\"daysBetween\", a),\n    /** The date n whole days after (or, negative, before) the given one. */\n    addDays: (date, n) => {\n      const start = dayNumber(\"addDays\", date);\n      if (!Number.isInteger(n)) throw new TypeError(\"dates.addDays: \" + show(n) + \" is not a whole number of days\");\n      return fromDayNumber(\"addDays\", start + n);\n    },\n    /** -1, 0 or 1 as a is before, the same as or after b. */\n    compare: (a, b) => Math.sign(dayNumber(\"compare\", a) - dayNumber(\"compare\", b)),\n    /** The ISO weekday: 1 for Monday to 7 for Sunday. */\n    weekday: (date) => ((((dayNumber(\"weekday\", date) % 7) + 7) % 7 + 3) % 7) + 1,\n  });\n})();\nconst input = __s.g_input;\nconst [{ invoices }, { payments }] = [__s[\"t2_0\"], __s[\"t2_1\"]];\nconst open = invoices.filter((i) => i.status === \"open\");\nconst paidOn = (id) => payments.filter((p) => p.invoice_id === id).reduce((n, p) => n + p.amount_cents, 0);\nconst outstanding = open.reduce((n, i) => n + i.amount_cents - paidOn(i.id), 0);\nconst overdue = open.filter((i) => dates.compare(i.due_on, input.today) < 0);\nconst oldest = overdue.reduce((best, i) => (best === null || dates.compare(i.due_on, best.due_on) < 0 ? i : best), null);\nreturn { \"result\": ({\n  outstanding_cents: outstanding,\n  overdue_count: overdue.length,\n  oldest_overdue_invoice_id: oldest === null ? \"none\" : oldest.id,\n}) };\n}"
+   }
+  ]
+ }
+}

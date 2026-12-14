@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"reminder_count": {"type": "integer", "description": "Number of reminders sent now"}, "reminded_balance_cents": {"type": "integer", "description": "Sum of the balances of the invoices reminded now, in cents"}}, "required": ["reminder_count", "reminded_balance_cents"], "additionalProperties": false}

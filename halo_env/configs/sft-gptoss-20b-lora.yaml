@@ -1,0 +1,72 @@
+# SFT warm start — gpt-oss-20b LoRA on the gold compile rows (halo_env.sft_data), one 8-GPU node.
+# Data:   python -m halo_env.sft_data --n 24 --thinking plan --reasoning_effort low --out data/compile-sft-gptoss.jsonl
+# Launch: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True torchrun --nproc_per_node=8 scripts/training/sft.py <this config>
+#   On Hopper add --attn_implementation=eager --packing=false (see Attention below).
+
+# --- Model ---
+# The BF16 export, as the GRPO recipe loads it, so SFT and GRPO start from the same weights and names.
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+model_init_kwargs:
+  router_aux_loss_coef: 0.001      # the hub config ships 0.9, which would dominate the loss
+
+# --- Attention: live, frozen sinks ---
+# GRPO needs live sinks (the server serves them), and a multi-stage run must agree on reset_sinks across stages, so
+# SFT keeps them too. Only sink-carrying kernels may run: FA4 on Blackwell (auto-selected), eager on Hopper (the Hopper
+# image has no FA4 and FA3 drops the sink column). The collator refuses packing on eager.
+reset_sinks: false
+# attn_implementation: eager       # Hopper
+
+# --- Dataset ---
+dataset:
+- data/compile-sft-gptoss.jsonl
+conversation_field: messages
+reasoning_effort_field: reasoning_effort   # "low", as GRPO and the eval serve it
+test_size: 0.05
+# Harmony, the template GRPO trains under and vLLM serves, so SFT sees the served render: the compile prompt as
+# developer instructions under the standard system header, then the analysis and final channels. Halo's examples pin
+# gpt-oss-multiturn.jinja for SFT because harmony renders a plain assistant turn channel-less and closes only the last
+# turn with <|return|>; these rows are single-turn and carry `thinking` (a plan from the node labels, before the marker,
+# so never trained on), which makes harmony render the final channel the marker below matches.
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+assistant_message_template: <|start|>assistant<|channel|>final<|message|>
+
+# --- Parallelism (one node, EP across its 8 GPUs) ---
+expert_parallel_size: 8
+ep_scope: node
+use_grouped_gemm: true
+
+# --- LoRA (attention + experts; the router stays frozen) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_up_proj
+- down_proj
+merge_expert_lora_on_save: true    # each save is servable without a merge step
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 2     # dp 8 x 2 = 16 rows per step
+num_train_epochs: 3.0
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 8
+max_length: 8192
+packing: true                      # Blackwell; false on Hopper (eager)
+
+# --- Output ---
+output_dir: checkpoints/sft-gptoss-20b-compile-lora
+eval_strategy: steps
+eval_steps: 20
+save_steps: 30
+save_total_limit: 3
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none

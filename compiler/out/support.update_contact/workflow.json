@@ -1,0 +1,310 @@
+{
+ "v": 2,
+ "name": "support.update_contact",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Full name of the contact"
+    },
+    "company": {
+     "type": "string",
+     "description": "Company (account) name"
+    },
+    "field": {
+     "type": "string",
+     "description": "Field to change",
+     "enum": [
+      "email",
+      "phone",
+      "title"
+     ]
+    },
+    "value": {
+     "type": "string",
+     "description": "New value"
+    }
+   },
+   "required": [
+    "name",
+    "company",
+    "field",
+    "value"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "result": {
+     "type": "string",
+     "description": "Outcome",
+     "enum": [
+      "updated",
+      "not_found",
+      "ambiguous"
+     ]
+    },
+    "contact_id": {
+     "type": "string",
+     "description": "Id of the updated contact, empty string if none"
+    }
+   },
+   "required": [
+    "result",
+    "contact_id"
+   ],
+   "additionalProperties": false
+  },
+  "R_find_account": {
+   "properties": {
+    "account": {
+     "properties": {
+      "account_manager": {
+       "type": "string"
+      },
+      "customer_since": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "mrr_cents": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "plan": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_manager",
+      "customer_since",
+      "id",
+      "mrr_cents",
+      "name",
+      "plan"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "account"
+   ],
+   "type": "object"
+  },
+  "R_search_contacts": {
+   "properties": {
+    "contacts": {
+     "items": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "email": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "phone": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "account_id",
+       "email",
+       "id",
+       "name",
+       "phone",
+       "title"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "contacts"
+   ],
+   "type": "object"
+  },
+  "R_update_contact": {
+   "properties": {
+    "contact": {
+     "properties": {
+      "account_id": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "phone": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account_id",
+      "email",
+      "id",
+      "name",
+      "phone",
+      "title"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "contact"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #3",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1_0\": ({ name: input.company }), \"a1_1\": ({ name: input.name }) };\n}"
+   },
+   {
+    "node": "parallel",
+    "label": "L1 Promise.all #4",
+    "branches": [
+     {
+      "node": "call",
+      "label": "L2 tools.find_account #1",
+      "via": "tool",
+      "tool": "find_account",
+      "args": {
+       "name": "{a1_0.name}"
+      },
+      "out": "R_find_account",
+      "as": "t1_0",
+      "deadline_s": 30
+     },
+     {
+      "node": "call",
+      "label": "L3 tools.search_contacts #2",
+      "via": "tool",
+      "tool": "search_contacts",
+      "args": {
+       "name": "{a1_1.name}"
+      },
+      "out": "R_search_contacts",
+      "as": "t1_1",
+      "deadline_s": 30
+     }
+    ]
+   },
+   {
+    "node": "code",
+    "label": "L6 if #5",
+    "code": "(__s) => {\nconst input = __s.g_input;\nconst [{ account }, { contacts }] = [__s[\"t1_0\"], __s[\"t1_1\"]];\nconst matches = contacts.filter((c) => c.name === input.name && c.account_id === account.id);\nreturn { \"v_account\": account, \"v_contacts\": contacts, \"v_matches\": matches, \"c248\": ((matches.length === 0) ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L6 if #6",
+    "valuePath": "c248",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "code",
+       "label": "L6 return #7",
+       "code": "(__s) => {\nreturn { \"result\": ({ result: \"not_found\", contact_id: \"\" }) };\n}"
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L7 if #8",
+         "code": "(__s) => {\nlet matches = __s[\"v_matches\"];\nreturn { \"v_matches\": matches, \"c322\": ((matches.length > 1) ? \"then\" : \"else\") };\n}"
+        },
+        {
+         "node": "route",
+         "label": "L7 if #9",
+         "valuePath": "c322",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "code",
+            "label": "L7 return #10",
+            "code": "(__s) => {\nreturn { \"result\": ({ result: \"ambiguous\", contact_id: \"\" }) };\n}"
+           }
+          },
+          "else": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L9 prepare #12",
+              "code": "(__s) => {\nconst input = __s.g_input;\nlet matches = __s[\"v_matches\"];\nreturn { \"v_matches\": matches, \"a2\": ({ contact_id: matches[0].id, field: input.field, value: input.value }) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L9 tools.update_contact #11",
+              "via": "tool",
+              "tool": "update_contact",
+              "args": {
+               "contact_id": "{a2.contact_id}",
+               "field": "{a2.field}",
+               "value": "{a2.value}"
+              },
+              "out": "R_update_contact",
+              "as": "t2",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L10 return #13",
+              "code": "(__s) => {\nlet matches = __s[\"v_matches\"];\nreturn { \"result\": ({ result: \"updated\", contact_id: matches[0].id }) };\n}"
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

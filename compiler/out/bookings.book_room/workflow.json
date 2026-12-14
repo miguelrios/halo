@@ -1,0 +1,384 @@
+{
+ "v": 2,
+ "name": "bookings.book_room",
+ "schemas": {
+  "Input": {
+   "type": "object",
+   "properties": {
+    "member_id": {
+     "type": "string",
+     "description": "Member the booking is for"
+    },
+    "room_id": {
+     "type": "string",
+     "description": "Room to book"
+    },
+    "date": {
+     "type": "string",
+     "description": "Date, YYYY-MM-DD"
+    },
+    "start_hour": {
+     "type": "integer",
+     "description": "Start hour, 24h clock"
+    },
+    "end_hour": {
+     "type": "integer",
+     "description": "End hour, 24h clock"
+    },
+    "attendees": {
+     "type": "integer",
+     "description": "Number of people"
+    }
+   },
+   "required": [
+    "member_id",
+    "room_id",
+    "date",
+    "start_hour",
+    "end_hour",
+    "attendees"
+   ],
+   "additionalProperties": false
+  },
+  "Output": {
+   "type": "object",
+   "properties": {
+    "decision": {
+     "type": "string",
+     "description": "Outcome",
+     "enum": [
+      "booked",
+      "conflict",
+      "room_closed"
+     ]
+    },
+    "cost_cents": {
+     "type": "integer",
+     "description": "Cost of the booking in cents, 0 unless booked"
+    }
+   },
+   "required": [
+    "decision",
+    "cost_cents"
+   ],
+   "additionalProperties": false
+  },
+  "R_list_maintenance": {
+   "properties": {
+    "maintenance": {
+     "items": {
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "date",
+       "id",
+       "note",
+       "room_id"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "maintenance"
+   ],
+   "type": "object"
+  },
+  "R_list_reservations": {
+   "properties": {
+    "reservations": {
+     "items": {
+      "properties": {
+       "attendees": {
+        "type": "integer"
+       },
+       "date": {
+        "type": "string"
+       },
+       "end_hour": {
+        "type": "integer"
+       },
+       "id": {
+        "type": "string"
+       },
+       "member_id": {
+        "type": "string"
+       },
+       "room_id": {
+        "type": "string"
+       },
+       "start_hour": {
+        "type": "integer"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "attendees",
+       "date",
+       "end_hour",
+       "id",
+       "member_id",
+       "room_id",
+       "start_hour",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "reservations"
+   ],
+   "type": "object"
+  },
+  "R_get_room": {
+   "properties": {
+    "room": {
+     "properties": {
+      "building": {
+       "type": "string"
+      },
+      "capacity": {
+       "type": "integer"
+      },
+      "features": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "hourly_rate_cents": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "building",
+      "capacity",
+      "features",
+      "hourly_rate_cents",
+      "id",
+      "name"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "room"
+   ],
+   "type": "object"
+  },
+  "R_create_reservation": {
+   "properties": {
+    "reservation": {
+     "properties": {
+      "attendees": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "string"
+      },
+      "end_hour": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "member_id": {
+       "type": "string"
+      },
+      "room_id": {
+       "type": "string"
+      },
+      "start_hour": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attendees",
+      "date",
+      "end_hour",
+      "id",
+      "member_id",
+      "room_id",
+      "start_hour",
+      "status"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "reservation"
+   ],
+   "type": "object"
+  }
+ },
+ "input": {
+  "schemaId": "Input"
+ },
+ "output": {
+  "schemaId": "Output",
+  "path": "result"
+ },
+ "root": {
+  "node": "chain",
+  "steps": [
+   {
+    "node": "code",
+    "label": "input",
+    "code": "(__s) => ({ g_input: Object.fromEntries(Object.entries(__s).filter(([k]) => !k.includes(\"$\"))) })"
+   },
+   {
+    "node": "code",
+    "label": "L1 prepare #4",
+    "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a1_0\": ({ date: input.date }), \"a1_1\": ({ date: input.date, room_id: input.room_id }), \"a1_2\": ({ room_id: input.room_id }) };\n}"
+   },
+   {
+    "node": "parallel",
+    "label": "L1 Promise.all #5",
+    "branches": [
+     {
+      "node": "call",
+      "label": "L2 tools.list_maintenance #1",
+      "via": "tool",
+      "tool": "list_maintenance",
+      "args": {
+       "date": "{a1_0.date}"
+      },
+      "out": "R_list_maintenance",
+      "as": "t1_0",
+      "deadline_s": 30
+     },
+     {
+      "node": "call",
+      "label": "L3 tools.list_reservations #2",
+      "via": "tool",
+      "tool": "list_reservations",
+      "args": {
+       "date": "{a1_1.date}",
+       "room_id": "{a1_1.room_id}"
+      },
+      "out": "R_list_reservations",
+      "as": "t1_1",
+      "deadline_s": 30
+     },
+     {
+      "node": "call",
+      "label": "L4 tools.get_room #3",
+      "via": "tool",
+      "tool": "get_room",
+      "args": {
+       "room_id": "{a1_2.room_id}"
+      },
+      "out": "R_get_room",
+      "as": "t1_2",
+      "deadline_s": 30
+     }
+    ]
+   },
+   {
+    "node": "code",
+    "label": "L6 if #6",
+    "code": "(__s) => {\nconst input = __s.g_input;\nconst [{ maintenance }, { reservations }, { room }] = [__s[\"t1_0\"], __s[\"t1_1\"], __s[\"t1_2\"]];\nreturn { \"v_maintenance\": maintenance, \"v_reservations\": reservations, \"v_room\": room, \"c245\": ((maintenance.some((m) => m.room_id === input.room_id)) ? \"then\" : \"else\") };\n}"
+   },
+   {
+    "node": "route",
+    "label": "L6 if #7",
+    "valuePath": "c245",
+    "branches": {
+     "then": {
+      "body": {
+       "node": "code",
+       "label": "L6 return #8",
+       "code": "(__s) => {\nreturn { \"result\": ({ decision: \"room_closed\", cost_cents: 0 }) };\n}"
+      }
+     },
+     "else": {
+      "body": {
+       "node": "chain",
+       "steps": [
+        {
+         "node": "code",
+         "label": "L11 if #9",
+         "code": "(__s) => {\nconst input = __s.g_input;\nlet reservations = __s[\"v_reservations\"];\nconst overlaps = reservations.some(\n  (r) => r.room_id === input.room_id && r.status === \"booked\" && r.start_hour < input.end_hour && input.start_hour < r.end_hour,\n);\nreturn { \"v_reservations\": reservations, \"v_overlaps\": overlaps, \"c523\": ((overlaps) ? \"then\" : \"else\") };\n}"
+        },
+        {
+         "node": "route",
+         "label": "L11 if #10",
+         "valuePath": "c523",
+         "branches": {
+          "then": {
+           "body": {
+            "node": "code",
+            "label": "L11 return #11",
+            "code": "(__s) => {\nreturn { \"result\": ({ decision: \"conflict\", cost_cents: 0 }) };\n}"
+           }
+          },
+          "else": {
+           "body": {
+            "node": "chain",
+            "steps": [
+             {
+              "node": "code",
+              "label": "L13 prepare #13",
+              "code": "(__s) => {\nconst input = __s.g_input;\nreturn { \"a2\": ({\n  room_id: input.room_id, member_id: input.member_id, date: input.date,\n  start_hour: input.start_hour, end_hour: input.end_hour, attendees: input.attendees,\n}) };\n}"
+             },
+             {
+              "node": "call",
+              "label": "L13 tools.create_reservation #12",
+              "via": "tool",
+              "tool": "create_reservation",
+              "args": {
+               "room_id": "{a2.room_id}",
+               "member_id": "{a2.member_id}",
+               "date": "{a2.date}",
+               "start_hour": "{a2.start_hour}",
+               "end_hour": "{a2.end_hour}",
+               "attendees": "{a2.attendees}"
+              },
+              "out": "R_create_reservation",
+              "as": "t2",
+              "deadline_s": 30
+             },
+             {
+              "node": "code",
+              "label": "L17 return #14",
+              "code": "(__s) => {\nconst input = __s.g_input;\nlet room = __s[\"v_room\"];\nreturn { \"result\": ({ decision: \"booked\", cost_cents: (input.end_hour - input.start_hour) * room.hourly_rate_cents }) };\n}"
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

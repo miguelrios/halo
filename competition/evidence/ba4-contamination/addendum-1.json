@@ -1,0 +1,20 @@
+{
+ "addendum": 1,
+ "kind": "brier-anchor-4-read-config-addendum",
+ "of": {"path": "results/brier-anchor-4/read/read-config.json", "sha256": "d4d8974a7f0fd0ee6c5268b2c43e6e5e7098b160dafd5e7e741bb7e909dc272f"},
+ "rulings": {
+  "contamination": "coordinator ruling (1), option (a): a BA4 equivalence record in f1701d96's shape built from BA4's own build guards (fit tree 4d6e92b1 = record 8bc64bb9's work_commit); any missing or differing guard field stops the read, no BRIER-CAL-1 value fills a gap. Supersedes the read config's contamination.status PENDING.",
+  "launcher": "coordinator ruling (2): the ss0 launcher is ba4-launcher (not launch-i2), told the outs brier-anchor-4-read-child and brier-anchor-4-ks-compile-child; its launch file and read claim are pinned by the next addendum when they land. Where the read config says launch-i2, read ba4-launcher."
+ },
+ "contamination_equivalence": {
+  "path": "results/bakeoff/Qwen-Qwen3.8-27B/brier-anchor-4-read-child/contamination-equivalence.json",
+  "sha256": "c7b9222068f8fac05d1aa0f25d7e627dccde5e2262c96adb2c45327d9170443c",
+  "verdict": "PASS",
+  "checks": {"same_rows": true, "same_pinned_bank": true, "zero_conflicts": true, "same_functions": true},
+  "rows_sha256": "702de78b293c50b6a93d9e80d8fcbf8758aac2397acff8373b1539e4b2832e14",
+  "shape_and_parent": "f1701d96 (results/bakeoff/Qwen-Qwen3.8-27B/brier-cal-read-child/contamination-equivalence.json)",
+  "generator": "<scratch>/mk_ba4_equiv.py (scratch), python 3.11.9 -I; derives every value from 4d6e92b1, 8bc64bb9 and this tree, then refuses on any difference from f1701d96's non-commit fields"
+ },
+ "no_reads_before": "no BRIER-ANCHOR-4 ss0 claim, launch file or output is committed on any branch at this addendum",
+ "written_at_head": "9779bc8278ac3a77ff0f5f29d587eba09759c654"
+}
