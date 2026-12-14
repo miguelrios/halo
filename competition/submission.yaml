@@ -74,7 +74,7 @@ finetune:
   eval_command: >-
     bash recipe/inkling/evaluate.sh --adapter 'miguelriosberrios/inkling-2-mini-handover@e82341ce456ce4438a2ccf15b12ccfe24d97ac7f' --dataset 'miguelriosberrios/inkling-2-mini-handover-eval@fd9439c84dba8c06186275ce15b1855802bdd52b' --seed "${SAMPLING_SEED:?}" --out "/scratch/final-s${SAMPLING_SEED}" --writer-effort none --typed-client prefill_v1
   eval_data: "miguelriosberrios/inkling-2-mini-handover-eval@fd9439c84dba8c06186275ce15b1855802bdd52b"
-  post: "OWNER-PENDING"
+  post: "https://x.com/MiguelriosEN/status/2132323114805854683"
 
 partner:
   used: "Modal hosted stock Mini sampling, the one-H200 fit, the CPU adapter export and paired B200 evaluation."
@@ -105,7 +105,7 @@ agents:
   - {name: "agy", model: "Gemini 4 Neon"}
 notes: >-
   Team lead: @miguelrios. Branch of the public fork that holds the final code: ft-inkling-handover
-  in miguelrios/halo. Rules read and accepted by @miguelrios on 2026-12-13. The X post remains OWNER-PENDING.
+  in miguelrios/halo. Rules read and accepted by @miguelrios on 2026-12-13. X post: https://x.com/MiguelriosEN/status/2132323114805854683.
   Use an existing writable HALO_SCRATCH for training and scoring. The fit retained 563 documents in 274 packed
   sequences and reached step 36 at epoch 2 after 1677 seconds of training. The CPU export produced 96 tensors.
   The six seeds replay one paired block. Totals across seeds were workflow 1,428 to 1,605 and code 1,326 to 1,678.

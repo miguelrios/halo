@@ -52,4 +52,4 @@ The public base, Halo training recipe, upstream PR #407 adapter export, dedicate
 
 [Full writeup](WRITEUP.md)
 
-Public writeup Space: [huggingface.co/spaces/miguelriosberrios/inkling-2-mini-handover-writeup](https://huggingface.co/spaces/miguelriosberrios/inkling-2-mini-handover-writeup). Rules read and accepted by: @miguelrios, 2026-12-13. X post: **OWNER-PENDING**. Final review is `true`.
+Public writeup Space: [huggingface.co/spaces/miguelriosberrios/inkling-2-mini-handover-writeup](https://huggingface.co/spaces/miguelriosberrios/inkling-2-mini-handover-writeup). Rules read and accepted by: @miguelrios, 2026-12-13. X post: [https://x.com/MiguelriosEN/status/2132323114805854683](https://x.com/MiguelriosEN/status/2132323114805854683). Final review is `true`.
