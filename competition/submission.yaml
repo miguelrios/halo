@@ -132,7 +132,7 @@ finetune:
   # The eval data on the Hub; the fork overlay also generates the same file locally as
   # eval_data/eval_data.jsonl (halo_env.fork_tree, python -m halo_env.eval_data).
   eval_data: "miguelriosberrios/qwen3.8-27b-handover-eval@c6383779e8ef7c93f70c56dad64088206f076c26"
-  post: ""   # OWNER-PENDING: the X post
+  post: "https://x.com/MiguelriosEN/status/2132323114805854683"
 
 partner:
   used: "Modal: all training and evaluation on H100 80GB GPUs on demand, one per job and two for the DOSE3 SFT stage (we had no cluster); about 3.5 H100-hours for SOUP-2 from stock (0.27 stage 1, 3.26 for the five fits, the folds and the soup on CPU), plus the stock sampler's run for its stage-1 scripts, at least 67 H100-hours for the project."
